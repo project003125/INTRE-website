@@ -145,7 +145,7 @@ nav.site-nav {
   }
 }
 
-/* 窄屏导航两行制：第一行品牌＋主题＋菜单，第二行域切换独占一行 */
+/* 窄屏导航两行制：第一行品牌＋菜单，第二行域切换独占一行 */
 @media (max-width: 1080px) {
   nav.site-nav .nav-container {
     height: auto;
@@ -158,11 +158,6 @@ nav.site-nav {
   nav.site-nav .nav-logo {
     order: 1;
     margin-right: auto;
-  }
-
-  nav.site-nav .theme-toggle {
-    order: 2;
-    margin: 0 0.3rem 0 0;
   }
 
   nav.site-nav .nav-toggle {
@@ -2408,50 +2403,9 @@ main .section-label::before {
    夜间模式（2026-11-01）
    原则：品牌色（Navy 蓝／Amber 琥珀／通道大地色／表格头蓝底白字）
         一律不动；只把白色/浅灰承载面压暗，文字与描边取同族降饱和值。
-   开关：shared/nav-toggle.js 注入 .theme-toggle，存 localStorage；
-        html[data-theme="light"|"dark"] 为唯一开关位。
+   开关：2026-11-29 主理令——日夜切换整体取消，只留夜间模式。
+        html[data-theme="dark"] 恒设（各页 <head> 内联预置），不再有切换按钮与旧键迁移。
    ============================================================ */
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 0 0.55rem 0 1rem;
-  padding: 0;
-  flex: 0 0 auto;
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-pill);
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-smooth),
-              border-color var(--duration-fast) var(--ease-smooth),
-              background-color var(--duration-fast) var(--ease-smooth);
-}
-
-/* 触屏触控目标提至 44×44（WCAG 2.5.5 目标尺寸惯例）；桌面指针设备保持 32px 视觉不变 */
-@media (pointer: coarse) {
-  .theme-toggle {
-    width: 44px;
-    height: 44px;
-    margin-right: 0.35rem;
-  }
-}
-
-.theme-toggle:hover {
-  color: var(--color-white);
-  border-color: var(--color-amber-500);
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.theme-toggle:focus-visible {
-  outline: var(--stroke-structure) solid var(--color-amber-500);
-  outline-offset: 3px;
-}
 
 /* 夜间令牌本体在 shared/brand.css（原语反相＋语义层），本段只做组件接入。 */
 

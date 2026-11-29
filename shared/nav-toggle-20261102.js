@@ -3,54 +3,14 @@
 // 开关位：html[data-theme="light"|"dark"]；视觉规则在 components.css 末段。
 // 默认日间；用户点选后写入 localStorage（intre-theme）覆盖默认值。
 // ------------------------------------------------------------------
+// ------------------------------------------------------------------
+// 站点主题（2026-11-29 主理令）：只保留夜间模式；日夜切换开关整体取消。
+// 开关位 html[data-theme="dark"] 恒设，不再注入 .theme-toggle，也不再读 localStorage 旧值
+// （旧值若为 light 会把站点拉回浅色，故一律不读）。
+// ------------------------------------------------------------------
 (function() {
     'use strict';
-    var KEY = 'intre-theme';
-    var root = document.documentElement;
-
-    function stored() {
-        try { return localStorage.getItem(KEY); } catch (e) { return null; }
-    }
-    function apply(mode) {
-        root.setAttribute('data-theme', mode);
-    }
-    function syncButton(btn) {
-        var dark = root.getAttribute('data-theme') === 'dark';
-        btn.textContent = dark ? '☀' : '☾';
-        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-        btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到夜间模式');
-        btn.title = dark ? '浅色模式' : '夜间模式';
-    }
-
-    var initial = stored() || 'light';
-    apply(initial);
-
-    document.addEventListener('DOMContentLoaded', function() {
-        var nav = document.querySelector('nav.site-nav .nav-container') ||
-                  document.querySelector('.nav-container');
-        if (!nav) return;
-
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'theme-toggle';
-        syncButton(btn);
-
-        btn.addEventListener('click', function() {
-            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            apply(next);
-            try { localStorage.setItem(KEY, next); } catch (e) {}
-            syncButton(btn);
-        });
-
-        var links = nav.querySelector('.nav-links');
-        if (links) {
-            nav.insertBefore(btn, links);
-        } else {
-            nav.appendChild(btn);
-        }
-
-        // 默认日间，不跟随系统切换；仅用户点选后覆盖。
-    });
+    document.documentElement.setAttribute('data-theme', 'dark');
 })();
 
 // Shared navigation toggle script (M4)

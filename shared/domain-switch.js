@@ -40,14 +40,20 @@
     wrap.setAttribute('aria-label', '受众域切换');
 
     var links = [
-      { key: 'carbon', label: CARBON, href: root + 'index.html' },
-      { key: 'silicon', label: SILICON, href: root + 'silicon/index.html' }
+      { key: 'carbon', main: '碳基', sub: '心理科学域', full: CARBON, href: root + 'index.html' },
+      { key: 'silicon', main: '硅基', sub: '智能科学域', full: SILICON, href: root + 'silicon/index.html' }
     ];
     links.forEach(function (L) {
       var a = document.createElement('a');
       a.href = L.href;
       a.dataset.domainKey = L.key;
-      a.textContent = L.label;
+      a.setAttribute('aria-label', L.full);
+      /* 两套标：宽屏用整名（.ds-full），窄屏用「主名＋域名」两行（.ds-short）。
+         同一份 DOM 走 CSS 断点切换，避免脚本再判视口、也避免 10 页各写一份。 */
+      a.innerHTML =
+        '<span class="ds-full">' + L.full + '</span>' +
+        '<span class="ds-short"><span class="ds-main">' + L.main +
+        '</span><span class="ds-sub">' + L.sub + '</span></span>';
       if (L.key === domain) { a.setAttribute('aria-current', 'page'); }
       wrap.appendChild(a);
     });

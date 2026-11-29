@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script>(function(){try{var t=localStorage.getItem("intre-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PSCE 运转动画 · 一次主诉，走完六级管线 | INTRE</title>
@@ -32,9 +32,6 @@ a:hover{text-decoration:underline}
 .brand small{display:block;font-family:var(--sans);font-weight:400;letter-spacing:.02em;font-size:.7rem;color:var(--slate-500)}
 .top nav{display:flex;gap:1.1rem;font-size:.82rem;flex-wrap:wrap;align-items:center}
 .top nav a{color:var(--slate-700)}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;background:none;border:1px solid var(--slate-300);border-radius:999px;color:var(--slate-500);font-size:.9rem;line-height:1;cursor:pointer}
-.theme-toggle:hover{border-color:var(--navy-400);color:var(--navy-600)}
-.theme-toggle:focus-visible{outline:2px solid var(--navy-400);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem 4rem}
 .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-600)}
 h1{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.25;letter-spacing:-.02em;margin:.5rem 0 .6rem;color:var(--slate-900)}
@@ -275,9 +272,7 @@ html[data-theme="dark"] a{color:#8FB7E8}
 html[data-theme="dark"] .brand{color:#F1F6FB}
 html[data-theme="dark"] .brand small{color:#97A9BF}
 html[data-theme="dark"] .top nav a{color:#C7D5E6}
-html[data-theme="dark"] .theme-toggle{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.78)}
-html[data-theme="dark"] .theme-toggle:hover{border-color:var(--amber-100);color:#fff}
-html[data-theme="dark"] .eyebrow{color:#8FB7E8}
+html[data-theme="dark"] html[data-theme="dark"] html[data-theme="dark"] .eyebrow{color:#8FB7E8}
 html[data-theme="dark"] h1{color:#F1F6FB}
 html[data-theme="dark"] .lede{color:#C7D5E6}
 html[data-theme="dark"] .player{border-color:rgba(143,183,232,.26);box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -301,8 +296,7 @@ html[data-theme="dark"] footer.site{border-top-color:rgba(255,255,255,.12);color
 <header class="top">
   <a class="brand" href="../">INTRE<small>功能状态心理学 · 开放知识入口</small></a>
   <nav>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换到夜间模式" aria-pressed="false" title="夜间模式">☾</button>
-    <a href="./">PSCE 总览</a>
+        <a href="./">PSCE 总览</a>
     <a href="../rever/">REVER</a>
     <a href="../textbook/ch12.html">教材第 12 章</a>
     <a href="https://github.com/project003125/INTRE-website">GitHub</a>
@@ -875,31 +869,10 @@ html[data-theme="dark"] footer.site{border-top-color:rgba(255,255,255,.12);color
 })();
 </script>
 <script>
-/* 与站点共用 intre-theme：进入时读同一键，点选后写回，其他标签页同步 */
+/* 2026-11-29 主理令：只留夜间模式，切换按钮摘除 */
 (function(){
   "use strict";
-  var KEY = 'intre-theme';
-  var root = document.documentElement;
-  var btn = document.getElementById('themeToggle');
-  function sync(){
-    var dark = root.getAttribute('data-theme') === 'dark';
-    btn.textContent = dark ? '☀' : '☾';
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到夜间模式');
-    btn.title = dark ? '浅色模式' : '夜间模式';
-  }
-  btn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(KEY, next); } catch (e) {}
-    sync();
-  });
-  window.addEventListener('storage', function(e){
-    if (e.key !== KEY) return;
-    root.setAttribute('data-theme', e.newValue === 'dark' ? 'dark' : 'light');
-    sync();
-  });
-  sync();
+  document.documentElement.setAttribute('data-theme', 'dark');
 })();
 </script>
     <script src="/INTRE-website/shared/table-scroll.js?v=20261127a" defer></script>

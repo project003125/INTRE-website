@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-<script>(function(){try{var t=localStorage.getItem("intre-theme");if(t!=="dark"&&t!=="light"){var l=localStorage.getItem("intre-learn-theme-v1");try{l=JSON.parse(l)}catch(e){}t=(l==="dark")?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script>document.documentElement.setAttribute("data-theme","dark");</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -5985,20 +5985,10 @@ button.meta-pill:hover { border-color: var(--accent); color: var(--accent); }
   }
 
   function initTheme() {
-    const saved = readSiteTheme() || storage.get(KEY_THEME, null);
-    applyTheme(saved === "dark" ? "dark" : "light", false);
+    /* 2026-11-29 主理令：只留夜间模式，按钮摘除、不再读旧键 */
+    applyTheme("dark", false);
     const btn = $("#themeBtn");
-    if (btn) {
-      btn.addEventListener("click", () => {
-        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-      });
-    }
-    // 与站点其他页面/标签互通：任一页切换后，这里跟随
-    window.addEventListener("storage", (event) => {
-      if (event.key !== KEY_THEME_SITE) return;
-      const next = event.newValue === "dark" ? "dark" : "light";
-      if (document.documentElement.dataset.theme !== next) applyTheme(next, false);
-    });
+    if (btn) { btn.remove(); }
   }
 
   /* ---------- Mermaid ---------- */

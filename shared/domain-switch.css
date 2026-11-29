@@ -50,17 +50,12 @@
   outline: 2px solid var(--color-navy-400);
   outline-offset: 2px;
 }
+/* 两套标：宽屏整名、窄屏两行（见文件末 ≤560 块） */
+.domain-switch .ds-short { display: none; }
+.domain-switch .ds-main { font-weight: 600; }
 /* 窄屏：原站导航折叠时胶囊仍可见（挂在折叠区外） */
 @media (max-width: 860px) {
   .domain-switch { margin-left: 0; margin-top: 0.6rem; }
-}
-/* ≤480px：一行放不下 logo(50)＋胶囊(286)＋汉堡(44)＝380 > 可用 334，
-   实测胶囊换行也只把溢出从 89 压到 82 ⇒ 让导航容器在超窄屏折行，胶囊独占一行。
-   两域同受（碳基此前同样溢出 82px），非硅基单边改动。 */
-@media (max-width: 480px) {
-  .nav-container { flex-wrap: wrap; height: auto; padding-top: .55rem; padding-bottom: .55rem; }
-  .domain-switch { order: 4; flex: 1 1 100%; margin-top: .5rem; justify-content: center; }
-  .domain-switch a { flex: 0 1 auto; white-space: normal; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
 }
 
 /* ---------- 硅基域＝只换颜色（06-S-05 §3.6 六档在册值） ----------
@@ -126,15 +121,56 @@ body[data-domain="silicon"] .footer-desc { color: rgba(255, 255, 255, 0.65); opa
 body[data-domain="silicon"] .domain-switch a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.72); }
 body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63A2E; }
 
-/* ---------- ≤480px 紧凑化（15 号扫尾批 2026-09-29）：单行放下，不再独占一行 ----------
-   授权：主理 Agent「备选三项自己决策自己干」。只缩尺寸与间距，两域同值，零颜色声明（铁律不触）。
-   计算：390px 视口 − logo ~60 − 汉堡 44 − 容器 padding ~48 ≈ 238px 可用；
-   胶囊 .68rem×8 字 ×2 + padding ≈ 224px ⇒ 单行可容。
-   320px 级超窄屏放不下时由上方 ≤480 块的 flex-wrap 兜底折行，不横向溢出。 */
-@media (max-width: 480px) {
-  .domain-switch { order: 0; flex: 0 1 auto; margin-top: 0; min-width: 0; }
-  .domain-switch a { font-size: 0.64rem; padding: 0.28rem 0.5rem; white-space: nowrap; }
-  /* 紧凑字号不动（保 390px 单行测算），用伪元素外扩触控热区至 ≥40px 高，不改布局 */
-  .domain-switch a { position: relative; }
-  .domain-switch a::after { content: ""; position: absolute; inset: -9px -4px; }
+/* ---------- ≤560px 重构（2026-11-29 主理令「不够美观」批） --------------
+   旧版在 390px 上把整名压到 .64rem、单行硬塞，字号过小且选中块边缘贴字，
+   观感局促。新版改成「整行双栏分段控件」：主名一行、域名一行，两栏等宽、
+   选中块留内边距与轻投影。只改控件自身尺寸与排版，两域同值（不触颜色铁律）。 */
+@media (max-width: 560px) {
+  .nav-container {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: .6rem;
+    padding-bottom: .55rem;
+  }
+  .domain-switch {
+    order: 4;
+    flex: 1 1 100%;
+    margin: .55rem 0 0;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.13);
+    justify-content: stretch;
+    min-width: 0;
+  }
+  .domain-switch a {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    padding: .42rem .5rem .46rem;
+    border-radius: 12px;
+    font-size: .9rem;
+    letter-spacing: .02em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .domain-switch .ds-full { display: none; }
+  .domain-switch .ds-short {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.18;
+  }
+  .domain-switch .ds-sub {
+    font-size: .62rem;
+    font-weight: 500;
+    letter-spacing: .05em;
+    opacity: .6;
+  }
+  .domain-switch a[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
+  .domain-switch a[aria-current="page"] .ds-sub { opacity: .72; }
+  /* 触控热区 ≥44px 高，靠 padding 撑起，不另加伪元素外扩（会盖住相邻栏） */
+  .domain-switch a { min-height: 44px; justify-content: center; }
 }

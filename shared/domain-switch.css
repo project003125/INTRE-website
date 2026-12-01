@@ -889,3 +889,16 @@ html[data-theme="light"] body[data-domain="carbon"] main .hero .stat-card {
   background-color: rgba(255, 255, 255, 0.07);
   border-color: rgba(214, 232, 248, 0.16);
 }
+
+/* 卡内 mono 小签原带底色，落在整宽上成一条灰杠（MANIFESTO／SUMMARY 那类）。
+   纸卡里的标签只留字与竖线，不留杠。 */
+html[data-theme="light"] body[data-domain="carbon"] .manifesto-quote .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .def-statement .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .intro-box .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .note .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .value-card .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent-text);
+}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第25章 未来方向 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -141,11 +141,11 @@
 
         <h2>25.3 未决问题：可辨识性、高维、文化、发展</h2>
 
-        <p>四个未决问题决定框架能走多远。它们不是待补的细节，而是会改变模型形态的结构性约束。</p>
+        <p>四个未决问题决定框架能走多远。它们是会改变模型形态的结构性约束，不能当作待补的细节。</p>
 
         <p><strong>可辨识性</strong>。42 维状态、稀疏观测与未知观测函数共同造成识别困难。依赖矩阵的边强度与观测函数的形状可能混淆，单靠被动观测无法分离。缓解路径是干预设计、强先验与分阶段校准：先用已知仪器参数固定观测层，再估计低层资源参数，最后放开结构层。识别不是一次性完成，它随观测设计变化。</p>
 
-        <p><strong>高维</strong>。340 余个参数与 42 维状态带来的不是单纯的算力问题，而是过拟合与样本效率问题。缓解路径是稀疏先验、分层参数与模型选择：共享参数跨个体汇聚，个体差异用随机效应承载，候选模型用 BMA 加权。维度越高，越需要预先限定哪些维度进入估计，而不是把全部维度同时放开。</p>
+        <p><strong>高维</strong>。340 余个参数与 42 维状态带来的是过拟合与样本效率问题，算力只是表层。缓解路径是稀疏先验、分层参数与模型选择：共享参数跨个体汇聚，个体差异用随机效应承载，候选模型用 BMA 加权。维度越高，越需要预先限定哪些维度进入估计，而不是把全部维度同时放开。</p>
 
         <p><strong>文化</strong>。词汇映射、情绪表达、求助行为与家庭结构都带文化预设。当前的概念库以西方样本为主，文化权重是待校准参数，不是已完成的适配。跨文化检验需要测量等价性研究，而不只是把量表翻译成另一种语言。S-P 的宏系统层提供文化话语的位置，但不提供现成的权重数值。</p>
 
@@ -196,7 +196,7 @@
 
         <h2>25.5 三条件总论：映射性、校准性、闭环性</h2>
 
-        <p>一个新范式要成立，需要同时满足三项条件。概念可映射性回答“旧概念如何被承接”，参数可校准性回答“对象如何进入数据”，系统可闭环性回答“遇到反常如何不僵化”。三者不是并列清单，而是连续结构：缺一项，另外两项都会失效。</p>
+        <p>一个新范式要成立，需要同时满足三项条件。概念可映射性回答“旧概念如何被承接”，参数可校准性回答“对象如何进入数据”，系统可闭环性回答“遇到反常如何不僵化”。三者构成连续结构，并非并列清单：缺一项，另外两项都会失效。</p>
 
         <div class="table-wrap">
         <table>
@@ -215,7 +215,7 @@
 
         <p>校准性靠双重定义与分层更新。理论定义说明“是什么”，工程先验说明“如何被表示、估计与观测”。桥接把既有知识压成初始先验，校准用数据把先验推向后验。软测量在多源观测与动力学先验之间做联合反演，并显式报告不确定度。参数层更新最快，模型层中等，映射层最慢；分层速率防止系统要么僵化，要么崩解。</p>
 
-        <p>闭环性靠误差回流。映射误差与模型残差不是失败，而是系统与现实接触的信号。稳定残差先由参数层吸收，吸收不了再上升到模型层，仍吸收不了才触发映射层重审。三层都走完仍无法吸收的残差，进入强反例流程。闭环使理论成为可修订的引擎，而不是一次性定稿的教条。</p>
+        <p>闭环性靠误差回流。映射误差与模型残差是系统与现实接触的信号，并非失败。稳定残差先由参数层吸收，吸收不了再上升到模型层，仍吸收不了才触发映射层重审。三层都走完仍无法吸收的残差，进入强反例流程。闭环使理论成为可修订的引擎，而不是一次性定稿的教条。</p>
 
         <p>三项条件在结构层面已经建成：映射有词汇库与编译器，校准有双重定义与四阶段流程，闭环有分层更新与反例协议。它们的经验版本仍待数据：映射的编码一致性、校准的样本外误差、闭环的实际修订记录，都要在真实研究中产生。结构成立与经验成立是两个层级，教材把两者分开标注。</p>
 

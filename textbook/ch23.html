@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第23章 心理 AI 与跨学科接口 · INTRE 导论教材</title>
-    <meta name="description" content="心理 AI 不是一个大模型，而是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
+    <meta name="description" content="心理 AI 是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统，不是一个单一大模型。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
     <meta property="og:title" content="第23章 心理 AI 与跨学科接口">
-    <meta property="og:description" content="心理 AI 不是一个大模型，而是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
+    <meta property="og:description" content="心理 AI 是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统，不是一个单一大模型。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://project003125.github.io/INTRE-website/textbook/ch23.html">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.svg">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/textbook/ch23.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="第23章 心理 AI 与跨学科接口">
-    <meta name="twitter:description" content="心理 AI 不是一个大模型，而是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
+    <meta name="twitter:description" content="心理 AI 是 PSCE 内核、三端口、REVER 与 LLM 界面组成的双层系统，不是一个单一大模型。本章给出架构、三类应用场景、16 门学科接口与对外边界。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -81,7 +81,7 @@
 
         <p>心理 AI 常被误解为一个更大的语言模型。语言模型擅长语义生成与对话组织，却不持有稳定心理状态，也不天然具备资源调度、结构约束与伦理门控。INTRE 把语言模型降为界面与推理内核，把状态、调度与约束放在模型之外。整机由 PSCE 内核、三端口、REVER 与 LLM 界面组成。</p>
 
-        <p>PSCE 内核承担 L0 至 L5 的管线。L0 由 PMFS 定义 42 维坐标语义，L1 汇总三端口观测，L2 用 F1 至 F5 完成状态估计，L3 用 D1 至 D5 完成动力学预测，L4 用 P1 至 P5 完成规划，L5 用 E1 至 E5 完成执行。状态不是一段提示词，而是带协方差的向量 \(\Psi_t=(\mu_t,\Sigma_t)\)，42 维，按六个模块、每个模块七个维度组织。语言模型读不到完整后验，只能读经 G2 访问分级后的投影。</p>
+        <p>PSCE 内核承担 L0 至 L5 的管线。L0 由 PMFS 定义 42 维坐标语义，L1 汇总三端口观测，L2 用 F1 至 F5 完成状态估计，L3 用 D1 至 D5 完成动力学预测，L4 用 P1 至 P5 完成规划，L5 用 E1 至 E5 完成执行。状态是带协方差的向量 \(\Psi_t=(\mu_t,\Sigma_t)\)，42 维，按六个模块、每个模块七个维度组织。语言模型读不到完整后验，只能读经 G2 访问分级后的投影。</p>
 
         <p>三个端口各管一类观测。UPLP 是 L1-S 语义端口，五层 S1 至 S5 把自然语言转成语义似然；UBMP 是 L1-B 行为端口，五层 B1 至 B5 把行为与数字表型转成行为似然；UNIP 是 L1-N 神经端口，六层 N1 至 N6 把神经生理信号转成神经似然。三路观测块进入 L1 汇总，再由 L2 融合为后验。任何单端口缺失，都输出无信息编码并显式声明，不用其他端口伪装。</p>
 
@@ -130,7 +130,7 @@
 
         <h2>23.3 16 门学科的接口表</h2>
 
-        <p>跨学科接口按“接入对象”而非“学科亲缘”组织。每门学科向 INTRE 提供的不是一套结论，而是特定类型的约束、测量工具、建模方法或治理规则。成熟度分四档：高表示工具有成熟标准且接口已定义；中高表示工具成熟、映射参数仍需校准；中表示接口已定义、参数与流程尚未校准；中低表示有原型或少量验证；低表示以概念与场景对接为主。</p>
+        <p>跨学科接口按“接入对象”而非“学科亲缘”组织。每门学科向 INTRE 提供的是特定类型的约束、测量工具、建模方法或治理规则，结论本身不在此列。成熟度分四档：高表示工具有成熟标准且接口已定义；中高表示工具成熟、映射参数仍需校准；中表示接口已定义、参数与流程尚未校准；中低表示有原型或少量验证；低表示以概念与场景对接为主。</p>
 
         <div class="table-wrap">
         <table>
@@ -185,11 +185,11 @@
 
         <p>协作是双向的。变量范式提供构念、样本与效应量，状态范式提供轨迹、机制假设与干预序列。两者在同一维度上比较，不拿一方的构件判另一方的合法性。变量研究回答群体相关，状态研究回答个体状态与操作序列，冲突时回到测量与设计核查。</p>
 
-        <p>映射必须诚实标注损耗。多维、涌现、语境依赖的构念投影到有限维度，必然丢失主观质感与文化意味。UPLP 用主映射与次映射并列、可信度分级、边界注释与版本化更新来处理这种损耗。承认损耗不是拒绝映射，而是让映射可核查、可修订、可被后续研究逐步收紧。</p>
+        <p>映射必须诚实标注损耗。多维、涌现、语境依赖的构念投影到有限维度，必然丢失主观质感与文化意味。UPLP 用主映射与次映射并列、可信度分级、边界注释与版本化更新来处理这种损耗。承认损耗是为了让映射可核查、可修订、可被后续研究逐步收紧，并不等于拒绝映射。</p>
 
         <h2>23.5 对外边界与不做的三件事</h2>
 
-        <p>心理 AI 的对外边界由三件事划出。这三件事不是能力不足时的临时限制，而是架构层面的不做。不做临床替代，不制造人格化依赖，不出售或直读原始状态画像。每一条都对应明确的替代路径与门控位置。</p>
+        <p>心理 AI 的对外边界由三件事划出。这三件事是架构层面的不做，与能力不足时的临时限制不同。不做临床替代，不制造人格化依赖，不出售或直读原始状态画像。每一条都对应明确的替代路径与门控位置。</p>
 
         <div class="table-wrap">
         <table>

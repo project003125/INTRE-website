@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>附录J PCUI 规范 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -153,7 +153,7 @@
 
 <h2>J.4 消歧规则</h2>
 
-<p>歧义不是异常，是语义通道的常态。规则的目标不是消灭歧义，而是把歧义转成可计算的不确定度。以下五类情形覆盖多数冲突。</p>
+<p>歧义不是异常，是语义通道的常态。规则的目标是把歧义转成可计算的不确定度，不追求消灭歧义。以下五类情形覆盖多数冲突。</p>
 
 <div class="table-wrap">
 <table>
@@ -174,7 +174,7 @@
 </table>
 </div>
 
-<p>最后一条最容易被误读。无信息编码不是“没有输入”，而是“输入存在但没有可定位到坐标的内容”。它与高歧义是同一连续谱的端点：歧义越高，σ<sub>s</sub> 越接近 1/√12，似然越接近均匀分布。</p>
+<p>最后一条最容易被误读。无信息编码指“输入存在但没有可定位到坐标的内容”，与“没有输入”不同。它与高歧义是同一连续谱的端点：歧义越高，σ<sub>s</sub> 越接近 1/√12，似然越接近均匀分布。</p>
 
 <h2>J.5 使用边界</h2>
 

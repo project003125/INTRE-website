@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第7章 环境与动力学总览 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -86,7 +86,7 @@
 
 <h2>7.1 S-P 五层环境：微、中、外、宏、时序，另加数字系统</h2>
 
-<p>S-P 外部架构分两层。S 层识别环境影响从哪来，P 层描述环境作用于哪个模块、哪个维度、往哪个方向。S 层沿用生态系统理论的五个层次，并增加数字系统作为第六层。六层不是六个并列的“东西”，而是六种不同的环境作用方式。</p>
+<p>S-P 外部架构分两层。S 层识别环境影响从哪来，P 层描述环境作用于哪个模块、哪个维度、往哪个方向。S 层沿用生态系统理论的五个层次，并增加数字系统作为第六层。六层是六种不同的环境作用方式，并非六个并列的“东西”。</p>
 
 <p>微系统是个体直接、面对面互动的环境，如家庭、职场、同伴群体。中系统是微系统之间的相互作用与连接，如家校联系、工作与家庭的冲突。外系统是个体未直接参与但间接受影响的环境，如父母的工作环境、组织政策、社区资源。宏系统是文化、价值观与意识形态背景，如社会规范、代际观念。时序系统是环境事件与随时间的变化，如生命转折、经济周期、时代变迁。数字系统是数字信息环境，如社交媒体、算法推荐、即时通讯。</p>
 
@@ -142,7 +142,7 @@ P\{M1\text{-RES-D}:-\, M3\text{-RES-D}:-\, M6\text{-STR-S}:+\}
 </table>
 </div>
 
-<p>三分量不是三个独立方程，而是同一驱动项在不同时间尺度上的分解。慢变分量决定系统的长期平衡位置，中变分量改变平衡点附近的波动幅度，快变分量触发短时偏离。三者叠加时，快变事件可能把一个原本稳定的系统推过阈值，而慢变背景决定它推过阈值后是回弹还是被病理盆地捕获。</p>
+<p>三分量是同一驱动项在不同时间尺度上的分解，并非三个独立方程。慢变分量决定系统的长期平衡位置，中变分量改变平衡点附近的波动幅度，快变分量触发短时偏离。三者叠加时，快变事件可能把一个原本稳定的系统推过阈值，而慢变背景决定它推过阈值后是回弹还是被病理盆地捕获。</p>
 
 <p>环境驱动的一个关键约束是：动力学从状态变化模式反推环境，而不是从观测层直接接收“环境读数”。这保持了观测层的三端口结构，不需要为环境增设第四个端口。代价是环境识别带有反演误差，反演误差与状态估计误差会耦合。处理方式是显式标注环境分量的来源与不确定性，不把反推结果当作直接观测。</p>
 

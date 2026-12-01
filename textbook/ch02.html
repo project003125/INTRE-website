@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第2章 三层定位与合法性 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -79,7 +79,7 @@
 
         <h2>2.1 基质实现层、功能系统层、现象呈现层</h2>
 
-        <p>三层不是三个实体，而是同一系统的三种描述。基质实现层问“由什么载体承载”；功能系统层问“系统如何运作”；现象呈现层问“系统呈现出什么”。三者各自有合法输出，也各自有不能替代的对象。</p>
+        <p>三层是同一系统的三种描述，并非三个实体。基质实现层问“由什么载体承载”；功能系统层问“系统如何运作”；现象呈现层问“系统呈现出什么”。三者各自有合法输出，也各自有不能替代的对象。</p>
 
         <div class="table-wrap">
         <table>
@@ -116,7 +116,7 @@
         </table>
         </div>
 
-        <p>这里的“层”指描述层级，不是实体分层。功能系统层不是一个飘在神经元之上的东西，而是对同一系统的另一种组织描述。把它当作实体，会犯层化谬误：把“描述视角的区分”误读为“世界里多出了几个东西”。</p>
+        <p>这里的“层”指描述层级。功能系统层是对同一系统的另一种组织描述，并没有飘在神经元之上。把它当作实体，会犯层化谬误：把“描述视角的区分”误读为“世界里多出了几个东西”。</p>
 
         <p>旧文献曾用神经层、功能层、现象层来称呼这三个层级；本章统一改用基质实现层、功能系统层、现象呈现层。名称变化不改变所指，只把“层”的描述含义写得更明确。</p>
 
@@ -171,7 +171,7 @@
 
         <p>现象呈现层对接的对象是变量范式积累的构念体系。两者共享同一本体论空间，都在描述心理系统，差别在描述精度与组织方式。变量范式用“焦虑”这样的模糊聚类，功能系统层用“M4-DSP-B 高唤醒 + M2-STR-R 威胁偏向 + M1-RES-D 下降”这样的高维向量。翻译必须做，因为不做就失去与百年实证积累的接口；完美翻译不可能，因为多维、语境依赖的现象投影到有限维坐标会有信息损失。</p>
 
-        <p>基质实现层对接的对象是神经科学。两者属于不同本体论层级，遵循不同描述语法。对接的目的不是把功能主张翻译成神经语言，而是标记物理可实现性边界，同时证明功能描述不能被神经描述等价替代。方法不是映射表，而是双向约束闭环：功能系统层给出可检验的级联预测，基质实现层回传硬约束、软约束与兼容性信号。</p>
+        <p>基质实现层对接的对象是神经科学。两者属于不同本体论层级，遵循不同描述语法。对接的目的是标记物理可实现性边界，不把功能主张译成神经语言，同时证明功能描述不能被神经描述等价替代。方法是双向约束闭环，不是映射表：功能系统层给出可检验的级联预测，基质实现层回传硬约束、软约束与兼容性信号。</p>
 
         <div class="table-wrap">
         <table>
@@ -229,9 +229,9 @@
 
         <h2>2.4 合法性三标准：可测量、可干预、可计算</h2>
 
-        <p>一个分析层级要获得科学合法性，需要同时通过三条工程标准。三条不是哲学证明，而是可操作的准入条件；缺一条，层级就会在该目标上失效。</p>
+        <p>一个分析层级要获得科学合法性，需要同时通过三条工程标准。三条是可操作的准入条件，并非哲学证明；缺一条，层级就会在该目标上失效。</p>
 
-        <p><strong>可测量</strong>：每个功能分量都要有观测路径。路径不是直接读数，而是观测函数 \(y = h(\Psi, E) + \varepsilon\) 加逆问题求解。三模态观测——语义、行为、神经——各自输出似然，经贝叶斯融合得到 \(\Psi\) 的后验与置信区间。测量标准问的是：换一套工具，状态坐标是否仍可估计；不确定度是否被显式携带。</p>
+        <p><strong>可测量</strong>：每个功能分量都要有观测路径。路径是观测函数 \(y = h(\Psi, E) + \varepsilon\) 加逆问题求解。三模态观测——语义、行为、神经——各自输出似然，经贝叶斯融合得到 \(\Psi\) 的后验与置信区间。测量标准问的是：换一套工具，状态坐标是否仍可估计；不确定度是否被显式携带。</p>
 
         <p><strong>可干预</strong>：每个功能分量要么是合法靶点，要么能通过合法操作到达。G-M-A-R 的靶点合法性矩阵规定 MODULATE 作用于 RES，GATE 作用于 DSP 与 STR-S，ALIGN 作用于 STR-R，RELINK 作用于 STR-C。可干预不要求每个分量都能被直接操纵，但要求它不被排除在操作语法之外。</p>
 

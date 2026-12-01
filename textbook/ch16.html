@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第16章 L2 状态估计 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -140,7 +140,7 @@ p(\Psi_t\mid y_t)\ \propto\ p(y_s\mid\Psi_t)\,p(y_b\mid\Psi_t)\,p(y_n\mid\Psi_t)
 
 <h2>16.3 后验更新与协方差输出</h2>
 
-<p>融合结果不是一个点，而是一个分布。L2 输出 42 维均值向量 \(\mu_t\) 与 42×42 协方差矩阵 \(\Sigma_t\)。均值给出每一维的中心估计，协方差给出每一维的方差以及维度之间的协方差。</p>
+<p>融合结果给出的是分布，不是单点。L2 输出 42 维均值向量 \(\mu_t\) 与 42×42 协方差矩阵 \(\Sigma_t\)。均值给出每一维的中心估计，协方差给出每一维的方差以及维度之间的协方差。</p>
 
 \[
 \mu_t[i]=\mathbb{E}[\Psi_t[i]\mid y_t],\qquad
@@ -233,7 +233,7 @@ p(\Psi_t\mid\Psi_{t-1})=\sum_k w_k\,p_k(\Psi_t\mid\Psi_{t-1},\theta_k),\qquad \s
 
 <p>第二条是 L3 预测精度反推。L3 以 L2 的 \(\mu_t\) 为起点做演化，用后续真实观测检验预测。若预测精度跨个体、跨时段持续偏低，L2 的估计质量被反向质疑。这条路径的弱点是误差不可分离：预测偏差同时包含 L2 的估计误差与 L3 的模型误差，模型误差占主导时，它对 L2 的判别力下降。</p>
 
-<p>第三条是临床专家交叉校准。把 L2 后验的维度排序结构与独立临床评估的排序结构做一致性比较。临床评估本身也是理论构成的，因此这不是对外部真值的验证，而是算法通道与临床通道之间的交叉校准。它的价值在于临床通道相对独立于融合算法，能给排序结构提供有意义的约束。</p>
+<p>第三条是临床专家交叉校准。把 L2 后验的维度排序结构与独立临床评估的排序结构做一致性比较。临床评估本身也是理论构成的，因此它做的是算法通道与临床通道之间的交叉校准，不构成对外部真值的验证。它的价值在于临床通道相对独立于融合算法，能给排序结构提供有意义的约束。</p>
 
 <div class="table-wrap">
 <table>

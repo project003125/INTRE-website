@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第22章 REVER：六门控一回环 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -137,7 +137,7 @@
         -\mu\cdot\mathbb{E}[\text{irreversibility}\mid \text{sequence}]
         \]
 
-        <p>其中 \(\lambda_e(E)\) 随 E 级单调递增，E 级越高，依附项的惩罚越大；\(\mu\) 是全局不可逆性系数。语义很直接：系统在结构上不想要依附，不是因为门口有人拦，而是因为依附在目标函数里是负的。原有资源预算、操作组合规则与环境约束继续保留，合法操作空间与门控审批作为新增约束同时生效。</p>
+        <p>其中 \(\lambda_e(E)\) 随 E 级单调递增，E 级越高，依附项的惩罚越大；\(\mu\) 是全局不可逆性系数。语义很直接：系统在结构上不想要依附，原因在于依附在目标函数里是负的，门口并没有人拦。原有资源预算、操作组合规则与环境约束继续保留，合法操作空间与门控审批作为新增约束同时生效。</p>
 
         <p>管线级与 REVER 之间用统一检查点契约通信。每一级向 REVER 发送检查点载荷，REVER 回传判定、约束、注册表快照版本与审计引用。载荷遵循数据最小化，只带该门控需要的最小数据集；约束携带快照版本，保证任何一次伦理决策可复现；不存在无限等待，超时由各级降级模式处理。</p>
 
@@ -178,7 +178,7 @@
         </table>
         </div>
 
-        <p>分级干预与操作语法同构。E 级越高，允许触达的结构层越浅：高风险时只保留资源恢复与浅层调制，深结构重联与规则校准被收窄。操作空间收窄与资源预算在 L4 的约束装配阶段同槽位装配，伦理约束因此不是事后附加，而是规划输入的一部分。</p>
+        <p>分级干预与操作语法同构。E 级越高，允许触达的结构层越浅：高风险时只保留资源恢复与浅层调制，深结构重联与规则校准被收窄。操作空间收窄与资源预算在 L4 的约束装配阶段同槽位装配，伦理约束因此构成规划输入的一部分，不在事后附加。</p>
 
         <h2>22.4 审批链与透明性要求</h2>
 
@@ -229,7 +229,7 @@
         </table>
         </div>
 
-        <p>审批与透明性共用一条审计链。每次判定携带注册表快照版本与审计引用，方案、意见书、否决记录与执行记录可回放到同一时点。审计不是事后追责的装饰，而是让“当时为什么这样决定”成为可核查的事实。</p>
+        <p>审批与透明性共用一条审计链。每次判定携带注册表快照版本与审计引用，方案、意见书、否决记录与执行记录可回放到同一时点。审计让“当时为什么这样决定”成为可核查的事实，不止是事后追责的装饰。</p>
 
         <h2>22.5 伦理边界：交互层专家，不是临床替代</h2>
 

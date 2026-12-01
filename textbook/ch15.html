@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第15章 L1-N 神经接口：UNIP · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -215,7 +215,7 @@
 
 <h2>15.3 神经—功能映射：NFM 的约束语义</h2>
 
-<p>NFM 存储从 NFI 特征到功能似然的预测模型。它不是“输入脑电、输出诊断”的黑箱分类器，而是受约束的条件分布模型：给定状态，特征应该呈现什么分布；给定特征，哪些维度可以被更新，哪些不能。</p>
+<p>NFM 存储从 NFI 特征到功能似然的预测模型。它是受约束的条件分布模型，不是“输入脑电、输出诊断”的黑箱分类器：给定状态，特征应该呈现什么分布；给定特征，哪些维度可以被更新，哪些不能。</p>
 
 <p>NFM 的模型可以是线性映射、核方法或深度网络，形式不固定；固定的是约束语义与输出契约。模型选择属于离线验证，不改变端口对外承诺。端口对外只承诺两件事：覆盖哪些维度，以及每维的不确定度如何表达。</p>
 
@@ -269,7 +269,7 @@
 
 <p>多个 NFM 模型对同一维度给出冲突输出时，按优先级仲裁：领域专用模型优先于通用模型，近期校准的模型优先于历史校准模型。冲突持续时产生仲裁事件并记录审计日志，交由融合层按贝叶斯模型平均处理。仲裁规则不改变模型本身，只决定当前观测采信哪一路。</p>
 
-<p>约束语义的最终落点是观测块的形状。NFM 输出不是点估计，而是带 σ_n 的分布参数；σ_n 由映射不确定度与在线校准状态决定。若模型只给点值，端口必须自行补上不确定度，否则下游会把点值当成确定读数。</p>
+<p>约束语义的最终落点是观测块的形状。NFM 输出的是带 σ_n 的分布参数；σ_n 由映射不确定度与在线校准状态决定。若模型只给点值，端口必须自行补上不确定度，否则下游会把点值当成确定读数。</p>
 
 <p>仲裁优先级解决的是模型冲突，不解决模型错误。若两个模型都系统性偏离，仲裁只会选出一个更接近的错值。模型错误的发现依赖离线验证与在线残差监控，不能靠仲裁规则。</p>
 

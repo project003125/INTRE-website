@@ -655,3 +655,237 @@ html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
   background: #2F100C;
   background-image: none;
 }
+
+/* ---------- 纸面：碳基域换米白（2026-12-01 主理令「碳基也换这个米白做背景，蓝做主色」） ----------
+   做法与硅基不同：碳基不重写夜间档，而是回到站内原有的日间调（那套本来就是米白底、藏青骨架、
+   深字蓝链，对比度按白底校过），只把「白」换成「米白」并把承载面同温：
+     骨架＝Navy（顶栏、hero、表头、页脚，品牌原色，未动）
+     阅读面＝暖纸 #F1E3DC、卡 #FAF1EC、芯片 #E9DAD2
+     字＝蓝墨 #16202B（纸 11.9:1）／次墨 #22303E／弱墨 #4E5C6B
+   夜间档的组件覆盖全部按 data-theme="dark" 写，碳基页改 light 后自然不生效。 */
+html[data-theme="light"] body[data-domain="carbon"] {
+  --paper: #F1E3DC;
+  --ink-strong: #16202B;
+  --ink: #22303E;
+  --ink-muted: #4E5C6B;
+
+  --bg-page:      var(--paper);
+  --bg-surface:   #FAF1EC;
+  --bg-surface-2: #E9DAD2;
+
+  --text-strong:  var(--ink-strong);
+  --text-body:    var(--ink);
+  --text-muted:   var(--ink-muted);
+
+  --link:        #1B5590;
+  --link-hover:  #14406E;
+  --accent-text: #8F4406;   /* 琥珀强调在纸上压深一档（5.0:1），色相不动 */
+  --text-emphasis: #8F4406;
+
+  --border-subtle: rgba(18, 51, 92, 0.18);
+  --border-faint:  rgba(18, 51, 92, 0.10);
+
+  --glass-bg:        rgba(250, 241, 236, 0.86);
+  --glass-bg-strong: rgba(250, 241, 236, 0.94);
+
+  --gradient-page:
+    radial-gradient(900px 520px at 12% -8%, rgba(18, 51, 92, 0.05), transparent 60%),
+    radial-gradient(760px 460px at 100% 0%, rgba(31, 72, 128, 0.04), transparent 58%);
+
+  background-color: var(--paper);
+}
+
+/* 纸上的白卡统一换暖白，靠蓝线分格（原 #fff 落在纸上会浮起一块冷白） */
+html[data-theme="light"] body[data-domain="carbon"] .card,
+html[data-theme="light"] body[data-domain="carbon"] .subpage-card,
+html[data-theme="light"] body[data-domain="carbon"] .module-card,
+html[data-theme="light"] body[data-domain="carbon"] .op-card,
+html[data-theme="light"] body[data-domain="carbon"] .layer-card,
+html[data-theme="light"] body[data-domain="carbon"] .info-box,
+html[data-theme="light"] body[data-domain="carbon"] .chapter-card,
+html[data-theme="light"] body[data-domain="carbon"] .entry-card,
+html[data-theme="light"] body[data-domain="carbon"] .layer-node,
+html[data-theme="light"] body[data-domain="carbon"] .branch-cell,
+html[data-theme="light"] body[data-domain="carbon"] .supply-node,
+html[data-theme="light"] body[data-domain="carbon"] .fusion-section,
+html[data-theme="light"] body[data-domain="carbon"] .method-card,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-content,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+/* 正文强调（含引文块内的 strong/em）用纸上的暖砂，不用深蓝——深蓝在纸上像失效链接 */
+html[data-theme="light"] body[data-domain="carbon"] blockquote {
+  background-color: rgba(18, 51, 92, 0.04);
+  border-color: var(--border-subtle);
+  color: var(--ink);
+}
+
+/* 代码面：冷白改暖芯片，字仍墨 */
+html[data-theme="light"] body[data-domain="carbon"] code,
+html[data-theme="light"] body[data-domain="carbon"] pre,
+html[data-theme="light"] body[data-domain="carbon"] .code-block,
+html[data-theme="light"] body[data-domain="carbon"] .mono {
+  background-color: #E9DAD2;
+  border-color: var(--border-subtle);
+  color: var(--ink-strong);
+}
+
+/* 隔行底：rgba 白 42% 在纸上发灰，换同色系淡层 */
+html[data-theme="light"] body[data-domain="carbon"] table tbody tr:nth-child(even) {
+  background: rgba(18, 51, 92, 0.035);
+}
+
+/* 纸上残留的冷白面：一律换暖白／暖芯片（夜间档撤掉后，组件回落到原先按纯白校的底色） */
+html[data-theme="light"] body[data-domain="carbon"] .mini-card,
+html[data-theme="light"] body[data-domain="carbon"] .intro-box,
+html[data-theme="light"] body[data-domain="carbon"] .note,
+html[data-theme="light"] body[data-domain="carbon"] .usage-card,
+html[data-theme="light"] body[data-domain="carbon"] .demo-panel,
+html[data-theme="light"] body[data-domain="carbon"] .demo-shell,
+html[data-theme="light"] body[data-domain="carbon"] .boundary,
+html[data-theme="light"] body[data-domain="carbon"] .love-definition,
+html[data-theme="light"] body[data-domain="carbon"] .glossary-note,
+html[data-theme="light"] body[data-domain="carbon"] .name-table-wrap,
+html[data-theme="light"] body[data-domain="carbon"] .impact-matrix-wrap,
+html[data-theme="light"] body[data-domain="carbon"] .chart-wrap,
+html[data-theme="light"] body[data-domain="carbon"] .appendices,
+html[data-theme="light"] body[data-domain="carbon"] .fs-mm,
+html[data-theme="light"] body[data-domain="carbon"] .manifesto-quote,
+html[data-theme="light"] body[data-domain="carbon"] .toc-rail,
+html[data-theme="light"] body[data-domain="carbon"] .toc-sidebar,
+html[data-theme="light"] body[data-domain="carbon"] .toc-sidebar-header,
+html[data-theme="light"] body[data-domain="carbon"] .toc-progress,
+html[data-theme="light"] body[data-domain="carbon"] .page-header,
+html[data-theme="light"] body[data-domain="carbon"] .breadcrumb,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-drawer,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-drawer-header,
+html[data-theme="light"] body[data-domain="carbon"] .node,
+html[data-theme="light"] body[data-domain="carbon"] .toc-fab,
+html[data-theme="light"] body[data-domain="carbon"] .toc-toggle-btn,
+html[data-theme="light"] body[data-domain="carbon"] .toc-close-btn,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-toggle,
+html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-close {
+  background-color: #FAF1EC;
+}
+
+/* 芯片与小签再压一档，跟纸分开 */
+html[data-theme="light"] body[data-domain="carbon"] .pill,
+html[data-theme="light"] body[data-domain="carbon"] .tech-label,
+html[data-theme="light"] body[data-domain="carbon"] .usage-code,
+html[data-theme="light"] body[data-domain="carbon"] .mx-cell,
+html[data-theme="light"] body[data-domain="carbon"] .meter-track {
+  background-color: #E9DAD2;
+  border-color: rgba(18, 51, 92, 0.16);
+}
+
+/* 描边统一偏暖：冷灰边落在纸上像脏污 */
+html[data-theme="light"] body[data-domain="carbon"] .mini-card,
+html[data-theme="light"] body[data-domain="carbon"] .intro-box,
+html[data-theme="light"] body[data-domain="carbon"] .usage-card,
+html[data-theme="light"] body[data-domain="carbon"] .demo-panel,
+html[data-theme="light"] body[data-domain="carbon"] .boundary,
+html[data-theme="light"] body[data-domain="carbon"] .toc-rail,
+html[data-theme="light"] body[data-domain="carbon"] .note,
+html[data-theme="light"] body[data-domain="carbon"] .manifesto-quote {
+  border-color: rgba(18, 51, 92, 0.18);
+}
+
+/* 页头带不再比纸亮一档：与纸同温，只留一条蓝线分界（硅基那边页头是红块，碳基不需要第二层壳） */
+html[data-theme="light"] body[data-domain="carbon"] .page-header {
+  background-color: var(--paper);
+  border-bottom-color: var(--border-subtle);
+}
+html[data-theme="light"] body[data-domain="carbon"] blockquote {
+  background-color: #FAF1EC;
+  color: var(--ink);
+  border-color: var(--border-subtle);
+}
+
+/* 中性阶整体偏暖：原 slate-50/100 是冷白灰，落在纸上发灰（声明块、卡片、隔层面都吃这三档） */
+html[data-theme="light"] body[data-domain="carbon"] {
+  --color-slate-50:  #F7ECE6;
+  --color-slate-100: #EFE1D9;
+  --color-slate-200: #E2D0C6;
+  --color-slate-300: #CFBCB2;
+}
+html[data-theme="light"] body[data-domain="carbon"] .def-statement,
+html[data-theme="light"] body[data-domain="carbon"] .value-card,
+html[data-theme="light"] body[data-domain="carbon"] .callout,
+html[data-theme="light"] body[data-domain="carbon"] .quote-block {
+  background-color: #FAF1EC;
+  border-color: var(--border-subtle);
+}
+
+/* 蓝块里的文字：纸面把文字令牌压成墨色，落在藏青块上就成墨压蓝（1.1:1）。
+   凡实心蓝块一律复述亮档，块内不再吃纸面墨。 */
+html[data-theme="light"] body[data-domain="carbon"] main .hero,
+html[data-theme="light"] body[data-domain="carbon"] main .cta-section,
+html[data-theme="light"] body[data-domain="carbon"] main .identity-strip,
+html[data-theme="light"] body[data-domain="carbon"] main .fusion-panel,
+html[data-theme="light"] body[data-domain="carbon"] main .mm-feature,
+html[data-theme="light"] body[data-domain="carbon"] main .page-cta,
+html[data-theme="light"] body[data-domain="carbon"] .site-footer,
+html[data-theme="light"] body[data-domain="carbon"] .skip-nav {
+  color: #E4EEF8;
+  --text-strong: #F7FBFF;
+  --text-body: #E4EEF8;
+  --text-muted: #B5C9DE;
+  --link: #A6CBEF;
+  --link-hover: #CFE4F8;
+  --border-subtle: rgba(214, 232, 248, 0.18);
+  --border-faint: rgba(214, 232, 248, 0.10);
+  --color-slate-900: #F4F9FD;
+  --color-slate-800: #EDF4FA;
+  --color-slate-700: #DFEAF4;
+  --color-slate-600: #B5C9DE;
+  --color-slate-500: #9CB4CB;
+  --color-slate-400: #8AA2B9;
+  --color-white-65: rgba(233, 242, 250, 0.80);
+  --color-white-55: rgba(233, 242, 250, 0.68);
+}
+
+/* 表头统一成品牌蓝底白字：站内一半表头是藏青底、一半是浅底，纸面上两套都读不清，
+   干脆按品牌口径统一（蓝底白字 10.6:1），也让「蓝＝骨架」在长表里站得住。 */
+html[data-theme="light"] body[data-domain="carbon"] table thead th,
+html[data-theme="light"] body[data-domain="carbon"] .table th {
+  background-color: #12335C;
+  border-color: rgba(214, 232, 248, 0.14);
+  color: #F7FBFF;
+}
+
+/* 弱墨档再压一档：slate-400 原值 #94A3B8 落在纸上只有 2.0（页眉统计、矩阵角标在用） */
+html[data-theme="light"] body[data-domain="carbon"] {
+  --color-slate-400: #6B7A8A;
+}
+
+/* 三层融合的卡：原按深底写的白字，落到暖白卡上成白压白 */
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-name,
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-var,
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-desc {
+  color: var(--ink);
+}
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-name { color: var(--ink-strong); }
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-var { color: var(--ink-muted); }
+
+/* 琥珀小签在纸面上要压深，浅琥珀只剩 1.6 */
+html[data-theme="light"] body[data-domain="carbon"] .tech-label--amber,
+html[data-theme="light"] body[data-domain="carbon"] .tech-label--a,
+html[data-theme="light"] body[data-domain="carbon"] .pill.warn,
+html[data-theme="light"] body[data-domain="carbon"] .mc-code,
+html[data-theme="light"] body[data-domain="carbon"] .vc-k,
+html[data-theme="light"] body[data-domain="carbon"] .dc-kicker,
+html[data-theme="light"] body[data-domain="carbon"] .im-code,
+html[data-theme="light"] body[data-domain="carbon"] .im-tier,
+html[data-theme="light"] body[data-domain="carbon"] .card-link,
+html[data-theme="light"] body[data-domain="carbon"] .mc-enter,
+html[data-theme="light"] body[data-domain="carbon"] .nt-level {
+  color: var(--accent-text);
+}
+
+/* hero 里的数据卡：原 rgba(13,35,71,.72) 压在藏青上近黑，改成同族亮玻璃，与骨架同一层 */
+html[data-theme="light"] body[data-domain="carbon"] main .hero .stat-card {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(214, 232, 248, 0.16);
+}

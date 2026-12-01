@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第21章 神经对接与双向约束 · INTRE 导论教材</title>
-    <meta name="description" content="功能系统层与基质实现层之间不是翻译关系，而是跨层级的双向约束关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
+    <meta name="description" content="功能系统层与基质实现层之间是跨层级的双向约束关系，不是翻译关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
     <meta property="og:title" content="第21章 神经对接与双向约束">
-    <meta property="og:description" content="功能系统层与基质实现层之间不是翻译关系，而是跨层级的双向约束关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
+    <meta property="og:description" content="功能系统层与基质实现层之间是跨层级的双向约束关系，不是翻译关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://project003125.github.io/INTRE-website/textbook/ch21.html">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.svg">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/textbook/ch21.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="第21章 神经对接与双向约束">
-    <meta name="twitter:description" content="功能系统层与基质实现层之间不是翻译关系，而是跨层级的双向约束关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
+    <meta name="twitter:description" content="功能系统层与基质实现层之间是跨层级的双向约束关系，不是翻译关系。本章说明正向级联预测、反向三类信号与边界修订规则，并落到 UNIP 六层端口。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -107,7 +107,7 @@
 
         <h2>21.2 正向路径：功能系统层到基质实现层的级联预测</h2>
 
-        <p>正向路径由功能系统层主动输出，包含预测生成与整合框架两种形式。预测生成从依赖矩阵与动力学方程出发，推导带时序的级联假说；整合框架把分散在不同实验室的神经发现放进统一的功能坐标系。两者都不是对已有神经发现的归纳整理，而是功能结构对神经科学提出的可错问题。</p>
+        <p>正向路径由功能系统层主动输出，包含预测生成与整合框架两种形式。预测生成从依赖矩阵与动力学方程出发，推导带时序的级联假说；整合框架把分散在不同实验室的神经发现放进统一的功能坐标系。两者都是功能结构对神经科学提出的可错问题，不承担对已有神经发现的归纳整理。</p>
 
         <p>资源崩塌级联是预测生成的典型形态。生理能量 M1-RES-D 持续下降，会通过供给通道压低意志资源 M3-RES-D；意志资源跌破基线约 30% 后，前台执行控制 M3-DSP-F 开始衰减；前台控制让位，自动化习惯 M6-DSP-B 的触发频率上升。假说进一步给出时序约束：M1 的下降应先于 M3 约 3 至 6 小时，且 M3 在统计上中介 M1 对 M6 的效应。检验设计因此可以锁定滞后参数，而不是停留在“疲劳影响自控”的笼统相关。</p>
 
@@ -131,7 +131,7 @@
 
         <h2>21.3 反向信号：硬约束、软约束、兼容性信号</h2>
 
-        <p>反向路径把基质实现层的反馈送回功能系统层。反馈不是支持或否定的二元判决，而是按认识论地位分为三类。分类的依据不是证据强弱，而是“这类信号有资格对功能描述说什么”。</p>
+        <p>反向路径把基质实现层的反馈送回功能系统层。反馈按认识论地位分为三类，不作支持或否定的二元判决。分类依据是“这类信号有资格对功能描述说什么”。</p>
 
         <div class="table-wrap">
         <table>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第5章 状态坐标系 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -86,7 +86,7 @@
 
 <h2>5.1 为什么是六个模块：否定性特异崩溃论证</h2>
 
-<p>六模块划分的论证方式不是列举六种能力，而是逐个假设其缺失，观察系统以何种方式失效。若某个模块可以被其他模块完全替代，那么缺失它只会造成整体性能的均匀下降；若缺失它造成一种其他缺失无法复制的特异性崩溃，则该模块承担了不可替代的功能角色。</p>
+<p>六模块划分的论证方式改为逐个假设其缺失，观察系统以何种方式失效。若某个模块可以被其他模块完全替代，那么缺失它只会造成整体性能的均匀下降；若缺失它造成一种其他缺失无法复制的特异性崩溃，则该模块承担了不可替代的功能角色。</p>
 
 <p>这种论证被称为否定性特异崩溃论证。它的落点不在“少了它系统会变差”，而在“少了它系统会坏成另一个样子”。六种崩溃签名彼此不同，构成六模块独立性的功能层证据。该证据是工程充分性证据，不是神经解剖证据，也不主张任何智能体都必须具备同样六个模块。</p>
 
@@ -96,12 +96,12 @@
 <tr><th>缺失模块</th><th>首个失效环节</th><th>特异性崩溃签名</th><th>与其他缺失的区别</th></tr>
 </thead>
 <tbody>
-<tr><td>M1 具身</td><td>能量供给</td><td>全系统在数日内因能量断供而停摆，睡眠与代谢先失序</td><td>不是局部功能变差，而是所有模块失去运行底座</td></tr>
+<tr><td>M1 具身</td><td>能量供给</td><td>全系统在数日内因能量断供而停摆，睡眠与代谢先失序</td><td>所有模块失去运行底座，局部功能变差只是表象</td></tr>
 <tr><td>M2 认知</td><td>世界模型</td><td>无法预测与规划，只能盲目试错，行为效率骤降</td><td>行动仍在，但行动失去方向与先后次序</td></tr>
-<tr><td>M3 意志</td><td>冲突仲裁</td><td>多目标并存时陷入决策瘫痪，资源在选项间无效振荡</td><td>不是不会做，而是无法选定做哪一个</td></tr>
-<tr><td>M4 情绪</td><td>价值标记</td><td>无法区分好坏与轻重，知道该做什么却没有动力启动</td><td>不是不能计算，而是计算结果不携带优先级</td></tr>
-<tr><td>M5 言语</td><td>符号接口</td><td>自我叙事断裂，抽象协作与跨时间承诺失效</td><td>不是不能行动，而是无法把经验组织成可传递的符号</td></tr>
-<tr><td>M6 行为</td><td>外部执行</td><td>意图无法落地，N-S-R 循环在最后一环断开，反馈枯竭</td><td>不是不会想，而是想完没有出口，模型因缺少反馈而僵化</td></tr>
+<tr><td>M3 意志</td><td>冲突仲裁</td><td>多目标并存时陷入决策瘫痪，资源在选项间无效振荡</td><td>能做，却无法选定做哪一个</td></tr>
+<tr><td>M4 情绪</td><td>价值标记</td><td>无法区分好坏与轻重，知道该做什么却没有动力启动</td><td>能计算，但结果不携带优先级</td></tr>
+<tr><td>M5 言语</td><td>符号接口</td><td>自我叙事断裂，抽象协作与跨时间承诺失效</td><td>能行动，但经验无法组织成可传递的符号</td></tr>
+<tr><td>M6 行为</td><td>外部执行</td><td>意图无法落地，N-S-R 循环在最后一环断开，反馈枯竭</td><td>会想，但想完没有出口，模型因缺少反馈而僵化</td></tr>
 </tbody>
 </table>
 </div>
@@ -232,7 +232,7 @@
 </table>
 </div>
 
-<p>把“Preview”写进教材不是自我削弱，而是让读者知道哪一层可以引用、哪一层只能当工作假设。坐标系的骨架是稳定的：六个模块、三条轴、四十二格、四类约束。骨架之下的逐维措辞与参数仍在收敛。教材后续章节在使用逐维名称时，遵循同一原则：骨架按正式定义，细节按工作定义，动力学按待校准参数。</p>
+<p>把“Preview”写进教材是为了让读者知道哪一层可以引用、哪一层只能当工作假设。坐标系的骨架是稳定的：六个模块、三条轴、四十二格、四类约束。骨架之下的逐维措辞与参数仍在收敛。教材后续章节在使用逐维名称时，遵循同一原则：骨架按正式定义，细节按工作定义，动力学按待校准参数。</p>
 
 <p>状态坐标系的工程价值在于把“这个人现在怎么样”拆成可比较的 42 个格子，再把 42 个格子压缩成几条可操作的轴。它不承诺一次测量就能定位所有格子，也不承诺所有格子都已被可靠测量。它承诺的是：任何被识别的功能状态都有一个位置，任何位置上的干预都能被分解为有限的操作类型。这两条承诺足以支撑后面的观测、动力学与规划。</p>
     </main>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第18章 L4 干预规划 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -182,7 +182,7 @@ a_{1:n}\in\mathcal{A}_{\text{legal}},\quad
 </table>
 </div>
 
-<p>八步方案依从率约 28% 这个数字，直接决定了长度上限。一个理论上更优但没人能做完的十二步方案，实际效果低于一个六步、能完成七成的方案。搜索的目标不是理论最优，而是在预算与语法之内找到可执行的最优。</p>
+<p>八步方案依从率约 28% 这个数字，直接决定了长度上限。一个理论上更优但没人能做完的十二步方案，实际效果低于一个六步、能完成七成的方案。搜索的目标是在预算与语法之内找到可执行的最优，理论最优并非目标。</p>
 
 <p>一个常见的搜索过程是这样：当前 RES-D 为 0.34，日预算上限十分钟。候选序列里，先做深层 RELINK 的分支在 P1 就被脆弱性等级挡掉；先做 ALIGN 的分支在 P2 因阶段顺序被剪除；剩下的 GATE 与 MODULATE 组合进入 P3 评分。P4 在评分最高的三到五条序列里比较总能耗与预期效果，选出一条不超过预算、能在两周内完成的序列。</p>
 
@@ -215,7 +215,7 @@ a_{1:n}\in\mathcal{A}_{\text{legal}},\quad
 
 <p>可读说明与门控状态不是装饰字段。临床工作者保留对方案整体或任一操作的否决权，否决理由进入审计日志并回流到伦理回环。没有可读说明，否决权无法行使；没有门控状态，L5 无法判断哪些操作可以开始。</p>
 
-<p>方案包通常带一条主序列与两三条备选。备选不是冗余，而是给执行层留出替换空间：主序列的某个操作因现场条件无法执行时，L5 可以取同一阶段内评分次高的操作，而不必整包回退。备选序列的评分与主序列同源，审计时能看出替换是否降低了预期效果。</p>
+<p>方案包通常带一条主序列与两三条备选。备选给执行层留出替换空间，并非冗余：主序列的某个操作因现场条件无法执行时，L5 可以取同一阶段内评分次高的操作，而不必整包回退。备选序列的评分与主序列同源，审计时能看出替换是否降低了预期效果。</p>
 
 <h2>18.5 降级：无可行解时的保守方案</h2>
 

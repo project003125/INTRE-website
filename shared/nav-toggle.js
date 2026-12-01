@@ -10,7 +10,10 @@
 // ------------------------------------------------------------------
 (function() {
     'use strict';
-    document.documentElement.setAttribute('data-theme', 'dark');
+    // 2026-12-01 主理令：碳基域改米白纸面（蓝骨架），硅基域仍锁夜间。
+    // 两域共用本脚本，故按 body[data-domain] 分派主题位；无标记的旧页仍落夜间。
+    var _d = document.body ? document.body.getAttribute('data-domain') : null;
+    document.documentElement.setAttribute('data-theme', _d === 'carbon' ? 'light' : 'dark');
 })();
 
 // Shared navigation toggle script (M4)

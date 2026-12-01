@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第17章 L3 动力学：方程、参数、模型与校准 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -84,7 +84,7 @@
 \qquad \sum_{k=1}^{K} w_k=1
 \]
 
-<p>\(f_k\) 不是 42 个独立标量方程的拼接，而是一个接受完整 42 维状态、环境驱动与参数向量、输出 42 维导数的向量场。维度之间的耦合写在 \(f_k\) 内部：M4-RES-D 的变化可以影响 M3-DSP-F，M2-STR-R 的刚性可以改变 M1-RES-D 的恢复斜率。正因如此，积分器必须处理全耦合系统，不能逐维独立积分。</p>
+<p>\(f_k\) 它能接收完整 42 维状态、环境驱动与参数向量、输出 42 维导数的向量场。维度之间的耦合写在 \(f_k\) 内部：M4-RES-D 的变化可以影响 M3-DSP-F，M2-STR-R 的刚性可以改变 M1-RES-D 的恢复斜率。正因如此，积分器必须处理全耦合系统，不能逐维独立积分。</p>
 
 <div class="table-wrap">
 <table>
@@ -156,7 +156,7 @@
 
 <h2>17.3 D2 参数子层与 340+ 参数</h2>
 
-<p>参数子层持有约 340 到 370 个概率分布参数，按功能领域分为五个知识库。参数不是点估计，而是带均值、方差与置信区间的分布；同一参数在不同生态位下还可以有调制规则。</p>
+<p>参数子层持有约 340 到 370 个概率分布参数，按功能领域分为五个知识库。参数是带均值、方差与置信区间的分布，不是点估计；同一参数在不同生态位下还可以有调制规则。</p>
 
 <div class="table-wrap">
 <table>
@@ -203,7 +203,7 @@
 
 <h2>17.4 D3 模型选择与 BMA</h2>
 
-<p>模型选择子层回答“每个候选方程该占多少权重”。它持有 BMA 后验权重，运行时输出加权预测分布，校准期执行联合推断。BMA 的意义不是选出唯一正确方程，而是把模型形式的不确定性显式携带：预测分布是多个候选预测的加权混合，方差既包含参数不确定性，也包含模型分歧。</p>
+<p>模型选择子层回答“每个候选方程该占多少权重”。它持有 BMA 后验权重，运行时输出加权预测分布，校准期执行联合推断。BMA 的意义在于把模型形式的不确定性显式携带，不追求选出唯一正确方程：预测分布是多个候选预测的加权混合，方差既包含参数不确定性，也包含模型分歧。</p>
 
 <p>候选方程规模为 38 到 57 个。权重满足归一化条件，单个权重趋近 1 是合法输出，但需要诊断：先验过强、数据不足、候选族过窄，都会把权重推向单一模型。权重振荡说明校准不稳定；全部候选拟合都差，说明模型族本身不够用。</p>
 

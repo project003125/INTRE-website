@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第8章 G-M-A-R 四类操作算子 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -82,7 +82,7 @@
 <p>5. 识别五类常见误用并给出正确分解。</p>
 </blockquote>
 
-<p>诊断语法回答“系统现在是什么状态”，操作语法回答“能对这个状态做什么”。G-M-A-R 把干预拆成四类原子算子：门控、调制、校准、重联。四类算子各自作用于不同层级的属性，合起来覆盖功能层的可干预空间。原子性不是说现实技术不可再分，而是说在功能层分析中，每类算子有一个相对独立的主靶点。</p>
+<p>诊断语法回答“系统现在是什么状态”，操作语法回答“能对这个状态做什么”。G-M-A-R 把干预拆成四类原子算子：门控、调制、校准、重联。四类算子各自作用于不同层级的属性，合起来覆盖功能层的可干预空间。原子性指在功能层分析中每类算子有一个相对独立的主靶点，与“现实技术不可再分”无关。</p>
 
 <h2>8.1 四个算子：GATE / MODULATE / ALIGN / RELINK</h2>
 
@@ -114,7 +114,7 @@
 
 <h2>8.2 靶点合法性矩阵</h2>
 
-<p>四类算子与 R-D-S 各子层之间存在严格的靶点合法性。合法性不是建议，而是 L4 规划搜索的硬约束：任何操作序列中的每个算子都必须落在其直接合法靶点集内。矩阵用三种标记：直表示直接合法靶点，间表示可产生间接影响但不作为主靶点，禁表示禁止作为该算子的靶点。</p>
+<p>四类算子与 R-D-S 各子层之间存在严格的靶点合法性。合法性构成 L4 规划搜索的硬约束，不是建议：任何操作序列中的每个算子都必须落在其直接合法靶点集内。矩阵用三种标记：直表示直接合法靶点，间表示可产生间接影响但不作为主靶点，禁表示禁止作为该算子的靶点。</p>
 
 <div class="table-wrap">
 <table>
@@ -200,11 +200,11 @@
 </table>
 </div>
 
-<p>交互的核心是能量约束。高能耗算子排在资源不足时，效果会被系统自身的资源保护机制截断。门控先行的作用不只是“让过程停下来”，还为后续调制创造可用的调度窗口；调制先行的作用不只是“补能量”，还为后续结构改造提供能量预算。顺序不是礼仪，而是由跨层依赖决定的可行性条件。</p>
+<p>交互的核心是能量约束。高能耗算子排在资源不足时，效果会被系统自身的资源保护机制截断。门控先行的作用不只是“让过程停下来”，还为后续调制创造可用的调度窗口；调制先行的作用不只是“补能量”，还为后续结构改造提供能量预算。顺序由跨层依赖决定，属于可行性条件，与礼仪无关。</p>
 
 <p>组合还会产生交互效应，而非简单相加。门控降低后台激活后，同样的资源补充可能产生更大的主观改善；资源恢复后，同样的规则校准可能更容易被接受；连接重构后，规则校准的新内容更容易维持。交互效应的方向与大小属于动力学预测，语法只规定组合的合法形式，不承诺组合的加性效果。</p>
 
-<p>组合方案需要可分解性。一个方案若无法拆回四类算子及其靶点，就无法归因、无法比较、无法校准。可分解性不是要求每个临床动作都对应一个算子，而是要求方案在功能层分析中能说清“改变了哪类属性、通过什么机制、预期影响哪些维度”。说不清这三件事的方案，语法上不合法。</p>
+<p>组合方案需要可分解性。一个方案若无法拆回四类算子及其靶点，就无法归因、无法比较、无法校准。可分解性要求方案在功能层分析中能说清“改变了哪类属性、通过什么机制、预期影响哪些维度”。说不清这三件事的方案，语法上不合法。</p>
 
 <h2>8.5 常见误用</h2>
 
@@ -226,7 +226,7 @@
 </table>
 </div>
 
-<p>误用的后果不是“说法不好听”，而是规划层会按错误靶点分配剂量。把 GATE 写成 STR-R 靶点，规划器会以为一次门控就能改写信念，从而低估所需的重复与巩固；把 MODULATE 写成 RES-B 靶点，规划器会以为一次补给就能重建安全感，从而忽略长期环境与结构建设。语法错误会沿着管线放大成资源浪费与效果误判。</p>
+<p>误用的后果是规划层会按错误靶点分配剂量，“说法不好听”只是表层。把 GATE 写成 STR-R 靶点，规划器会以为一次门控就能改写信念，从而低估所需的重复与巩固；把 MODULATE 写成 RES-B 靶点，规划器会以为一次补给就能重建安全感，从而忽略长期环境与结构建设。语法错误会沿着管线放大成资源浪费与效果误判。</p>
 
 <p>避免误用的实用规则有三条。第一条，先问“要改变的是存量、过程、规则还是连接”，再选算子。第二条，若目标维度是 STR-S，先分清是激活面还是内容面；激活面用 GATE，内容面走 ALIGN 加训练。第三条，若目标维度是 RES-B，不要寻找单次补给技术，直接设计方案级的长期组合。三条规则覆盖大多数编码错误。</p>
 

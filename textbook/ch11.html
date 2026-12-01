@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第11章 PMFS：L0 心理功能系统元语言 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -278,7 +278,7 @@
 
 <p>一词多义与跨流派同义是常态。匹配产生多个 PCUI 候选，每个候选携带初始置信度；歧义程度不被当作错误，而是作为不确定度进入编译。PSL-L 的结构必须容纳这种多候选状态，否则语义端口无法表达真实语言。</p>
 
-<p>多语言对齐层处理的是同一概念在不同语言中的表达差异。对齐不是逐词翻译，而是把各语言的常用表达映射到同一 PCUI 标识，并记录不对等的语义成分。对齐结果带语言标签；编译时按输入语言选择路径，避免把一种语言的隐喻习惯当成普遍心理结构。</p>
+<p>多语言对齐层处理的是同一概念在不同语言中的表达差异。对齐不做逐词翻译，它把各语言的常用表达映射到同一 PCUI 标识，并记录不对等的语义成分。对齐结果带语言标签；编译时按输入语言选择路径，避免把一种语言的隐喻习惯当成普遍心理结构。</p>
 
 <hr class="section-divider">
 
@@ -327,7 +327,7 @@
 </table>
 </div>
 
-<p>以慢性焦虑为例，一个条目可以写作 CHRONIC_ANXIETY.UPLP.{版本}.001#M4C+M2I+M3I+M1S+M6O：M4 是核心失调位点，M2 与 M3 是受冲击者，M1 提供生理支撑，M6 是输出通道。编码不是助记名，而是可解析的结构声明；下游据此知道哪些模块是主靶点、哪些是伴随表现。</p>
+<p>以慢性焦虑为例，一个条目可以写作 CHRONIC_ANXIETY.UPLP.{版本}.001#M4C+M2I+M3I+M1S+M6O：M4 是核心失调位点，M2 与 M3 是受冲击者，M1 提供生理支撑，M6 是输出通道。编码是可解析的结构声明，并非助记名；下游据此知道哪些模块是主靶点、哪些是伴随表现。</p>
 
 <div class="table-wrap">
 <table>
@@ -470,9 +470,9 @@
 </table>
 </div>
 
-<p>“极慢”不是态度问题，而是条件结构的结果。稳定性要求现象有可重复的测量方式，通常需要跨时间、跨样本的纵向证据；不可归约性要求经过标准化流程后仍无法被现有架构解释，因而必须先排除编码培训不足与操作化不足；增量预测力要求残余现象提供独立于已有维度的预测增益，这是一项比较性实证程序，不能靠命名完成；非操作性不足要求排除测量误差，意味着仪器层必须先做干净。四条件同时成立的概率很低。</p>
+<p>“极慢”源于条件结构，与态度无关。稳定性要求现象有可重复的测量方式，通常需要跨时间、跨样本的纵向证据；不可归约性要求经过标准化流程后仍无法被现有架构解释，因而必须先排除编码培训不足与操作化不足；增量预测力要求残余现象提供独立于已有维度的预测增益，这是一项比较性实证程序，不能靠命名完成；非操作性不足要求排除测量误差，意味着仪器层必须先做干净。四条件同时成立的概率很低。</p>
 
-<p>还有管线一致性成本。坐标维度一旦变化，L1 的 42 维观测索引、L2 的状态向量、L3 的方程维数、L4 的靶点矩阵、L5 的执行记录都要同步。修订不是改一个定义，而是改一条管线的公共契约。这使架构级修订天然具有高门槛与长周期。</p>
+<p>还有管线一致性成本。坐标维度一旦变化，L1 的 42 维观测索引、L2 的状态向量、L3 的方程维数、L4 的靶点矩阵、L5 的执行记录都要同步。修订改的是一条管线的公共契约，不止于一个定义。这使架构级修订天然具有高门槛与长周期。</p>
 
 <p>这也解释了为什么 L0 的修订通常以年为单位，而 L1 仪器参数可以按批次更新。前者动的是公共契约，后者动的是局部读数。把两类修订混在一起，会让一次仪器校准演变成全管线返工。</p>
 

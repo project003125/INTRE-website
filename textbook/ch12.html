@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
+<head><script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>第12章 PSCE 总览：六级管线与双工程 · INTRE 导论教材</title>
@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="textbook.css?v=14">
     <link rel="stylesheet" href="../shared/brand.css?v=20261201b">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201d">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=20261201e">
     <link rel="stylesheet" href="../shared/components.css?v=20261201b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -79,7 +79,7 @@
 
 <h2>12.1 L0–L5 管线与每级职责</h2>
 
-<p>六级管线不是六个并列系统，而是一条按依赖方向串联的计算链。每一级消费上一级的输出与相邻级的契约，不越级改写上游。L0 定义基底，L1 产生观测，L2 估计当前状态，L3 推演未来，L4 搜索干预，L5 执行并回传反馈。</p>
+<p>六级管线是一条按依赖方向串联的计算链，并非六个并列系统。每一级消费上一级的输出与相邻级的契约，不越级改写上游。L0 定义基底，L1 产生观测，L2 估计当前状态，L3 推演未来，L4 搜索干预，L5 执行并回传反馈。</p>
 
 <div class="table-wrap">
 <table>
@@ -127,7 +127,7 @@
 
 <p>L2 与 L3 之间存在局部双向耦合。L2 需要 L3 的转移先验，L3 需要 L2 的初始状态。耦合按分层组合处理：运行时 L2 消费 L3 的 BMA 加权预测分布，做加权模型迭代滤波；校准期把模型权重与状态一次性联合推断。双向耦合是滤波问题的固有结构，不取消两级的独立地位。</p>
 
-<p>L5 到 L1 构成闭环。执行记录、依从性、复诊量表与日常 EMA 回到 L1，成为新的行为观测。闭环使管线不是一次性开环计算，而是可持续校准的系统。</p>
+<p>L5 到 L1 构成闭环。执行记录、依从性、复诊量表与日常 EMA 回到 L1，成为新的行为观测。闭环使管线成为可持续校准的系统，不再是一次性开环计算。</p>
 
 <p>管线的顺序不是任意的。观测必须先于估计，估计必须先于预测，预测必须先于规划；反过来做，规划就没有当前状态与未来轨迹作为输入。顺序也不是严格串行：L2 与 L3 迭代滤波，L5 反馈回到 L1，局部形成环路。</p>
 
@@ -196,7 +196,7 @@
 
 <h2>12.3 级间契约：输入、输出、参数与降级</h2>
 
-<p>级间契约是管线可分离验证的前提。每级明确输入、输出、参数归属与降级模式。契约不是接口文档的附属说明，而是级与级之间的责任边界：上游不越级承诺，下游不越级索取。</p>
+<p>级间契约是管线可分离验证的前提。每级明确输入、输出、参数归属与降级模式。契约是级与级之间的责任边界，不是接口文档的附属说明：上游不越级承诺，下游不越级索取。</p>
 
 <div class="table-wrap">
 <table>

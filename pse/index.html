@@ -42,12 +42,35 @@
             text-transform: uppercase;
         }
         .pse-hero h1 {
-            font-family: var(--font-body);
-            font-size: 2.35rem;
-            line-height: 1.25;
-            letter-spacing: -.02em;
+            font-family: var(--font-logo);
+            font-size: clamp(3.4rem, 7.4vw, 4.8rem);
+            line-height: .95;
+            letter-spacing: -.03em;
             color: var(--color-slate-900);
-            margin: .5rem 0 .6rem;
+            margin: .35rem 0 .45rem;
+        }
+        .pse-full {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin: 0 0 .55rem;
+            color: var(--color-slate-900);
+        }
+        .pse-full strong { font-size: 1.18rem; font-weight: 700; letter-spacing: .01em; }
+        .pse-full span {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-slate-500);
+        }
+        .pse-slogan {
+            font-size: 1.08rem;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            color: var(--color-slate-800);
+            margin: 0 0 .7rem;
         }
         .lede {
             max-width: 780px;
@@ -288,7 +311,8 @@
         }
         @media (max-width: 720px) {
             .pse-hero { padding: 1.6rem 1.1rem; }
-            .pse-hero h1 { font-size: 1.75rem; }
+            .pse-hero h1 { font-size: 2.9rem; }
+            .pse-full strong { font-size: 1.04rem; }
             .roadmap { grid-template-columns: repeat(2, minmax(0,1fr)); }
             .mini-grid, .two-col { grid-template-columns: 1fr; }
             .meter-row { grid-template-columns: 7rem 1fr 3.6rem; }
@@ -300,6 +324,10 @@
             background: linear-gradient(180deg, var(--bg-surface-2), var(--bg-surface));
         }
         html[data-theme="dark"] .eyebrow { color: var(--link); }
+        html[data-theme="dark"] .pse-hero h1 { color: var(--text-strong); }
+        html[data-theme="dark"] .pse-full { color: var(--text-strong); }
+        html[data-theme="dark"] .pse-full span { color: var(--text-muted); }
+        html[data-theme="dark"] .pse-slogan { color: var(--text-body); }
         html[data-theme="dark"] .pill {
             background: var(--bg-surface-2);
             border-color: var(--border-subtle);
@@ -399,10 +427,12 @@
 
     <main id="main-content" class="container">
 
-        <section class="pse-hero" aria-labelledby="pse-title">
-            <span class="eyebrow">PSCE · 心理系统计算引擎</span>
-            <h1 id="pse-title">一次主诉，走完六级管线</h1>
-            <p class="lede">PSCE 把心理系统的处理拆成六级：先在 L0 定义坐标与词汇，在 L1 接住语义、行为、神经三类观测，L2 估计当前状态，L3 推演未来轨迹，L4 搜索干预序列，L5 执行并把结果送回 L1。下面这张图是整条路线的最小版本。</p>
+        <section class="pse-hero" aria-label="PSCE 心理系统计算引擎">
+            <span class="eyebrow">L1–L5 · Computation Engine</span>
+            <h1 id="pse-title">PSCE</h1>
+            <p class="pse-full"><strong>心理系统计算引擎</strong><span>Psychological System Computation Engine</span></p>
+            <p class="pse-slogan">一次主诉，走完六级管线</p>
+            <p class="lede">先在 L0 定义坐标与词汇，在 L1 接住语义、行为、神经三类观测，L2 估计当前状态，L3 推演未来轨迹，L4 搜索干预序列，L5 执行并把结果送回 L1。下面这张图是整条路线的最小版本。</p>
             <div class="hero-meta">
                 <span class="pill"><i class="fas fa-cubes" aria-hidden="true"></i> L0–L5 六级管线</span>
                 <span class="pill">三端口输入</span>
@@ -700,6 +730,6 @@
     <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="/INTRE-website/shared/table-scroll.js?v=20261127a" defer></script>
     <script src="../shared/glossary-data.js?v=20261127a" defer></script>
-    <script src="../shared/glossary-dock.js?v=20261201i" defer></script>
+    <script src="../shared/glossary-dock.js?v=20261201j" defer></script>
 </body>
 </html>

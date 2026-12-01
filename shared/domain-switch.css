@@ -216,7 +216,7 @@ html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-item a,
 html[data-theme="dark"] body[data-domain="silicon"] main .cross-list a,
 html[data-theme="dark"] body[data-domain="silicon"] .stack-llm .stack-tag,
 html[data-theme="dark"] body[data-domain="silicon"] .mini-footer a {
-  color: #E88270;
+  color: var(--accent-ink, #E88270);
 }
 
 /* ---------- 夜间：硅基域「暖档」换色（2026-12-01 主理令·红基不换、白面与深蓝全清） ----------
@@ -252,6 +252,7 @@ html[data-theme="dark"] body[data-domain="silicon"] {
   --link:          #F2A491;
   --link-hover:    #FFC6B6;
   --text-emphasis: #F3C08C;
+  --accent-ink:    #E88270;
   --shadow-raise:  0 8px 28px rgba(0, 0, 0, 0.45);
 
   /* 深色中性阶由冷蓝改暖：kicker／正文行／注脚直接取这三档 */
@@ -359,10 +360,10 @@ html[data-theme="dark"] body[data-domain="silicon"] .section-label { color: #F3C
 html[data-theme="dark"] body[data-domain="silicon"] .hero-eyebrow { color: var(--link); }
 
 /* 定义件主干（components 夜间写死 #C4D3E5 冷蓝白）与点出的说法 */
-html[data-theme="dark"] body[data-domain="silicon"] .def-main { color: #F3DED7; }
+html[data-theme="dark"] body[data-domain="silicon"] .def-main { color: var(--text-body); }
 html[data-theme="dark"] body[data-domain="silicon"] .def-main .dk {
-  color: #FFF3EE;
-  text-decoration-color: rgba(255, 240, 234, 0.38);
+  color: var(--text-strong);
+  text-decoration-color: currentColor;
 }
 
 /* 跳转链：白字落 Crimson 600 只有 4.06:1，压深一档让键盘用户也过线 */
@@ -422,3 +423,235 @@ html[data-theme="dark"] body[data-domain="silicon"] .ig-btn {
   box-shadow: none;
 }
 html[data-theme="dark"] body[data-domain="silicon"] .ig-btn:hover { background: #AC4334; }
+
+/* ---------- 纸面：红白相间复位（2026-12-01 二改·主理令「全红太难看了，回红白相间」） ----------
+   结构：红＝骨架（顶栏、封面、页眉带、页脚、仪表块），白＝阅读面（正文页、卡、面板、表）。
+   白不取 #FFF：夜里纯白刺眼，改「暖纸」#F1E3DC；字不取纯黑，取「绛墨」#2E110D，
+   同族暖调，长文不烧眼。实测：墨/纸 12.6:1、次墨/纸 8.6:1、Crimson 600/纸 6.4:1。
+   红块内部另行复述夜间亮档，不被纸面墨色污染。 */
+html[data-theme="dark"] body[data-domain="silicon"] main {
+  --paper: #F1E3DC;
+  --ink-strong: #2E110D;
+  --ink: #43201A;
+  --ink-muted: #6F4038;
+  --accent-ink: #A63A2E;
+
+  background-color: var(--paper);
+  color: var(--ink);
+
+  --bg-page: var(--paper);
+  --bg-surface: #FAF1EC;
+  --bg-surface-2: #EAD9D1;
+  --text-strong: var(--ink-strong);
+  --text-body: var(--ink);
+  --text-muted: var(--ink-muted);
+  --link: #97321F;
+  --link-hover: #7E2416;
+  --text-emphasis: #8A3B1E;
+  --border-subtle: rgba(110, 40, 30, 0.22);
+  --border-faint: rgba(110, 40, 30, 0.12);
+
+  --color-slate-900: #2E110D;
+  --color-slate-800: #37150F;
+  --color-slate-700: #43201A;
+  --color-slate-600: #5F332B;
+  --color-slate-500: #6F4038;
+  --color-slate-400: #8A5B50;
+  --color-slate-300: #B98C82;
+  --color-slate-200: rgba(110, 40, 30, 0.22);
+  --color-slate-100: #E3CFC6;
+  --color-slate-50:  #F7ECE6;
+
+  --color-white-65: #5F332B;
+  --color-white-55: #6F4038;
+  --glass-bg: rgba(250, 241, 236, 0.88);
+  --glass-border: rgba(110, 40, 30, 0.16);
+  --gradient-page: none;
+}
+
+/* 纸上的内页不再套第二层纸：让阅读面连续 */
+html[data-theme="dark"] body[data-domain="silicon"] main .slide-inner {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* 红块：显式钉红底（否则会顺着 --bg-surface-2 变浅）＋复述夜间亮档 */
+html[data-theme="dark"] body[data-domain="silicon"] main .hero,
+html[data-theme="dark"] body[data-domain="silicon"] main .page-header,
+html[data-theme="dark"] body[data-domain="silicon"] main .console,
+html[data-theme="dark"] body[data-domain="silicon"] main .cover,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross,
+html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer,
+html[data-theme="dark"] body[data-domain="silicon"] main .cta-section,
+html[data-theme="dark"] body[data-domain="silicon"] main .identity-strip,
+html[data-theme="dark"] body[data-domain="silicon"] main .manifesto-quote,
+html[data-theme="dark"] body[data-domain="silicon"] main .mini-footer {
+  background-color: #5A1E17;
+  color: #F0DAD3;
+  --text-strong: #FFF3EE;
+  --text-body: #F0DAD3;
+  --text-muted: #D2AEA4;
+  --link: #F2A491;
+  --link-hover: #FFC6B6;
+  --border-subtle: rgba(255, 226, 216, 0.16);
+  --border-faint: rgba(255, 226, 216, 0.09);
+  --color-slate-900: #FBEDE8;
+  --color-slate-800: #F6E3DC;
+  --color-slate-700: #EBD2CA;
+  --color-slate-600: #D2AEA4;
+  --color-slate-500: #BE9A90;
+  --color-slate-400: #A78077;
+  --color-slate-200: rgba(255, 226, 216, 0.14);
+  --color-slate-100: #2E110E;
+  --color-slate-50:  #2B0F0C;
+  --color-white-65: rgba(255, 240, 234, 0.78);
+  --color-white-55: rgba(255, 240, 234, 0.66);
+  --accent-ink: #E88270;
+  color: var(--text-body);
+}
+
+/* 纸上的卡：比纸再亮半档（#FAF1EC），靠绛线分格；原暖绛面板在纸上会砸成黑块 */
+html[data-theme="dark"] body[data-domain="silicon"] main .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] main .point-list li,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-node,
+html[data-theme="dark"] body[data-domain="silicon"] main .loop-node,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg,
+html[data-theme="dark"] body[data-domain="silicon"] main .def-plate,
+html[data-theme="dark"] body[data-domain="silicon"] main .table-responsive,
+html[data-theme="dark"] body[data-domain="silicon"] main .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .branch-mark {
+  background: #FAF1EC;
+  background-color: #FAF1EC;
+  border-color: rgba(110, 40, 30, 0.22);
+  color: var(--ink);
+}
+html[data-theme="dark"] body[data-domain="silicon"] main .leg:hover,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-node:hover,
+html[data-theme="dark"] body[data-domain="silicon"] main .loop-node:hover {
+  background-color: #F4E4DC;
+  border-color: rgba(166, 58, 46, 0.55);
+}
+html[data-theme="dark"] body[data-domain="silicon"] main .tech-label {
+  background-color: #EAD9D1;
+  border-color: rgba(110, 40, 30, 0.26);
+  color: #5F332B;
+}
+
+/* 纸上的小标签：红字白纸签，保住「小亮块」的层级 */
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-flag,
+html[data-theme="dark"] body[data-domain="silicon"] main .loop-flag {
+  background: #FAF1EC;
+  border-color: rgba(166, 58, 46, 0.35);
+  color: var(--accent-ink);
+}
+
+/* 纸上的红字角色：Crimson 600 在纸上 6.4:1，不必再提亮 */
+html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-list a,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .step-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .spec-code,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .gate-letter,
+html[data-theme="dark"] body[data-domain="silicon"] main .lock-tag,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-code,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-home,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-name,
+html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .point-list li b,
+html[data-theme="dark"] body[data-domain="silicon"] main .spec-note b,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-note b,
+html[data-theme="dark"] body[data-domain="silicon"] main .axis,
+html[data-theme="dark"] body[data-domain="silicon"] main .cmp-term,
+html[data-theme="dark"] body[data-domain="silicon"] main .chain-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .loop-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .branch-name,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .supply-arrow,
+html[data-theme="dark"] body[data-domain="silicon"] main .patrol-object .tag,
+html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-list a,
+html[data-theme="dark"] body[data-domain="silicon"] main .stack-llm .stack-tag {
+  color: var(--accent-ink);
+}
+/* 红块里的同名角色仍取亮档（放在纸面规则之后，靠红块自身再点亮） */
+html[data-theme="dark"] body[data-domain="silicon"] main .hero .step-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .cover .step-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .page-header .step-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .console .step-no { color: var(--accent-ink, #E88270); }
+
+/* 纸上的搜索浮钮：暖绛底＋金镜，落在纸面仍有边界 */
+html[data-theme="dark"] body[data-domain="silicon"] .gx-tab {
+  background: linear-gradient(158deg, #6A2A21 0%, #52201A 100%);
+  border-color: rgba(110, 40, 30, 0.45);
+}
+
+/* 红块里的卡不再铺纸（否则白卡配亮字＝同色）：改透明＋亮线 */
+html[data-theme="dark"] body[data-domain="silicon"] main .hero .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] main .console .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] main .cover .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] main .cta-section .lock-panel {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 226, 216, 0.22);
+  color: var(--text-body);
+}
+
+/* 首页几处页面级夜间写死色（#fff／#E88270）在纸上改为墨与砖红 */
+html[data-theme="dark"] body[data-domain="silicon"] main .term,
+html[data-theme="dark"] body[data-domain="silicon"] main .layer-term,
+html[data-theme="dark"] body[data-domain="silicon"] main .read-step__title { color: var(--accent-ink); }
+html[data-theme="dark"] body[data-domain="silicon"] main .layer-name { color: var(--ink-strong); }
+
+/* 定义件里的 <i> 序号（原浅底白字）在纸上改砖红 */
+html[data-theme="dark"] body[data-domain="silicon"] main .def-meta i { color: var(--accent-ink); }
+
+/* 顶栏：半透明红落在纸上会发灰，硅基侧改实底，红骨架立住 */
+html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
+  background-color: #2F100C;
+  border-bottom-color: rgba(255, 226, 216, 0.12);
+}
+
+/* 红块内部的纸签一律撤纸（控制台里的 LIMITS & STATUS 等） */
+html[data-theme="dark"] body[data-domain="silicon"] main .console .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .console .branch-mark,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross .branch-mark,
+html[data-theme="dark"] body[data-domain="silicon"] main .console .pass-flag,
+html[data-theme="dark"] body[data-domain="silicon"] main .console .loop-flag {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 226, 216, 0.26);
+  color: var(--text-body);
+}
+
+/* 纸上的卡：描边加深一档，白卡才立得住 */
+html[data-theme="dark"] body[data-domain="silicon"] main .leg,
+html[data-theme="dark"] body[data-domain="silicon"] main .def-plate,
+html[data-theme="dark"] body[data-domain="silicon"] main .lock-panel {
+  border-color: rgba(110, 40, 30, 0.30);
+  box-shadow: 0 10px 26px -18px rgba(70, 20, 12, 0.45);
+}
+
+/* 红块内的 mono 小签一律撤纸（首页 ROUTE 条、页眉带、页脚同办） */
+html[data-theme="dark"] body[data-domain="silicon"] main .hero .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .page-header .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .cover .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .manifesto-quote .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .cta-section .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .identity-strip .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .mini-footer .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer .tech-label {
+  background: transparent;
+  background-color: transparent;
+  border-color: rgba(255, 226, 216, 0.26);
+  color: var(--text-muted);
+}
+
+/* 顶栏：连渐层一起收掉，实心绛红（半透明白叠层会把纸骗成灰） */
+html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
+  background: #2F100C;
+  background-image: none;
+}

@@ -59,21 +59,24 @@
 }
 
 /* ---------- 硅基域＝只换颜色（06-S-05 §3.6 六档在册值） ----------
-   原站 navy-900／700／200 无对应红档，就近映射到已登记档，不自造新值：
-     950/900 → Crimson 950 #431410
-     800/700 → Crimson 800 #7A2A21
-     600     → Crimson 600 #A63A2E（本域主色）
-     500     → Crimson 500 #B34D3D（仅图形与底色）
-     400     → Crimson 600 #A63A2E（原站把 400 用在图标与少量文字上；
-               §3.6 边界① 禁 Crimson 400 作文字色，故该槽位上收一档）
-     200/50  → Crimson 50  #FBECE8
-   阴影两条含 navy 字面色值，随域换红。 */
+   2026-12-01 主理令「对比色丑」批：大面积承载面（顶栏／.cover 幻灯大面／页脚）
+   原落在 Crimson 800 #7A2A21，与页内藏青面板相撞、观感刺目；
+   按色阶层级把「大面档」下沉到深绛，Crimson 只留点缀与强调：
+     950/900/975 → Oxblood 975 #2A0F0B（大面承载底与硬边缘阴影，域内新增最深档；
+                   仅用于大面积与阴影，不进文字/描边档位表）
+     800/700     → Crimson 950 #431410（中面：导航条、.cover、区块底）
+     600         → Crimson 600 #A63A2E（本域主色，点缀/小面积强调）
+     500         → Crimson 500 #B34D3D（仅图形与底色）
+     400         → Crimson 600 #A63A2E（原站把 400 用在图标与少量文字上；
+                   §3.6 边界① 禁 Crimson 400 作文字色，故该槽位上收一档）
+     200/50      → Crimson 50  #FBECE8
+   #7A2A21 退为过渡档不再承担大面。阴影两条含 navy 字面色值，随域换深。 */
 body[data-domain="silicon"] {
-  --color-navy-950: #431410;
-  --color-navy-900: #431410;
-  --color-navy-975: #431410;   /* 原站硬边缘阴影色（--shadow-hard-navy*），就近映射到同档最深处 */
-  --color-navy-800: #7A2A21;
-  --color-navy-700: #7A2A21;
+  --color-navy-950: #2A0F0B;
+  --color-navy-900: #2A0F0B;
+  --color-navy-975: #2A0F0B;   /* 原站硬边缘阴影色（--shadow-hard-navy*），随大面档加深 */
+  --color-navy-800: #431410;
+  --color-navy-700: #431410;
   --color-navy-600: #A63A2E;
   --color-navy-500: #B34D3D;
   --color-navy-400: #A63A2E;
@@ -89,11 +92,11 @@ body[data-domain="silicon"] {
      继承下来时颜色已经钉死成碳基的 #081831（实测 .stat-card 阴影在红域仍是蓝边）。
      这里几何值与 brand.css 逐字相同，只有颜色换成本域最深处；
      hover 那条（.stat-card:hover 直接写 var(--color-navy-975)）由上面的 975 映射自动转红。 */
-  --shadow-hard-navy: 6px 6px 0 #431410;
-  --shadow-hard-navy-sm: 4px 4px 0 #431410;
+  --shadow-hard-navy: 6px 6px 0 #17100e;
+  --shadow-hard-navy-sm: 4px 4px 0 #17100e;
 }
-/* 胶囊当前项底色随域：碳基白底蓝字，硅基白底红字（只改颜色） */
-body[data-domain="silicon"] .domain-switch a[aria-current="page"] { color: #7A2A21; }
+/* 胶囊当前项底色随域：碳基白底蓝字，硅基白底深绛字（只改颜色） */
+body[data-domain="silicon"] .domain-switch a[aria-current="page"] { color: #431410; }
 
 /* ---------- 域内色彩补正：品牌层绕过 token 表的三处硬编码 ------------------
    复核依据：06-S-05 §3.6 边界①（Crimson 400/500 禁作文字色）；本块只含颜色声明。 */

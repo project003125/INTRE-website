@@ -94,6 +94,12 @@ body[data-domain="silicon"] {
      hover 那条（.stat-card:hover 直接写 var(--color-navy-975)）由上面的 975 映射自动转红。 */
   --shadow-hard-navy: 6px 6px 0 #17100e;
   --shadow-hard-navy-sm: 4px 4px 0 #17100e;
+  /* 全红地面（2026-12-01 主理令「这两张背景改成全红就行」）：语义面令牌一并落红，
+     .slide-inner（--bg-surface）与舞台同色，幻灯边缘消失、整页一面红。
+     surface-2 同值（无次面层次需求）；文字/描边档不动。 */
+  --bg-page:     #431410;
+  --bg-surface:  #431410;
+  --bg-surface-2: #431410;
 }
 /* 胶囊当前项底色随域：碳基白底蓝字，硅基白底深绛字（只改颜色） */
 body[data-domain="silicon"] .domain-switch a[aria-current="page"] { color: #431410; }

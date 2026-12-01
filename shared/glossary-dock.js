@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
   if (/\/glossary\//.test(location.pathname)) return;
 
-  var CSS_V = '20261201h';
+  var CSS_V = '20261201i';
   var INDEX_V = '20261201b';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
@@ -99,9 +99,12 @@
   dock.setAttribute('data-open', 'false');
   dock.setAttribute('aria-label', '全站检索');
   dock.innerHTML =
-    '<button class="gx-tab" id="gxTab" type="button" aria-expanded="false" aria-controls="gxPanel">' +
-      '<svg class="gx-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"></circle><path d="M12.8 12.8 17 17"></path></svg>' +
-      '<span class="gx-tab-t">检索</span><em>⌘K</em>' +
+    '<button class="gx-tab" id="gxTab" type="button" aria-expanded="false" aria-controls="gxPanel" aria-label="全站检索">' +
+      '<svg class="gx-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<circle class="gx-lens" cx="10.4" cy="10.4" r="6.3"></circle>' +
+        '<path class="gx-handle" d="M15.2 15.2 19.8 19.8"></path>' +
+      '</svg>' +
+      '<span class="gx-sr">全站检索</span>' +
     '</button>' +
     '<div class="gx-panel" id="gxPanel" role="region" aria-label="全站检索面板">' +
       '<div class="gx-head">' +
@@ -355,10 +358,17 @@
 
   // ---- 开合 ----
   function setOpen(on, focus) {
+    var wasClosed = dock.getAttribute('data-open') !== 'true';
+    var tr = (on && wasClosed) ? dock.getBoundingClientRect() : null;
     dock.setAttribute('data-open', on ? 'true' : 'false');
     tab.setAttribute('aria-expanded', on ? 'true' : 'false');
     dock.style.transform = '';
     if (on) {
+      // 拖过位置的浮标：让面板向左侧展开，右缘贴住图标，避免从图标往右顶出屏幕
+      if (tr && dock.style.left) {
+        var w = Math.min(440, window.innerWidth * 0.94);
+        place(tr.right - w, tr.top);
+      }
       fit();
       loadIndex(function () { if (dock.getAttribute('data-open') === 'true') run(); });
       if (!search.value) renderEmpty();
@@ -397,7 +407,7 @@
   setOpen(s.open === true, false);
   if (!s.open) renderEmpty();
 
-  tab.title = '拖动可移动 · 点击检索（⌘K）';
+  tab.title = '全站检索（⌘K）· 可拖动';
 
   var lastDragEnd = 0;
   tab.addEventListener('click', function (e) {

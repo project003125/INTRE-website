@@ -34,7 +34,9 @@
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-white-65);
+  /* 未选中一栏落在半透明胶囊上：0.65 再叠 ds-sub 的 .6 只剩约 0.39（≈1.9:1），
+     手机端「智能科学域」几乎看不见。提到 0.86，副行 opacity 见 ≤560 块。 */
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
   padding: 0.42rem 1.05rem;
   border-radius: var(--radius-pill);
@@ -127,7 +129,7 @@ body[data-domain="silicon"] *::selection { background: rgba(166, 58, 46, 0.15); 
 body[data-domain="silicon"] .footer-sitemap .fs-col h4 { color: rgba(255, 255, 255, 0.65); }
 body[data-domain="silicon"] .footer-desc { color: rgba(255, 255, 255, 0.65); opacity: 1; }
 /* 胶囊未选中项：白 .65 落在导航深红底上实测 4.50（贴线），域内升到 .72 留出余量 */
-body[data-domain="silicon"] .domain-switch a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.72); }
+body[data-domain="silicon"] .domain-switch a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.86); }
 body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63A2E; }
 
 /* ---------- ≤560px 重构（2026-11-29 主理令「不够美观」批） --------------
@@ -176,7 +178,7 @@ body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63
     font-size: .62rem;
     font-weight: 500;
     letter-spacing: .05em;
-    opacity: .6;
+    opacity: .86;
   }
   .domain-switch a[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
   .domain-switch a[aria-current="page"] .ds-sub { opacity: .72; }
@@ -304,10 +306,22 @@ html[data-theme="dark"] body[data-domain="silicon"] .code-block {
   color: #F2DED7;
 }
 
-/* 原深蓝表容器／滚动提示 → 炭红井 */
+/* 表容器／滚动提示：改「纸卡」，不再压成炭红井。
+   根因：容器压深了，表内字仍吃纸面墨（--color-slate-600/700）⇒ 墨压深红 1.2:1，整张表读不出。
+   与「白＝阅读面（正文页、卡、面板、表）」同口径，容器与纸同温，只留绛线分界。 */
 html[data-theme="dark"] body[data-domain="silicon"] .table-responsive,
 html[data-theme="dark"] body[data-domain="silicon"] .table-wrap,
-html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap { background-color: var(--silicon-sunken); }
+html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap {
+  background-color: #FAF1EC;
+  border-color: rgba(110, 40, 30, 0.22);
+  color: var(--ink);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .table-responsive::after,
+html[data-theme="dark"] body[data-domain="silicon"] .table-wrap::after,
+html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap::after {
+  background: #FAF1EC;
+  color: var(--ink-muted);
+}
 
 /* 原白卡面 → 暖绛纸；半透明白（发粉）一律换实底 */
 html[data-theme="dark"] body[data-domain="silicon"] .lock-panel,
@@ -762,12 +776,19 @@ html[data-theme="light"] body[data-domain="carbon"] .breadcrumb,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-drawer,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-drawer-header,
 html[data-theme="light"] body[data-domain="carbon"] .node,
-html[data-theme="light"] body[data-domain="carbon"] .toc-fab,
 html[data-theme="light"] body[data-domain="carbon"] .toc-toggle-btn,
 html[data-theme="light"] body[data-domain="carbon"] .toc-close-btn,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-toggle,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-close {
   background-color: #FAF1EC;
+}
+
+/* 目录浮钮是「浮在纸上的深蓝块」，不跟着纸面变浅：字是白的，底必须留深。
+   2026-12-01：它原在这张浅底清单里 ⇒ 白字压 #FAF1EC（1.11:1），手机端整个按钮消失。 */
+html[data-theme="light"] body[data-domain="carbon"] .toc-fab {
+  background-color: var(--color-navy-600);
+  color: #FFFFFF;
+  border: 0;
 }
 
 /* 芯片与小签再压一档，跟纸分开 */
@@ -860,14 +881,17 @@ html[data-theme="light"] body[data-domain="carbon"] {
   --color-slate-400: #6B7A8A;
 }
 
-/* 三层融合的卡：原按深底写的白字，落到暖白卡上成白压白 */
+/* 三层融合的卡：原按深底写的白字，落到暖白卡上成白压白。
+   核心层另有一条 rgba(255,255,255,.5) 竖排层位标，同批漏改 ⇒ L2 直接消失，此处一并收口。 */
 html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-name,
 html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-var,
-html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-desc {
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-desc,
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-index {
   color: var(--ink);
 }
 html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-name { color: var(--ink-strong); }
 html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-var { color: var(--ink-muted); }
+html[data-theme="light"] body[data-domain="carbon"] main .layer-node .layer-index { color: var(--ink-muted); }
 
 /* 琥珀小签在纸面上要压深，浅琥珀只剩 1.6 */
 html[data-theme="light"] body[data-domain="carbon"] .tech-label--amber,

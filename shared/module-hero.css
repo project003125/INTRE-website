@@ -53,6 +53,18 @@
     line-height: 1.7;
     color: var(--text-muted, #A9B9CD);
 }
+/* 嵌在编辑式双栏 hero 里时不再重复分隔线 */
+#main-content .hero-editorial .mod-hero {
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+}
+#main-content .mod-hero .hero-facts {
+    display: flex;
+    gap: 1.9rem;
+    flex-wrap: wrap;
+    margin: 1.1rem 0 0;
+}
 @media (max-width: 720px) {
     #main-content .mod-hero h1 { font-size: 2.8rem; }
     #main-content .mod-hero .mod-name strong { font-size: 1.04rem; }

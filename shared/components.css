@@ -55,6 +55,10 @@ nav.site-nav {
   font-size: 0.82rem;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
+  /* 统一最小宽度：active 药丸不因标签宽窄改变自身占位，右对齐排列下邻项不横移 */
+  min-width: 4.25rem;
+  box-sizing: border-box;
+  text-align: center;
   transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth);
 }
 
@@ -72,7 +76,8 @@ nav.site-nav {
 .nav-links a.active {
   color: var(--color-navy-600);
   background-color: var(--color-white);
-  font-weight: 600;
+  /* 与非 active 项同字重：active 加粗会改变自身宽度，右对齐排列下逐页横移 */
+  font-weight: 500;
 }
 
 /* 移动端汉堡菜单 — 桌面端隐藏，≤1080px 显示（与 nav-toggle.js MOBILE_MQ 对齐；
@@ -142,6 +147,7 @@ nav.site-nav {
   .nav-links a {
     padding: 0.3rem 0.5rem;
     font-size: 0.76rem;
+    min-width: 3.6rem;
   }
 }
 

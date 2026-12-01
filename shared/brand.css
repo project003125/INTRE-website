@@ -210,6 +210,8 @@ img, video, svg {
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  /* 跨页稳定：滚动条有无不改变布局视口宽，顶栏等右对齐元素不再横移 */
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 0;

@@ -1,0 +1,60 @@
+/* 模块子页统一首屏（2026-12-01）
+   结构：眉标 → 缩写大字 → 中文名 + 英文全称 + 通道徽标 → 一句定位。
+   只作用于 #main-content 内的 .mod-hero，避免碰到各页既有 h1 规则。 */
+#main-content .mod-hero {
+    margin: 1.2rem 0 1.4rem;
+    padding: 0 0 1.1rem;
+    border-bottom: var(--stroke-hairline, 1px) solid var(--border-subtle, rgba(148, 163, 184, .28));
+}
+#main-content .mod-hero .mod-eyebrow {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .68rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--text-muted, #A9B9CD);
+    margin-bottom: .45rem;
+}
+#main-content .mod-hero h1 {
+    font-family: var(--font-logo, 'Josefin Sans', sans-serif);
+    font-size: clamp(3.2rem, 6.6vw, 4.4rem);
+    line-height: .95;
+    letter-spacing: -.03em;
+    font-weight: 400;
+    margin: 0 0 .4rem;
+    color: var(--text-strong, #F1F6FB);
+}
+#main-content .mod-hero .mod-name {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .35rem .65rem;
+    margin: 0 0 .55rem;
+}
+#main-content .mod-hero .mod-name strong {
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--text-body, #DCE6F2);
+}
+#main-content .mod-hero .mod-name em {
+    font-style: normal;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .66rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted, #A9B9CD);
+}
+#main-content .mod-hero .mod-name .channel-badge { align-self: center; }
+#main-content .mod-hero .mod-line {
+    max-width: 76ch;
+    margin: 0;
+    font-size: .94rem;
+    line-height: 1.7;
+    color: var(--text-muted, #A9B9CD);
+}
+@media (max-width: 720px) {
+    #main-content .mod-hero h1 { font-size: 2.8rem; }
+    #main-content .mod-hero .mod-name strong { font-size: 1.04rem; }
+    #main-content .mod-hero .mod-line { font-size: .9rem; }
+}

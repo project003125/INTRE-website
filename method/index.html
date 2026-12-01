@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
+<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>建构方法论总结 · INTRE</title>
@@ -62,6 +62,32 @@
     --shadow:0 20px 60px rgba(49,40,29,.08),0 2px 8px rgba(49,40,29,.04);
     --max:1180px;
   }
+  /* 夜间：与全站同一套深底。本页原是纸面长图，只换色不改版式。 */
+  html[data-theme="dark"]{
+  --paper:#0A1424;
+  --surface:#101D31;
+  --surface-soft:#0E1B2B;
+  --ink:#EAEFF6;
+  --ink-soft:#C7D3E1;
+  --muted:#A4B4C6;
+  --faint:#8395AA;
+  --rule:rgba(255,255,255,.12);
+  --rule-strong:rgba(255,255,255,.26);
+  --teal:#7CC7B6;
+  --teal-deep:#A9DCCE;
+  --teal-wash:rgba(124,199,182,.14);
+  --red:#E08A6E;
+  --red-deep:#F2AB92;
+  --red-wash:rgba(224,138,110,.14);
+  --gold:#D9B36C;
+  --gold-wash:rgba(217,179,108,.14);
+  --blue:#96B9D8;
+  --blue-wash:rgba(150,185,216,.14);
+  --plum:#C8A9C7;
+  --plum-wash:rgba(200,169,199,.14);
+  --shadow:0 20px 60px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);
+  }
+  html[data-theme="dark"] .chapter-bar{background:rgba(10,20,36,.92)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -156,11 +182,22 @@
     background:linear-gradient(145deg,rgba(255,253,248,.95),rgba(250,246,238,.85));
     box-shadow:var(--shadow);transform:rotate(1.2deg);
   }
+  html[data-theme="dark"] .sketch{background:linear-gradient(145deg,rgba(22,38,61,.96),rgba(16,29,49,.92))}
+  html[data-theme="dark"] .sketch-row b{color:#08121F}
+  /* 夜间：纸面浅色块原样保留会把亮字压在浅灰上（1.1–3:1），统一换深底 tint */
+  html[data-theme="dark"] .note{background:rgba(255,255,255,.05);border-color:var(--rule-strong);color:var(--ink-soft)}
+  html[data-theme="dark"] .note strong{color:var(--ink)}
+  html[data-theme="dark"] .quote{background:rgba(217,179,108,.10);border-left-color:var(--gold);color:var(--ink-soft)}
+  html[data-theme="dark"] .quote strong{color:var(--gold)}
+  html[data-theme="dark"] .ana{background:rgba(224,138,110,.09);border-color:rgba(224,138,110,.35)}
+  html[data-theme="dark"] .contrib{background:rgba(124,199,182,.09);border-color:rgba(124,199,182,.32)}
+  html[data-theme="dark"] .disclaimer{background:rgba(224,138,110,.08);color:var(--ink-soft);border-left-color:var(--red)}
+  html[data-theme="dark"] .disclaimer strong{color:var(--ink)}
   .sketch::before{content:"";position:absolute;inset:8px;border:1px dashed var(--rule);border-radius:14px;pointer-events:none}
   .sketch-head{display:flex;justify-content:space-between;margin:0 4px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:var(--faint);text-transform:uppercase}
-  .sketch-row{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid rgba(25,38,34,.07)}
+  .sketch-row{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--rule)}
   .sketch-row:last-child{border-bottom:0}
-  .sketch-row b{font-family:var(--mono);font-size:8px;color:var(--surface);background:var(--row,var(--teal));border-radius:3px;padding:2px 5px;min-width:34px;text-align:center}
+  .sketch-row b{font-family:var(--mono);font-size:8px;color:#fff;background:var(--row,var(--teal));border-radius:3px;padding:2px 5px;min-width:34px;text-align:center}
   .sketch-row span{font-family:var(--serif);font-size:12.5px;font-weight:700}
   .sketch-row small{margin-left:auto;font-size:9px;color:var(--faint)}
   .sketch-caption{margin:14px 4px 0;font-size:11px;color:var(--muted);line-height:1.6}
@@ -782,7 +819,7 @@
           </table>
         </div>
       </div>
-      <div class="note" style="background:rgba(255,253,248,.65)"><strong>共同形状：</strong>CI 决定「问题在哪个层、朝哪个方向」，AI 在给定层内提供选项与结构，CI 从中裁定。外部记录称第二阶段为「五天历程」，属宽口径叙述（含准备与整理）；上表按三段实际主窗口计，日后引用以本表为准。作者身份是责任归属，不是对创造过程的独占——贡献共有，责任在 CI。</div>
+      <div class="note"><strong>共同形状：</strong>CI 决定「问题在哪个层、朝哪个方向」，AI 在给定层内提供选项与结构，CI 从中裁定。外部记录称第二阶段为「五天历程」，属宽口径叙述（含准备与整理）；上表按三段实际主窗口计，日后引用以本表为准。作者身份是责任归属，不是对创造过程的独占——贡献共有，责任在 CI。</div>
     </div>
 
     <div class="ana reveal">
@@ -1002,6 +1039,6 @@
 
     <script src="/INTRE-website/shared/table-scroll.js?v=20261127a" defer></script>
     <script src="../shared/glossary-data.js?v=20261127a" defer></script>
-    <script src="../shared/glossary-dock.js?v=20261127b" defer></script>
+    <script src="../shared/glossary-dock.js?v=20261201h" defer></script>
 </body>
 </html>

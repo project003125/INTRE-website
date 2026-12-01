@@ -174,3 +174,38 @@ body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63
   /* 触控热区 ≥44px 高，靠 padding 撑起，不另加伪元素外扩（会盖住相邻栏） */
   .domain-switch a { min-height: 44px; justify-content: center; }
 }
+
+/* ---------- 夜间：硅基红域「文字角色」提亮（2026-12-01） ----------
+   Crimson 600 #A63A2E 落在夜间面 #101D31 上仅 ~2.5:1，小字与序号不可读。
+   本条只改文字角色（同色相提亮到 #E88270，对深底 ~6.3:1）；
+   按钮底色、色块、描边仍走原域表，品牌面积与色相不变。 */
+html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-list a,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .step-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .spec-code,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .gate-letter,
+html[data-theme="dark"] body[data-domain="silicon"] main .lock-tag,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-code,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-home,
+html[data-theme="dark"] body[data-domain="silicon"] main .leg-name,
+html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .point-list li b,
+html[data-theme="dark"] body[data-domain="silicon"] main .spec-note b,
+html[data-theme="dark"] body[data-domain="silicon"] main .pass-note b,
+html[data-theme="dark"] body[data-domain="silicon"] main .axis,
+html[data-theme="dark"] body[data-domain="silicon"] main .cmp-term,
+html[data-theme="dark"] body[data-domain="silicon"] main .chain-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .loop-no,
+html[data-theme="dark"] body[data-domain="silicon"] main .branch-name,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] main .supply-arrow,
+html[data-theme="dark"] body[data-domain="silicon"] main .patrol-object .tag,
+html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-item a,
+html[data-theme="dark"] body[data-domain="silicon"] main .cross-list a,
+html[data-theme="dark"] body[data-domain="silicon"] .stack-llm .stack-tag,
+html[data-theme="dark"] body[data-domain="silicon"] .mini-footer a {
+  color: #E88270;
+}

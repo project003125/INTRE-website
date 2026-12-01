@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
+<head><script>document.documentElement.setAttribute("data-theme","dark");</script>
 <!-- 单文件 HTML，无外部依赖；内容与 03-A-07 v3.2.0 正本对齐 -->
 
 <meta charset="utf-8">
@@ -34,6 +34,27 @@
     --num:"Sitka Text","Noto Serif SC","Georgia",serif;
     --mono:"Consolas","Cascadia Mono","SFMono-Regular",monospace;
   }
+  /* 夜间：封面与收束本就是暗场，这里把中间纸面段并入同一深底（2026-12-01 统一夜间） */
+  html[data-theme="dark"]{
+    --paper:#0A1424;
+    --paper2:#0F1B2C;
+    --ink:#EDF1F6;
+    --ink2:#C2CEDD;
+    --ink3:#93A4B8;
+    --rule:rgba(255,255,255,.14);
+    --rule2:rgba(255,255,255,.26);
+    --ember:#E58C50;
+    --ember2:#F0A874;
+    --emberSoft:rgba(229,140,80,.14);
+    --jade:#79C6B5;
+    --jadeSoft:rgba(121,198,181,.14);
+  }
+  html[data-theme="dark"] .callout.warn{background:rgba(229,140,80,.08);border-color:rgba(229,140,80,.28)}
+  html[data-theme="dark"] .spark{background:#101D31}
+  html[data-theme="dark"] .spark .dot{fill:#101D31}
+  html[data-theme="dark"] .kicker b{color:rgba(255,255,255,.05);-webkit-text-stroke:1px rgba(255,255,255,.14)}
+  html[data-theme="dark"] #topbar .tb-pct{color:#A9B9CD}
+  html[data-theme="dark"] thead th{color:var(--ink3)}  /* #5B626C 在深底仅 3:1 */
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -120,7 +141,7 @@
   .meta .chip:first-child{padding-left:0;border-left:none}
   .scrollcue{
     margin-top:52px;display:flex;align-items:center;gap:12px;
-    font-family:var(--mono);font-size:13.5px;letter-spacing:.3em;color:#5d6572;
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.3em;color:#8b98aa;
   }
   .scrollcue i{display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--ember2),transparent);animation:cue 2.6s ease-in-out infinite}
   @keyframes cue{0%,100%{opacity:.2;transform:scaleY(.55)}50%{opacity:1;transform:scaleY(1)}}
@@ -323,17 +344,17 @@
   .closing:before{content:"";position:absolute;right:-12%;top:-24%;width:64%;height:110%;
     background:radial-gradient(closest-side,rgba(217,138,78,.14),transparent 72%)}
   .closing .wrap{position:relative}
-  .closing .kicker{color:#7c8592}
+  .closing .kicker{color:#9aa6b6}
   .closing .kicker b{-webkit-text-stroke:1px rgba(255,255,255,.14)}
-  .closing .kicker .en{color:#5c6672}
-  .closing h2{color:#f7f2e8}
+  .closing .kicker .en{color:#8b98aa}
+  .closing h2{color:#E6E0D3}
   .closing p{color:#a6aeba}
   .closing .big{
     font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.8vw,46px);
-    line-height:1.42;color:#fdfaf3;margin:0 0 30px;letter-spacing:.02em;max-width:900px;
+    line-height:1.42;color:#EBE5D8;margin:0 0 30px;letter-spacing:.02em;max-width:900px;
   }
   .closing .big em{font-style:normal;color:var(--ember2)}
-  .closing strong{color:#f2ece1}
+  .closing strong{color:#E3DDD0}
   .closing table{font-size:14px}
   .closing thead th{color:#9aa3af;border-top-color:#3a4453;border-bottom-color:#3a4453}
   .closing tbody td{border-bottom-color:#232b36;color:#a6aeba}
@@ -1100,7 +1121,7 @@
     <blockquote><p>本文的核心主张——心理现象的基本描述单位应从现象层的“变量”转向功能层的“系统状态”——并不依赖洞穴隐喻而成立。洞穴隐喻仅作教学入口与沟通脚手架，不作论证依据、不作合法性来源；其价值在于“翻译”。真正的工作，在第二至第四幕展开的形式化框架本身。</p></blockquote>
     <p class="big">如果状态范式的假说成立，心理学正面临一个重新审视其基本描述单位的契机：走出洞穴意味着，从研究<em>“变量之间的统计关系”</em>，转向研究<em>“心理系统的功能结构”</em>。</p>
     <p>在脑机接口技术成熟之前，这条路径必须从现有观测条件出发，以贝叶斯递推反解系统状态；当 BCI 最终能以毫秒级精度直接读取功能层状态时，逆问题将从核心工程挑战转变为历史遗留问题——那一刻将为检验状态范式提供前所未有的实证条件。</p>
-    <h3 style="color:#fff;margin-top:38px">附录 A：「影子几何学」的结构映射与层级核定（L3）</h3>
+    <h3 style="color:#E9EEF5;margin-top:38px">附录 A：「影子几何学」的结构映射与层级核定（L3）</h3>
     <p class="note" style="color:#9aa3af">性质：本附录是第一幕「影子」隐喻的结构映射清单，用于说明该隐喻为何停在 L3、以及它与 L4 的边界在哪儿。依 06-S-06 §7.11 与第五幕末注，隐喻与教学表不作论证依据；本附录不改变本文任何论证结论。来源：外部议案 15-X-148＋审查件 15-RPT-148（F1–F9：成立 5／部分成立 2／不成立 2）。定级：<strong>L3（结构类比·强结构推理）</strong>——两域只共享「降维→信息损失→逆问题病态」这一一般原理，未共享同一形式定理，故未达 L4。</p>
     <div class="tablewrap"><table>
       <thead><tr><th scope="col">映射维度</th><th scope="col">源域（光学投影）</th><th scope="col">目标域（统计观测）</th><th scope="col">L3 结构对应（成立）</th><th scope="col">断裂点（未达 L4 之处）</th></tr></thead>
@@ -1203,6 +1224,6 @@
 </script>
     <script src="/INTRE-website/shared/table-scroll.js?v=20261127a" defer></script>
     <script src="../shared/glossary-data.js?v=20261127a" defer></script>
-    <script src="../shared/glossary-dock.js?v=20261127b" defer></script>
+    <script src="../shared/glossary-dock.js?v=20261201h" defer></script>
 </body>
 </html>

@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""生成全站检索索引 shared/search-index.js
+
+用法：python tools/build-search-index.py [--check]
+  --check  只比对索引版本与页面 mtime，过期则退出码 1（用于提交前自检）
+
+索引结构：
+  window.INTRE_SEARCH = {
+    v: 版本串,                      // 生成日期，同时用于 ?v= 缓存
+    pages: [{u,t,s}],               // 页面：地址 / 标题 / 摘要
+    secs:  [{u,t,h,a,x}]            // 章节：地址 / 页面标题 / 章节标题 / 锚点 / 正文片段
+  }
+"""
+import json
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'shared' / 'search-index.js'
+
+SKIP_DIRS = ('_redesign-demo', '_font-lab', 'intre-site-audit', 'rct4-lab',
+             'rct4-visual-diagnosis', 'assets', '3d-hero/archive', '3d-hero/test')
+BLOCK_TAGS = {'p', 'li', 'td', 'th', 'dd', 'dt', 'blockquote', 'figcaption',
+              'h1', 'h2', 'h3', 'h4', 'div', 'section', 'article'}
+SKIP_TAGS = {'script', 'style', 'nav', 'footer', 'svg', 'noscript', 'template'}
+
+
+def skipped(rel: str) -> bool:
+    return any(rel.startswith(d + '/') for d in SKIP_DIRS)
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ''
+        self.in_title = False
+        self.depth_skip = 0
+        self.blocks = []          # [(tag, text, id)]
+        self.buf = []
+        self.cur_tag = None
+        self.cur_id = None
+        self.heading_stack = []
+        self.main_depth = 0
+        self.seen_main = False
+        self.cur_heading = ''
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'title':
+            self.in_title = True
+        if tag in SKIP_TAGS:
+            self.depth_skip += 1
+            return
+        if tag == 'main':
+            self.seen_main = True
+            self.main_depth += 1
+        if self.depth_skip:
+            return
+        if tag in ('h1', 'h2', 'h3', 'h4'):
+            self.flush()
+            self.cur_heading = ''
+            self.cur_tag = tag
+            self.cur_id = a.get('id', '')
+        elif tag in BLOCK_TAGS:
+            self.flush()
+            self.cur_tag = tag
+            self.cur_id = a.get('id', '')
+        if tag == 'br':
+            self.buf.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        if tag in SKIP_TAGS:
+            self.depth_skip = max(0, self.depth_skip - 1)
+            return
+        if tag == 'main':
+            self.main_depth = max(0, self.main_depth - 1)
+        if self.depth_skip:
+            return
+        if tag in ('h1', 'h2', 'h3', 'h4') or tag in BLOCK_TAGS:
+            self.flush()
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+            return
+        if self.depth_skip:
+            return
+        if self.seen_main and self.main_depth == 0:
+            return
+        self.buf.append(data)
+
+    def flush(self):
+        text = re.sub(r'\s+', ' ', ''.join(self.buf)).strip()
+        self.buf = []
+        if text:
+            self.blocks.append((self.cur_tag or 'p', text, self.cur_id or ''))
+        self.cur_id = ''
+
+    def close(self):
+        super().close()
+        self.flush()
+
+
+NOISE_PREFIX = ('跳转到主要内容', '跳到主要内容', '跳至主要内容', '跳转到主内容',
+                '返回顶部', '返回目录', '返回首页', '← 返回', '←')
+
+
+def strip_noise(text: str) -> str:
+    """去掉无障碍跳转链接、返回条等粘在段首的噪声。"""
+    t = text.strip()
+    changed = True
+    while changed:
+        changed = False
+        for n in NOISE_PREFIX:
+            if t.startswith(n):
+                t = t[len(n):].lstrip(' ·|/—-、,，')
+                changed = True
+    return t.strip()
+
+
+def is_prose(text: str) -> bool:
+    """滤掉跳转链接、目录、返回条这类非正文块，避免变成页面摘要。"""
+    t = text.strip()
+    if len(t) < 40:
+        return False
+    if t.startswith(('←', '→', '跳转', '目录', '返回')):
+        return False
+    if '跳转到主要内容' in t:
+        return False
+    return True
+
+
+def build_page(path: Path, rel: str):
+    raw = path.read_text(encoding='utf-8', errors='ignore')
+    if re.search(r'http-equiv=["\']?refresh', raw, re.I):
+        return None, []   # 旧地址跳转页不进索引
+    p = PageParser()
+    p.feed(raw)
+    p.close()
+    page_title = re.sub(r'\s+', ' ', p.title).split(' · ')[0].strip()
+    if not page_title:
+        for tag, text, _ in p.blocks:
+            if tag == 'h1':
+                page_title = text
+                break
+    secs = []
+    cur_h, cur_a, cur_parts = '', '', []
+    budget = 0
+    summary = ''
+
+    def push():
+        nonlocal cur_h, cur_a, cur_parts, budget
+        if not cur_parts:
+            return
+        text = strip_noise(re.sub(r'\s+', ' ', ' '.join(cur_parts)))
+        if len(text) < 30:
+            return
+        secs.append({'u': rel, 't': page_title, 'h': cur_h, 'a': cur_a, 'x': text[:220]})
+        cur_parts, budget = [], 0
+
+    for tag, text, cid in p.blocks:
+        if tag in ('h1', 'h2', 'h3', 'h4'):
+            push()
+            cur_h = text[:80]
+            cur_a = ('#' + cid) if cid else ''
+            if tag in ('h2', 'h3'):
+                continue
+        if not summary and is_prose(text):
+            summary = text[:140]
+        if budget > 1200:
+            push()
+            cur_a = cur_a  # 续段沿用同一标题
+        cur_parts.append(text)
+        budget += len(text)
+    push()
+    return {'u': rel, 't': page_title, 's': summary}, secs
+
+
+def main():
+    check = '--check' in sys.argv
+    pages, secs = [], []
+    seen = set()
+    for f in sorted(ROOT.rglob('*.html')):
+        rel = f.relative_to(ROOT).as_posix()
+        if skipped(rel):
+            continue
+        try:
+            pg, sc = build_page(f, rel)
+        except Exception as e:
+            print('skip', rel, e)
+            continue
+        if not pg or not pg['t']:
+            continue
+        pages.append(pg)
+        for s in sc[:30]:
+            if s['x'] in seen:
+                continue
+            seen.add(s['x'])
+            secs.append(s)
+
+    payload = {'v': date.today().strftime('%Y%m%d'), 'pages': pages, 'secs': secs}
+    js = ('/* 全站检索索引 · 由 tools/build-search-index.py 生成 · '
+          f'{payload["v"]} · {len(pages)} 页 / {len(secs)} 段 */\n'
+          'window.INTRE_SEARCH=' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+    if check:
+        if not OUT.exists():
+            print('索引不存在，请先运行 tools/build-search-index.py')
+            return 1
+        old = OUT.read_text(encoding='utf-8')
+        if old == js:
+            print('索引最新')
+            return 0
+        print('索引已过期，请重新生成')
+        return 1
+
+    OUT.write_text(js, encoding='utf-8')
+    print(f'页面 {len(pages)} · 章节 {len(secs)} · {OUT.stat().st_size/1024:.0f}KB')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

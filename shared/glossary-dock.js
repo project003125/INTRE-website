@@ -1,28 +1,65 @@
-/* 术语速查浮窗 · 全站共享组件（2026-11-27）
-   自注入 DOM / CSS：页面只需引 glossary-data.js + 本文件
-   打开后默认列「本页常用」（按页面正文命中排序），检索时覆盖全部术语 */
+/* 全站检索浮窗 · 全站共享组件（2026-12-01）
+   自注入 DOM / CSS：页面只需引 glossary-data.js + 本文件；
+   索引 shared/search-index.js 由 tools/build-search-index.py 生成，首次检索时懒加载。
+   收起态整枚可拖；展开态标题条 / 面板空白可拖（移动端仅标题条，避免抢滚动）。 */
 (function () {
   var self = document.currentScript;
   if (!self) return;
-  var base = self.src.replace(/[^/]*$/, '');
+  var base = self.src.replace(/[^/]*$/, '');          // …/shared/
+  var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
   if (/\/glossary\//.test(location.pathname)) return;
 
-  var data = window.INTRE_GLOSSARY || [];
+  var CSS_V = '20261201h';
+  var INDEX_V = '20261201b';                            // 与 tools/build-search-index.py 的输出同期
+
+  var terms = window.INTRE_GLOSSARY || [];
+  var index = null, indexLoading = false, indexWaiters = [];
 
   // ---- 样式 ----
   if (!document.getElementById('gxStyle')) {
     var link = document.createElement('link');
     link.id = 'gxStyle';
     link.rel = 'stylesheet';
-    link.href = base + 'glossary-dock.css?v=20261127b';
+    link.href = base + 'glossary-dock.css?v=' + CSS_V;
     document.head.appendChild(link);
   }
 
-  // ---- 页面命中 ----
+  // ---- 索引 ----
+  function loadIndex(cb) {
+    if (index) { if (cb) cb(); return; }
+    if (cb) indexWaiters.push(cb);
+    if (indexLoading) return;
+    indexLoading = true;
+    var s = document.createElement('script');
+    s.src = base + 'search-index.js?v=' + INDEX_V;
+    s.onload = function () {
+      index = window.INTRE_SEARCH || { pages: [], secs: [] };
+      indexLoading = false;
+      var q = indexWaiters; indexWaiters = [];
+      q.forEach(function (fn) { try { fn(); } catch (e) {} });
+    };
+    s.onerror = function () { indexLoading = false; index = { pages: [], secs: [] }; };
+    document.head.appendChild(s);
+  }
+
+  // ---- 工具 ----
+  function norm(s) { return (s || '').toLowerCase().replace(/[\s\u3000]+/g, ' ').trim(); }
+  function trim(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function hl(text, q) {
+    var raw = String(text || '');
+    if (!q) return esc(raw);
+    var i = raw.toLowerCase().indexOf(q);
+    if (i < 0) return esc(raw);
+    return esc(raw.slice(0, i)) + '<mark>' + esc(raw.slice(i, i + q.length)) + '</mark>' + esc(raw.slice(i + q.length));
+  }
   function pageText() {
     var main = document.querySelector('main') || document.body;
-    var t = main.innerText || main.textContent || '';
-    return t.toLowerCase();
+    return norm(main.innerText || main.textContent || '');
   }
   function countHits(hay, needle) {
     if (!needle) return 0;
@@ -31,41 +68,55 @@
     return n;
   }
   function pageTerms() {
-    var hay = pageText();
-    var list = [];
-    data.forEach(function (t) {
-      var key = (t.k || '').toLowerCase();
+    var hay = pageText(), list = [];
+    terms.forEach(function (t) {
+      var key = norm(t.k);
       if (key.length < 2 || /^[dlfxpner]$/.test(key)) return;
       var c = countHits(hay, key);
       if (c > 0) list.push({ t: t, c: c });
     });
     list.sort(function (x, y) { return y.c - x.c; });
-    return list.slice(0, 10).map(function (x) { return x.t; });
+    return list.slice(0, 8).map(function (x) { return x.t; });
   }
-
   var CORE = ['操作算子', 'GATE', 'MODULATE', 'ALIGN', 'RELINK', 'M-R-D-S', 'STR-R', 'S-P'];
   function fallbackTerms() {
     return CORE.map(function (k) {
-      for (var i = 0; i < data.length; i++) if (data[i].k === k) return data[i];
+      for (var i = 0; i < terms.length; i++) if (terms[i].k === k) return terms[i];
       return null;
     }).filter(Boolean);
   }
+  var ENTRIES = [
+    { t: 'PMFS · 元语言', u: 'pmfs/index.html' },
+    { t: '教材全文', u: 'textbook/index.html' },
+    { t: '对比与学习', u: 'compare/index.html' },
+    { t: '完整术语表', u: 'glossary/' }
+  ];
 
   // ---- DOM ----
   var dock = document.createElement('aside');
   dock.className = 'gx-dock';
   dock.id = 'gxDock';
   dock.setAttribute('data-open', 'false');
-  dock.setAttribute('aria-label', '术语速查');
+  dock.setAttribute('aria-label', '全站检索');
   dock.innerHTML =
-    '<button class="gx-tab" id="gxTab" type="button" aria-expanded="false" aria-controls="gxPanel">术语<em>A</em></button>' +
-    '<div class="gx-panel" id="gxPanel" role="region" aria-label="术语速查面板">' +
-      '<div class="gx-head"><span class="gx-title">术语速查 · 可拖动</span><button class="gx-close" type="button" aria-label="收起">×</button></div>' +
-      '<input class="gx-search" type="search" placeholder="全部术语，输入 ALIGN、STR-R、资源…" aria-label="检索全部术语">' +
-      '<p class="gx-scope"></p>' +
-      '<ul class="gx-list"></ul>' +
-      '<p class="gx-empty" hidden>没有匹配的条目，换个词试试。</p>' +
-      '<a class="gx-more" href="/INTRE-website/glossary/">完整术语表 →</a>' +
+    '<button class="gx-tab" id="gxTab" type="button" aria-expanded="false" aria-controls="gxPanel">' +
+      '<svg class="gx-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"></circle><path d="M12.8 12.8 17 17"></path></svg>' +
+      '<span class="gx-tab-t">检索</span><em>⌘K</em>' +
+    '</button>' +
+    '<div class="gx-panel" id="gxPanel" role="region" aria-label="全站检索面板">' +
+      '<div class="gx-head">' +
+        '<span class="gx-title">全站检索 · 可拖动</span>' +
+        '<kbd class="gx-kbd">⌘K</kbd>' +
+        '<button class="gx-close" type="button" aria-label="收起">×</button>' +
+      '</div>' +
+      '<div class="gx-field">' +
+        '<svg class="gx-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"></circle><path d="M12.8 12.8 17 17"></path></svg>' +
+        '<input class="gx-search" type="search" autocomplete="off" spellcheck="false" ' +
+          'placeholder="搜术语、页面、章节…" aria-label="全站检索" aria-controls="gxResults" aria-autocomplete="list">' +
+      '</div>' +
+      '<div class="gx-results" id="gxResults" role="listbox" aria-live="polite"></div>' +
+      '<div class="gx-foot"><span class="gx-hint">↑↓ 选择 · ↵ 打开 · Esc 关闭</span>' +
+        '<a class="gx-more" href="' + root + 'glossary/' + '">术语表 →</a></div>' +
     '</div>';
   document.body.appendChild(dock);
 
@@ -73,57 +124,254 @@
   var panel = dock.querySelector('.gx-panel');
   var closeBtn = dock.querySelector('.gx-close');
   var search = dock.querySelector('.gx-search');
-  var scope = dock.querySelector('.gx-scope');
-  var list = dock.querySelector('.gx-list');
-  var empty = dock.querySelector('.gx-empty');
+  var results = dock.querySelector('.gx-results');
+  var hint = dock.querySelector('.gx-hint');
   var KEY = 'intre-gx-dock';
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(p) { var s = load(); for (var k in p) s[k] = p[k]; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
-  function trim(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
-  function render(items, label) {
-    scope.textContent = label;
-    list.innerHTML = '';
-    items.forEach(function (t) {
-      var li = document.createElement('li');
-      var b = document.createElement('span'); b.className = 'gx-term'; b.textContent = t.k;
-      var d = document.createElement('span'); d.className = 'gx-def'; d.textContent = trim(t.d || '', 96);
-      li.appendChild(b); li.appendChild(d);
-      list.appendChild(li);
-    });
-    empty.hidden = items.length !== 0;
+  // ---- 检索 ----
+  function scoreTerm(t, q) {
+    var k = norm(t.k), a = norm(t.a), d = norm(t.d);
+    if (k === q) return 120;
+    if (k.indexOf(q) === 0) return 100;
+    if (k.indexOf(q) >= 0) return 85;
+    if (a.indexOf(q) >= 0) return 55;
+    if (d.indexOf(q) >= 0) return 40;
+    return 0;
   }
+  function searchAll(q) {
+    var out = { terms: [], pages: [], secs: [] };
+    terms.forEach(function (t) {
+      var s = scoreTerm(t, q);
+      if (s) out.terms.push({ t: t, s: s });
+    });
+    out.terms.sort(function (a, b) { return b.s - a.s || a.t.k.length - b.t.k.length; });
 
-  var pool = data, pageList = null;
-  function defList() {
-    if (!pageList) {
-      pageList = pageTerms();
-      if (pageList.length < 4) pageList = pageList.concat(fallbackTerms()).slice(0, 10);
+    if (index) {
+      index.pages.forEach(function (p) {
+        var tt = norm(p.t), ss = norm(p.s);
+        var s = 0;
+        if (tt === q) s = 95;
+        else if (tt.indexOf(q) === 0) s = 80;
+        else if (tt.indexOf(q) >= 0) s = 65;
+        else if (ss.indexOf(q) >= 0) s = 35;
+        if (s) out.pages.push({ p: p, s: s });
+      });
+      out.pages.sort(function (a, b) { return b.s - a.s; });
+
+      index.secs.forEach(function (x) {
+        var h = norm(x.h), tx = norm(x.x);
+        var s = 0;
+        if (h === q) s = 90;
+        else if (h.indexOf(q) >= 0) s = 70;
+        else if (tx.indexOf(q) >= 0) s = 45 + Math.min(10, countHits(tx, q) * 2);
+        if (s) out.secs.push({ x: x, s: s });
+      });
+      out.secs.sort(function (a, b) { return b.s - a.s; });
     }
-    return pageList;
+    return out;
   }
-  function showDefault() {
-    render(defList(), '本页常用 ' + defList().length + ' 条 · 检索可查全部 ' + data.length + ' 条');
+
+  function secHref(x) {
+    var url = root + x.u;
+    if (x.a) return url + x.a;
+    if (x.h) return url + '?gx=' + encodeURIComponent(x.h);
+    return url;
   }
-  function showSearch() {
-    var q = search.value.trim().toLowerCase();
-    if (!q) { pool = data; showDefault(); return; }
-    var hits = data.filter(function (t) {
-      var hay = ((t.k || '') + ' ' + (t.a || '') + ' ' + (t.d || '')).toLowerCase();
-      return hay.indexOf(q) !== -1;
+
+  // 无 id 的章节用 ?gx=标题 定位：落地页按标题文字滚动并短暂高亮
+  function jumpToHeading() {
+    var m = /[?&]gx=([^&#]+)/.exec(location.search);
+    if (!m) return;
+    var want = norm(decodeURIComponent(m[1].replace(/\+/g, ' ')));
+    if (!want) return;
+    var hs = document.querySelectorAll('main h1, main h2, main h3, main h4');
+    var hit = null, i;
+    for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent) === want) { hit = hs[i]; break; } }
+    if (!hit) for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent).indexOf(want) >= 0) { hit = hs[i]; break; } }
+    if (!hit) return;
+    try { hit.scrollIntoView({ block: 'start' }); } catch (err) { hit.scrollIntoView(); }
+    hit.classList.add('gx-hit');
+    setTimeout(function () { hit.classList.remove('gx-hit'); }, 2400);
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {}
+  }
+
+  function groupEl(title, count) {
+    var g = document.createElement('div');
+    g.className = 'gx-group';
+    g.innerHTML = '<p class="gx-group-t">' + esc(title) + '<span>' + count + '</span></p>';
+    return g;
+  }
+  function linkEl(href, cls) {
+    var a = document.createElement('a');
+    a.className = cls || 'gx-item';
+    a.href = href;
+    return a;
+  }
+
+  var flat = [];   // 键盘导航的条目
+  function addItem(parent, a) {
+    parent.appendChild(a);
+    a.setAttribute('role', 'option');
+    a.tabIndex = -1;
+    flat.push(a);
+  }
+
+  function renderEmpty() {
+    results.innerHTML = '';
+    flat = [];
+
+    var g2 = groupEl('快捷入口', ENTRIES.length);
+    var ul2 = document.createElement('ul'); ul2.className = 'gx-list';
+    ENTRIES.forEach(function (e) {
+      var li = document.createElement('li');
+      var a = linkEl(root + e.u, 'gx-row gx-row-entry');
+      a.innerHTML = '<span class="gx-entry">' + esc(e.t) + '</span><span class="gx-arrow">→</span>';
+      addItem(li, a);
+      ul2.appendChild(li);
     });
-    render(hits, '全部匹配 ' + hits.length + ' 条');
+    g2.appendChild(ul2);
+    results.appendChild(g2);
+
+    var list = pageTerms();
+    if (list.length < 4) list = list.concat(fallbackTerms());
+    list = list.slice(0, 6);
+    var g = groupEl('本页常用术语', list.length);
+    var ul = document.createElement('ul'); ul.className = 'gx-list';
+    list.forEach(function (t) {
+      var li = document.createElement('li');
+      var a = linkEl(root + 'glossary/?q=' + encodeURIComponent(t.k), 'gx-row');
+      a.innerHTML = '<span class="gx-term">' + esc(t.k) + '</span>' +
+        '<span class="gx-def">' + esc(trim(t.d || '', 88)) + '</span>';
+      addItem(li, a);
+      ul.appendChild(li);
+    });
+    g.appendChild(ul);
+    results.appendChild(g);
+    hint.textContent = '↑↓ 选择 · ↵ 打开 · Esc 关闭';
+    paintActive();
   }
 
-  showDefault();
-  search.addEventListener('input', showSearch);
+  function renderSearch(q) {
+    var r = searchAll(q);
+    results.innerHTML = '';
+    flat = [];
+    var total = r.terms.length + r.pages.length + r.secs.length;
 
+    if (!total) {
+      results.innerHTML = '<p class="gx-empty">没有匹配「' + esc(trim(q, 24)) + '」，换个词试试。</p>';
+      hint.textContent = '索引已收录 ' + (index ? index.pages.length : 0) + ' 页 · ' + terms.length + ' 条术语';
+      return;
+    }
+
+    if (r.terms.length) {
+      var g = groupEl('术语', r.terms.length);
+      var ul = document.createElement('ul'); ul.className = 'gx-list';
+      r.terms.slice(0, 5).forEach(function (o) {
+        var li = document.createElement('li');
+        var a = linkEl(root + 'glossary/?q=' + encodeURIComponent(o.t.k), 'gx-row');
+        a.innerHTML = '<span class="gx-term">' + hl(o.t.k, q) + '</span>' +
+          '<span class="gx-def">' + hl(trim(o.t.d || '', 92), q) + '</span>';
+        addItem(li, a); ul.appendChild(li);
+      });
+      g.appendChild(ul); results.appendChild(g);
+    }
+
+    if (r.pages.length) {
+      var gp = groupEl('页面', r.pages.length);
+      var ulp = document.createElement('ul'); ulp.className = 'gx-list';
+      r.pages.slice(0, 4).forEach(function (o) {
+        var li = document.createElement('li');
+        var a = linkEl(root + o.p.u, 'gx-row gx-row-page');
+        a.innerHTML = '<span class="gx-page-t">' + hl(o.p.t || o.p.u, q) + '</span>' +
+          '<span class="gx-page-s">' + hl(trim(o.p.s || '', 72), q) + '</span>';
+        addItem(li, a); ulp.appendChild(li);
+      });
+      gp.appendChild(ulp); results.appendChild(gp);
+    }
+
+    if (r.secs.length) {
+      var gs = groupEl('章节', r.secs.length);
+      var uls = document.createElement('ul'); uls.className = 'gx-list';
+      r.secs.slice(0, 6).forEach(function (o) {
+        var li = document.createElement('li');
+        var a = linkEl(secHref(o.x), 'gx-row gx-row-sec');
+        a.innerHTML = '<span class="gx-sec-h">' + hl(o.x.h || o.x.t, q) + '</span>' +
+          '<span class="gx-sec-x">' + hl(trim(o.x.x, 84), q) + '</span>' +
+          '<span class="gx-sec-p">' + esc(trim(o.x.t || o.x.u, 26)) + '</span>';
+        addItem(li, a); uls.appendChild(li);
+      });
+      gs.appendChild(uls); results.appendChild(gs);
+    }
+
+    hint.textContent = '共 ' + total + ' 条 · ↑↓ 选择 · ↵ 打开';
+    paintActive();
+  }
+
+  var active = -1;
+  function paintActive() {
+    flat.forEach(function (a, i) { a.classList.toggle('is-active', i === active); });
+    if (active >= 0 && flat[active]) {
+      search.setAttribute('aria-activedescendant', 'gx-opt-' + active);
+      flat[active].id = 'gx-opt-' + active;
+      flat[active].scrollIntoView({ block: 'nearest' });
+    } else {
+      search.removeAttribute('aria-activedescendant');
+    }
+  }
+  function moveActive(d) {
+    if (!flat.length) return;
+    active = (active + d + flat.length) % flat.length;
+    paintActive();
+  }
+
+  var timer;
+  function run() {
+    var q = norm(search.value);
+    if (!q) { renderEmpty(); return; }
+    if (!index) { loadIndex(function () { if (norm(search.value) === q) renderSearch(q); }); }
+    renderSearch(q);
+  }
+  search.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 70);
+  });
+  search.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
+    else if (e.key === 'Enter') {
+      var a = active >= 0 ? flat[active] : flat[0];
+      if (a) { e.preventDefault(); a.click(); }
+    }
+  });
+  results.addEventListener('mousemove', function (e) {
+    var a = e.target.closest('.gx-row');
+    if (!a) return;
+    var i = flat.indexOf(a);
+    if (i >= 0 && i !== active) { active = i; paintActive(); }
+  });
+
+  // ---- 开合 ----
   function setOpen(on, focus) {
     dock.setAttribute('data-open', on ? 'true' : 'false');
     tab.setAttribute('aria-expanded', on ? 'true' : 'false');
+    dock.style.transform = '';
+    if (on) {
+      fit();
+      loadIndex(function () { if (dock.getAttribute('data-open') === 'true') run(); });
+      if (!search.value) renderEmpty();
+    }
     if (on && focus) search.focus({ preventScroll: true });
     save({ open: on });
+  }
+  function fit() {
+    dock.style.transform = '';
+    var r = dock.getBoundingClientRect();
+    var dx = Math.min(0, window.innerWidth - 8 - r.right);
+    var dy = Math.min(0, window.innerHeight - 8 - r.bottom);
+    if (dx < 0 || dy < 0) dock.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
   }
 
   function place(left, top) {
@@ -138,38 +386,135 @@
   }
 
   var s = load();
-  if (typeof s.left === 'number' && typeof s.top === 'number') {
-    dock.style.left = s.left + 'px';
-    dock.style.top = s.top + 'px';
-    dock.style.right = 'auto';
-    dock.style.bottom = 'auto';
+  function applySaved() {
+    if (typeof s.left !== 'number' || typeof s.top !== 'number') return;
+    place(s.left, s.top);
+    if (dock.getAttribute('data-open') === 'true') fit();
   }
+  applySaved();
+  requestAnimationFrame(applySaved);
+  window.addEventListener('load', applySaved);
   setOpen(s.open === true, false);
+  if (!s.open) renderEmpty();
 
-  tab.addEventListener('click', function () { setOpen(dock.getAttribute('data-open') !== 'true', true); });
+  tab.title = '拖动可移动 · 点击检索（⌘K）';
+
+  var lastDragEnd = 0;
+  tab.addEventListener('click', function (e) {
+    if (Date.now() - lastDragEnd < 320) { e.preventDefault(); return; }
+    setOpen(dock.getAttribute('data-open') !== 'true', true);
+  });
   closeBtn.addEventListener('click', function () { setOpen(false, false); tab.focus(); });
+
+  // ---- 全局快捷键 ----
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && dock.getAttribute('data-open') === 'true') setOpen(false, false);
+    var open = dock.getAttribute('data-open') === 'true';
+    if (e.key === 'Escape' && open) { setOpen(false, false); tab.focus(); return; }
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      setOpen(!open, true);
+      return;
+    }
+    if (e.key === '/' && !open) {
+      var tag = (document.activeElement || {}).tagName || '';
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (document.activeElement || {}).isContentEditable) return;
+      e.preventDefault();
+      setOpen(true, true);
+    }
   });
 
-  // 拖拽
+  // ---- 拖动：收起态整枚；展开态标题条 + 非交互空白（触摸仅标题条） ----
   var drag = null;
-  function startDrag(e) {
-    if (dock.getAttribute('data-open') !== 'true') return;
-    if (e.target.closest('.gx-close, .gx-search, a')) return;
+  function draggableFrom(target, pointerType) {
+    var open = dock.getAttribute('data-open') === 'true';
+    if (!open) return tab.contains(target) || target === tab;
+    if (pointerType === 'touch') return !!target.closest('.gx-head');
+    if (target.closest('a, input, button, .gx-results')) return false;
+    return true;
+  }
+  dock.addEventListener('pointerdown', function (e) {
+    if (e.button != null && e.button !== 0) return;
+    if (!draggableFrom(e.target, e.pointerType)) return;
+    var isOpen = dock.getAttribute('data-open') === 'true';
+    if (dock.style.transform) {
+      var r0 = dock.getBoundingClientRect();
+      dock.style.transform = '';
+      place(r0.left, r0.top);
+    }
     var r = dock.getBoundingClientRect();
-    drag = { x: e.clientX, y: e.clientY, l: r.left, t: r.top };
-    dock.style.transition = 'none';
-    if (dock.setPointerCapture && e.pointerId != null) { try { dock.setPointerCapture(e.pointerId); } catch (err) {} }
+    drag = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false, id: e.pointerId, tab: !isOpen };
+    try { dock.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  dock.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) + Math.abs(dy) < 5) return;
+      drag.moved = true;
+      dock.classList.add('gx-dragging');
+      tab.classList.toggle('gx-dragging', drag.tab);
+    }
+    place(drag.l + dx, drag.t + dy);
     e.preventDefault();
-  }
-  function moveDrag(e) {
+  });
+  function endDrag(e) {
     if (!drag) return;
-    place(drag.l + (e.clientX - drag.x), drag.t + (e.clientY - drag.y));
+    var moved = drag.moved, fromTab = drag.tab, wasOpen = dock.getAttribute('data-open') === 'true';
+    drag = null;
+    dock.classList.remove('gx-dragging');
+    tab.classList.remove('gx-dragging');
+    if (e && e.pointerId != null) { try { dock.releasePointerCapture(e.pointerId); } catch (err) {} }
+    if (moved) {
+      lastDragEnd = Date.now();
+      if (wasOpen) fit();
+    } else if (fromTab && !wasOpen) {
+      // 指针捕获后 click 的目标会变成 dock，标签的 click 收不到，这里按“轻点”处理
+      lastDragEnd = Date.now();
+      setOpen(true, true);
+    }
   }
-  function endDrag() { if (!drag) return; drag = null; dock.style.transition = ''; }
-  dock.querySelector('.gx-head').addEventListener('pointerdown', startDrag);
-  dock.addEventListener('pointermove', moveDrag);
   dock.addEventListener('pointerup', endDrag);
   dock.addEventListener('pointercancel', endDrag);
+
+  // 轻点/拖动结束后紧跟着的合成 click 会落到刚展开的面板里（底栏“术语表”正好在标签下方），
+  // 这里在捕获阶段吃掉这类误触。
+  document.addEventListener('click', function (e) {
+    if (Date.now() - lastDragEnd < 300 && dock.contains(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // 双击标题条 → 回到默认右下角
+  dock.querySelector('.gx-head').addEventListener('dblclick', function (e) {
+    if (e.target.closest('.gx-close')) return;
+    ['left', 'top', 'right', 'bottom', 'transform'].forEach(function (k) { dock.style[k] = ''; });
+    save({ left: null, top: null });
+    if (dock.getAttribute('data-open') === 'true') fit();
+  });
+
+  // 键盘微调：标签聚焦后方向键移动（Shift 加速 48px）
+  tab.addEventListener('keydown', function (e) {
+    var map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    var d = map[e.key];
+    if (!d || dock.getAttribute('data-open') === 'true') return;
+    var step = e.shiftKey ? 48 : 12;
+    var r = dock.getBoundingClientRect();
+    place(r.left + d[0] * step, r.top + d[1] * step);
+    e.preventDefault();
+  });
+
+  // 视口变化后把浮窗拉回可视范围
+  var rsT;
+  window.addEventListener('resize', function () {
+    clearTimeout(rsT);
+    rsT = setTimeout(function () {
+      if (dock.getAttribute('data-open') === 'true') { fit(); return; }
+      if (!dock.style.left) return;
+      var r = dock.getBoundingClientRect();
+      place(r.left, r.top);
+    }, 120);
+  });
+
+  jumpToHeading();
 })();

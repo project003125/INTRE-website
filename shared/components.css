@@ -2715,3 +2715,23 @@ html[data-theme="dark"] .textbook-sidebar-toggle:hover {
   background: rgba(143, 183, 232, 0.14);
   color: var(--link-hover);
 }
+/* ---------- 夜间：通道徽章白字临界（2026-12-01） ----------
+   白字压 #5A8270 / #8B7360 只有 4.32 / 4.45:1，差一点到 AA。
+   夜间把这两枚实心徽章的底色按同色相压深一档（白字 ~5.1:1），
+   其余通道徽章与 .color-* 文字用色不动。 */
+html[data-theme="dark"] .channel-badge.uplp { background-color: #4E7361; }
+html[data-theme="dark"] .channel-badge.ubmp { background-color: #7A6452; }
+
+/* ---------- 夜间：正文强调与次级标签的可读性校准（2026-12-01） ----------
+   1) 正文内 <strong>/<em> 原来取品牌 navy-600（#1F4880），压在 #101D31 只有 1.85:1，
+      且与页面底色同色相，既看不清又像失效链接 —— 改用暖砂 --text-emphasis（~10.8:1）。
+   2) 卡片「进入模块」、方法卡「详读」是入口提示，统一走琥珀 --accent-text。
+   3) 层级公式与身份标签原取 navy-400 / 50% 白，3.3–4.5:1，抬到次要文字档。 */
+html[data-theme="dark"] .manifesto-quote p strong,
+html[data-theme="dark"] .manifesto-quote p strong.sum-k,
+html[data-theme="dark"] .manifesto-quote p em { color: var(--text-emphasis); }
+html[data-theme="dark"] .card .card-link,
+html[data-theme="dark"] .method-card .mc-enter { color: var(--accent-text); }
+html[data-theme="dark"] .layer-node .layer-var { color: var(--text-muted); }
+html[data-theme="dark"] .identity-label { color: rgba(255, 255, 255, 0.66); }
+html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs #6E5F4B 在深底 2.7:1 */

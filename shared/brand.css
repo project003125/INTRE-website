@@ -86,6 +86,8 @@
   --text-muted:     var(--color-slate-600);
   --link:           var(--color-navy-600);
   --link-hover:     var(--color-navy-500);
+  --accent-text:    var(--color-amber-700);   /* 琥珀强调文字：浅底取 700，深底由夜间段上提一档 */
+  --text-emphasis:  #8A4B12;                  /* 正文内强调（strong / mark）：暖砂色，避免与深蓝底同色相 */
   --shadow-raise:   0 8px 28px rgba(10, 30, 61, 0.10);
 
   /* ---- 排版系统 ---- */
@@ -453,6 +455,8 @@ html[data-theme="dark"] {
   --text-muted:     #A9B9CD;
   --link:           #8FB7E8;
   --link-hover:     #BAD3F2;
+  --accent-text:    var(--color-amber-500);   /* #B45309 在深底仅 ~3.2:1，暗色上提一档 */
+  --text-emphasis:  #EFC98B;                  /* 暖砂·正文强调：深蓝底上 ~10.8:1，不与底色同色相 */
   --shadow-raise:   0 8px 28px rgba(0, 0, 0, 0.45);
 
   /* 玻璃面（06-S-05 §十二「深蓝玻璃」夜间取值，保留不透明回退） */

@@ -23,13 +23,14 @@ OUT = ROOT / 'shared' / 'search-index.js'
 
 SKIP_DIRS = ('_redesign-demo', '_font-lab', 'intre-site-audit', 'rct4-lab',
              'rct4-visual-diagnosis', 'assets', '3d-hero/archive', '3d-hero/test')
+SKIP_FILES = {'03-a-07/animation.html'}   # 演示页（动画/语音载荷），不进检索
 BLOCK_TAGS = {'p', 'li', 'td', 'th', 'dd', 'dt', 'blockquote', 'figcaption',
               'h1', 'h2', 'h3', 'h4', 'div', 'section', 'article'}
 SKIP_TAGS = {'script', 'style', 'nav', 'footer', 'svg', 'noscript', 'template'}
 
 
 def skipped(rel: str) -> bool:
-    return any(rel.startswith(d + '/') for d in SKIP_DIRS)
+    return rel in SKIP_FILES or any(rel.startswith(d + '/') for d in SKIP_DIRS)
 
 
 class PageParser(HTMLParser):
@@ -160,7 +161,9 @@ def build_page(path: Path, rel: str):
         text = strip_noise(re.sub(r'\s+', ' ', ' '.join(cur_parts)))
         if len(text) < 30:
             return
-        secs.append({'u': rel, 't': page_title, 'h': cur_h, 'a': cur_a, 'x': text[:220]})
+        # 展示层按需截断，检索需要全文：摘录过短会让 220 字之外的关键词漏召回
+        # （实测「工作记忆」在 4 页正文中因落在 220 字之外而 0 命中）
+        secs.append({'u': rel, 't': page_title, 'h': cur_h, 'a': cur_a, 'x': text[:1000]})
         cur_parts, budget = [], 0
 
     for tag, text, cid in p.blocks:

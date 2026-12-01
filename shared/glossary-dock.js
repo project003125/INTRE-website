@@ -10,7 +10,7 @@
   if (/\/glossary\//.test(location.pathname)) return;
 
   var CSS_V = '20261201m';
-  var INDEX_V = '20261201f';                            // 与 tools/build-search-index.py 的输出同期
+  var INDEX_V = '20261201g';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
   var index = null, indexLoading = false, indexWaiters = [];
@@ -184,21 +184,53 @@
     return url;
   }
 
-  // 无 id 的章节用 ?gx=标题 定位：落地页按标题文字滚动并短暂高亮
+  // 无 id 的章节用 ?gx=标题 定位：落地页按标题文字滚动并短暂高亮。
+  // 字体未就绪时前文塌缩、标题位置是错的，直接 scrollIntoView 会停在页首
+  // （实测目标在 2000px 开外而 scrollY=0）。等 load＋fonts.ready ＋两帧后再滚，
+  // 并保留页面上其他查询参数（只删 gx）。
   function jumpToHeading() {
     var m = /[?&]gx=([^&#]+)/.exec(location.search);
     if (!m) return;
     var want = norm(decodeURIComponent(m[1].replace(/\+/g, ' ')));
     if (!want) return;
-    var hs = document.querySelectorAll('main h1, main h2, main h3, main h4');
-    var hit = null, i;
-    for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent) === want) { hit = hs[i]; break; } }
-    if (!hit) for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent).indexOf(want) >= 0) { hit = hs[i]; break; } }
-    if (!hit) return;
-    try { hit.scrollIntoView({ block: 'start' }); } catch (err) { hit.scrollIntoView(); }
-    hit.classList.add('gx-hit');
-    setTimeout(function () { hit.classList.remove('gx-hit'); }, 2400);
-    try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {}
+    var started = false;
+    var go = function () {
+      if (started) return;
+      started = true;
+      var hs = document.querySelectorAll('main h1, main h2, main h3, main h4');
+      var hit = null, i;
+      for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent) === want) { hit = hs[i]; break; } }
+      if (!hit) for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent).indexOf(want) >= 0) { hit = hs[i]; break; } }
+      if (!hit) return;
+      // 页面 CSS 若为 scroll-behavior:smooth，scrollIntoView 会进入平滑动画，
+      // 紧随其后的 replaceState 会掐断动画弹回页首（实测 y 恒为 0）——
+      // 滚动期间临时改回 auto，保证一步到位
+      var html = document.documentElement;
+      var prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      try { hit.scrollIntoView({ block: 'start' }); } catch (err) { hit.scrollIntoView(); }
+      html.style.scrollBehavior = prevBehavior;
+      hit.classList.add('gx-hit');
+      setTimeout(function () { hit.classList.remove('gx-hit'); }, 2400);
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('gx');
+        history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash);
+      } catch (err) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e2) {} }
+    };
+    var scheduled = false;
+    var schedule = function () {
+      if (scheduled) return;
+      scheduled = true;
+      if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded') {
+        document.fonts.ready.then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); });
+        setTimeout(go, 1500);   // fonts.ready 挂起也不放弃跳转
+      } else {
+        requestAnimationFrame(function () { requestAnimationFrame(go); });
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
   }
 
   function groupEl(title, count) {
@@ -377,6 +409,7 @@
     save({ open: on });
   }
   function fit() {
+    if (!dock.offsetWidth || !dock.offsetHeight) return;   // 样式未生效时量尺是垃圾，不动作，等 load 后的 applySaved 兜底
     dock.style.transform = '';
     var r = dock.getBoundingClientRect();
     var dx = Math.min(0, window.innerWidth - 8 - r.right);
@@ -386,6 +419,7 @@
 
   function place(left, top) {
     var w = dock.offsetWidth, h = dock.offsetHeight;
+    if (!w || !h) return;   // 未样式化时不落位不落盘，等 cssReady 后的 applySaved 重做
     left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
     top = Math.max(8, Math.min(top, window.innerHeight - h - 8));
     dock.style.left = left + 'px';
@@ -401,11 +435,30 @@
     place(s.left, s.top);
     if (dock.getAttribute('data-open') === 'true') fit();
   }
-  applySaved();
-  requestAnimationFrame(applySaved);
+  // 样式表是异步注入的：样式未生效时 fit/place 量到的都是文档流坐标，
+  // 会把浮窗平移出视口（实测 y≈-8993px）。初始定位与开合恢复等样式就绪再做；
+  // 就绪前整枚隐藏，避免未样式化的闪现。
+  function whenCssReady(cb) {
+    var link = document.getElementById('gxStyle');
+    var done = function () {
+      dock.style.visibility = '';
+      requestAnimationFrame(function () { requestAnimationFrame(cb); });
+    };
+    if (!link) return done();
+    if (link.sheet) return done();
+    var fired = false;
+    var once = function () { if (fired) return; fired = true; done(); };
+    link.addEventListener('load', once);
+    link.addEventListener('error', once);
+    setTimeout(once, 1200);   // 兜底：样式异常也不永久挂起
+  }
+  dock.style.visibility = 'hidden';
+  whenCssReady(function () {
+    applySaved();
+    setOpen(s.open === true, false);
+    if (!s.open) renderEmpty();
+  });
   window.addEventListener('load', applySaved);
-  setOpen(s.open === true, false);
-  if (!s.open) renderEmpty();
 
   tab.title = '全站检索（⌘K）· 可拖动';
 

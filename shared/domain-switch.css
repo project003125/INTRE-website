@@ -218,3 +218,207 @@ html[data-theme="dark"] body[data-domain="silicon"] .stack-llm .stack-tag,
 html[data-theme="dark"] body[data-domain="silicon"] .mini-footer a {
   color: #E88270;
 }
+
+/* ---------- 夜间：硅基域「暖档」换色（2026-12-01 主理令·红基不换、白面与深蓝全清） ----------
+   病灶：夜间令牌是为一域（藏青）写的一套冷档——冷白文字（#DCE6F2 一族）、
+   深蓝代码面（#0B1626）、深蓝表格面（#16263D）、深蓝搜索胶囊；原日间里所有白面
+   （卡／面板／页脚／标签）夜间改成了半透明白，压在绛红底上发粉，既不像红也不像白。
+   口径：大红基调不动（地面仍 #431410、最深仍 #2A0F0B、域色 Crimson 600 #A63A2E 不动），
+        只把「白」与「深蓝」两族换成本域的暖档——白→暖象牙／暖绛纸，深蓝→炭红。
+   取值与实测对比（WCAG，前景按实底复合后计算）：
+     正文 #F0DAD3 / 地面 #431410 = 12.0:1；/ 卡面 #57201A = 9.4:1
+     标题 #FFF3EE / 地面 = 13.2:1；次要 #D2AEA4 / 地面 = 7.9:1
+     链接 #F2A491 / 卡面 = 5.9:1；代码字 #F2DED7 / 炭红 #2B0F0C = 11.6:1
+     标签字 #6B2119 / 暖纸 #F5E2DA = 8.1:1
+   —— 全部过 4.5:1（正文）与 3:1（非文字），白天强光下同样成立。 */
+html[data-theme="dark"] body[data-domain="silicon"] {
+  /* 语义面：地面不动，次面与卡面走暖绛纸 */
+  --bg-page:      #431410;
+  --bg-surface:   #431410;
+  --bg-surface-2: #57201A;
+
+  /* 域内暖档（只在本块消费，不进品牌 token 表） */
+  --silicon-panel:   #57201A;   /* 原白卡面 */
+  --silicon-panel-2: #62261E;   /* 卡面悬停／深一档 */
+  --silicon-sunken:  #2B0F0C;   /* 原深蓝代码面／表容器 */
+  --silicon-paper:   #F5E2DA;   /* 原纯白小标签 */
+  --silicon-paper-ink: #6B2119;
+
+  --border-subtle: rgba(255, 226, 216, 0.16);
+  --border-faint:  rgba(255, 226, 216, 0.09);
+  --text-strong:   #FFF3EE;
+  --text-body:     #F0DAD3;
+  --text-muted:    #D2AEA4;
+  --link:          #F2A491;
+  --link-hover:    #FFC6B6;
+  --text-emphasis: #F3C08C;
+  --shadow-raise:  0 8px 28px rgba(0, 0, 0, 0.45);
+
+  /* 深色中性阶由冷蓝改暖：kicker／正文行／注脚直接取这三档 */
+  --color-slate-900: #FBEDE8;
+  --color-slate-800: #F6E3DC;
+  --color-slate-700: #EBD2CA;
+  --color-slate-600: #D2AEA4;
+  --color-slate-500: #BE9A90;
+  --color-slate-400: #A78077;
+  --color-slate-300: rgba(255, 226, 216, 0.28);
+  --color-slate-200: rgba(255, 226, 216, 0.14);
+  --color-slate-100: #2E110E;
+  --color-slate-50:  #2B0F0C;
+
+  /* 半透明白字与玻璃面同批转暖（栈顶导航、页脚、胶囊共用） */
+  --color-white-65: rgba(255, 240, 234, 0.78);
+  --color-white-55: rgba(255, 240, 234, 0.66);
+  --glass-bg:        rgba(87, 32, 26, 0.62);
+  --glass-bg-strong: rgba(87, 32, 26, 0.80);
+  --glass-border:    rgba(255, 226, 216, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 240, 234, 0.07);
+
+  /* 页面光晕原为蓝气团，改同族绛红光晕，避免左上角泛冷 */
+  --gradient-page:
+    radial-gradient(900px 520px at 12% -8%, rgba(166, 58, 46, 0.26), transparent 60%),
+    radial-gradient(760px 460px at 98% 2%, rgba(122, 42, 33, 0.34), transparent 58%),
+    radial-gradient(700px 500px at 60% 102%, rgba(166, 58, 46, 0.12), transparent 60%);
+}
+
+/* 冷白标题 → 暖象牙；正文与列表的字色由上面的中性阶接管 */
+html[data-theme="dark"] body[data-domain="silicon"] h1,
+html[data-theme="dark"] body[data-domain="silicon"] h2,
+html[data-theme="dark"] body[data-domain="silicon"] h3,
+html[data-theme="dark"] body[data-domain="silicon"] h4,
+html[data-theme="dark"] body[data-domain="silicon"] h5,
+html[data-theme="dark"] body[data-domain="silicon"] h6,
+html[data-theme="dark"] body[data-domain="silicon"] strong,
+html[data-theme="dark"] body[data-domain="silicon"] b,
+html[data-theme="dark"] body[data-domain="silicon"] dt,
+html[data-theme="dark"] body[data-domain="silicon"] .twin b { color: var(--text-strong); }
+
+/* 原深蓝代码面 → 炭红井（代码字同步转暖） */
+html[data-theme="dark"] body[data-domain="silicon"] code,
+html[data-theme="dark"] body[data-domain="silicon"] pre,
+html[data-theme="dark"] body[data-domain="silicon"] .mono,
+html[data-theme="dark"] body[data-domain="silicon"] .code-block {
+  background-color: var(--silicon-sunken);
+  border-color: var(--border-subtle);
+  color: #F2DED7;
+}
+
+/* 原深蓝表容器／滚动提示 → 炭红井 */
+html[data-theme="dark"] body[data-domain="silicon"] .table-responsive,
+html[data-theme="dark"] body[data-domain="silicon"] .table-wrap,
+html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap { background-color: var(--silicon-sunken); }
+
+/* 原白卡面 → 暖绛纸；半透明白（发粉）一律换实底 */
+html[data-theme="dark"] body[data-domain="silicon"] .lock-panel,
+html[data-theme="dark"] body[data-domain="silicon"] .point-list li,
+html[data-theme="dark"] body[data-domain="silicon"] .pass-node,
+html[data-theme="dark"] body[data-domain="silicon"] .loop-node,
+html[data-theme="dark"] body[data-domain="silicon"] .mini-footer,
+html[data-theme="dark"] body[data-domain="silicon"] .leg,
+html[data-theme="dark"] body[data-domain="silicon"] .tech-label,
+html[data-theme="dark"] body[data-domain="silicon"] .branch-mark {
+  background: var(--silicon-panel);
+  background-color: var(--silicon-panel);
+  border-color: var(--border-subtle);
+  color: var(--text-body);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .leg:hover,
+html[data-theme="dark"] body[data-domain="silicon"] .pass-node:hover,
+html[data-theme="dark"] body[data-domain="silicon"] .loop-node:hover {
+  background-color: var(--silicon-panel-2);
+  border-color: rgba(255, 226, 216, 0.34);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .lock-panel { border-left-color: var(--color-navy-600); }
+
+/* 原纯白小标签（PASS／LOOP／锁空 tag）：改暖纸底＋深绛字，保住「小面积亮块」的角色 */
+html[data-theme="dark"] body[data-domain="silicon"] .pass-flag,
+html[data-theme="dark"] body[data-domain="silicon"] .loop-flag {
+  background: var(--silicon-paper);
+  border-color: rgba(107, 33, 25, 0.28);
+  color: var(--silicon-paper-ink);
+}
+
+/* 搜索胶囊与面板：深蓝渐层 → 暖绛渐层 */
+html[data-theme="dark"] body[data-domain="silicon"] .gx-tab {
+  background: linear-gradient(158deg, var(--silicon-panel-2) 0%, var(--silicon-panel) 100%);
+  border-color: rgba(255, 226, 216, 0.20);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .gx-panel { background: var(--silicon-panel); }
+html[data-theme="dark"] body[data-domain="silicon"] .gx-head  { background: var(--silicon-panel-2); }
+html[data-theme="dark"] body[data-domain="silicon"] .gx-more  { color: var(--link); }
+
+/* 导航条里那几处冷白（logo／菜单／当前项底） */
+html[data-theme="dark"] body[data-domain="silicon"] .nav-links a.active { background-color: rgba(255, 226, 216, 0.14); }
+html[data-theme="dark"] body[data-domain="silicon"] .site-nav,
+html[data-theme="dark"] body[data-domain="silicon"] .site-nav a { color: #FFF3EE; }
+
+/* 冷蓝数字／眉标（components 夜间那一条写死 #8FB7E8）→ 暖砂与砖粉 */
+html[data-theme="dark"] body[data-domain="silicon"] .fact-num,
+html[data-theme="dark"] body[data-domain="silicon"] .strip-num,
+html[data-theme="dark"] body[data-domain="silicon"] .section-label { color: #F3C08C; }
+html[data-theme="dark"] body[data-domain="silicon"] .hero-eyebrow { color: var(--link); }
+
+/* 定义件主干（components 夜间写死 #C4D3E5 冷蓝白）与点出的说法 */
+html[data-theme="dark"] body[data-domain="silicon"] .def-main { color: #F3DED7; }
+html[data-theme="dark"] body[data-domain="silicon"] .def-main .dk {
+  color: #FFF3EE;
+  text-decoration-color: rgba(255, 240, 234, 0.38);
+}
+
+/* 跳转链：白字落 Crimson 600 只有 4.06:1，压深一档让键盘用户也过线 */
+html[data-theme="dark"] body[data-domain="silicon"] .skip-nav {
+  background: #8E3327;
+  color: #FFF6F2;
+}
+
+/* 焦点环与选区：深红底上 3:1 不够的 Crimson 600 换成亮砖粉（5.9:1） */
+html[data-theme="dark"] body[data-domain="silicon"] a:focus-visible,
+html[data-theme="dark"] body[data-domain="silicon"] button:focus-visible,
+html[data-theme="dark"] body[data-domain="silicon"] input:focus-visible,
+html[data-theme="dark"] body[data-domain="silicon"] .leg:focus-visible {
+  outline-color: var(--link);
+}
+html[data-theme="dark"] body[data-domain="silicon"]::selection,
+html[data-theme="dark"] body[data-domain="silicon"] *::selection {
+  background: rgba(242, 164, 145, 0.30);
+  color: #FFF3EE;
+}
+
+/* 卷轴条同批去蓝 */
+html[data-theme="dark"] body[data-domain="silicon"] { scrollbar-color: rgba(255, 226, 216, 0.24) #431410; }
+
+/* 阅读须知弹层（gate.js 注入，夜间整套写死藏青 #101D31／按钮 #2A5DA0）：
+   本域改成暖绛卡＋砖红 CTA，遮罩同批转暗绛——首屏第一眼即红域，不再蓝屏。
+   CTA 取 #99382B：白字 7.2:1（原 #2A5DA0 上是 5.5:1，且与域色无关）。 */
+html[data-theme="dark"] body[data-domain="silicon"] .intre-gate {
+  background: rgba(28, 8, 6, 0.66);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .ig-card {
+  background: #4C1B15;
+  border-color: rgba(255, 226, 216, 0.16);
+  color: #F0DAD3;
+  box-shadow: 0 40px 90px -36px rgba(0, 0, 0, 0.75), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] body[data-domain="silicon"] .ig-card::before { background: #A63A2E; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-head { border-bottom-color: rgba(255, 226, 216, 0.12); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-kicker,
+html[data-theme="dark"] body[data-domain="silicon"] .ig-hint { color: #D2AEA4; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-title { color: #FFF3EE; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-brand,
+html[data-theme="dark"] body[data-domain="silicon"] .ig-k { color: #F2A491; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-v { color: #F0DAD3; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-row { border-bottom-color: rgba(255, 226, 216, 0.10); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-more { background: #57201A; border-color: rgba(255, 226, 216, 0.14); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-more[open] { background: #431410; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-more summary { color: #FFF3EE; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-full { border-top-color: rgba(255, 226, 216, 0.10); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-clause { border-bottom-color: rgba(255, 226, 216, 0.12); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-clause b { color: #FFF3EE; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-clause span { color: #D2AEA4; }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-foot { background: #4C1B15; border-top-color: rgba(255, 226, 216, 0.12); }
+html[data-theme="dark"] body[data-domain="silicon"] .ig-btn {
+  background: #99382B;
+  color: #FFF6F2;
+  box-shadow: none;
+}
+html[data-theme="dark"] body[data-domain="silicon"] .ig-btn:hover { background: #AC4334; }

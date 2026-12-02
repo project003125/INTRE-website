@@ -2844,6 +2844,13 @@ html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs
   .domain-switch,
   .toc-nav,
   .toc-sidebar,
+  /* 教材页左侧固定的章节目录（264px 宽）、抽屉、把手、移动端开关：
+     不隐藏就会浮在正文上方盖掉左边一整列 */
+  .textbook-sidebar,
+  .textbook-sidebar-drawer,
+  .textbook-sidebar-handle,
+  .textbook-sidebar-toggle,
+  .chapter-drawer,
   .toc-overlay,
   .toc-toggle-btn,
   .back-link,
@@ -2855,6 +2862,14 @@ html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs
   .theme-toggle,
   .skip-link,
   .skip-nav { display: none !important; }
+
+  /* 面包屑原本为避开左侧固定栏而右移 264px；印刷时归零 */
+  .breadcrumb-list {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+  }
 
   /* 纸张：所有面都变白，边框降到能看见的浅灰 */
   main .card, main .module-card, main .op-card, main .info-box, main .stat-card,

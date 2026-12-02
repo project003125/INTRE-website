@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
   if (/\/glossary\//.test(location.pathname)) return;
 
-  var CSS_V = '20261201m';
+  var CSS_V = '20261202a';
   var INDEX_V = '20261201g';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];

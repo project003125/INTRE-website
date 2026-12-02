@@ -99,7 +99,7 @@
 <tr><td>M2 认知</td><td>世界模型</td><td>无法预测与规划，只能盲目试错，行为效率骤降</td><td>行动仍在，但行动失去方向与先后次序</td></tr>
 <tr><td>M3 意志</td><td>冲突仲裁</td><td>多目标并存时陷入决策瘫痪，资源在选项间无效振荡</td><td>能做，却无法选定做哪一个</td></tr>
 <tr><td>M4 情绪</td><td>价值标记</td><td>无法区分好坏与轻重，知道该做什么却没有动力启动</td><td>能计算，但结果不携带优先级</td></tr>
-<tr><td>M5 言语</td><td>符号接口</td><td>自我叙事断裂，抽象协作与跨时间承诺失效</td><td>能行动，但经验无法组织成可传递的符号</td></tr>
+<tr><td>M5 言语</td><td>符号与叙事</td><td>自我叙事断裂，抽象协作与跨时间承诺失效</td><td>能行动，但经验无法组织成可传递的符号</td></tr>
 <tr><td>M6 行为</td><td>外部执行</td><td>意图无法落地，N-S-R 循环在最后一环断开，反馈枯竭</td><td>会想，但想完没有出口，模型因缺少反馈而僵化</td></tr>
 </tbody>
 </table>
@@ -161,15 +161,15 @@
 <div class="table-wrap">
 <table>
 <thead>
-<tr><th>模块</th><th>工程定位</th><th>核心功能</th><th>关键资源维度</th><th>关键调度维度</th><th>关键结构维度</th><th>常见失调起点</th></tr>
+<tr><th>模块</th><th>核心功能</th><th>关键资源维度</th><th>关键调度维度</th><th>关键结构维度</th><th>常见失调起点</th></tr>
 </thead>
 <tbody>
-<tr><td>M1 具身</td><td>电源与底座</td><td>供能、稳态、生理节律</td><td>M1-RES-D</td><td>M1-DSP-B</td><td>M1-STR-S</td><td>睡眠崩溃、慢性耗竭</td></tr>
-<tr><td>M2 认知</td><td>建模引擎</td><td>世界模型、推理、注意分配</td><td>M2-RES-D</td><td>M2-DSP-B</td><td>M2-STR-R</td><td>反刍、注意狭窄</td></tr>
-<tr><td>M3 意志</td><td>中央调度器</td><td>冲突仲裁、目标维持、资源调度</td><td>M3-RES-D</td><td>M3-DSP-F</td><td>M3-STR-C</td><td>决策疲劳、目标松动</td></tr>
-<tr><td>M4 情绪</td><td>价值评估中心</td><td>价值标记、动机生成、情绪调节</td><td>M4-RES-D</td><td>M4-DSP-B</td><td>M4-STR-C</td><td>情绪劫持、病态绑定</td></tr>
-<tr><td>M5 言语</td><td>符号接口</td><td>叙事、抽象、社会协调</td><td>M5-RES-D</td><td>M5-DSP-B</td><td>M5-STR-R</td><td>叙事断裂、社会孤立</td></tr>
-<tr><td>M6 行为</td><td>外部执行器</td><td>意图落地、习惯执行、反馈采集</td><td>M6-RES-D</td><td>M6-DSP-B</td><td>M6-STR-S</td><td>启动困难、回避固化</td></tr>
+<tr><td>M1 具身</td><td>供能、稳态、生理节律</td><td>M1-RES-D</td><td>M1-DSP-B</td><td>M1-STR-S</td><td>睡眠崩溃、慢性耗竭</td></tr>
+<tr><td>M2 认知</td><td>世界模型、推理、注意分配</td><td>M2-RES-D</td><td>M2-DSP-B</td><td>M2-STR-R</td><td>反刍、注意狭窄</td></tr>
+<tr><td>M3 意志</td><td>冲突仲裁、目标维持、资源调度</td><td>M3-RES-D</td><td>M3-DSP-F</td><td>M3-STR-C</td><td>决策疲劳、目标松动</td></tr>
+<tr><td>M4 情绪</td><td>价值标记、动机生成、情绪调节</td><td>M4-RES-D</td><td>M4-DSP-B</td><td>M4-STR-C</td><td>情绪劫持、病态绑定</td></tr>
+<tr><td>M5 言语</td><td>叙事、抽象、社会协调</td><td>M5-RES-D</td><td>M5-DSP-B</td><td>M5-STR-R</td><td>叙事断裂、社会孤立</td></tr>
+<tr><td>M6 行为</td><td>意图落地、习惯执行、反馈采集</td><td>M6-RES-D</td><td>M6-DSP-B</td><td>M6-STR-S</td><td>启动困难、回避固化</td></tr>
 </tbody>
 </table>
 </div>
@@ -215,7 +215,7 @@
 
 <p>表示完整性要求全部相关状态可在 42 维中表示。操作可分解性要求干预可分解为四类操作算子或其组合。约束不违反性要求模型不违反结构约束、跨层依赖与级联规则。三项要求同时是接口检查项：一个诊断报告若无法给出坐标，一个干预方案若无法分解为算子，一个预测若违反资源约束，都不能进入下游管线。</p>
 
-<p>状态的工作定义目前处于 Preview 阶段。模块—四层—42 格的编码体系与逐维描述已经完成研发与外审，但尚未完成转正所需的判别测试。§5.3 的六条模块定义取 v0.10.4、句末标 Preview；模块名称与工程定位仍按教材统一口径表述。教材在需要逐维细节时采用工作定义的语义，同时标明其 Preview 身份，不把候选版本当作已定稿的正式定义。</p>
+<p>状态的工作定义目前处于 Preview 阶段。模块—四层—42 格的编码体系与逐维描述已经完成研发与外审，但尚未完成转正所需的判别测试。§5.3 的六条模块定义取 v0.10.4、句末标 Preview；模块名称固定为 M1–M6 与具身／认知／意志／情绪／言语／行为。教材在需要逐维细节时采用工作定义的语义，同时标明其 Preview 身份，不把候选版本当作已定稿的正式定义。</p>
 
 <div class="table-wrap">
 <table>

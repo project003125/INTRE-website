@@ -108,6 +108,21 @@ def render_nav(page, body):
     return out.strip()
 
 
+def ensure_theme_color(body, page):
+    """补 theme-color（手机地址栏跟随纸色）。日间 A1 #F4ECD8，夜间由 JS 改成 B4。"""
+    if 'name="theme-color"' in body:
+        return body
+    color = '#431410' if 'data-domain="silicon"' in body else '#F4ECD8'
+    tag = '<meta name="theme-color" content="%s">' % color
+    m = re.search(r'[ \t]*<meta name="viewport"[^>]*>', body)
+    if m:
+        return body[:m.end()] + '\n' + tag + body[m.end():]
+    m = re.search(r'[ \t]*<meta charset="[^"]*">', body)
+    if m:
+        return body[:m.end()] + '\n' + tag + body[m.end():]
+    return body.replace('</head>', tag + '\n</head>', 1)
+
+
 def relativize(body, page):
     """把 /INTRE-website/xxx 绝对引用换成相对路径。"""
     if page in KEEP_ABSOLUTE:
@@ -142,7 +157,10 @@ def stamp_versions(body, page):
     def repl(m):
         quote, path, ver = m.group(1), m.group(2), m.group(3)
         clean = path.split('?')[0].split('#')[0]
-        target = posixpath.normpath(posixpath.join(start, clean))
+        if clean.startswith(BASE):            # 404.html 这类保留绝对路径的页
+            target = clean[len(BASE):]
+        else:
+            target = posixpath.normpath(posixpath.join(start, clean))
         full = os.path.join(ROOT, target)
         if not os.path.isfile(full):
             return m.group(0)
@@ -173,6 +191,7 @@ def main():
                 body = body[:m.start()] + new_nav + body[m.end():]
                 nav_changed += 1
         if not only_nav:
+            body = ensure_theme_color(body, page)
             body, n1 = relativize(body, page)
             path_fixed += n1
             body, n2 = stamp_versions(body, page)

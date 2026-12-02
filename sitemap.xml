@@ -1,429 +1,247 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://project003125.github.io/INTRE-website/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/about/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/pmfs/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/uplp/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/unip/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/ubmp/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/pse/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/pse/flow.html</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/rever/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://project003125.github.io/INTRE-website/compare/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/defense/</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/glossary/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch01.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/impact/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch02.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch03.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/pmfs/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch04.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/pse/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch05.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/rever/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch06.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch07.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch08.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch09.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch10.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch11.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch12.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch13.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch14.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch15.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch16.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch17.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch18.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch19.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch20.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch21.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch22.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch23.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch24.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/ch25.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-a.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-b.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-c.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-d.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-e.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-f.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-g.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-h.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-i.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-j.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-k.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-l.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-m.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-n.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-o.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-p.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/textbook/app-q.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/aose/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/core/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icre/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/engram/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/isce/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/textbook/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/sipe/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/ubmp/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://project003125.github.io/INTRE-website/unip/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/animation.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/uplp/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/lecture.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/verify/01-substit</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/script.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://project003125.github.io/INTRE-website/verify/02-n</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/read.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://project003125.github.io/INTRE-website/verify/03-sc</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/method/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://project003125.github.io/INTRE-website/verify/04-falsific</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/verify/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/01-substitution.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/02-neural.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/03-schools.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/04-falsification.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

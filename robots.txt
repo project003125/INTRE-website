@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /_font-lab/
+Disallow: /_redesign-demo/
+Disallow: /rct4-lab/
+Disallow: /intre-site-audit/
+Disallow: /rct4-visual-diagnosis/
+Disallow: /3d-hero/archive/
+Disallow: /assets/og-image
+
+Sitemap: https://project003125.github.io/INTRE-website/sitemap.xml

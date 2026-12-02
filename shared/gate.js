@@ -1,6 +1,22 @@
-/* INTRE 阅读须知门禁（2026-10-31 主理会话令；同日视觉改版＋外审文案返修 v1.1）——全站首次访问拦截，sessionStorage 会话记忆 */
+/* INTRE 阅读须知门禁（2026-10-31 主理会话令；同日视觉改版＋外审文案返修 v1.1；2026-12-02 记忆改为 7 天）——全站首次访问拦截，localStorage 记住 7 天 */
 (function () {
-  try { if (sessionStorage.getItem('intre-gate-ack') === '1') return; } catch (e) {}
+  var KEY = 'intre-gate-ack';
+  var TTL = 7 * 24 * 60 * 60 * 1000;   // 7 天
+  function acknowledged() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var t = parseInt(raw, 10) || 0;          // 兼容旧值 '1'
+        if (t === 0) { t = Date.now(); localStorage.setItem(KEY, String(t)); }
+        if (Date.now() - t < TTL) return true;
+        localStorage.removeItem(KEY);
+        return false;
+      }
+      if (sessionStorage.getItem(KEY) === '1') return true;   // 老会话记忆仍认
+    } catch (e) {}
+    return false;
+  }
+  if (acknowledged()) return;
   if (document.querySelector('.intre-gate')) return;
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
@@ -77,7 +93,7 @@
       ['第三方内容', '站内涉及的 DSM-5、RDoC 等第三方分类体系，其版权与商标归原机构；外部链接（Zenodo、GitHub 等）内容归其所有者，链接不构成背书。'],
       ['观点属性', '本框架属建构期一家之言，不代表学界共识；建议将支持性与批评性证据并读。'],
       ['未成年人提示', '本站面向研究者与成年读者；未满 18 周岁请在监护人指导下阅读，本站不提供任何专业服务。'],
-      ['隐私与数据', '本站不主动收集个人数据；门禁仅以 sessionStorage 记忆本次确认（关闭标签页即失效）；邮件反馈以邮件内容为限。'],
+      ['隐私与数据', '本站不主动收集个人数据；门禁仅在你本机 localStorage 记住「已确认」7 天（可用浏览器清站点数据随时清除）；邮件反馈以邮件内容为限。'],
       ['适用法律与管辖', '本须知及本站使用适用中华人民共和国法律；因本站内容产生的争议，由作者住所地有管辖权的人民法院管辖。']
     ];
     var trs = rows.map(function (r) {
@@ -99,7 +115,7 @@
           trs +
           '<details class="ig-more"><summary>阅读完整声明（免责与使用条款 · 9 条）</summary><div class="ig-full">' + ps + '</div></details>' +
         '</div>' +
-        '<div class="ig-foot"><div class="ig-hint">确认仅在本浏览器会话内有效 · 按 Esc 可暂离（不记忆）</div><button class="ig-btn" type="button">我已阅读并理解 · 确认进入</button></div>' +
+        '<div class="ig-foot"><div class="ig-hint">确认后在本浏览器记住 7 天 · 按 Esc 可暂离（不记忆）</div><button class="ig-btn" type="button">我已阅读并理解 · 确认进入</button></div>' +
       '</div>';
     document.body.appendChild(ov);
     document.documentElement.style.overflow = 'hidden';
@@ -107,7 +123,7 @@
     var summary = ov.querySelector('.ig-more summary');
     try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
     function close(remember) {
-      if (remember) { try { sessionStorage.setItem('intre-gate-ack', '1'); } catch (e) {} }
+      if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
       ov.classList.add('ig-out');
       window.setTimeout(function () {
         if (ov.parentNode) ov.parentNode.removeChild(ov);

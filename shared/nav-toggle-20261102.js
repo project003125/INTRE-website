@@ -34,6 +34,13 @@
     function apply() {
         _html.classList.toggle('dim', current() === 'dim');
         syncButtons();
+        syncThemeColor();
+    }
+    // 手机浏览器地址栏跟随纸色（日间 A1 / 夜间 B4），避免白条压着米黄纸
+    function syncThemeColor() {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) return;
+        meta.setAttribute('content', current() === 'dim' ? '#C9BCA3' : '#F4ECD8');
     }
     function injectPaper() {
         var nav = document.querySelector('.site-nav .nav-container');

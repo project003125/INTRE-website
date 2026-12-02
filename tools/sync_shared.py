@@ -173,16 +173,20 @@ def stamp_versions(body, page):
 
 
 def ensure_footer_credit(body, page):
-    """在页脚补一行第三方许可署名（Font Awesome 的 CC BY 要求可见署名）。
+    """在页脚补一行第三方许可署名（Font Awesome 的 CC BY 要求可见署名），并挂上「版本记录」入口。
 
     多数页有 .footer-meta 容器，署名塞进去；硅基页与少数页只有 .footer-sitemap，
-    就退到 </footer> 前。两种情况都幂等。
+    就退到 </footer> 前。已存在的 footer-credit 段落按同一份模板重写，保证幂等且能升级。
     """
-    if 'footer-credit' in body:
-        return body
     line = ('<p class="footer-credit"><a href="%s">字体与图标许可</a>'
+            ' · <a href="%s">版本记录</a>'
             ' · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>'
-            % rel_href('credits', page))
+            % (rel_href('credits', page), rel_href('changelog', page)))
+    existing = re.search(r'<p class="footer-credit">.*?</p>', body, re.S)
+    if existing:
+        if existing.group(0) == line:
+            return body
+        return body[:existing.start()] + line + body[existing.end():]
     m = re.search(r'<div class="footer-meta">(.*?)</div>', body, re.S)
     if m:
         return body[:m.end() - len('</div>')] + '\n<p class="footer-credit">' + line[len('<p class="footer-credit">'):] + '\n</div>' + body[m.end():]

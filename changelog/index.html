@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECD8">
+    <title>INTRE · 版本记录</title>
+    <meta name="description" content="INTRE 站点的版本记录：术语与命名的现行表述、更早表述与记录依据，以及各页面的修订批次。">
+    <meta property="og:title" content="版本记录 · INTRE">
+    <meta property="og:description" content="术语改名、路径迁移与站点批次的记录。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/changelog/">
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
+    <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
+    <link rel="stylesheet" href="../shared/components.css?v=842e8f70">
+    <link rel="stylesheet" href="../shared/domain-switch.css?v=7c30520d">
+    <style>
+        /* 页头与表格版式沿用 credits 页，组件表里没有全局版 */
+        .page-header {
+            background: var(--color-slate-100);
+            border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+        }
+        .page-header-inner {
+            max-width: var(--grid-container);
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-slate-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+        .page-header .sub { font-size: 1rem; color: var(--color-slate-600); font-weight: 400; }
+
+        .log-wrap { max-width: 940px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+        .log-lede { font-size: 1.02rem; line-height: 1.75; color: var(--ink-muted, #4E5C6B); margin: 1.6rem 0 2rem; }
+        .log-h2 {
+            font-size: 1.12rem; color: var(--ink, #16202B);
+            margin: 2.4rem 0 .9rem; padding-bottom: .45rem;
+            border-bottom: 1px solid var(--border-faint, rgba(26,23,18,.12));
+        }
+        .log-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+        .log-table th, .log-table td {
+            text-align: left; vertical-align: top; padding: .7rem .8rem;
+            border-bottom: 1px solid var(--border-faint, rgba(26,23,18,.12));
+        }
+        .log-table th { font-weight: 600; color: var(--ink, #16202B); white-space: nowrap; }
+        .log-table td code { font-family: var(--font-mono, monospace); font-size: .86em; }
+        .log-table .old { color: var(--ink-muted, #4E5C6B); }
+        .log-table .nowrap { white-space: nowrap; }
+        .log-note {
+            margin-top: 2.2rem; padding: 1.1rem 1.2rem;
+            border-left: 3px solid var(--accent, #C9A227);
+            background: var(--paper-card, #FBF6E4);
+        }
+        .log-note h2 { font-size: 1rem; margin: 0 0 .6rem; }
+        .log-note p { margin: .45rem 0; line-height: 1.75; font-size: .93rem; }
+        .log-note a { color: var(--link, #143F6B); }
+        @media (max-width: 720px) {
+            .log-table, .log-table thead, .log-table tbody, .log-table tr, .log-table td { display: block; width: 100%; }
+            .log-table thead { display: none; }
+            .log-table tr { border-bottom: 1px solid var(--border-subtle, rgba(26,23,18,.22)); padding: .5rem 0; }
+            .log-table td { border: 0; padding: .25rem 0; }
+            .log-table td::before { content: attr(data-label) "："; color: var(--ink-muted, #4E5C6B); }
+        }
+    </style>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../">首页</a>
+            <a href="../pmfs/">PMFS</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../pse/">PSCE</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../glossary/">术语表</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content">
+        <div class="page-header">
+            <div class="page-header-inner">
+                <h1>版本记录</h1>
+                <p class="sub">术语改名、路径迁移与站点批次</p>
+            </div>
+        </div>
+
+        <div class="log-wrap">
+            <p class="log-lede">
+                本页只做记录。正文与各页面只写现行表述——读者需要的是当前准确的说法，不是它曾经叫什么。
+                凡是术语改名、结构口径调整、页面路径迁移，都记在这里，不散落到正文里。
+            </p>
+
+            <h2 class="log-h2">一、术语与命名</h2>
+            <div class="table-responsive">
+                <table class="log-table">
+                    <thead>
+                        <tr><th>对象</th><th>现行表述</th><th>更早的表述</th><th>记录依据</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="对象">学科名</td>
+                            <td data-label="现行表述">功能状态心理学（FSP，Functional State Psychology）</td>
+                            <td class="old" data-label="更早表述">功能层心理学（FLP）</td>
+                            <td data-label="依据">命名与术语标准 <span class="nowrap">06-S-02 v3.57.1</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="对象">变量范式</td>
+                            <td data-label="现行表述">变量范式（variable-centered paradigm）</td>
+                            <td class="old" data-label="更早表述">「结构范式」</td>
+                            <td data-label="依据">同上；与状态范式成对命名</td>
+                        </tr>
+                        <tr>
+                            <td data-label="对象">三层架构</td>
+                            <td data-label="现行表述">基质实现层 / 功能系统层 / 现象呈现层</td>
+                            <td class="old" data-label="更早表述">神经层 / 功能层 / 现象层</td>
+                            <td data-label="依据">同上；层名按「层—功能」对齐</td>
+                        </tr>
+                        <tr>
+                            <td data-label="对象">端口定位</td>
+                            <td data-label="现行表述">UBMP 为 PSCE 感知层 L1-B 行为端口，与 UPLP（L1-S）、UNIP（L1-N）并列</td>
+                            <td class="old" data-label="更早表述">FLP 四大基础设施并列</td>
+                            <td data-label="依据">2026-08 五层管线重构</td>
+                        </tr>
+                        <tr>
+                            <td class="nowrap" data-label="对象">《走出洞穴》第四幕</td>
+                            <td data-label="现行表述">兼容力</td>
+                            <td class="old" data-label="更早表述">统摄力</td>
+                            <td data-label="依据"><span class="nowrap">正本 v3.1.0</span>；画面与旁白同步重录</td>
+                        </tr>
+                        <tr>
+                            <td data-label="对象">页面路径</td>
+                            <td data-label="现行表述"><code>/pmfs/</code>（PMFS 心理功能系统元语言）</td>
+                            <td class="old" data-label="更早表述"><code>/iods/</code></td>
+                            <td data-label="依据"><span class="nowrap">2026-11-28</span> 迁移；旧入口页撤除</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="log-h2">二、站点批次</h2>
+            <div class="table-responsive">
+                <table class="log-table">
+                    <thead>
+                        <tr><th>日期</th><th>批次</th><th>内容</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="nowrap" data-label="日期">2026-12-02</td>
+                            <td class="nowrap" data-label="批次">配色与版式</td>
+                            <td data-label="内容">日间纸色与夜间纸色定稿；硅基表头统一整条绛红渐变；日期开关只用实心太阳／月牙符号。</td>
+                        </tr>
+                        <tr>
+                            <td class="nowrap" data-label="日期">2026-12-02</td>
+                            <td class="nowrap" data-label="批次">性能与许可</td>
+                            <td data-label="内容">字体与图标全部自托管；许可原文入仓并单列 <a href="../credits/">第三方资源与许可</a>；两个带保留名称的字族按 OFL 改名；页脚补署名。</td>
+                        </tr>
+                        <tr>
+                            <td class="nowrap" data-label="日期">2026-12-02</td>
+                            <td class="nowrap" data-label="批次">可用性</td>
+                            <td data-label="内容">导航收敛为两套模板、全站改相对路径、样式版本号改内容哈希；补打印样式与手机端细节；门禁记住 7 天。</td>
+                        </tr>
+                        <tr>
+                            <td class="nowrap" data-label="日期">2026-12-02</td>
+                            <td class="nowrap" data-label="批次">导航与锚点</td>
+                            <td data-label="内容">首页四张统计卡补入口链接；术语表补 <code>#iet</code> 锚点；正文清理命名沿革，统一收进本页。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="log-note">
+                <h2>记录口径</h2>
+                <p>一、本页只记"改了什么"，不解释"为什么改"；论证留在教材与规范原文里。</p>
+                <p>二、每个页面另在页脚标注本页版本与日期，改动范围较大的页面另带本页修订表。</p>
+                <p>三、正文出现术语时只写现行表述；历史称谓一律不进正文，需要追溯时到本页查。</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>版本 v1.0 (2026-12-02) · CC0 1.0</p>
+        
+<p class="footer-credit"><a href="../credits/">字体与图标许可</a> · <a href="./">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+</div>
+    </footer>
+
+    <script src="../shared/nav-toggle-20261102.js?v=4b625e42"></script>
+    <script src="../shared/domain-switch.js?v=aeff9e8d"></script>
+    <script src="../shared/gate.js?v=07914efb" defer></script>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+</body>
+</html>

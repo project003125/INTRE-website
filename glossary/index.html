@@ -265,6 +265,14 @@
             background-color: var(--color-slate-100);
         }
 
+        /* 注释条里的外链（版本记录）要有可点的样子 */
+        .glossary-note a {
+            color: var(--link, #143F6B);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+
     </style>
 <script type="application/ld+json">
 {
@@ -319,7 +327,7 @@
     <div class="glossary-content">
 
         <div class="glossary-note">
-            <i class="fas fa-info-circle" aria-hidden="true"></i> 本页面术语源自权威规范 <code>06-S-02-INTRE-命名与术语标准.md</code>（v3.57.1，2026-11-22），含 IET v3.0 八级证据体系。完整版词条、旧名映射与禁用变体见原文，此处仅列核心条目。
+            <i class="fas fa-info-circle" aria-hidden="true"></i> 本页面术语源自权威规范 <code>06-S-02-INTRE-命名与术语标准.md</code>（v3.57.1，2026-11-22），含 IET v3.0 八级证据体系。完整版词条与禁用变体见原文，此处仅列核心条目；命名沿革见<a href="../changelog/">版本记录</a>。
         </div>
 
         <h2 class="section-heading"><i class="fas fa-cubes" aria-hidden="true"></i> 核心架构术语</h2>
@@ -336,7 +344,7 @@
             <div class="term-item"><strong>STR-R</strong> <span class="sep">|</span> Rule Structure <span class="sep">—</span> <span class="def">规则结构：系统的规则库</span></div>
             <div class="term-item"><strong>STR-C</strong> <span class="sep">|</span> Connection Structure <span class="sep">—</span> <span class="def">连接结构：系统的权重网络</span></div>
             <div class="term-item"><strong>STR-S</strong> <span class="sep">|</span> Sequence Structure <span class="sep">—</span> <span class="def">序列结构：系统的时间序列协议</span></div>
-            <div class="term-item"><strong>三层架构</strong> <span class="sep">—</span> <span class="def">基质实现层（旧称神经层）/ 功能系统层（旧称功能层）/ 现象呈现层（旧称现象层），功能系统层为工程核心</span></div>
+            <div class="term-item"><strong>三层架构</strong> <span class="sep">—</span> <span class="def">基质实现层 / 功能系统层 / 现象呈现层，功能系统层为工程核心</span></div>
             <div class="term-item"><strong>三通道融合</strong> <span class="sep">—</span> <span class="def">行为似然·语义似然·神经似然 → 贝叶斯乘积融合 p(y|Ψ)=p(y_b)·p(y_s)·p(y_n)</span></div>
             <div class="term-item"><strong>S-P</strong> <span class="sep">|</span> Source-Pattern <span class="sep">—</span> <span class="def">外部架构：环境源流与影响模式</span></div>
             <div class="term-item"><strong>S层六层</strong> <span class="sep">—</span> <span class="def">微系统 / 中系统 / 外系统 / 宏系统 / 时序系统 / 数字系统</span></div>
@@ -425,7 +433,7 @@
 
         <h2 class="section-heading"><i class="fas fa-flask" aria-hidden="true"></i> FSP 学科体系</h2>
         <div class="term-grid">
-            <div class="term-item"><strong>FSP</strong> <span class="sep">|</span> Functional State Psychology <span class="sep">—</span> <span class="def">功能状态心理学（旧称功能层心理学／FLP；限定全称 State-Centered Functional System Layer Psychology）：INTRE 框架的学科统称，含五大支柱学科</span></div>
+            <div class="term-item"><strong>FSP</strong> <span class="sep">|</span> Functional State Psychology <span class="sep">—</span> <span class="def">功能状态心理学：INTRE 框架的学科统称，含五大支柱学科</span></div>
             <div class="term-item"><strong>PFIM</strong> <span class="sep">|</span> Psychofunctional Input Metrology <span class="sep">—</span> <span class="def">功能层输入测量学：多通道 p(Ψ|y) 估计</span></div>
             <div class="term-item"><strong>PFD</strong> <span class="sep">|</span> Psychofunctional Dynamics <span class="sep">—</span> <span class="def">功能层动力学：状态演化规律与级联分析</span></div>
             <div class="term-item"><strong>PFI</strong> <span class="sep">|</span> Psychofunctional Intervention <span class="sep">—</span> <span class="def">功能层干预学：靶点明确的干预设计与优化</span></div>
@@ -457,7 +465,7 @@
 
         <h2 class="section-heading"><i class="fas fa-route" aria-hidden="true"></i> 范式与边界视图</h2>
         <div class="term-grid">
-            <div class="term-item"><strong>变量范式</strong> <span class="sep">|</span> variable-centered paradigm <span class="sep">—</span> <span class="def">以变量为单位（观测协方差结构）：承担现象呈现层的观测、测量与检验；旧称「结构范式」已停用</span></div>
+            <div class="term-item"><strong>变量范式</strong> <span class="sep">|</span> variable-centered paradigm <span class="sep">—</span> <span class="def">以变量为单位（观测协方差结构）：承担现象呈现层的观测、测量与检验</span></div>
             <div class="term-item"><strong>状态范式</strong> <span class="sep">|</span> state-centered paradigm <span class="sep">—</span> <span class="def">以功能状态向量 Ψ(t) 为单位：在功能系统层补充状态描述与干预语法，经观测函数与变量范式分工相连</span></div>
             <div class="term-item"><strong>接入层</strong> <span class="sep">|</span> Access Layer <span class="sep">—</span> <span class="def">全局边界视图第 1 层：外部应用域（UI 应用）所在层，人类接入面，INTRE 交付物之外，经协议层编程接入 PSCE</span></div>
             <div class="term-item"><strong>智能体状态工程</strong> <span class="sep">|</span> Agent State Engineering <span class="sep">—</span> <span class="def">硅基路线限定（不设简称）：推理环外以「外挂状态机」对智能体作遥测与截断控制——观测 M-R-D-S、控制 G-M-A-R；与 Agent OS（架构蓝图）互为表里</span></div>
@@ -478,7 +486,7 @@
         <div class="footer-meta">
             <p>版本 v2.5 (2026-11-21) · CC0 1.0</p>
         
-<p class="footer-credit"><a href="../credits/">字体与图标许可</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+<p class="footer-credit"><a href="../credits/">字体与图标许可</a> · <a href="../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
         </div>
     </footer>
     <script>

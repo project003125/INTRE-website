@@ -45,6 +45,7 @@ https://project003125.github.io/INTRE-website/
 5. 导航按钮必须保留 `aria-expanded` 与 `aria-controls`，移动端菜单交互由 `shared/nav-toggle.js` 统一处理。
 6. 图片资源必须提供 `alt`；非关键图片建议添加 `loading="lazy"` 与 `decoding="async"`。
 7. 修改教材批量页面前，先判断页面是否为生成产物；优先修共享组件，避免手工逐页漂移。
+8. 正文只写现行表述：术语改名、层级重命名、页面迁移一律不进正文，只记在 `/changelog/`（版本记录）。读者不需要承担沿革负担——体系尚未对外发布，没有"旧称"需要对谁交代。
 
 ## 四、质量检查清单
 

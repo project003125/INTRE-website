@@ -64,8 +64,11 @@
         .credit-note ol { margin: 0; padding-left: 1.2rem; }
         .credit-note li { margin: .45rem 0; line-height: 1.7; font-size: .93rem; }
         .credit-note a { color: var(--link, #143F6B); }
-        @media (max-width: 720px) {
-            .credit-table, .credit-table thead, .credit-table tbody, .credit-table tr, .credit-table td { display: block; width: 100%; }
+        /* 版本列短，别在“可变字重”处折行（手机端仍允许换行） */
+        @media (min-width: 721px) {
+            .credit-table td[data-label="版本"] { white-space: nowrap; }
+        }
+        @media (max-width: 720px) {            .credit-table, .credit-table thead, .credit-table tbody, .credit-table tr, .credit-table td { display: block; width: 100%; }
             .credit-table thead { display: none; }
             .credit-table tr { border-bottom: 1px solid var(--border-subtle, rgba(26,23,18,.22)); padding: .5rem 0; }
             .credit-table td { border: 0; padding: .25rem 0; }

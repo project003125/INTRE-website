@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
-    <link rel="stylesheet" href="../shared/components.css?v=842e8f70">
+    <link rel="stylesheet" href="../shared/components.css?v=e439c228">
     <link rel="stylesheet" href="../shared/module-hero.css?v=3bc56aca">
   <link rel="stylesheet" href="../shared/domain-switch.css?v=7c30520d">
     <style>
@@ -68,6 +68,10 @@
         .module-card .module-code { display:inline-block; background:var(--color-navy-600); color:var(--color-white); padding:.25rem .7rem; border-radius:var(--radius-pill); font-size:.8rem; font-weight:600; margin-bottom:.5rem; align-self:flex-start; }
         .module-card h4 { color:var(--color-navy-600); font-size:var(--text-md,1.125rem); }
         .module-card .module-detail { font-size:.9rem; color:var(--color-slate-700); }
+        a.module-card--link { text-decoration:none; color:inherit; transition:transform .18s ease, box-shadow .18s ease; }
+        a.module-card--link:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,39,64,.10); }
+        a.module-card--link:focus-visible { outline:2px solid var(--accent, #C9A227); outline-offset:2px; }
+        .module-more { margin-top:auto; padding-top:.9rem; font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; color:var(--color-navy-600); }
         /* 六模块定义取工作定义 v0.10.4（Preview）；标签跟着卡片走，不改正文语气 */
         .def-version { display:flex; align-items:center; gap:.5rem; margin:-.6rem 0 1.2rem; font-family:var(--font-mono); font-size:.76rem; letter-spacing:.04em; color:var(--color-slate-500); }
         .def-chip { background:var(--color-navy-600); color:var(--color-white); font-size:.7rem; font-weight:600; letter-spacing:.1em; padding:.14rem .45rem; border-radius:var(--radius-sharp,2px); }
@@ -191,36 +195,42 @@
         <h3>1.1 六功能模块（M1-M6）</h3>
         <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
         <div class="grid-3">
-            <div class="module-card">
+            <a class="module-card module-card--link" href="m1/">
                 <span class="module-code">M1 · EMB</span>
                 <h4>具身</h4>
                 <p class="module-detail">调节内部生理过程并供给能量，维持心智系统有序存在的基底模块。</p>
-            </div>
-            <div class="module-card">
+                <span class="module-more">完整定义 ›</span>
+            </a>
+            <a class="module-card module-card--link" href="m2/">
                 <span class="module-code">M2 · COG</span>
                 <h4>认知</h4>
                 <p class="module-detail">建模世界、自我与未来，推断事实与后果，为裁决供给选项。</p>
-            </div>
-            <div class="module-card">
+                <span class="module-more">完整定义 ›</span>
+            </a>
+            <a class="module-card module-card--link" href="m3/">
                 <span class="module-code">M3 · VOL</span>
                 <h4>意志</h4>
                 <p class="module-detail">依价值信号裁决多目标冲突，统筹调度资源，形成行动承诺。</p>
-            </div>
-            <div class="module-card">
+                <span class="module-more">完整定义 ›</span>
+            </a>
+            <a class="module-card module-card--link" href="m4/">
                 <span class="module-code">M4 · EMO</span>
                 <h4>情绪</h4>
                 <p class="module-detail">对内外部刺激进行价值评价并产生效价信号，标示动机意义。</p>
-            </div>
-            <div class="module-card">
+                <span class="module-more">完整定义 ›</span>
+            </a>
+            <a class="module-card module-card--link" href="m5/">
                 <span class="module-code">M5 · LIN</span>
                 <h4>言语</h4>
                 <p class="module-detail">将心智状态压缩转译为符号与叙事，承担自我标记与社会沟通。</p>
-            </div>
-            <div class="module-card">
+                <span class="module-more">完整定义 ›</span>
+            </a>
+            <a class="module-card module-card--link" href="m6/">
                 <span class="module-code">M6 · BEH</span>
                 <h4>行为</h4>
                 <p class="module-detail">将意图转化为行动序列并经反馈修正，直接改变外部环境。</p>
-            </div>
+                <span class="module-more">完整定义 ›</span>
+            </a>
         </div>
 
         <h3>1.2 R-D-S 三层结构（7 维度）</h3>

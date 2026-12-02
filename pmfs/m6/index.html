@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECD8">
+    <title>M6 行为 · 模块定义 · INTRE</title>
+    <meta name="description" content="M6 行为（BEH）的完整定义：一句话定义、定状边调四分句、七格状态层、边界与四类调控操作。取自 M1–M6 工作定义 v0.10.4（Preview）。">
+    <meta property="og:title" content="M6 行为 · 模块定义 · INTRE">
+    <meta property="og:description" content="行为模块的完整定义与七格状态层（Preview v0.10.4）。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/pmfs/m6/">
+    <link rel="icon" href="../../assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=9e207502">
+    <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
+    <link rel="stylesheet" href="../../shared/components.css?v=e439c228">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=7c30520d">
+    <style>
+        html { scroll-behavior: smooth; }
+        .mod-hero {
+            max-width: var(--grid-container, 1200px); margin: 0 auto;
+            padding: 2.6rem 1.5rem 1.4rem;
+        }
+        .mod-eyebrow {
+            font-family: var(--font-mono); font-size: .74rem; letter-spacing: .16em;
+            color: var(--color-slate-500); text-transform: uppercase;
+        }
+        .mod-hero h1 {
+            font-family: var(--font-body); font-weight: 700;
+            font-size: clamp(1.9rem, 3.4vw, 2.4rem); line-height: 1.2;
+            color: var(--color-navy-950); margin: .35rem 0 .5rem; letter-spacing: -.02em;
+        }
+        .mod-hero .mod-lead { font-size: .95rem; color: var(--color-slate-600); }
+        .def-version {
+            display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+            margin: 1.1rem 0 0; font-family: var(--font-mono); font-size: .76rem;
+            letter-spacing: .04em; color: var(--color-slate-500);
+        }
+        .def-chip {
+            background: var(--color-navy-600); color: #fff; font-size: .7rem; font-weight: 600;
+            letter-spacing: .1em; padding: .14rem .45rem; border-radius: 2px;
+        }
+        .mod-body { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
+        .mod-body h2 {
+            font-size: .95rem; font-weight: 600; font-family: var(--font-mono); letter-spacing: .1em;
+            color: var(--color-navy-600); margin: 2.4rem 0 .8rem;
+            text-transform: uppercase; border-bottom: 1px solid var(--color-slate-200);
+            padding-bottom: .45rem;
+        }
+        .mod-quote {
+            font-size: 1.24rem; font-weight: 500; line-height: 1.9;
+            color: var(--color-slate-800); border-left: 3px solid var(--accent, #C9A227);
+            padding: .2rem 0 .2rem 1.1rem; margin: 1.2rem 0 0;
+        }
+        .mod-body p { color: var(--color-slate-700); line-height: 1.9; font-size: 1rem; }
+        .mod-body .kv { color: var(--color-slate-700); line-height: 1.9; font-size: 1rem; }
+        .mod-note {
+            margin-top: 2.6rem; padding: .9rem 1.1rem; font-size: .86rem; line-height: 1.75;
+            color: var(--color-slate-600); background: var(--color-slate-100);
+            border: 1px solid var(--color-slate-200); border-radius: 2px;
+        }
+        .mod-note a { color: var(--link, #143F6B); }
+        .mod-nav {
+            max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem;
+            display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem;
+        }
+        .mod-nav a { color: var(--link, #143F6B); }
+        .risk-flag {
+            font-family: var(--font-mono); font-size: .7rem; color: #8B3226;
+            border: 1px solid rgba(139, 50, 38, .35); border-radius: 2px;
+            padding: .05rem .32rem; margin-left: .35rem; white-space: nowrap;
+        }
+        /* 子页只有两列表，取消通用 .table 的 600px 地板，让窄屏整表可读 */
+        .mod-body .table { min-width: 0; }
+        .mod-body .table th, .mod-body .table td { min-width: 0; }
+        .mod-body .table td:first-child, .mod-body .table th:first-child { white-space: nowrap; }
+        @media (max-width: 720px) {
+            .mod-quote { font-size: 1.08rem; }
+            .mod-body .table { font-size: .92rem; }
+            .mod-body .table th, .mod-body .table td { padding: .55rem .6rem; }
+        }
+    </style>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../../silicon/" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../../">首页</a>
+            <a href="../" class="active">PMFS</a>
+            <a href="../../uplp/">UPLP</a>
+            <a href="../../unip/">UNIP</a>
+            <a href="../../ubmp/">UBMP</a>
+            <a href="../../pse/">PSCE</a>
+            <a href="../../rever/">REVER</a>
+            <a href="../../textbook/">教材</a>
+            <a href="../../compare/">对比</a>
+            <a href="../../glossary/">术语表</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content">
+        <div class="mod-hero">
+            <p class="mod-eyebrow">M6 · BEH ｜ 模块 06 / 06</p>
+            <h1>行为</h1>
+            <p class="mod-lead">M1–M6 六模块中的第 6 个：一句话定义、完整四分句、七格状态层与边界调控。</p>
+            <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
+        </div>
+
+        <div class="mod-body">
+            <h2>定义</h2>
+            <p class="mod-quote">将意图转化为行动序列并经反馈修正，直接改变外部环境。</p>
+
+            <h2>完整解释（定状边调四分句）</h2>
+            <p class="kv">将意图转化为行动序列并经反馈修正、直接改变外部环境的行为输出模块；状态层于资源维度表现为行动资源与行为技能资本，于调度维度表现为刻意行动控制与习惯执行，于结构维度表现为行为标准与行为-后果规则、情境-行为联结及行动程序惯例；边界在于仅执行而不裁决（归M3）、不向内调节（归M1）；调控层以应用示例呈现：GATE+如行为激活，GATE–如抑制自动化行为，MODULATE如以渐进训练促进恢复，ALIGN如以行为契约重排行为后果，RELINK如以刺激控制改组情境-行为绑定。</p>
+
+            <h2>状态层 · 七格</h2>
+            <p class="kv">七格提示：R 行为技能 · D 习惯执行 · S 刺激控制惯例</p>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>层级</th><th>该层承载</th></tr></thead>
+                    <tbody>
+                    <tr><td class="nowrap"><strong>R 层 · 资源</strong></td><td>RES-D 当下行动资源（体能输出、动作灵巧度）；RES-B 行为技能资本（技能熟练度、习惯资产、行为库广度）</td></tr>
+                    <tr><td class="nowrap"><strong>D 层 · 调度</strong></td><td>DSP-F 刻意行动控制（新技能练习、复杂动作序列、克制自动化反应）；DSP-B 习惯执行（技能自动化、无意识惯常动作）</td></tr>
+                    <tr><td class="nowrap"><strong>S 层 · 结构</strong></td><td>STR-R 行为标准与行为-后果规则（含自我设限规则）；STR-C 情境-行为联结（环境线索绑定，刺激控制的操作对象）；STR-S 行动程序与日常惯例（技能程序）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>七格判定问句</h2>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>格</th><th>当且仅当</th></tr></thead>
+                    <tbody>
+                    <tr><td class="nowrap"><strong>RES-D</strong></td><td>当且仅当：直接服务外部动作的当下资源（体能输出、动作灵巧度）——与 M1-RES-D 判别：彼格服务生理运行。</td></tr>
+                    <tr><td class="nowrap"><strong>RES-B</strong></td><td>当且仅当：年级尺度的行为技能资本（技能熟练度、习惯资产、行为库广度）。</td></tr>
+                    <tr><td class="nowrap"><strong>DSP-F</strong></td><td>当且仅当：有意识参与的行动控制（新技能练习、复杂动作序列、克制自动化反应）；已执行端动作（motor planning 之一路）归此（DR-001 D7-5）。</td></tr>
+                    <tr><td class="nowrap"><strong>DSP-B</strong></td><td>当且仅当：刺激触发的习惯执行（技能自动化、惯常动作）——固化习得端归本格，形成中的决策性承诺归 M3（DR-001 D7-3）。<strong>反射弧判据（v0.10.0，J4）</strong>：不随意简单反射（瞬目、伸张、惊跳、唾液分泌类）系生理运行环节归 M1-DSP-B；经学习可塑且输出为骨骼肌行动序列者归本格。</td></tr>
+                    <tr><td class="nowrap"><strong>STR-R</strong></td><td>当且仅当：指导行为选择的行为-后果规则与行为标准（含自我设限规则——归属列入判别测试裁定词条）。</td></tr>
+                    <tr><td class="nowrap"><strong>STR-C</strong></td><td>当且仅当：情境线索与行动的条件化绑定（"沙发=刷手机"），即刺激控制的操作对象；绑定输出的奖赏赋值面按 DR-001 D7-1 归 M4。</td></tr>
+                    <tr><td class="nowrap"><strong>STR-S</strong><span class="risk-flag">高险</span></td><td>当且仅当：行动程序与日常惯例序列（技能程序、日常惯例）；01-M-01 旧目"实践循环序列"（行动→反馈→调整闭环）自工作假设表 v0.3.0 起未保留为格内容，反馈闭环语义由 PSE L5→L1 闭环承载——判别测试重点验证。<strong>「经反馈修正」承载口径</strong>（v0.5.1 落地 v0.5.0 已声称之补句）：反馈修正是<strong>分布承载</strong>——技能学得有没有反馈测 RES-B〔指标族「动作学习曲线」〕、行为要不要微调在线调整走 M6-DSP-F〔控制加工〕，不单列独立格。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>边界</h2>
+            <p class="kv">只执行不裁决（M3 裁决）· 不向内调节（M1 向内）；习惯「固化习得端」（刺激-反应连结）→本模块、「形成中的决策性承诺」（目标重赋值）→M3——已采纳（DR-001 D7-3）；已执行端动作（motor planning 之一路）→本模块（DR-001 D7-5 已采纳，见 M3 边界层）；非言语联合行动（如协作搬运的语用外行为）→本模块 vs M5 语用（外审 §四.1 口径）</p>
+            <p class="kv" style="color:var(--color-slate-500);font-size:.9rem;">简记：只执行不裁决（M3 裁决）；向内调节属 M1；习惯形成分界已裁（DR-001）</p>
+
+            <h2>调控（四类算子）</h2>
+            <p class="kv">GATE+ 启动行为（行为激活） / GATE– 抑制自动化行为 · MODULATE 渐进训练与恢复补充能量、行为过载消耗能量 · ALIGN 以行为契约重排行为后果 · RELINK 以刺激控制改组情境-行为绑定（「沙发=刷手机」类线索）、习惯替换</p>
+
+            <div class="mod-note">
+                定义与七格取自 M1–M6 工作定义 v0.10.4（Preview 身份，2026-09-22 冻结），原文见
+                <code>01-M-01-BASE-定义规范副本.yaml</code>。判定问句为预注册待验证条目，不是实测结论；
+                高险格（<span class="risk-flag">高险</span>）为判别测试重点。版本与沿革见<a href="../../changelog/">版本记录</a>。
+            </div>
+        </div>
+
+        <div class="mod-nav">
+            <a href="../m5/">‹ M5 言语</a>
+            <a href="../">全部六模块</a>
+            <span></span>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>版本 v1.0 (2026-12-02) · CC0 1.0</p>
+        
+<p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+</div>
+    </footer>
+
+    <script src="../../shared/nav-toggle-20261102.js?v=4b625e42"></script>
+    <script src="../../shared/domain-switch.js?v=aeff9e8d"></script>
+    <script src="../../shared/gate.js?v=07914efb" defer></script>
+    <script src="../../shared/table-scroll.js?v=23702c25" defer></script>
+</body>
+</html>

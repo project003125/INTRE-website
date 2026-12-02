@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
 <link rel="stylesheet" href="../shared/domain-switch.css?v=7c30520d">
-    <link rel="stylesheet" href="../shared/components.css?v=842e8f70">
+    <link rel="stylesheet" href="../shared/components.css?v=e439c228">
     <link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -144,17 +144,19 @@
 
 <h2>5.3 M1–M6 逐模块</h2>
 
-<p>M1 具身是物理基座与能量引擎。RES-D 为精力储备，RES-B 为健康根基；DSP-F 为主动调节，DSP-B 为自主恢复；STR-C 为生理系统间的相互影响网络，STR-S 为生理节律协议，STR-R 多由生物学决定，心理干预主要落在 STR-S 与 DSP-F。</p>
+<p>六条模块定义取 M1–M6 工作定义 v0.10.4（Preview 身份，2026-09-22 冻结）；句末标 <span class="preview-tag">Preview</span> 的是该候选版本的定义句，后接的 R-D-S 展开沿用同一版语义。</p>
 
-<p>M2 认知是建模引擎与知识库。RES-D 为注意带宽，RES-B 为知识根基；DSP-F 为深度思考，DSP-B 为直觉联想；STR-R 为核心信念，STR-C 为知识关联，STR-S 为思维流程序列。</p>
+<p>M1 具身：调节内部生理过程并供给能量，维持心智系统有序存在的基底模块。<span class="preview-tag">Preview</span>RES-D 为精力储备，RES-B 为健康根基；DSP-F 为主动调节，DSP-B 为自主恢复；STR-C 为生理系统间的相互影响网络，STR-S 为生理节律协议，STR-R 多由生物学决定，心理干预主要落在 STR-S 与 DSP-F。</p>
 
-<p>M3 意志是中央调度器。RES-D 为意志储备，RES-B 为目标根基；DSP-F 为主动决策，DSP-B 为自动决策；STR-R 为决策算法，STR-C 为价值绑定，STR-S 为注意力序列。</p>
+<p>M2 认知：建模世界、自我与未来，推断事实与后果，为裁决供给选项。<span class="preview-tag">Preview</span>RES-D 为注意带宽，RES-B 为知识根基；DSP-F 为深度思考，DSP-B 为直觉联想；STR-R 为核心信念，STR-C 为知识关联，STR-S 为思维流程序列。</p>
 
-<p>M4 情绪是价值评估中心。RES-D 为情绪容限，RES-B 为价值根基；DSP-F 为情绪管理，DSP-B 为本能情绪；STR-R 为评估算法，STR-C 为情感连接，STR-S 为情绪反应序列。</p>
+<p>M3 意志：依价值信号裁决多目标冲突，统筹调度资源，形成行动承诺。<span class="preview-tag">Preview</span>RES-D 为意志储备，RES-B 为目标根基；DSP-F 为主动决策，DSP-B 为自动决策；STR-R 为决策算法，STR-C 为价值绑定，STR-S 为注意力序列。</p>
 
-<p>M5 言语是符号接口与社会连接。RES-D 为叙事连贯感，RES-B 为叙事根基；DSP-F 为对外沟通，DSP-B 为内心独白；STR-R 为叙事逻辑，STR-C 为社会纽带，STR-S 为沟通模式序列。</p>
+<p>M4 情绪：对内外部刺激进行价值评价并产生效价信号，标示动机意义。<span class="preview-tag">Preview</span>RES-D 为情绪容限，RES-B 为价值根基；DSP-F 为情绪管理，DSP-B 为本能情绪；STR-R 为评估算法，STR-C 为情感连接，STR-S 为情绪反应序列。</p>
 
-<p>M6 行为是外部执行器。RES-D 为启动能量，RES-B 为习惯根基；DSP-F 为刻意行动，DSP-B 为习惯动作；STR-R 为行为准则，STR-C 为习惯触发，STR-S 为实践循环序列。</p>
+<p>M5 言语：将心智状态压缩转译为符号与叙事，承担自我标记与社会沟通。<span class="preview-tag">Preview</span>RES-D 为叙事连贯感，RES-B 为叙事根基；DSP-F 为对外沟通，DSP-B 为内心独白；STR-R 为叙事逻辑，STR-C 为社会纽带，STR-S 为沟通模式序列。</p>
+
+<p>M6 行为：将意图转化为行动序列并经反馈修正，直接改变外部环境。<span class="preview-tag">Preview</span>RES-D 为启动能量，RES-B 为习惯根基；DSP-F 为刻意行动，DSP-B 为习惯动作；STR-R 为行为准则，STR-C 为习惯触发，STR-S 为实践循环序列。</p>
 
 <div class="table-wrap">
 <table>
@@ -213,7 +215,7 @@
 
 <p>表示完整性要求全部相关状态可在 42 维中表示。操作可分解性要求干预可分解为四类操作算子或其组合。约束不违反性要求模型不违反结构约束、跨层依赖与级联规则。三项要求同时是接口检查项：一个诊断报告若无法给出坐标，一个干预方案若无法分解为算子，一个预测若违反资源约束，都不能进入下游管线。</p>
 
-<p>状态的工作定义目前处于 Preview 阶段。模块—四层—42 格的编码体系与逐维描述已经完成研发与外审，但尚未完成转正所需的判别测试。现行正式文本仍沿用第一代描述性称谓，工作定义作为候选版本并行使用。教材在需要逐维细节时采用工作定义的语义，同时明确其 Preview 地位，不把候选版本当作已定稿的正式定义。</p>
+<p>状态的工作定义目前处于 Preview 阶段。模块—四层—42 格的编码体系与逐维描述已经完成研发与外审，但尚未完成转正所需的判别测试。§5.3 的六条模块定义取 v0.10.4、句末标 Preview；模块名称与工程定位仍按教材统一口径表述。教材在需要逐维细节时采用工作定义的语义，同时标明其 Preview 身份，不把候选版本当作已定稿的正式定义。</p>
 
 <div class="table-wrap">
 <table>

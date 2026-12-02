@@ -2999,3 +2999,26 @@ html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs
   }
   @page { margin: 16mm 14mm; }
 }
+
+/* ===== Preview 标记（定义版本标签，碳基正文同行使用） =====
+   用于标注"这一句取工作定义候选版本"，与 /changelog/ 的版本记录配套。
+   不写沿革、只标身份与版本。 */
+.preview-tag {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0.02em 0.34em 0.05em;
+  font-family: var(--font-mono);
+  font-size: 0.66em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-navy-600);
+  border: 1px solid color-mix(in srgb, var(--color-navy-600) 32%, transparent);
+  border-radius: 2px;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+@media print {
+  .preview-tag { border-color: #999; color: #333; }
+}
+.preview-tag { margin-right: 0.3em; }
+.table-note { margin: -0.4rem 0 0.9rem; font-size: 0.9rem; color: var(--color-slate-500); }

@@ -678,14 +678,18 @@ html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
      字＝蓝墨 #16202B（纸 11.9:1）／次墨 #22303E／弱墨 #4E5C6B
    夜间档的组件覆盖全部按 data-theme="dark" 写，碳基页改 light 后自然不生效。 */
 html[data-theme="light"] body[data-domain="carbon"] {
-  --paper: #F1E3DC;
+  /* 2026-12-02 主理令：纸色改 A1「Kindle 米黄」#F4ECD8（电纸书那档泛黄纸，公认耐看） */
+  --paper: #F4ECD8;
+  /* 纸面三档：底／卡／芯片。收成令牌后换纸色只动这一处 */
+  --paper-card: #FBF6E4;
+  --paper-chip: #ECE3CE;
   --ink-strong: #16202B;
   --ink: #22303E;
   --ink-muted: #4E5C6B;
 
   --bg-page:      var(--paper);
-  --bg-surface:   #FAF1EC;
-  --bg-surface-2: #E9DAD2;
+  --bg-surface:   var(--paper-card);
+  --bg-surface-2: var(--paper-chip);
 
   --text-strong:  var(--ink-strong);
   --text-body:    var(--ink);
@@ -699,8 +703,8 @@ html[data-theme="light"] body[data-domain="carbon"] {
   --border-subtle: rgba(18, 51, 92, 0.18);
   --border-faint:  rgba(18, 51, 92, 0.10);
 
-  --glass-bg:        rgba(250, 241, 236, 0.86);
-  --glass-bg-strong: rgba(250, 241, 236, 0.94);
+  --glass-bg:        rgba(251, 246, 228, 0.86);
+  --glass-bg-strong: rgba(251, 246, 228, 0.94);
 
   --gradient-page:
     radial-gradient(900px 520px at 12% -8%, rgba(18, 51, 92, 0.05), transparent 60%),
@@ -708,6 +712,58 @@ html[data-theme="light"] body[data-domain="carbon"] {
 
   background-color: var(--paper);
 }
+
+/* 夜间阅读档（2026-12-02 主理令：A1 白天 + B4 夜间）
+   不是暗色版式，只是同一套浅色结构把纸与墨整体调暗一档——
+   纸 #C9BCA3「褪光米黄」，墨压深到 #1A1712（9.5:1），在暗房里不炸眼、又不必为暗色重写组件。
+   开关位：<html class="dim">，由 nav-toggle 按系统外观挂上，可被 localStorage(intre-paper) 覆盖。 */
+html[data-theme="light"].dim body[data-domain="carbon"] {
+  --paper: #C9BCA3;
+  --paper-card: #D5C9B1;
+  --paper-chip: #BEB098;
+
+  --ink-strong: #1A1712;
+  --ink: #241F19;
+  --ink-muted: #4A3F31;
+
+  --link: #143F6B;
+  --link-hover: #0F3255;
+  --accent-text: #6A3104;
+  --text-emphasis: #6A3104;
+
+  --border-subtle: rgba(26, 23, 18, 0.22);
+  --border-faint:  rgba(26, 23, 18, 0.12);
+
+  --glass-bg:        rgba(213, 201, 177, 0.86);
+  --glass-bg-strong: rgba(213, 201, 177, 0.94);
+
+  --gradient-page:
+    radial-gradient(900px 520px at 12% -8%, rgba(26, 23, 18, 0.06), transparent 60%),
+    radial-gradient(760px 460px at 100% 0%, rgba(31, 72, 128, 0.05), transparent 58%);
+
+  /* 组件里还有一批吃全局冷灰/品牌蓝的文字（正文次段、眉标、章节码），
+     在暗纸上会发蓝发虚，这里整阶换成本纸系暖灰；只动文字向的档位。 */
+  --color-slate-700: #352C20;
+  --color-slate-600: #3F3527;
+  --color-slate-500: #4E4233;
+  --color-slate-400: #574A39;
+  --color-navy-500:  #163A63;
+  --color-navy-400:  #1B4272;
+  /* navy-50/200 在组件里当「淡蓝小底、淡蓝描边」用（目录选中项、标签、隔行），
+     暗纸上会浮一块冷蓝；换成纸系淡砂。 */
+  --color-navy-50:   #DED3BC;
+  --color-navy-200:  #C4B79E;
+  /* 琥珀在暗纸上要再压一档（verify 几页的强调字直接吃 700 档，原色只有 2.4:1） */
+  --color-amber-700: #6A3104;
+  --color-amber-600: #8A4A05;
+
+  background-color: var(--paper);
+}
+
+/* 术语坞是纸上的深蓝浮层：坞内链接不能吃纸面那个深蓝 --link（会变成深压深），
+   一律用亮档。夜间档同理，故两档共写一条。 */
+html[data-theme="light"] body[data-domain="carbon"] .gx-more { color: #A8C6EC; }
+html[data-theme="light"] body[data-domain="carbon"] .gx-more:hover { color: #C9DCF5; }
 
 /* 纸上的白卡统一换暖白，靠蓝线分格（原 #fff 落在纸上会浮起一块冷白） */
 html[data-theme="light"] body[data-domain="carbon"] .card,
@@ -741,7 +797,7 @@ html[data-theme="light"] body[data-domain="carbon"] code,
 html[data-theme="light"] body[data-domain="carbon"] pre,
 html[data-theme="light"] body[data-domain="carbon"] .code-block,
 html[data-theme="light"] body[data-domain="carbon"] .mono {
-  background-color: #E9DAD2;
+  background-color: var(--paper-chip);
   border-color: var(--border-subtle);
   color: var(--ink-strong);
 }
@@ -780,7 +836,7 @@ html[data-theme="light"] body[data-domain="carbon"] .toc-toggle-btn,
 html[data-theme="light"] body[data-domain="carbon"] .toc-close-btn,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-toggle,
 html[data-theme="light"] body[data-domain="carbon"] .textbook-sidebar-close {
-  background-color: #FAF1EC;
+  background-color: var(--paper-card);
 }
 
 /* 目录浮钮是「浮在纸上的深蓝块」，不跟着纸面变浅：字是白的，底必须留深。
@@ -797,8 +853,8 @@ html[data-theme="light"] body[data-domain="carbon"] .tech-label,
 html[data-theme="light"] body[data-domain="carbon"] .usage-code,
 html[data-theme="light"] body[data-domain="carbon"] .mx-cell,
 html[data-theme="light"] body[data-domain="carbon"] .meter-track {
-  background-color: #E9DAD2;
-  border-color: rgba(18, 51, 92, 0.16);
+  background-color: var(--paper-chip);
+  border-color: var(--border-subtle);
 }
 
 /* 描边统一偏暖：冷灰边落在纸上像脏污 */
@@ -810,7 +866,7 @@ html[data-theme="light"] body[data-domain="carbon"] .boundary,
 html[data-theme="light"] body[data-domain="carbon"] .toc-rail,
 html[data-theme="light"] body[data-domain="carbon"] .note,
 html[data-theme="light"] body[data-domain="carbon"] .manifesto-quote {
-  border-color: rgba(18, 51, 92, 0.18);
+  border-color: var(--border-subtle);
 }
 
 /* 页头带不再比纸亮一档：与纸同温，只留一条蓝线分界（硅基那边页头是红块，碳基不需要第二层壳） */
@@ -819,23 +875,30 @@ html[data-theme="light"] body[data-domain="carbon"] .page-header {
   border-bottom-color: var(--border-subtle);
 }
 html[data-theme="light"] body[data-domain="carbon"] blockquote {
-  background-color: #FAF1EC;
+  background-color: var(--paper-card);
   color: var(--ink);
   border-color: var(--border-subtle);
 }
 
-/* 中性阶整体偏暖：原 slate-50/100 是冷白灰，落在纸上发灰（声明块、卡片、隔层面都吃这三档） */
+/* 中性阶整体偏暖：原 slate-50/100 是冷白灰，落在纸上发灰（声明块、卡片、隔层面都吃这三档）。
+   2026-12-02：跟着 A1 纸色重推——每一档与纸的明度差保持原样（+6/-2/-15/-34），只换相。 */
 html[data-theme="light"] body[data-domain="carbon"] {
-  --color-slate-50:  #F7ECE6;
-  --color-slate-100: #EFE1D9;
-  --color-slate-200: #E2D0C6;
-  --color-slate-300: #CFBCB2;
+  --color-slate-50:  #FAF5E2;
+  --color-slate-100: #F2EAD5;
+  --color-slate-200: #E5D9C2;
+  --color-slate-300: #D2C5AE;
+}
+html[data-theme="light"].dim body[data-domain="carbon"] {
+  --color-slate-50:  #D5C9B1;
+  --color-slate-100: #CDC1A9;
+  --color-slate-200: #C2B69E;
+  --color-slate-300: #B2A68F;
 }
 html[data-theme="light"] body[data-domain="carbon"] .def-statement,
 html[data-theme="light"] body[data-domain="carbon"] .value-card,
 html[data-theme="light"] body[data-domain="carbon"] .callout,
 html[data-theme="light"] body[data-domain="carbon"] .quote-block {
-  background-color: #FAF1EC;
+  background-color: var(--paper-card);
   border-color: var(--border-subtle);
 }
 

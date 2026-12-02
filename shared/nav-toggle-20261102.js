@@ -13,7 +13,34 @@
     // 2026-12-01 主理令：碳基域改米白纸面（蓝骨架），硅基域仍锁夜间。
     // 两域共用本脚本，故按 body[data-domain] 分派主题位；无标记的旧页仍落夜间。
     var _d = document.body ? document.body.getAttribute('data-domain') : null;
-    document.documentElement.setAttribute('data-theme', _d === 'carbon' ? 'light' : 'dark');
+    var _html = document.documentElement;
+    _html.setAttribute('data-theme', _d === 'carbon' ? 'light' : 'dark');
+
+    // 2026-12-02 主理令：碳基域「A1 白天 + B4 夜间」双档。
+    // 夜间不是暗色版式，是把纸与墨整体调暗一档（html.dim，令牌在 domain-switch.css），
+    // 所以组件规则一条不改。默认跟随系统外观，手动选择记在 localStorage(intre-paper)。
+    if (_d !== 'carbon') return;
+    var KEY = 'intre-paper';   // 'day' | 'dim' | 空=跟随系统
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function apply() {
+        var s = read();
+        var dim = s === 'dim' ? true : (s === 'day' ? false : !!(mq && mq.matches));
+        _html.classList.toggle('dim', dim);
+    }
+    apply();
+    if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function() { if (!read()) apply(); });
+    }
+    // 控制台可切换：INTRE.setPaper('day'|'dim'|'auto')
+    window.INTRE = window.INTRE || {};
+    window.INTRE.setPaper = function(v) {
+        try {
+            if (v === 'auto') { localStorage.removeItem(KEY); } else { localStorage.setItem(KEY, v); }
+        } catch (e) {}
+        apply();
+        return v;
+    };
 })();
 
 // Shared navigation toggle script (M4)

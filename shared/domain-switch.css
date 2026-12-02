@@ -323,6 +323,24 @@ html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap::after {
   color: var(--ink-muted);
 }
 
+/* 表头原吃碳基的藏青渐变（--gradient-navy）：纸卡一换暖，这块蓝就成了补丁，
+   在绛红域里尤其「串味」。改同族绛红，并把渐变从「逐格」提到 thead 整条——
+   逐格渐变会让四列表头各有一段色阶，看着像四块贴片。 */
+html[data-theme="dark"] body[data-domain="silicon"] thead {
+  background: linear-gradient(135deg, #8B3226 0%, #4C1611 100%);
+}
+html[data-theme="dark"] body[data-domain="silicon"] thead th {
+  background: transparent;
+  color: #FBEDE8;
+  border-bottom-color: rgba(255, 226, 216, 0.20);
+}
+
+/* 滚动条槽画在 <html> 上，站点默认深藏青：碳基米黄页、绛红页右侧会挂一条 15px 蓝边。
+   按域把 <html> 底色钉成该域纸色。 */
+html[data-theme="light"]:has(body[data-domain="carbon"]) { background-color: #F4ECD8; }
+html[data-theme="light"].dim:has(body[data-domain="carbon"]) { background-color: #C9BCA3; }
+html[data-theme="dark"]:has(body[data-domain="silicon"]) { background-color: #431410; }
+
 /* 原白卡面 → 暖绛纸；半透明白（发粉）一律换实底 */
 html[data-theme="dark"] body[data-domain="silicon"] .lock-panel,
 html[data-theme="dark"] body[data-domain="silicon"] .point-list li,

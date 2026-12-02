@@ -335,11 +335,36 @@ html[data-theme="dark"] body[data-domain="silicon"] thead th {
   border-bottom-color: rgba(255, 226, 216, 0.20);
 }
 
+/* 表身还留着两处碳基冷调：行分隔线 rgba(15,23,42,.06)（藏青墨 6%）、
+   隔行底吃 navy-50 26%。表头改成绛红后，这两处让表身仍偏冷，属同一处「串味」的下半截。
+   统一换成绛红系的暖线、暖隔行。 */
+html[data-theme="dark"] body[data-domain="silicon"] table td,
+html[data-theme="dark"] body[data-domain="silicon"] .table td {
+  border-bottom-color: rgba(107, 33, 25, 0.16);
+}
+html[data-theme="dark"] body[data-domain="silicon"] table tbody tr,
+html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr {
+  background: rgba(255, 250, 246, 0.55);
+}
+html[data-theme="dark"] body[data-domain="silicon"] table tbody tr:nth-child(even),
+html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr:nth-child(even) {
+  background: rgba(139, 50, 38, 0.06);
+}
+html[data-theme="dark"] body[data-domain="silicon"] table tbody tr:hover,
+html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr:hover {
+  background: rgba(139, 50, 38, 0.11);
+}
+
 /* 滚动条槽画在 <html> 上，站点默认深藏青：碳基米黄页、绛红页右侧会挂一条 15px 蓝边。
    按域把 <html> 底色钉成该域纸色。 */
 html[data-theme="light"]:has(body[data-domain="carbon"]) { background-color: #F4ECD8; }
 html[data-theme="light"].dim:has(body[data-domain="carbon"]) { background-color: #C9BCA3; }
 html[data-theme="dark"]:has(body[data-domain="silicon"]) { background-color: #431410; }
+
+/* 未启用 JS 时的底部告知条：HTML 里是内联的藏青底 #1F4880（89 页共用）。
+   它只在 JS 关闭时出现，而 data-theme 是 JS 挂的 —— 所以这里不能带主题前缀，
+   只按静态的 body[data-domain] 判域（内联样式需 !important）。 */
+body[data-domain="silicon"] [data-intre-gate-noscript] > div { background: #4C1611 !important; }
 
 /* 原白卡面 → 暖绛纸；半透明白（发粉）一律换实底 */
 html[data-theme="dark"] body[data-domain="silicon"] .lock-panel,
@@ -686,14 +711,16 @@ html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer .tech-labe
 html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
   background: #2F100C;
   background-image: none;
+  /* 原件带 0 8px 32px rgba(10,30,61,.12) 的藏青投影，绛红顶栏下面会浮一圈冷蓝晕 */
+  box-shadow: 0 8px 32px rgba(38, 10, 6, 0.45);
 }
 
 /* ---------- 纸面：碳基域换米白（2026-12-01 主理令「碳基也换这个米白做背景，蓝做主色」） ----------
    做法与硅基不同：碳基不重写夜间档，而是回到站内原有的日间调（那套本来就是米白底、藏青骨架、
    深字蓝链，对比度按白底校过），只把「白」换成「米白」并把承载面同温：
      骨架＝Navy（顶栏、hero、表头、页脚，品牌原色，未动）
-     阅读面＝暖纸 #F1E3DC、卡 #FAF1EC、芯片 #E9DAD2
-     字＝蓝墨 #16202B（纸 11.9:1）／次墨 #22303E／弱墨 #4E5C6B
+     阅读面＝暖纸 #F4ECD8、卡 #FBF6E4、芯片 #ECE3CE（A1 Kindle 米黄，2026-12-02 起）
+     字＝蓝墨 #16202B（纸 13.9:1）／次墨 #22303E／弱墨 #4E5C6B
    夜间档的组件覆盖全部按 data-theme="dark" 写，碳基页改 light 后自然不生效。 */
 html[data-theme="light"] body[data-domain="carbon"] {
   /* 2026-12-02 主理令：纸色改 A1「Kindle 米黄」#F4ECD8（电纸书那档泛黄纸，公认耐看） */
@@ -761,6 +788,8 @@ html[data-theme="light"].dim body[data-domain="carbon"] {
 
   /* 组件里还有一批吃全局冷灰/品牌蓝的文字（正文次段、眉标、章节码），
      在暗纸上会发蓝发虚，这里整阶换成本纸系暖灰；只动文字向的档位。 */
+  --color-slate-900: #1A140F;
+  --color-slate-800: #241C14;
   --color-slate-700: #352C20;
   --color-slate-600: #3F3527;
   --color-slate-500: #4E4233;
@@ -899,12 +928,21 @@ html[data-theme="light"] body[data-domain="carbon"] blockquote {
 }
 
 /* 中性阶整体偏暖：原 slate-50/100 是冷白灰，落在纸上发灰（声明块、卡片、隔层面都吃这三档）。
-   2026-12-02：跟着 A1 纸色重推——每一档与纸的明度差保持原样（+6/-2/-15/-34），只换相。 */
+   2026-12-02：跟着 A1 纸色重推——每一档与纸的明度差保持原样（+6/-2/-15/-34），只换相。
+   2026-12-02（巡检）：400–900 这半阶在原调里是「白底时代的冷蓝灰」，正文、表格单元、
+   章节码、眉标全吃它，落在米黄纸上整段发灰蓝（#334155 与纸相差 25° 色相），
+   是换纸后仍显冷的根因。按「蓝墨字」收到墨色家族，明度关系不动。 */
 html[data-theme="light"] body[data-domain="carbon"] {
   --color-slate-50:  #FAF5E2;
   --color-slate-100: #F2EAD5;
   --color-slate-200: #E5D9C2;
   --color-slate-300: #D2C5AE;
+  --color-slate-400: #63707C;
+  --color-slate-500: #4E5C6B;
+  --color-slate-600: #35434F;
+  --color-slate-700: #22303E;
+  --color-slate-800: #1B2733;
+  --color-slate-900: #16202B;
 }
 html[data-theme="light"].dim body[data-domain="carbon"] {
   --color-slate-50:  #D5C9B1;
@@ -957,10 +995,8 @@ html[data-theme="light"] body[data-domain="carbon"] .table th {
   color: #F7FBFF;
 }
 
-/* 弱墨档再压一档：slate-400 原值 #94A3B8 落在纸上只有 2.0（页眉统计、矩阵角标在用） */
-html[data-theme="light"] body[data-domain="carbon"] {
-  --color-slate-400: #6B7A8A;
-}
+/* 弱墨档：slate-400 原值 #94A3B8 落在纸上只有 2.0（页眉统计、矩阵角标、箭头标签在用）。
+   巡检时并进上面的墨色家族（#63707C），不再单留一档冷灰。 */
 
 /* 三层融合的卡：原按深底写的白字，落到暖白卡上成白压白。
    核心层另有一条 rgba(255,255,255,.5) 竖排层位标，同批漏改 ⇒ L2 直接消失，此处一并收口。 */

@@ -1,0 +1,27 @@
+/* INTRE 本地字体 · 自托管（2026-12-02）
+   只带 latin 子集，中文交给系统字族（PingFang SC / 微软雅黑）。
+   三个文件都是可变字体，一份覆盖全部字重。 */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/inter-var.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono-var.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/josefin-sans-var.woff2) format('woff2');
+}

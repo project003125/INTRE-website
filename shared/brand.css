@@ -91,10 +91,12 @@
   --shadow-raise:   0 8px 28px rgba(10, 30, 61, 0.10);
 
   /* ---- 排版系统 ---- */
-  /* 字体族（遵循 06-S-05 品牌视觉规范） */
+  /* 字体族（遵循 06-S-05 品牌视觉规范）
+     拉丁字族自托管（shared/fonts/，仅 latin 子集）；中文直接走系统字族，
+     不再拉 Noto Sans SC 网络字，中文渲染与系统一致、无等待。 */
   --font-logo:    'Josefin Sans', 'Century Gothic', 'Futura', sans-serif;
-  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-chinese: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-chinese: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono:    'JetBrains Mono', 'Consolas', 'Monaco', monospace;
 
   /* ---- 字号体系 ---- */

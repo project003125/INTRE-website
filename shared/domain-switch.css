@@ -274,6 +274,7 @@ html[data-theme="dark"] body[data-domain="silicon"] {
   --color-white-55: rgba(255, 240, 234, 0.66);
   --glass-bg:        rgba(87, 32, 26, 0.62);
   --glass-bg-strong: rgba(87, 32, 26, 0.80);
+  --glass-solid:     #4E2219;
   --glass-border:    rgba(255, 226, 216, 0.14);
   --glass-highlight: inset 0 1px 0 rgba(255, 240, 234, 0.07);
 
@@ -728,6 +729,8 @@ html[data-theme="light"] body[data-domain="carbon"] {
   /* 纸面三档：底／卡／芯片。收成令牌后换纸色只动这一处 */
   --paper-card: #FBF6E4;
   --paper-chip: #ECE3CE;
+  /* 移动端去毛玻璃时用的实底（与 --glass-bg 0.86 盖在纸上的观感一致） */
+  --glass-solid: #FAF5E5;
   --ink-strong: #16202B;
   --ink: #22303E;
   --ink-muted: #4E5C6B;
@@ -786,6 +789,7 @@ html[data-theme="light"].dim body[data-domain="carbon"] {
 
   --glass-bg:        rgba(213, 201, 177, 0.86);
   --glass-bg-strong: rgba(213, 201, 177, 0.94);
+  --glass-solid:     #D3C6AE;
 
   --gradient-page:
     radial-gradient(900px 520px at 12% -8%, rgba(26, 23, 18, 0.06), transparent 60%),

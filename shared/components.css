@@ -2460,10 +2460,21 @@ main .section-label::before {
 
 @media (max-width: 768px) {
   body { background-attachment: scroll; }
+  /* 2026-12-02：移动端去掉卡片毛玻璃。中低端安卓上 blur 是滚动掉帧的主因，
+     实底观感与 0.86 玻璃面几乎一致（--glass-solid 按纸色/域各给一档）。 */
   main .card, main .module-card, main .op-card, main .info-box, main .table-responsive,
   main .chapter-card, main .layer-card, main .entry-card {
-    -webkit-backdrop-filter: blur(12px) saturate(120%);
-    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--glass-solid, #FAF5E5);
+  }
+  .btn-outline {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  nav.site-nav {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 }
 
@@ -2812,3 +2823,105 @@ html[data-theme="dark"] .method-card .mc-enter { color: var(--accent-text); }
 html[data-theme="dark"] .layer-node .layer-var { color: var(--text-muted); }
 html[data-theme="dark"] .identity-label { color: rgba(255, 255, 255, 0.66); }
 html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs #6E5F4B 在深底 2.7:1 */
+
+/* ============================================================
+   打印样式（2026-12-02）
+   教材 / 讲稿按 Ctrl+P 或「存为 PDF」时给一份干净的白纸黑字：
+   去浮层、去纸色、去投影，表格留框，标题不与正文分家。
+   ============================================================ */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body { font-size: 11pt; line-height: 1.65; }
+
+  /* 浮层与交互件一律不印 */
+  nav.site-nav,
+  footer.site-footer,
+  .paper-toggle,
+  .nav-toggle,
+  .domain-switch,
+  .toc-nav,
+  .toc-sidebar,
+  .toc-overlay,
+  .toc-toggle-btn,
+  .back-link,
+  .gx-dock,
+  .scroll-progress,
+  .table-scroll-hint,
+  .intre-gate,
+  [data-intre-gate-noscript],
+  .theme-toggle,
+  .skip-link,
+  .skip-nav { display: none !important; }
+
+  /* 纸张：所有面都变白，边框降到能看见的浅灰 */
+  main .card, main .module-card, main .op-card, main .info-box, main .stat-card,
+  main .chapter-card, main .layer-card, main .entry-card, main .table-responsive,
+  .hero, .hero-inner, section {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #c8c8c8 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .hero { border: 0 !important; }
+  /* 页头、面包屑、引言块也带纸色底，一并转白（引言块保留左侧竖线做层次） */
+  .breadcrumb, .page-header, blockquote, figure, .objectives, .learning-objectives {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  main .card, main .module-card, main .op-card, main .info-box, main .chapter-card,
+  main .layer-card, main .entry-card, .stat-card, figure, blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 章节计数器的淡色数字在纸上几乎看不见，直接不印 */
+  .section-label::before { display: none !important; }
+
+  /* 表格：留框线，表头灰底黑字，跨页重复表头 */
+  table { border-collapse: collapse !important; width: 100% !important; }
+  thead { display: table-header-group; }
+  th, td {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #b8b8b8 !important;
+    padding: 6px 8px !important;
+    font-size: 9.5pt;
+  }
+  thead th { background: #eeeeee !important; font-weight: 700; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+
+  /* 标题不落在页尾，正文不跨页断在标题前 */
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; color: #000 !important; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* 链接保持纯文字，不印 URL（正文里 URL 太长会把版心撑破） */
+  a { color: #111 !important; text-decoration: none !important; }
+
+  img, svg { max-width: 100% !important; page-break-inside: avoid; }
+
+  pre, code, kbd {
+    background: #f6f6f6 !important;
+    border: 1px solid #d0d0d0 !important;
+    color: #111 !important;
+    font-size: 9pt;
+  }
+
+  /* 正文版心放宽：屏幕上为留白收窄的 max-width 在纸上反而浪费；
+     教材页 main 还带 210px 右边距（给固定目录让位），打印时一并收回 */
+  .container, .content, main { max-width: none !important; }
+  main {
+    background: #ffffff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  @page { margin: 16mm 14mm; }
+}

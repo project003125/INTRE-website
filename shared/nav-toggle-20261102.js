@@ -18,30 +18,69 @@
 
     // 2026-12-02 主理令：碳基域「A1 白天 + B4 夜间」双档。
     // 夜间不是暗色版式，是把纸与墨整体调暗一档（html.dim，令牌在 domain-switch.css），
-    // 所以组件规则一条不改。默认跟随系统外观，手动选择记在 localStorage(intre-paper)。
+    // 所以组件规则一条不改。默认 A1（白天）——不再跟随系统外观，避免手机夜间模式一进来就是 B4；
+    // 手动选择记在 localStorage(intre-paper)，导航条上的 A1/B4 胶囊由本文件注入（见 injectPaper）。
     if (_d !== 'carbon') return;
-    var KEY = 'intre-paper';   // 'day' | 'dim' | 空=跟随系统
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var KEY = 'intre-paper';   // 'day' | 'dim'；默认 'day'
     function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function current() { return read() === 'dim' ? 'dim' : 'day'; }
+    function syncButtons() {
+        var btns = document.querySelectorAll('.paper-toggle [data-paper]');
+        for (var i = 0; i < btns.length; i++) {
+            var on = btns[i].getAttribute('data-paper') === current();
+            btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    }
     function apply() {
-        var s = read();
-        var dim = s === 'dim' ? true : (s === 'day' ? false : !!(mq && mq.matches));
-        _html.classList.toggle('dim', dim);
+        _html.classList.toggle('dim', current() === 'dim');
+        syncButtons();
     }
-    apply();
-    if (mq && mq.addEventListener) {
-        mq.addEventListener('change', function() { if (!read()) apply(); });
-    }
-    // 控制台可切换：INTRE.setPaper('day'|'dim'|'auto')
-    window.INTRE = window.INTRE || {};
-    window.INTRE.setPaper = function(v) {
-        try {
-            if (v === 'auto') { localStorage.removeItem(KEY); } else { localStorage.setItem(KEY, v); }
-        } catch (e) {}
+    function injectPaper() {
+        var nav = document.querySelector('.site-nav .nav-container');
+        if (!nav || nav.querySelector('.paper-toggle')) { syncButtons(); return; }
+        var wrap = document.createElement('div');
+        wrap.className = 'paper-toggle';
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', '纸色：A1 白天 / B4 夜间');
+        wrap.innerHTML =
+            '<button type="button" data-paper="day" title="A1 · Kindle 米黄（白天）">A1</button>' +
+            '<button type="button" data-paper="dim" title="B4 · 褪光米黄（夜间）">B4</button>';
+        wrap.addEventListener('click', function (e) {
+            var b = e.target && e.target.closest ? e.target.closest('[data-paper]') : null;
+            if (!b) return;
+            window.INTRE.setPaper(b.getAttribute('data-paper'));
+        });
+        // 桌面：挂在导航条最右端（域名胶囊的 margin-right:auto 会把导航项推到右侧，
+        // 胶囊紧随其后 = 右上角工具位）；窄屏靠 CSS order 挪到汉堡左边。
+        var anchor = nav.querySelector('.nav-links') || nav.querySelector('.domain-switch') || nav.querySelector('.nav-logo');
+        if (anchor && anchor.parentNode === nav) {
+            nav.insertBefore(wrap, anchor.nextSibling);
+        } else {
+            nav.appendChild(wrap);
+        }
         apply();
-        return v;
+    }
+    // 控制台可切换：INTRE.setPaper('day'|'dim')
+    window.INTRE = window.INTRE || {};
+    window.INTRE.setPaper = function (v) {
+        try { localStorage.setItem(KEY, v === 'dim' ? 'dim' : 'day'); } catch (e) {}
+        apply();
+        return current();
     };
+    apply();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectPaper);
+    } else {
+        injectPaper();
+    }
 })();
+// 多页之间保持同步：另一个标签页改了纸色，本页跟着变
+window.addEventListener('storage', function (e) {
+    if (e && e.key === 'intre-paper' && document.body &&
+        document.body.getAttribute('data-domain') === 'carbon') {
+        document.documentElement.classList.toggle('dim', e.newValue === 'dim');
+    }
+});
 
 // Shared navigation toggle script (M4)
 // Replaces inline onclick handlers with accessible JS

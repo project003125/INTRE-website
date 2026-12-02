@@ -96,9 +96,61 @@ nav.site-nav {
   justify-content: center;
 }
 
+/* 纸色开关（A1 白天 ／ B4 夜间）——由 nav-toggle.js 注入到 .nav-container。
+   与 .domain-switch 同一套胶囊语汇：3px 内衬、半透明白描边、选中反白。
+   两段式而非单键：A1/B4 是两档有名有姓的纸，标出来才点得明白。 */
+.paper-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 0.3rem;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  flex: 0 0 auto;
+}
+.paper-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 0.32rem 0.42rem;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-normal) var(--ease-smooth),
+              color var(--duration-normal) var(--ease-smooth);
+}
+.paper-toggle button:hover { color: var(--color-white); }
+.paper-toggle button[aria-pressed="true"] {
+  background: var(--color-white);
+  color: var(--color-navy-800);
+}
+.paper-toggle button:focus-visible {
+  outline: 2px solid var(--color-navy-400);
+  outline-offset: 2px;
+}
+
 @media (max-width: 1080px) {
   .nav-toggle {
     display: block;
+  }
+
+  /* 窄屏两行制里，纸色开关跟在品牌行右端、紧挨汉堡（order 见下方两行制规则）。
+     触控尺寸放大一档：胶囊 3px 内衬 + 按钮 0.46rem 内距 ≈ 36px 高。 */
+  nav.site-nav .paper-toggle {
+    order: 2;
+    margin-left: 0;
+    padding: 3px;
+  }
+  nav.site-nav .paper-toggle button {
+    padding: 0.46rem 0.6rem;
+    font-size: 0.72rem;
   }
 
   .nav-links {
@@ -138,16 +190,26 @@ nav.site-nav {
   }
 }
 
-/* 1081–1240：横排导航压缩间距，避免折行后被导航高度裁掉 */
+/* 1081–1240：横排导航压缩间距，避免折行后被导航高度裁掉。
+   2026-12-02：纸色胶囊挤进这一档后，右侧要再让 30–40px，故链接内距 0.5→0.38rem。 */
 @media (min-width: 1081px) and (max-width: 1240px) {
   nav.site-nav .nav-container {
     gap: 0.5rem;
   }
 
   .nav-links a {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.76rem;
-    min-width: 3.6rem;
+    padding: 0.3rem 0.34rem;
+    font-size: 0.73rem;
+    min-width: 3.3rem;
+  }
+
+  .nav-links {
+    gap: 0.1rem;
+  }
+
+  /* 同一档里把域胶囊的左右内距收一档（整名两段仍读得全），给纸色胶囊腾位 */
+  .domain-switch a {
+    padding: 0.42rem 0.8rem;
   }
 }
 

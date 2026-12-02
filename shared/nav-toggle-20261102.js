@@ -41,10 +41,11 @@
         var wrap = document.createElement('div');
         wrap.className = 'paper-toggle';
         wrap.setAttribute('role', 'group');
-        wrap.setAttribute('aria-label', '纸色：A1 白天 / B4 夜间');
+        wrap.setAttribute('aria-label', '纸色：日间 / 夜间');
+        // 标签写「日间／夜间」——A1/B4 是内部代号，读者看不懂；代号只留在 tooltip 里备查。
         wrap.innerHTML =
-            '<button type="button" data-paper="day" title="A1 · Kindle 米黄（白天）">A1</button>' +
-            '<button type="button" data-paper="dim" title="B4 · 褪光米黄（夜间）">B4</button>';
+            '<button type="button" data-paper="day" title="日间 · A1 Kindle 米黄 #F4ECD8">日间</button>' +
+            '<button type="button" data-paper="dim" title="夜间 · B4 褪光米黄 #C9BCA3">夜间</button>';
         wrap.addEventListener('click', function (e) {
             var b = e.target && e.target.closest ? e.target.closest('[data-paper]') : null;
             if (!b) return;

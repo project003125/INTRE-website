@@ -98,9 +98,10 @@ nav.site-nav {
   justify-content: center;
 }
 
-/* 纸色开关（A1 白天 ／ B4 夜间）——由 nav-toggle.js 注入到 .nav-container。
-   与 .domain-switch 同一套胶囊语汇：3px 内衬、半透明白描边、选中反白。
-   两段式而非单键：A1/B4 是两档有名有姓的纸，标出来才点得明白。 */
+/* 纸色开关（日间 ／ 夜间）——由 nav-toggle.js 注入到 .nav-container。
+   与 .domain-switch 同一套胶囊语汇：内衬、半透明白描边、选中反白。
+   两段写「日间／夜间」而不是内部代号 A1／B4：读者只认白天黑夜，代号放 tooltip。
+   两段式而非单键：写清两档各自是什么，才点得明白。 */
 .paper-toggle {
   display: inline-flex;
   align-items: center;
@@ -117,13 +118,13 @@ nav.site-nav {
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
   color: rgba(255, 255, 255, 0.72);
-  padding: 0.32rem 0.42rem;
+  padding: 0.3rem 0.46rem;
   border-radius: var(--radius-pill);
   transition: background-color var(--duration-normal) var(--ease-smooth),
               color var(--duration-normal) var(--ease-smooth);

@@ -755,6 +755,11 @@ html[data-theme="light"] body[data-domain="carbon"] {
     radial-gradient(900px 520px at 12% -8%, rgba(18, 51, 92, 0.05), transparent 60%),
     radial-gradient(760px 460px at 100% 0%, rgba(31, 72, 128, 0.04), transparent 58%);
 
+  /* navy-200 在组件里是「淡蓝鬼影层」：章节计数器（.section-label::before）、
+     卡片 9px 角标、卡码悬停描边、hero 的一层淡光。纸一暖，这层淡蓝就成了纸上唯一发冷的东西
+     （#BDD0E8 落在纸上 1.35:1，几乎只剩一层蓝雾）。与夜间档同口径，换成比纸深一档的暖砂。 */
+  --color-navy-200: #E8DBBF;
+
   background-color: var(--paper);
 }
 

@@ -44,7 +44,16 @@ def main():
         m = re.search(r'<meta name="robots" content="([^"]*)"', body)
         if m and 'noindex' in m.group(1):
             continue
-        url = BASE if page == 'index.html' else BASE + page[:-len('index.html')]
+        if page == 'index.html':
+            url = BASE
+        elif page.endswith('/index.html'):
+            # 目录页收敛到 /dir/ 形式
+            url = BASE + page[:-len('index.html')]
+        else:
+            # 普通页（textbook/ch01.html、verify/01-xxx.html）保留完整文件名。
+            # 旧写法对所有页都截掉 len('index.html')=10 个字符，导致章节页被截成
+            # /textbook/ 或 /textbook，29 个章节挤成 30 条重复 URL，verify 页也被截断。
+            url = BASE + page
         items.append((url, last_commit(page)))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

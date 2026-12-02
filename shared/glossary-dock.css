@@ -10,15 +10,20 @@
 html[data-theme="light"] .gx-dock{--bg-surface:#101D31;--bg-surface-2:#16263D;--text-strong:#F1F6FB;--text-body:#DCE6F2;--text-muted:#A9B9CD;--border-subtle:rgba(255,255,255,.14);--color-amber-500:#F59E0B;--color-amber-400:#FBBF24;}
 
 /* ---------- 收起态：一枚图标 ---------- */
-.gx-tab{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--border-subtle,rgba(255,255,255,.13));border-radius:12px;background:linear-gradient(158deg,#17293F 0%,#0D1A2C 100%);color:var(--text-emphasis,#EFC98B);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .18s,color .18s,box-shadow .18s,transform .18s;}
-.gx-tab:hover{border-color:rgba(245,158,11,.55);color:var(--color-amber-400,#FBBF24);box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 16px rgba(245,158,11,.16),inset 0 1px 0 rgba(255,255,255,.07);transform:translateY(-1px);}
+.gx-tab{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.26);border-radius:12px;background:linear-gradient(158deg,#356DAE 0%,#1B4576 52%,#122F5C 100%);color:#FBBF24;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 8px 20px rgba(10,30,61,.26),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(10,30,61,.04);transition:border-color .18s,color .18s,box-shadow .18s,transform .18s,background .18s;}
+.gx-tab:hover{background:linear-gradient(158deg,#FBBF24 0%,#F59E0B 100%);border-color:rgba(255,255,255,.62);color:#0A1E3D;box-shadow:0 10px 26px rgba(10,30,61,.28),0 0 18px rgba(245,158,11,.30),inset 0 1px 0 rgba(255,255,255,.42);transform:translateY(-1px);}
 .gx-tab:active,.gx-tab.gx-dragging{cursor:grabbing;transform:none;}
-.gx-tab.gx-dragging{box-shadow:0 16px 34px rgba(0,0,0,.46);}
-.gx-tab:focus-visible{outline:2px solid var(--color-amber-500,#F59E0B);outline-offset:3px;}
-.gx-tab .gx-ico{width:22px;height:22px;stroke-width:1.55;}
-.gx-tab .gx-lens{fill:rgba(245,158,11,.07);}
+.gx-tab.gx-dragging{box-shadow:0 16px 34px rgba(10,30,61,.34);}
+.gx-tab:focus-visible{outline:2px solid #F59E0B;outline-offset:3px;}
+.gx-tab .gx-ico{width:22px;height:22px;stroke-width:1.9;}
+.gx-tab .gx-lens{fill:rgba(251,191,36,.18);}
 .gx-tab .gx-handle{stroke:currentColor;stroke-width:1.9;}
-.gx-tab:hover .gx-lens{fill:rgba(245,158,11,.14);}
+.gx-tab:hover .gx-lens{fill:rgba(10,30,61,.12);}
+@media (prefers-reduced-motion: reduce){.gx-tab{transition:none;}}
+/* 浮窗展开后是固定夜间配色的深蓝面板（见本节开头"不在深色页面上弹出一块白卡"），
+   收起态因此保持深蓝同族：底色抬到 Navy-500→800、图标固定 Amber-400，
+   避免浅色主题把图标继承成 #8F4406 后压在深底上只剩 2.3:1。
+   悬停整枚点亮为琥珀，作为"可点"的一次性高光。 */
 .gx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .gx-ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;flex:none;}
 

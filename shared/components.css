@@ -55,8 +55,10 @@ nav.site-nav {
   font-size: 0.82rem;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
-  /* 统一最小宽度：active 药丸不因标签宽窄改变自身占位，右对齐排列下邻项不横移 */
-  min-width: 4.25rem;
+  /* 统一最小宽度：active 药丸不因标签宽窄改变自身占位，右对齐排列下邻项不横移。
+     2026-12-02：4.25→3.85rem —— 纸色胶囊入列后导航正好顶满 1180 容器，
+     胶囊与「首页」之间只剩 11px，视觉上黏成一串；这一档收窄后恢复到 ~60px 呼吸位。 */
+  min-width: 3.85rem;
   box-sizing: border-box;
   text-align: center;
   transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth);
@@ -200,7 +202,7 @@ nav.site-nav {
   .nav-links a {
     padding: 0.3rem 0.34rem;
     font-size: 0.73rem;
-    min-width: 3.3rem;
+    min-width: 3.05rem;
   }
 
   .nav-links {

@@ -1199,6 +1199,9 @@ hr {
   line-height: 1.7;
 }
 
+/* 页内锚点别被吸顶导航盖住 */
+[id] { scroll-margin-top: 5rem; }
+
 /* Hero 统计卡 —— 硬边缘阴影（Type B）营造包豪斯张力 */
 .hero-stats {
   display: grid;
@@ -1214,6 +1217,45 @@ hr {
   padding: 1.55rem 1.25rem 1.35rem;
   text-align: left;
   transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth), border-color var(--duration-fast) var(--ease-smooth);
+}
+/* 统计卡可直接当链接用（首页 42 维 / 5 架构 / 8 级三张） */
+a.stat-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+a.stat-card:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 3px;
+}
+/* 一卡多入口（首页「3 通道」：行为 / 语义 / 神经各自成链） */
+.stat-card--split .stat-label a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255,255,255,0.30);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-smooth), text-decoration-color var(--duration-fast) var(--ease-smooth);
+}
+.stat-card--split .stat-label a:hover,
+.stat-card--split .stat-label a:focus-visible {
+  color: var(--color-amber-500);
+  text-decoration-color: var(--color-amber-500);
+}
+/* 这张卡整体不可点，别整块浮起来误导 */
+.stat-card--split:hover {
+  transform: none;
+  box-shadow: var(--shadow-hard-navy-sm);
+}
+.stat-card--split:has(.stat-label a:hover) {
+  border-color: rgba(255,255,255,0.28);
+}
+/* 三个通道名各自成链：分隔点跟着前一个词走，窄屏改成竖排，免得断行留下孤零零的「·」 */
+.stat-channels .ch { white-space: nowrap; }
+.stat-channels .ch i { font-style: normal; margin: 0 0.3em; opacity: 0.5; }
+@media (max-width: 520px) {
+  .hero-stats .stat-card--split .stat-channels { display: flex; flex-direction: column; gap: 0.15rem; }
+  .stat-channels .ch i { display: none; }
 }
 .stat-card:hover {
   transform: translate(-2px, -2px);

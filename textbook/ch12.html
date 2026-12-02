@@ -15,11 +15,11 @@
     <meta name="twitter:title" content="第12章 PSCE 总览：六级管线与双工程">
     <meta name="twitter:description" content="PSCE 的六级管线、双工程切法、级间契约、L1 三端口、复杂度对照与三架构贯穿范围。">
     <link rel="stylesheet" href="textbook.css?v=14">
-<link rel="stylesheet" href="../shared/fonts.css?v=20261202a">
-<link rel="stylesheet" href="../shared/vendor/fa.css?v=20261202a">
-    <link rel="stylesheet" href="../shared/brand.css?v=20261202c">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=20261202c">
-    <link rel="stylesheet" href="../shared/components.css?v=20261202d">
+<link rel="stylesheet" href="../shared/fonts.css?v=13c0c4f8">
+<link rel="stylesheet" href="../shared/vendor/fa.css?v=6577054e">
+    <link rel="stylesheet" href="../shared/brand.css?v=25a14898">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=5f0423db">
+    <link rel="stylesheet" href="../shared/components.css?v=30cc25ec">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -43,24 +43,24 @@
     <div class="toc-overlay" id="tocOverlay"></div>
 
 <nav class="site-nav">
-        <div class="nav-container">
-            <a href="/INTRE-website/" class="nav-logo">INTRE</a>
-            <div class="domain-switch" role="group" aria-label="受众域切换"><a href="/INTRE-website/index.html" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="/INTRE-website/silicon/index.html" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
-            <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
-            <div class="nav-links" id="nav-menu">
-                <a href="/INTRE-website/">首页</a>
-                <a href="/INTRE-website/pmfs/">PMFS</a>
-                <a href="/INTRE-website/uplp/">UPLP</a>
-                <a href="/INTRE-website/unip/">UNIP</a>
-                <a href="/INTRE-website/ubmp/">UBMP</a>
-                <a href="/INTRE-website/pse/">PSCE</a>
-                <a href="/INTRE-website/rever/">REVER</a>
-                <a href="/INTRE-website/textbook/" class="active">教材</a>
-                <a href="/INTRE-website/compare/">对比</a>
-                <a href="/INTRE-website/glossary/">术语表</a>
-            </div>
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../">首页</a>
+            <a href="../pmfs/">PMFS</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../pse/">PSCE</a>
+            <a href="../rever/">REVER</a>
+            <a href="./" class="active">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../glossary/">术语表</a>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <div class="page-header">
         <div class="page-header-inner">
@@ -462,12 +462,12 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
         onload="renderMathInElement(document.querySelector('.textbook-content') || document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
 
-    <script src="../shared/nav-toggle-20261102.js?v=20261202d"></script>
-    <script src="../shared/sidebar.js?v=20261031f"></script>
+    <script src="../shared/nav-toggle-20261102.js?v=7636cb11"></script>
+    <script src="../shared/sidebar.js?v=d4e1f6f4"></script>
     <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
-    <script src="/INTRE-website/shared/gate.js?v=20261201a" defer></script>
-    <script src="/INTRE-website/shared/table-scroll.js?v=20261127a" defer></script>
-    <script src="../shared/glossary-data.js?v=20261127a" defer></script>
-    <script src="../shared/glossary-dock.js?v=20261201n" defer></script>
+    <script src="../shared/gate.js?v=16db4ec3" defer></script>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+    <script src="../shared/glossary-data.js?v=c15ba368" defer></script>
+    <script src="../shared/glossary-dock.js?v=8e2beeda" defer></script>
 </body>
 </html>

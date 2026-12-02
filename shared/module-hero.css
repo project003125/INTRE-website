@@ -16,7 +16,7 @@
     margin-bottom: .45rem;
 }
 #main-content .mod-hero h1 {
-    font-family: var(--font-logo, 'Josefin Sans', sans-serif);
+    font-family: var(--font-logo, 'INTRE Josefin', sans-serif);
     font-size: clamp(3.2rem, 6.6vw, 4.4rem);
     line-height: .95;
     letter-spacing: -.03em;

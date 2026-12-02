@@ -12,7 +12,7 @@
    → 06-格式治理/06-S-05-INTRE-品牌视觉规范.md §十一（AI 视觉合规执行守则）
 
    严禁事项（不读附录就动手会导致回归到 AI 默认值）：
-   ❌ 把 --font-logo 的 Josefin Sans 改成其他字体
+   ❌ 把 --font-logo 的 Josefin 字族（本站子集名 INTRE Josefin）换成其他字体
    ❌ 把 --font-body 的 Inter 改成其他字体
    ❌ 把 Inter / Josefin 改成 IBM Plex Sans / Fraunces
       （impeccable detector 报 overused-font 是已知误报，不要改）
@@ -94,7 +94,7 @@
   /* 字体族（遵循 06-S-05 品牌视觉规范）
      拉丁字族自托管（shared/fonts/，仅 latin 子集）；中文直接走系统字族，
      不再拉 Noto Sans SC 网络字，中文渲染与系统一致、无等待。 */
-  --font-logo:    'Josefin Sans', 'Century Gothic', 'Futura', sans-serif;
+  --font-logo:    'INTRE Josefin', 'Century Gothic', 'Futura', sans-serif;
   --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-chinese: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono:    'JetBrains Mono', 'Consolas', 'Monaco', monospace;

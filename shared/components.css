@@ -363,6 +363,23 @@ footer {
   margin-top: var(--space-3);
 }
 
+/* 第三方许可署名（Font Awesome 图标 CC BY 4.0 要求可见署名） */
+.footer-credit {
+  display: block;
+  width: 100%;
+  flex-basis: 100%;
+  margin: 0.45rem 0 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.footer-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer-credit a:hover { color: rgba(255,255,255,0.82); }
+
 /* ===== 响应式图片 (M6) ===== */
 img {
   max-width: 100%;

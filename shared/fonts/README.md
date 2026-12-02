@@ -29,4 +29,14 @@ Invoke-WebRequest $q -Headers @{ 'User-Agent' = $ua } | Select-Object -Expand Co
 # 3) 体积验收：三个文件合计应在 130 KB 上下
 ```
 
-许可证：Inter（SIL OFL 1.1）、JetBrains Mono（SIL OFL 1.1）、Josefin Sans（SIL OFL 1.1）。
+## 许可（重要）
+
+三个字族都是 SIL OFL 1.1。全文见仓库根目录 `licenses/Inter.txt`、`JetBrainsMono.txt`、`JosefinSans.txt`。
+
+- **Inter、JetBrains Mono**：版权声明里没有 Reserved Font Name，子集可以继续沿用原字族名。
+- **Josefin Sans**：版权声明带 `with Reserved Font Name "Josefin Sans"`。按 OFL 第 3 条，
+  裁剪过的子集不得再叫这个名字，所以 `fonts.css` 里的 `font-family` 用 **`INTRE Josefin`**，
+  字体文件内部 name 表也一并改过（版权与许可记录保留）。`brand.css` 的 `--font-logo` 指向这个新名字，
+  想换回原名会同时违反许可和品牌约束。
+
+站点上给读者的说明在 `/credits/`。

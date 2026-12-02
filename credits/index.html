@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECD8">
+    <title>INTRE · 第三方资源与许可</title>
+    <meta name="description" content="INTRE 站点用到的第三方字体、图标与公式排版库清单：来源、版本、许可与本站改动，含 OFL 保留名称与 CC BY 署名说明。">
+    <meta property="og:title" content="第三方资源与许可 · INTRE">
+    <meta property="og:description" content="字体、图标与公式排版库的来源、版本、许可与改动清单。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/credits/">
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
+    <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
+    <link rel="stylesheet" href="../shared/components.css?v=bbd708ce">
+    <link rel="stylesheet" href="../shared/domain-switch.css?v=7c30520d">
+    <style>
+        /* 页头（与 glossary 等内页同一套，组件表里没有全局版） */
+        .page-header {
+            background: var(--color-slate-100);
+            border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+        }
+        .page-header-inner {
+            max-width: var(--grid-container);
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-slate-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+        .page-header .sub { font-size: 1rem; color: var(--color-slate-600); font-weight: 400; }
+        .page-header .stats {
+            display: flex; justify-content: center; gap: 1.5rem;
+            margin-top: 1.2rem; font-size: 0.85rem; color: var(--color-slate-400);
+        }
+        .page-header .stats i { margin-right: 0.3rem; }
+
+        .credit-wrap { max-width: 940px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+        .credit-lede { font-size: 1.02rem; line-height: 1.75; color: var(--ink-muted, #4E5C6B); margin: 1.6rem 0 2rem; }
+        .credit-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+        .credit-table th, .credit-table td {
+            text-align: left; vertical-align: top; padding: .7rem .8rem;
+            border-bottom: 1px solid var(--border-faint, rgba(26,23,18,.12));
+        }
+        .credit-table th { font-weight: 600; color: var(--ink, #16202B); white-space: nowrap; }
+        .credit-table td code { font-family: var(--font-mono, monospace); font-size: .86em; }
+        .credit-table .lic { white-space: nowrap; }
+        .credit-note {
+            margin-top: 2.2rem; padding: 1.1rem 1.2rem;
+            border-left: 3px solid var(--accent, #C9A227);
+            background: var(--paper-card, #FBF6E4);
+        }
+        .credit-note h2 { font-size: 1rem; margin: 0 0 .6rem; }
+        .credit-note ol { margin: 0; padding-left: 1.2rem; }
+        .credit-note li { margin: .45rem 0; line-height: 1.7; font-size: .93rem; }
+        .credit-note a { color: var(--link, #143F6B); }
+        @media (max-width: 720px) {
+            .credit-table, .credit-table thead, .credit-table tbody, .credit-table tr, .credit-table td { display: block; width: 100%; }
+            .credit-table thead { display: none; }
+            .credit-table tr { border-bottom: 1px solid var(--border-subtle, rgba(26,23,18,.22)); padding: .5rem 0; }
+            .credit-table td { border: 0; padding: .25rem 0; }
+            .credit-table td::before { content: attr(data-label) "："; color: var(--ink-muted, #4E5C6B); }
+        }
+    </style>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../">首页</a>
+            <a href="../pmfs/">PMFS</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../pse/">PSCE</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../glossary/">术语表</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content">
+        <div class="page-header">
+            <div class="page-header-inner">
+                <h1>第三方资源与许可</h1>
+                <p class="sub">字体、图标与公式排版库的来源、许可与改动</p>
+                <div class="stats">
+                    <span><i class="fas fa-language" aria-hidden="true"></i> 3 个字族</span>
+                    <span><i class="fas fa-layer-group" aria-hidden="true"></i> 64 个图标</span>
+                    <span><i class="fas fa-square-root-variable" aria-hidden="true"></i> KaTeX</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="credit-wrap">
+            <p class="credit-lede">
+                本站是静态站点，字体、图标、公式排版库全部下载到仓库内自托管，页面运行时不再向任何 CDN 取资源。
+                下面把每一项的来路、版本、许可和本站做过的改动列清楚；许可原文随仓库发布在
+                <code>licenses/</code> 目录，索引进 <code>THIRD-PARTY.md</code>。
+            </p>
+
+            <div class="table-responsive">
+                <table class="credit-table">
+                    <thead>
+                        <tr><th>资源</th><th>版本</th><th class="lic">许可</th><th>本站改动</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="资源">Inter<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">The Inter Project Authors</span></td>
+                            <td data-label="版本">4.001 可变字重</td>
+                            <td class="lic" data-label="许可">SIL OFL 1.1</td>
+                            <td data-label="改动">取 latin 子集。该字族未声明保留名称，字族名沿用 Inter。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">JetBrains Mono<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">JetBrains</span></td>
+                            <td data-label="版本">2.211 可变字重</td>
+                            <td class="lic" data-label="许可">SIL OFL 1.1</td>
+                            <td data-label="改动">取 latin 子集。未声明保留名称，字族名不变。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">Josefin Sans<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">The Josefin Sans Project Authors</span></td>
+                            <td data-label="版本">2.001 可变字重</td>
+                            <td class="lic" data-label="许可">SIL OFL 1.1<br><span style="font-size:.85em">保留名称“Josefin Sans”</span></td>
+                            <td data-label="改动">取 latin 子集属修改版，依 OFL 第 3 条改名字族为 <code>INTRE Josefin</code>，原版权声明仍留在字体文件内。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">Font Awesome Free（Solid）<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">Fonticons, Inc.</span></td>
+                            <td data-label="版本">6.5.1</td>
+                            <td class="lic" data-label="许可">图标 CC BY 4.0<br>字体 SIL OFL 1.1</td>
+                            <td data-label="改动">只按站内实际用到的 64 个码位裁剪（原字体 153 KB → 7 KB）。属修改版，字族名改为 <code>INTRE Icons</code>。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">KaTeX<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">Khan Academy</span></td>
+                            <td data-label="版本">0.16.11</td>
+                            <td class="lic" data-label="许可">代码 MIT<br>字体 SIL OFL 1.1</td>
+                            <td data-label="改动">未改动；仅去掉 woff/ttf 非 woff2 字体文件以减体积。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">three.js（含 addons）<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)">three.js authors</span></td>
+                            <td data-label="版本">r160 系列</td>
+                            <td class="lic" data-label="许可">MIT</td>
+                            <td data-label="改动">未改动；仅被 <code>rct4-lab/</code> 实验页引用，不进导航与站点地图。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="credit-note">
+                <h2>三条容易踩的线，本站的处理</h2>
+                <ol>
+                    <li><strong>保留名称（Reserved Font Name）。</strong>OFL 允许改动字体，但不许改完还叫原名。Josefin Sans 与 Font Awesome 都带保留名称，所以本站的子集分别改叫 <code>INTRE Josefin</code>、<code>INTRE Icons</code>，连字体文件内部的字族名一并改掉。</li>
+                    <li><strong>许可要随副本走。</strong>OFL 要求每份副本都带版权声明与许可原文。仓库根目录的 <code>licenses/</code> 存了完整原文，随站点一起发布，不依赖第三方链接。</li>
+                    <li><strong>CC BY 要给署名。</strong>Font Awesome 的图标是 CC BY 4.0，署名放在本页与每页页脚的“字体与图标许可”链接里，同时注明做过裁剪。</li>
+                </ol>
+            </div>
+
+            <p class="credit-lede" style="margin-top:2rem">
+                站内图片均为自绘、程序生成或项目自有素材，没有使用图库照片或付费素材。正文与框架文本按页脚所述以 CC0 1.0 释出。
+                如需逐项核对，见仓库 <a href="https://github.com/project003125/INTRE-website/blob/main/THIRD-PARTY.md" target="_blank" rel="noopener noreferrer">THIRD-PARTY.md</a>
+                与 <a href="https://github.com/project003125/INTRE-website/tree/main/licenses" target="_blank" rel="noopener noreferrer">licenses/</a>。
+            </p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>版本 v1.0 (2026-12-02) · CC0 1.0</p>
+        
+<p class="footer-credit"><a href="./">字体与图标许可</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../shared/nav-toggle-20261102.js?v=4b625e42"></script>
+    <script src="../shared/domain-switch.js?v=aeff9e8d"></script>
+    <script src="../shared/gate.js?v=07914efb" defer></script>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+</body>
+</html>

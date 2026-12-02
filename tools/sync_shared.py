@@ -172,6 +172,25 @@ def stamp_versions(body, page):
     return body, n
 
 
+def ensure_footer_credit(body, page):
+    """在页脚补一行第三方许可署名（Font Awesome 的 CC BY 要求可见署名）。
+
+    多数页有 .footer-meta 容器，署名塞进去；硅基页与少数页只有 .footer-sitemap，
+    就退到 </footer> 前。两种情况都幂等。
+    """
+    if 'footer-credit' in body:
+        return body
+    line = ('<p class="footer-credit"><a href="%s">字体与图标许可</a>'
+            ' · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>'
+            % rel_href('credits', page))
+    m = re.search(r'<div class="footer-meta">(.*?)</div>', body, re.S)
+    if m:
+        return body[:m.end() - len('</div>')] + '\n<p class="footer-credit">' + line[len('<p class="footer-credit">'):] + '\n</div>' + body[m.end():]
+    if '<footer class="site-footer">' in body:
+        return body.replace('</footer>', '    ' + line + '\n</footer>', 1)
+    return body
+
+
 def main():
     check = '--check' in sys.argv
     only_nav = '--only-nav' in sys.argv
@@ -192,6 +211,7 @@ def main():
                 nav_changed += 1
         if not only_nav:
             body = ensure_theme_color(body, page)
+            body = ensure_footer_credit(body, page)
             body, n1 = relativize(body, page)
             path_fixed += n1
             body, n2 = stamp_versions(body, page)

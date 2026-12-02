@@ -24,4 +24,8 @@ python -c "from fontTools import subset; subset.main(['_fa-src.woff2','--output-
 - FA 6 里 `fa-chart-radar`、`fa-function` 属 **Pro** 图标，Free 字体没有字形；站内已分别换成
   `fa-chart-simple`、`fa-square-root-variable`。
 - 只引入了 solid（`fas` / `fa-solid`）。站内没有用 regular、brands，加之前先确认字体文件是否也需要补。
-- 许可证：图标 CC BY 4.0，字体 SIL OFL 1.1，版权归 Fonticons, Inc.
+- 许可证：图标 CC BY 4.0，字体 SIL OFL 1.1，版权归 Fonticons, Inc.；全文见 `../../licenses/FontAwesome-Free.txt`。
+- **保留名称**：官方字体带 `Reserved Font Name "Font Awesome"`。裁剪属修改版，故 `fa.css` 的
+  `@font-face` 字族名用 **`INTRE Icons`**，字体文件内部 name 表也已改名（版权与 OFL 记录保留）。
+  加新图标时不要把字族名改回 `Font Awesome`。
+- 站内署名：每页页脚有"字体与图标许可"链接，正文页在 `/credits/`，满足 CC BY 4.0 的署名要求。

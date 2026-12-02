@@ -42,10 +42,17 @@
         wrap.className = 'paper-toggle';
         wrap.setAttribute('role', 'group');
         wrap.setAttribute('aria-label', '纸色：日间 / 夜间');
-        // 标签写「日间／夜间」——A1/B4 是内部代号，读者看不懂；代号只留在 tooltip 里备查。
+        // 只用图形：太阳＝日间，月牙＝夜间。文字留给 aria-label 与 tooltip（读屏照样读得到）。
+        // 14px 下细描边会糊成一团，故日心与月牙用实心、只给太阳光芒留描边。
+        var ICON_SUN = '<svg viewBox="0 0 24 24" class="pt-ico" aria-hidden="true" focusable="false">' +
+            '<circle cx="12" cy="12" r="3.6" fill="currentColor"/>' +
+            '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
+            '<path d="M12 3.1v1.9M12 19v1.9M3.1 12h1.9M19 12h1.9M5.7 5.7l1.35 1.35M16.95 16.95l1.35 1.35M18.3 5.7l-1.35 1.35M7.05 16.95L5.7 18.3"/></g></svg>';
+        var ICON_MOON = '<svg viewBox="0 0 24 24" class="pt-ico" aria-hidden="true" focusable="false">' +
+            '<path d="M20.4 15A8.6 8.6 0 0 1 9 3.6 8.4 8.4 0 1 0 20.4 15z" fill="currentColor"/></svg>';
         wrap.innerHTML =
-            '<button type="button" data-paper="day" title="日间 · A1 Kindle 米黄 #F4ECD8">日间</button>' +
-            '<button type="button" data-paper="dim" title="夜间 · B4 褪光米黄 #C9BCA3">夜间</button>';
+            '<button type="button" data-paper="day" aria-label="日间" title="日间 · A1 Kindle 米黄 #F4ECD8">' + ICON_SUN + '</button>' +
+            '<button type="button" data-paper="dim" aria-label="夜间" title="夜间 · B4 褪光米黄 #C9BCA3">' + ICON_MOON + '</button>';
         wrap.addEventListener('click', function (e) {
             var b = e.target && e.target.closest ? e.target.closest('[data-paper]') : null;
             if (!b) return;

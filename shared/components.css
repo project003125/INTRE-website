@@ -100,8 +100,7 @@ nav.site-nav {
 
 /* 纸色开关（日间 ／ 夜间）——由 nav-toggle.js 注入到 .nav-container。
    与 .domain-switch 同一套胶囊语汇：内衬、半透明白描边、选中反白。
-   两段写「日间／夜间」而不是内部代号 A1／B4：读者只认白天黑夜，代号放 tooltip。
-   两段式而非单键：写清两档各自是什么，才点得明白。 */
+   只放图形不放字：太阳＝日间、月牙＝夜间；文字口径在 aria-label 与 tooltip 里。 */
 .paper-toggle {
   display: inline-flex;
   align-items: center;
@@ -118,16 +117,20 @@ nav.site-nav {
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: rgba(255, 255, 255, 0.72);
-  padding: 0.3rem 0.46rem;
+  padding: 0.34rem 0.5rem;
   border-radius: var(--radius-pill);
   transition: background-color var(--duration-normal) var(--ease-smooth),
               color var(--duration-normal) var(--ease-smooth);
+}
+/* 图标定尺：14px，跟着按钮文字色走（选中时随反白变藏青） */
+.paper-toggle .pt-ico {
+  display: block;
+  width: 14px;
+  height: 14px;
 }
 .paper-toggle button:hover { color: var(--color-white); }
 .paper-toggle button[aria-pressed="true"] {
@@ -145,15 +148,18 @@ nav.site-nav {
   }
 
   /* 窄屏两行制里，纸色开关跟在品牌行右端、紧挨汉堡（order 见下方两行制规则）。
-     触控尺寸放大一档：胶囊 3px 内衬 + 按钮 0.46rem 内距 ≈ 36px 高。 */
+     触控尺寸放大一档：胶囊 3px 内衬 + 按钮内距，约 44×36 的可点区。 */
   nav.site-nav .paper-toggle {
     order: 2;
     margin-left: 0;
     padding: 3px;
   }
   nav.site-nav .paper-toggle button {
-    padding: 0.46rem 0.6rem;
-    font-size: 0.72rem;
+    padding: 0.5rem 0.62rem;
+  }
+  nav.site-nav .paper-toggle .pt-ico {
+    width: 16px;
+    height: 16px;
   }
 
   .nav-links {

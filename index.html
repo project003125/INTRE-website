@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="shared/brand.css?v=2dd1a888">
-    <link rel="stylesheet" href="shared/components.css?v=e439c228">
+    <link rel="stylesheet" href="shared/components.css?v=4f43606b">
   <link rel="stylesheet" href="./shared/domain-switch.css?v=7c30520d">
     <!-- 无 JS 兜底：滚动渐显元素默认可见，避免内容永久隐藏 -->
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -1134,20 +1134,27 @@
             });
         }
 
-        /* ---------- 状态空间星座动画 ---------- */
+        /* ---------- 状态空间：42 维状态晶格 ----------
+           6 模块（列）× 7 子维（行）= 42 节点，M4-DSP-B 作枢纽（与 PMFS 页矩阵同一格位）。
+           逐行扫描带表示状态随时间更新。配色取自 brand.css：
+           网格与连线 Navy 400、节点 Navy 50、Amber 仅给枢纽。 */
         var canvas = document.getElementById('stateSpaceCanvas');
         if (!canvas || !canvas.getContext) return;
         var ctx = canvas.getContext('2d');
         var hero = canvas.parentElement;
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var W = 0, H = 0;
-        var particles = [];
-        var LINK_DIST = 130;
+        var COLS = 6, ROWS = 7, HUB = 3 * 7 + 3;
+        var nodes = [];
+        var lattice = { cx: 0, cy: 0, left: 0, top: 0, width: 0, height: 0, dim: 1 };
+        var gridStep = 64;
+        var COL_LINE = { r: 59, g: 111, b: 181 };
+        var COL_NODE = { r: 214, g: 229, b: 243 };
+        var COL_AMBER = { r: 245, g: 158, b: 11 };
 
-        // 品牌色（取自 brand.css）
-        var COL_NAVY = { r: 59, g: 111, b: 181 };   // navy-400 #3B6FB5
-        var COL_WHITE = { r: 255, g: 255, b: 255 };
-        var COL_AMBER = { r: 245, g: 158, b: 11 };  // amber-500 #F59E0B
+        function rgba(c, a) {
+            return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+        }
 
         function resize() {
             W = hero.offsetWidth;
@@ -1157,79 +1164,109 @@
             canvas.style.width = W + 'px';
             canvas.style.height = H + 'px';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            seed();
+            layout();
         }
 
-        function seed() {
-            particles = [];
-            var count = Math.max(36, Math.min(80, Math.round(W * H / 16000)));
-            for (var i = 0; i < count; i++) {
-                var roll = Math.random();
-                var type = roll < 0.08 ? 'hub' : (roll < 0.14 ? 'amber' : 'dot');
-                particles.push({
-                    x: Math.random() * W,
-                    y: Math.random() * H,
-                    vx: (Math.random() - 0.5) * 0.28,
-                    vy: (Math.random() - 0.5) * 0.28,
-                    r: type === 'hub' ? 3 : (type === 'amber' ? 2.2 : 1.4),
-                    type: type
-                });
+        function layout() {
+            var narrow = W < 760;
+            var gapX = Math.max(28, Math.min(74, W * 0.05));
+            var gapY = Math.max(24, Math.min(56, H * 0.064));
+            var width = gapX * (COLS - 1);
+            var height = gapY * (ROWS - 1);
+            lattice.cx = narrow ? W * 0.5 : W * 0.79;
+            lattice.cy = narrow ? H * 0.7 : H * 0.46;
+            lattice.left = lattice.cx - width / 2;
+            lattice.top = lattice.cy - height / 2;
+            lattice.width = width;
+            lattice.height = height;
+            lattice.dim = narrow ? 0.55 : 0.9;
+            gridStep = Math.max(48, Math.min(96, Math.round(W / 16)));
+            nodes = [];
+            for (var c = 0; c < COLS; c++) {
+                for (var r = 0; r < ROWS; r++) {
+                    nodes.push({
+                        x: lattice.left + c * gapX,
+                        y: lattice.top + r * gapY,
+                        col: c,
+                        row: r,
+                        phase: c * 0.7 + r * 0.45,
+                        hub: c * ROWS + r === HUB
+                    });
+                }
             }
         }
 
-        function rgba(c, a) {
-            return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+        function segment(a, b, alpha) {
+            ctx.strokeStyle = rgba(COL_LINE, alpha);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
         }
 
-        function draw() {
+        function draw(time) {
+            var t = time || 0;
             ctx.clearRect(0, 0, W, H);
+            ctx.lineWidth = 1;
 
-            // 连线（星座）
-            for (var i = 0; i < particles.length; i++) {
-                for (var j = i + 1; j < particles.length; j++) {
-                    var a = particles[i], b = particles[j];
-                    var dx = a.x - b.x, dy = a.y - b.y;
-                    var d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < LINK_DIST) {
-                        var alpha = (1 - d / LINK_DIST) * 0.16;
-                        ctx.strokeStyle = rgba(COL_NAVY, alpha);
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(a.x, a.y);
-                        ctx.lineTo(b.x, b.y);
-                        ctx.stroke();
-                    }
-                }
+            // 坐标网格：离晶格越远越淡，把视线收在晶格一侧
+            for (var gx = lattice.cx % gridStep; gx < W; gx += gridStep) {
+                var fadeX = Math.exp(-Math.abs(gx - lattice.cx) / (W * 0.3));
+                ctx.strokeStyle = rgba(COL_NODE, 0.05 * fadeX * lattice.dim);
+                ctx.beginPath();
+                ctx.moveTo(gx + 0.5, 0);
+                ctx.lineTo(gx + 0.5, H);
+                ctx.stroke();
+            }
+            for (var gy = lattice.cy % gridStep; gy < H; gy += gridStep) {
+                var fadeY = Math.exp(-Math.abs(gy - lattice.cy) / (H * 0.45));
+                ctx.strokeStyle = rgba(COL_NODE, 0.05 * fadeY * lattice.dim);
+                ctx.beginPath();
+                ctx.moveTo(0, gy + 0.5);
+                ctx.lineTo(W, gy + 0.5);
+                ctx.stroke();
             }
 
-            // 节点
-            for (var k = 0; k < particles.length; k++) {
-                var p = particles[k];
-                var col = p.type === 'hub' ? COL_NAVY : (p.type === 'amber' ? COL_AMBER : COL_WHITE);
-                var baseA = p.type === 'hub' ? 0.85 : (p.type === 'amber' ? 0.8 : 0.5);
-                ctx.fillStyle = rgba(col, baseA);
+            var scan = (t * 0.32) % (ROWS + 1) - 0.5;
+            var rowGap = lattice.height / (ROWS - 1);
+            var scanY = lattice.top + scan * rowGap;
+
+            // 扫描带
+            ctx.fillStyle = rgba(COL_NODE, 0.045 * lattice.dim);
+            ctx.fillRect(lattice.left - 28, scanY - 12, lattice.width + 56, 24);
+
+            // 晶格连线：行内与列内
+            for (var i = 0; i < nodes.length; i++) {
+                var n = nodes[i];
+                if (i + ROWS < nodes.length) segment(n, nodes[i + ROWS], 0.2 * lattice.dim);
+                if (n.row < ROWS - 1) segment(n, nodes[i + 1], 0.13 * lattice.dim);
+            }
+
+            // 节点：呼吸 + 扫描行提亮
+            for (var j = 0; j < nodes.length; j++) {
+                var p = nodes[j];
+                var breath = 0.5 + 0.5 * Math.sin(t * 1.1 + p.phase);
+                var near = Math.max(0, 1 - Math.abs(p.row - scan));
+                var alpha = (0.34 + breath * 0.22 + near * 0.4) * lattice.dim;
+                var radius = (p.hub ? 3.4 : 2.1) * (0.85 + breath * 0.18 + near * 0.4);
+                ctx.fillStyle = rgba(p.hub ? COL_AMBER : COL_NODE, Math.min(1, alpha));
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
                 ctx.fill();
-                // hub 光晕环
-                if (p.type === 'hub') {
-                    ctx.strokeStyle = rgba(COL_NAVY, 0.25);
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r + 4, 0, Math.PI * 2);
-                    ctx.stroke();
-                }
+            }
+
+            // 枢纽光环
+            var hub = nodes[HUB];
+            if (hub) {
+                ctx.strokeStyle = rgba(COL_AMBER, 0.38 * lattice.dim);
+                ctx.beginPath();
+                ctx.arc(hub.x, hub.y, 9 + Math.sin(t * 1.6) * 1.6, 0, Math.PI * 2);
+                ctx.stroke();
             }
         }
 
-        function step() {
-            for (var i = 0; i < particles.length; i++) {
-                var p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
-                if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
-            }
-            draw();
+        function step(time) {
+            draw(time / 1000);
             rafId = window.requestAnimationFrame(step);
         }
 
@@ -1266,11 +1303,11 @@
         resize();
         window.addEventListener('resize', function () {
             resize();
-            if (reduceMotion) draw();
+            if (reduceMotion) draw(0);
         });
 
         if (reduceMotion) {
-            draw(); // 降级：仅绘制静态一帧
+            draw(0); // 降级：仅绘制静态一帧
         } else {
             startAnim();
         }
@@ -1281,6 +1318,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=c15ba368" defer></script>
-    <script src="shared/glossary-dock.js?v=20261202b" defer></script>
+    <script src="shared/glossary-dock.js?v=d8db199e" defer></script>
 </body>
 </html>

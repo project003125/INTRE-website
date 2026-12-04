@@ -66,7 +66,7 @@
 </nav>
     <main id="main-content" class="container">
         <h1>PCUI 条目格式</h1>
-        <p class="subhead">一个概念在库里怎么写：一个主键、一串给人看的编码、一张坐标表、一段过闸记录。<strong>v1.0</strong></p>
+        <p class="subhead">概念条目在库内的固定写法：主键、展示串、坐标映射、过闸记录四段，另加正文七节。<strong>v1.0</strong></p>
 
         <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 一、四段结构</h2>
         <div class="table-responsive">
@@ -74,7 +74,7 @@
                 <thead><tr><th>段</th><th>干什么</th><th>写在哪</th><th>何时变</th></tr></thead>
                 <tbody>
                     <tr><td><strong>主键</strong></td><td>唯一标识，机器认它</td><td>YAML <code>pcui</code></td><td>终身不变</td></tr>
-                    <tr><td><strong>展示串</strong></td><td>给人一眼看到结构</td><td>正文一行，不进 YAML</td><td>随内容改版</td></tr>
+                    <tr><td><strong>展示串</strong></td><td>供人直接读取结构</td><td>正文一行，不进 YAML</td><td>随内容改版</td></tr>
                     <tr><td><strong>坐标映射</strong></td><td>落到 42 维的具体位置</td><td>正文第二节</td><td>随校准更新</td></tr>
                     <tr><td><strong>过闸记录</strong></td><td>三段各判一次，留读数</td><td>正文末节</td><td>只增不改</td></tr>
                 </tbody>
@@ -97,11 +97,11 @@
             </table>
         </div>
         <div class="info-box">
-            <strong>校验位怎么算</strong>：取 <code>260004</code> 六位数字，自右向左第 k 位乘 <code>2^k mod 11</code>，加权求和得 S，再取 <code>(12 − S mod 11) mod 11</code>。<br>
-            本例：S＝86，86 mod 11＝9，12−9＝3，校验位即 <code>3</code>，全码 <code>PCUI-26-0004-3</code>。与身份证校验位同一张权重表，位长截到六位。
+            <strong>校验位算法</strong>：取 <code>260004</code> 六位数字，自右向左第 k 位乘 <code>2^k mod 11</code>，加权求和得 S，再取 <code>(12 − S mod 11) mod 11</code>。<br>
+            本例：S＝86，86 mod 11＝9，12−9＝3，校验位即 <code>3</code>，全码 <code>PCUI-26-0004-3</code>。与身份证校验位同用一张权重表，仅将位长截为六位。
         </div>
 
-        <h2 class="section-label"><i class="fas fa-code" aria-hidden="true"></i> 三、展示串：一行看懂结构</h2>
+        <h2 class="section-label"><i class="fas fa-code" aria-hidden="true"></i> 三、展示串：单行的结构表达</h2>
         <div class="code-block">CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP</div>
         <div class="anat">
             <span class="k">CHRONIC_ANXIETY</span><span class="sep">.</span><span>PMFS</span><span class="sep">.</span><span>v0.1</span><span class="sep">.</span><span>000</span><span class="sep">#</span><span class="s">M4-STR</span><span class="sep">+</span><span class="s">M1-RES</span><span class="sep">+</span><span class="s">M2-STR</span><span class="sep">+</span><span class="s">M4-DSP</span><span class="sep">+</span><span class="s">M6-DSP</span>
@@ -119,7 +119,7 @@
             </table>
         </div>
 
-        <h3>位点怎么读</h3>
+        <h3>位点的读法</h3>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>位点</th><th>模块</th><th>层</th><th>读作</th></tr></thead>
@@ -145,10 +145,10 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
             <table class="table">
                 <thead><tr><th>规矩</th><th>内容</th><th>为什么</th></tr></thead>
                 <tbody>
-                    <tr><td>操作只写全词</td><td><code>GATE</code>／<code>MODULATE</code>／<code>ALIGN</code>／<code>RELINK</code></td><td>单字母 G／M／A／R 已被模块、论证、报告、资源占用，缩写会撞</td></tr>
-                    <tr><td>没记录就省略</td><td>操作取自过闸记录，无记录整段不写</td><td>操作是判断结果，不能从文本里解析出来</td></tr>
-                    <tr><td>极性跟坐标走</td><td>坐标不带方向时，串也不写 <code>↑</code>／<code>↓</code>；两边必须同尺</td><td>串是派生件，不能比它转写的对象多一层信息</td></tr>
-                    <tr><td>串不进 YAML</td><td>只写正文一行，供人读</td><td>frontmatter 是被扫描的登记面，写进去等于给自己造一个外键</td></tr>
+                    <tr><td>操作只写全词</td><td><code>GATE</code>／<code>MODULATE</code>／<code>ALIGN</code>／<code>RELINK</code></td><td>单字母 G／M／A／R 已分别指派给模块、论证、报告与资源，缩写将与之冲突</td></tr>
+                    <tr><td>没记录就省略</td><td>操作取自过闸记录，无记录整段不写</td><td>操作属判断结论，不能由文本解析生成</td></tr>
+                    <tr><td>极性跟坐标走</td><td>坐标不带方向时，串也不写 <code>↑</code>／<code>↓</code>；两边必须同尺</td><td>展示串为派生件，其信息量不得超过转写对象</td></tr>
+                    <tr><td>串不进 YAML</td><td>只写正文一行，供人读</td><td>frontmatter 属被扫描的登记面，写入后即形成需同步维护的外部引用</td></tr>
                 </tbody>
             </table>
         </div>
@@ -183,7 +183,7 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
         </div>
         <div class="info-box">每段只落三种状态：<strong>已达标</strong>（条件具备且过阈）、<strong>未达标</strong>（条件具备但没过，必须给分母）、<strong>不可达</strong>（按构造不可能具备，必须写清是哪一项、为什么）。三段分开判，任一段不过就不进下一段。</div>
 
-        <h2 class="section-label"><i class="fas fa-file-lines" aria-hidden="true"></i> 七、照抄这份骨架</h2>
+        <h2 class="section-label"><i class="fas fa-file-lines" aria-hidden="true"></i> 七、条目骨架与填写模板</h2>
         <div class="code-block">---
 title: 10-&lt;FUNCTIONAL_CODE&gt;
 pcui: PCUI-&lt;YY&gt;-&lt;NNNN&gt;-&lt;K&gt;
@@ -208,7 +208,7 @@ A・采集　状态：…　读数：…
 B・形式化　状态：…　读数：…
 C・验证　状态：…　读数：…</div>
 
-        <h3>两条完整示例</h3>
+        <h3>两条示例</h3>
         <div class="entry-card">
             <code>CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP</code>
             <div class="meta">主键 PCUI-26-0004-3 ・ 慢性焦虑：核心失调在 M4 结构层，靠一条 M2 规则维持，资源持续消耗，后台反刍与回避行为分别为两处输出</div>

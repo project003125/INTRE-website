@@ -87,7 +87,6 @@ document.addEventListener('keydown', event => {
 
 const nodes = [...document.querySelectorAll('[data-node]')];
 const nodeByIndex = new Map(nodes.map(link => [Number(link.dataset.node), link]));
-const nodeGrid = document.querySelector('#node-grid');
 const detailEmpty = document.querySelector('#detail-empty');
 const detailContent = document.querySelector('#detail-content');
 const detailCode = document.querySelector('#detail-code');
@@ -114,31 +113,12 @@ function renderDetail(data, index) {
   detailContent.hidden = false;
 }
 
-// 十字聚焦：data-node 按模块列优先编号（0-6 = M1 的七个子维），列 = floor(n/7)、行 = n%7
-function setCrosshair(index) {
-  if (!nodeGrid) return;
-  if (index === null || index === undefined) {
-    nodeGrid.classList.remove('has-focus');
-    nodes.forEach(node => node.classList.remove('is-col', 'is-row'));
-    return;
-  }
-  const col = Math.floor(index / 7);
-  const row = index % 7;
-  nodeGrid.classList.add('has-focus');
-  nodes.forEach(node => {
-    const n = Number(node.dataset.node);
-    node.classList.toggle('is-col', Math.floor(n / 7) === col);
-    node.classList.toggle('is-row', n % 7 === row);
-  });
-}
-
 function showDetail(link, pin = false) {
   const index = Number(link.dataset.node);
   const data = window.INTRE_NODES?.[index];
   if (!data) return;
   if (pin) pinnedNode = link;
   nodes.forEach(node => node.classList.toggle('is-active', node === link));
-  setCrosshair(index);
   renderDetail(data, index);
 }
 
@@ -154,7 +134,6 @@ function showDetailByIndex(index, pin = false) {
 function clearDetail() {
   pinnedNode = null;
   nodes.forEach(node => node.classList.remove('is-active'));
-  setCrosshair(null);
   detailContent.hidden = true;
   detailEmpty.hidden = false;
 }

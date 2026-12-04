@@ -20,31 +20,21 @@ const KF = [
 ];
 
 const COL = {
-  ice: 0xd6e5f3,   // Navy 50
-  beam: 0x8fb7e8,  // 夜间 --link
-  deep: 0x1f4880,  // Navy 600
-  uplp: 0x5a8270,  // 大地绿（06-S-05 §3.4 通道色）
-  ubmp: 0x8b7360,  // 大地棕
-  unip: 0x5b7080,  // 大地蓝
-  amber: 0xf59e0b  // Amber 500
+  ice: 0xcfe6ff,
+  beam: 0x74b6f0,
+  deep: 0x1f5f9e,
+  uplp: 0x6fbfa4,
+  ubmp: 0xd9a878,
+  unip: 0x86a9d6,
+  amber: 0xffb648
 };
 
-// M1–M6 在 06-S-05 中无独立色，改用 Navy 单色阶六档（与 CSS --m1..--m6 同源）
-const MOD = [0xeaf3fb, 0xd3e6f8, 0xbcd8f3, 0xa5c9ee, 0x8ebbe8, 0x77ade2];
+// 六模块光谱：与 DOM 晶格列色同源（M1–M6）
+const MOD = [0x62c6ff, 0x43e0c8, 0xffb648, 0xff7d9c, 0xa78bfa, 0x9be15d];
 
 function smoothstep(a, b, x) {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
-}
-
-// DTI 方向编码色降饱和：保留 X/Y/Z 三轴可分辨，压掉霓虹感并向冰蓝提亮，保证深底可读。
-// 图例色值与本式同源（X #AD5A6C／Z #6CBC80／Y #4C4EB5）。
-const DEC_SATURATION = 0.55;
-const DEC_LIFT = 0.25;
-const DEC_ICE = [0.84, 0.90, 0.95];
-function muteDec(c) {
-  const lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
-  return c.map((v, i) => (lum + (v - lum) * DEC_SATURATION) * (1 - DEC_LIFT) + DEC_ICE[i] * DEC_LIFT);
 }
 
 export function createHeroScene(canvas, options = {}) {
@@ -70,7 +60,7 @@ export function createHeroScene(canvas, options = {}) {
     try {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.8, 0.7, 0.28));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.6, 0.6));
       composer.addPass(new OutputPass());
     } catch (error) {
       composer = null;
@@ -89,8 +79,7 @@ export function createHeroScene(canvas, options = {}) {
   const glowTex = makeGlowTexture();
 
   const dust = makeDust(lite ? 300 : 780, glowTex);
-  const envTex = makeEnvironment(renderer);
-  const hero = makeCore(glowTex, lite, envTex);
+  const hero = makeCore(glowTex, lite);
   const phenomena = makeVortex(glowTex, lite);
   const lattice = makeLattice(glowTex);
   const brain = makeBrain(glowTex, lite);
@@ -279,9 +268,7 @@ export function createHeroScene(canvas, options = {}) {
       hero.inner.rotation.y = -t * 0.22;
       hero.inner.rotation.z = t * 0.1;
       hero.shell.scale.setScalar(1 + Math.sin(t * 0.9) * 0.025);
-      hero.nucleus.scale.setScalar(1.7 + Math.sin(t * 2.1) * 0.16);
-      hero.solid.rotation.y = -t * 0.3;
-      hero.solid.rotation.x = Math.sin(t * 0.5) * 0.12;
+      hero.nucleus.scale.setScalar(1.5 + Math.sin(t * 2.1) * 0.16);
       dust.rotation.y = t * 0.01;
       phenomena.group.rotation.y = t * 0.10;
       phenomena.group.rotation.z = Math.sin(t * 0.06) * 0.1;
@@ -434,33 +421,6 @@ function makeGlowTexture() {
   return texture;
 }
 
-/* 环境反射贴图：Navy 穹顶 + 冰蓝主光板 + 深蓝轮廓板，只给实体内核用，不改全场光照 */
-function makeEnvironment(renderer) {
-  const envScene = new THREE.Scene();
-  envScene.add(new THREE.Mesh(
-    new THREE.SphereGeometry(20, 32, 16),
-    new THREE.MeshBasicMaterial({ color: 0x0d2347, side: THREE.BackSide })
-  ));
-  const keyPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(14, 14),
-    new THREE.MeshBasicMaterial({ color: 0xbcd8f3, side: THREE.DoubleSide })
-  );
-  keyPanel.position.set(6, 8, 6);
-  keyPanel.lookAt(0, 0, 0);
-  envScene.add(keyPanel);
-  const rimPanel = new THREE.Mesh(
-    new THREE.PlaneGeometry(18, 8),
-    new THREE.MeshBasicMaterial({ color: 0x2a5da0, side: THREE.DoubleSide })
-  );
-  rimPanel.position.set(-8, 1, -7);
-  rimPanel.lookAt(0, 0, 0);
-  envScene.add(rimPanel);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const texture = pmrem.fromScene(envScene, 0.03).texture;
-  pmrem.dispose();
-  return texture;
-}
-
 function registerFades(root) {
   const fades = [];
   root.traverse(obj => {
@@ -517,26 +477,15 @@ function fresnelMaterial(hex, power = 2.2, intensity = 0.9) {
 
 /* ---------------- 开场：核心 ---------------- */
 
-function makeCore(glowTex, lite, envTex) {
+function makeCore(glowTex, lite) {
   const group = new THREE.Group();
 
   const icosa = new THREE.IcosahedronGeometry(1.5, lite ? 0 : 1);
   const wire = new THREE.LineSegments(
     new THREE.WireframeGeometry(icosa),
-    new THREE.LineBasicMaterial({ color: COL.beam, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })
+    new THREE.LineBasicMaterial({ color: COL.beam, transparent: true, opacity: 0.46, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   group.add(wire);
-
-  // 实体内核：给开场一个可读的体积，线框退为外层结构
-  const solid = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.66, lite ? 1 : 3),
-    new THREE.MeshStandardMaterial({
-      color: 0x1f4880, emissive: 0x0d2347, emissiveIntensity: 0.85,
-      roughness: 0.24, metalness: 0.7, envMap: envTex, envMapIntensity: 1.1,
-      transparent: true, opacity: 0.95
-    })
-  );
-  group.add(solid);
 
   const verts = [];
   const posAttr = icosa.getAttribute('position');
@@ -557,10 +506,10 @@ function makeCore(glowTex, lite, envTex) {
   group.add(vPoints);
 
   const nucleus = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTex, color: 0xffd9a0, transparent: true, opacity: 0.78,
+    map: glowTex, color: 0xffd9a0, transparent: true, opacity: 0.5,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
-  nucleus.scale.setScalar(1.7);
+  nucleus.scale.setScalar(1.5);
   group.add(nucleus);
 
   const inner = new THREE.LineSegments(
@@ -570,7 +519,7 @@ function makeCore(glowTex, lite, envTex) {
   group.add(inner);
 
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTex, color: 0x2a5da0, transparent: true, opacity: 0.55,
+    map: glowTex, color: 0x2f86d4, transparent: true, opacity: 0.42,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
   halo.scale.setScalar(4.6);
@@ -628,7 +577,7 @@ function makeCore(glowTex, lite, envTex) {
   orbit2.rotation.x = -0.55;
   group.add(orbit2);
 
-  const ringHues = [COL.beam, COL.ice, COL.amber];
+  const ringHues = [COL.beam, 0x43e0c8, COL.amber];
   [2.35, 2.75, 3.15].forEach((radius, index) => {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(radius, 0.006, 6, 140),
@@ -638,7 +587,7 @@ function makeCore(glowTex, lite, envTex) {
     group.add(ring);
   });
 
-  return { group, fades: registerFades(group), orbit, orbit2, shell, inner, nucleus, solid };
+  return { group, fades: registerFades(group), orbit, orbit2, shell, inner, nucleus };
 }
 
 /* ---------------- 现象层：涡旋 ---------------- */
@@ -651,7 +600,7 @@ function makeVortex(glowTex, lite) {
   const colors = new Float32Array(count * 3);
   const color = new THREE.Color();
   const iceC = new THREE.Color(COL.ice);
-  const armHues = [0.57, 0.59, 0.55];
+  const armHues = [0.45, 0.09, 0.6];
 
   for (let i = 0; i < count; i++) {
     const t = i / count;
@@ -662,7 +611,7 @@ function makeVortex(glowTex, lite) {
     positions[i * 3] = Math.cos(angle) * radius;
     positions[i * 3 + 1] = wave;
     positions[i * 3 + 2] = Math.sin(angle) * radius;
-    color.setHSL(armHues[i % 3], 0.38 + t * 0.22, 0.46 + t * 0.3);
+    color.setHSL(armHues[i % 3], 0.62 + t * 0.2, 0.42 + t * 0.3);
     color.lerp(iceC, t * 0.55);
     colors[i * 3] = color.r;
     colors[i * 3 + 1] = color.g;
@@ -887,7 +836,7 @@ function makeBrain(glowTex, lite) {
 
   const coreLight = new THREE.PointLight(0x66c8ff, 1.5, 3.0, 2);
   group.add(coreLight);
-  const fill = new THREE.PointLight(0x3b6fb5, 0.9, 4.2);
+  const fill = new THREE.PointLight(0x7a6bff, 0.9, 4.2);
   fill.position.set(-1.2, 0.5, -0.9);
   group.add(fill);
   const warm = new THREE.PointLight(0xffb648, 0.55, 4.5, 2);
@@ -957,7 +906,7 @@ function makeBrain(glowTex, lite) {
     blending: THREE.AdditiveBlending, depthWrite: false
   });
   const rimMat = fresnelMaterial(0x5aa8e8, 2.4, 0.3);
-  const rimDeep = fresnelMaterial(0x2a5da0, 3.4, 0.14);
+  const rimViolet = fresnelMaterial(0x7f6bff, 3.4, 0.14);
 
   fetch('../assets/brain-anatomy.bin')
     .then(response => {
@@ -1001,9 +950,9 @@ function makeBrain(glowTex, lite) {
           const rim = new THREE.Mesh(geometry, rimMat);
           rim.renderOrder = 6;
           group.add(rim);
-          const deepRim = new THREE.Mesh(geometry, rimDeep);
-          deepRim.renderOrder = 7;
-          group.add(deepRim);
+          const violet = new THREE.Mesh(geometry, rimViolet);
+          violet.renderOrder = 7;
+          group.add(violet);
         }
       }
       fades.push(...registerFades(group).filter(m => !fades.includes(m)));
@@ -1033,7 +982,7 @@ function makeBrain(glowTex, lite) {
     for (let i = 0; i < samples - 1; i++) {
       for (const j of [i, i + 1]) {
         positions.push(fiber.pts[j * 3], fiber.pts[j * 3 + 1], fiber.pts[j * 3 + 2]);
-        const c = muteDec(decFromTangent(fiber.tan[j * 3], fiber.tan[j * 3 + 1], fiber.tan[j * 3 + 2]));
+        const c = decFromTangent(fiber.tan[j * 3], fiber.tan[j * 3 + 1], fiber.tan[j * 3 + 2]);
         color.setRGB(0.06 + c[0] * 0.85, 0.07 + c[1] * 0.8, 0.1 + c[2] * 0.88, THREE.SRGBColorSpace);
         colors.push(color.r, color.g, color.b);
         if (i % 9 === 0 && j === i) sparks.push(fiber.pts[j * 3], fiber.pts[j * 3 + 1], fiber.pts[j * 3 + 2]);

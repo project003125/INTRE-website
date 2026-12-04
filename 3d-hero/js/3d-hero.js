@@ -113,19 +113,21 @@ function renderDetail(data, index) {
   detailContent.hidden = false;
 }
 
-function showDetail(link, pin = false) {
+function showDetail(link, pin = false, fromScene = false) {
   const index = Number(link.dataset.node);
   const data = window.INTRE_NODES?.[index];
   if (!data) return;
   if (pin) pinnedNode = link;
   nodes.forEach(node => node.classList.toggle('is-active', node === link));
+  // 面板侧悬停点亮场景里同一节点；场景侧悬停不反向锁住拾取
+  if (!fromScene) sceneController?.setHover(index);
   renderDetail(data, index);
 }
 
 function showDetailByIndex(index, pin = false) {
   const link = nodeByIndex.get(index);
   if (!link) return;
-  showDetail(link, pin);
+  showDetail(link, pin, true);
   if (pin && matchMedia('(max-width: 760px)').matches) {
     document.querySelector('#node-detail').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   }
@@ -134,6 +136,7 @@ function showDetailByIndex(index, pin = false) {
 function clearDetail() {
   pinnedNode = null;
   nodes.forEach(node => node.classList.remove('is-active'));
+  sceneController?.setHover(-1);
   detailContent.hidden = true;
   detailEmpty.hidden = false;
 }
@@ -176,7 +179,7 @@ async function initScene() {
     const testCanvas = document.createElement('canvas');
     const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
     if (!gl) throw new Error('WebGL unavailable');
-    const { createHeroScene } = await import('./brain-scene.js?v=20261119a');
+    const { createHeroScene } = await import('./brain-scene.js?v=20261204a');
     sceneController = createHeroScene(document.querySelector('#scene'), {
       lite: params.has('lite'),
       reducedMotion,

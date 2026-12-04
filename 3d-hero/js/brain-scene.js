@@ -60,7 +60,7 @@ export function createHeroScene(canvas, options = {}) {
     try {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.6, 0.6));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.55, 0.8));
       composer.addPass(new OutputPass());
     } catch (error) {
       composer = null;
@@ -91,16 +91,41 @@ export function createHeroScene(canvas, options = {}) {
   scene.add(brain.group);
 
   const worlds = [hero, phenomena, lattice, brain];
+
+  // 各幕主体在自身坐标系下的半宽（世界单位，缩放前），用于把主体收进文案右侧空白区
+  const HALF_W = [1.9, 2.45, 2.75, 1.05];
+  const MAX_SCALE = [1.15, 1.1, 0.95, 2.0];
+  const ANCHORS = ['#act-1 .hero-copy', '#act-2 .section-copy', '#act-3 .function-workspace', '#act-4 .neural-copy'];
+  const DESK_POS = [[2.15, 0.1, -0.4], [2.0, 0.05, 0], [2.15, 0.15, 0], [2.45, -0.02, 0]];
+  const MOB_POS = [[0, 0.6, -1.4], [0, 0.35, -1.8], [0, 0.15, -1.6], [0, -0.1, -1.2]];
+  const MOB_SCALE = [0.42, 0.8, 0.95, 1.1];
+  // 移动端主体纵向落点：镜头跟随主体，故屏幕位置由纵向偏移决定
+  const MOB_YSHIFT = [2.7, 0.5, 0.5, 0.5];
+  const aimShifts = [1.55, 1.55, 1.55, 1.55];
+  const aimYShifts = [0, 0, 0, 0];
+  const solver = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+  const solverPoint = new THREE.Vector3();
+
+  // 幕内机位下，把主体中心投影到屏幕，返回其 NDC x
+  function projectNdcX(index, shift) {
+    const [gx, gy, gz] = worlds[index].group.position.toArray();
+    solver.fov = camera.fov;
+    solver.aspect = camera.aspect;
+    solver.updateProjectionMatrix();
+    solver.position.set(...KF[index].pos);
+    solver.lookAt(gx - shift, gy + aimYShifts[index], gz);
+    solver.updateMatrixWorld(true);
+    return solverPoint.set(gx, gy, gz).project(solver).x;
+  }
+
   let progress = 0;
   let currentAct = 1;
   let hovered = -1;
+  let domHover = -1;
   let pointer = new THREE.Vector2(-4, -4);
   let parallax = { x: 0, y: 0 };
   const parallaxTarget = { x: 0, y: 0 };
-  let aimShift = 1.55;
-  let aimYShift = 0;
-  const fadeScale = [1, 1, 1, 1];
-  const lookTarget = new THREE.Vector3(1.4, 0, 0);
+  const fadeScale = [1, 1, 1, 1];  const lookTarget = new THREE.Vector3(1.4, 0, 0);
   const aim = new THREE.Vector3(1.4, 0, 0);
   const camPos = new THREE.Vector3(...KF[0].pos);
   const camTarget = new THREE.Vector3(...KF[0].pos);
@@ -122,18 +147,44 @@ export function createHeroScene(canvas, options = {}) {
     camera.updateProjectionMatrix();
 
     const mobile = w <= 760;
-    aimShift = mobile ? 0 : 1.55;
-    aimYShift = mobile ? 0.5 : 0;
-    fadeScale[2] = mobile ? 0.5 : 1;
+    fadeScale[2] = mobile ? 0.14 : 1;
     fadeScale[0] = mobile ? 0.55 : 1;
-    hero.group.position.set(mobile ? 0 : 2.15, mobile ? 0.6 : 0.1, mobile ? -1.4 : -0.4);
-    hero.group.scale.setScalar(mobile ? 0.62 : 1);
-    phenomena.group.position.set(mobile ? 0 : 2.0, mobile ? 0.35 : 0.05, mobile ? -1.8 : 0);
-    phenomena.group.scale.setScalar(mobile ? 0.8 : 1);
-    lattice.group.position.set(mobile ? 0 : 2.15, mobile ? 0.15 : 0.15, mobile ? -1.6 : 0);
-    lattice.group.scale.setScalar(mobile ? 0.95 : 0.85);
-    brain.group.position.set(mobile ? 0 : 2.45, mobile ? -0.1 : -0.02, mobile ? -1.2 : 0);
-    brain.group.scale.setScalar(mobile ? 1.1 : 1.95);
+
+    worlds.forEach((world, i) => {
+      const group = world.group;
+      if (mobile) {
+        group.position.set(...MOB_POS[i]);
+        group.scale.setScalar(MOB_SCALE[i]);
+        aimShifts[i] = 0;
+        aimYShifts[i] = MOB_YSHIFT[i];
+        return;
+      }
+      aimYShifts[i] = 0;
+      group.position.set(...DESK_POS[i]);
+
+      // 主体中心对准文案右侧空白区中线，缩放不越过空白区
+      const anchor = document.querySelector(ANCHORS[i]);
+      const railGuard = 130;
+      let left = anchor ? anchor.getBoundingClientRect().right + 48 : w * 0.45;
+      let right = w - railGuard;
+      if (right - left < 200) {
+        left = w * 0.45;
+        right = w - railGuard;
+      }
+      const targetNdc = (((left + right) / 2) / w) * 2 - 1;
+      let shift = aimShifts[i];
+      for (let pass = 0; pass < 5; pass++) {
+        const error = targetNdc - projectNdcX(i, shift);
+        const dist = Math.max(1, KF[i].pos[2] - group.position.z);
+        shift += error * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+      }
+      aimShifts[i] = shift;
+
+      const dist = Math.max(1, KF[i].pos[2] - group.position.z);
+      const viewHalfW = dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+      const fit = ((right - left) * 0.92) / (2 * HALF_W[i] * (w / (2 * viewHalfW)));
+      group.scale.setScalar(THREE.MathUtils.clamp(fit, 0.35, MAX_SCALE[i]));
+    });
   }
 
   function resize() {
@@ -180,14 +231,18 @@ export function createHeroScene(canvas, options = {}) {
     }
     const total = w[0] + w[1] + w[2] + w[3] || 1;
     aim.set(0, 0, 0);
+    let shift = 0;
+    let yShift = 0;
     worlds.forEach((world, i) => {
       aim.x += world.group.position.x * w[i];
       aim.y += world.group.position.y * w[i];
       aim.z += world.group.position.z * w[i];
+      shift += aimShifts[i] * w[i];
+      yShift += aimYShifts[i] * w[i];
     });
     aim.multiplyScalar(1 / total);
-    aim.x -= aimShift;
-    aim.y += aimYShift;
+    aim.x -= shift / total;
+    aim.y += yShift / total;
 
     const parallaxDamp = 1 - Math.exp(-dt * 0.01);
     parallax.x += (parallaxTarget.x - parallax.x) * parallaxDamp;
@@ -208,18 +263,20 @@ export function createHeroScene(canvas, options = {}) {
     if (!lattice.group.visible) return;
     const dummy = lattice.dummy;
     const color = lattice.tmpColor;
+    // 面板悬停优先于场景拾取：两个方向都能点亮同一节点
+    const focus = domHover >= 0 ? domHover : hovered;
     for (let i = 0; i < 42; i++) {
       const base = lattice.basePositions[i];
       const pulse = 1 + Math.sin(t * 1.8 + i * 0.42) * 0.16;
-      const grow = i === hovered ? 2.15 : pulse;
+      const grow = i === focus ? 2.15 : pulse;
       dummy.position.set(base[0], base[1], base[2] + Math.sin(t * 0.8 + i) * 0.035);
       dummy.scale.setScalar(grow);
       dummy.updateMatrix();
       lattice.nodes.setMatrixAt(i, dummy.matrix);
       lattice.halo.setMatrixAt(i, dummy.matrix);
-      const lit = i === hovered ? 1.4 : 0.95;
+      const lit = i === focus ? 1.4 : 0.95;
       color.setHex(MOD[Math.floor(i / 7)]).multiplyScalar(lit);
-      if (i === hovered) color.setHex(COL.amber).multiplyScalar(1.4);
+      if (i === focus) color.setHex(COL.amber).multiplyScalar(1.4);
       lattice.nodes.setColorAt(i, color);
     }
     lattice.nodes.instanceMatrix.needsUpdate = true;
@@ -230,8 +287,8 @@ export function createHeroScene(canvas, options = {}) {
     lattice.scan.position.y = lattice.halfH + 0.25 - ((t * 0.32) % 1) * span;
     lattice.scan.material.opacity = 0.1 + Math.sin(t * 1.4) * 0.04;
 
-    if (hovered >= 0) {
-      const base = lattice.basePositions[hovered];
+    if (focus >= 0) {
+      const base = lattice.basePositions[focus];
       lattice.hoverRing.position.set(base[0], base[1], base[2] + 0.12);
       lattice.hoverRing.material.opacity = 0.42 + Math.sin(t * 3.4) * 0.12;
       lattice.hoverRing.scale.setScalar(0.5 + Math.sin(t * 2.2) * 0.08);
@@ -293,8 +350,11 @@ export function createHeroScene(canvas, options = {}) {
       const hit = pick();
       if (hit !== hovered) {
         hovered = hit;
-        options.onNodeHover?.(hit >= 0 ? hit : null);
-        document.body.classList.toggle('node-hovering', hit >= 0);
+        // 面板正被悬停时，场景拾取不抢详情面板
+        if (domHover < 0) {
+          options.onNodeHover?.(hit >= 0 ? hit : null);
+          document.body.classList.toggle('node-hovering', hit >= 0);
+        }
       }
     }
 
@@ -373,10 +433,15 @@ export function createHeroScene(canvas, options = {}) {
   applyWeights(weights(0));
   updateCamera(0, weights(0));
   start();
+  // 字体落位后文案宽度会变，主体需重新对准空白区
+  document.fonts?.ready?.then(() => { if (!disposed) layout(); });
 
   return {
     setAct(number) {
       currentAct = number;
+    },
+    setHover(index) {
+      domHover = typeof index === 'number' && index >= 0 ? index : -1;
     },
     setProgress(p) {
       progress = Math.min(1, Math.max(0, p));
@@ -844,7 +909,7 @@ function makeBrain(glowTex, lite) {
   group.add(warm);
 
   const aura = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glowTex, color: 0x2a6fc0, transparent: true, opacity: 0.14,
+    map: glowTex, color: 0x2a6fc0, transparent: true, opacity: 0.1,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
   aura.scale.setScalar(7.6);
@@ -868,7 +933,7 @@ function makeBrain(glowTex, lite) {
 
   // 全息扫描带：沿脑体上下移动的光带
   const sweeps = [];
-  [[0x9fd8ff, 0.34, 2.5, 0.11], [0xffffff, 0.16, 1.9, 0.05]].forEach(([hex, base, width, height], index) => {
+  [[0x9fd8ff, 0.2, 2.5, 0.11], [0xffffff, 0.09, 1.9, 0.05]].forEach(([hex, base, width, height], index) => {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTex, color: hex, transparent: true, opacity: 0,
       blending: THREE.AdditiveBlending, depthWrite: false
@@ -902,7 +967,7 @@ function makeBrain(glowTex, lite) {
     roughness: 0.88, transparent: true, opacity: 0.5, depthWrite: false
   });
   const shellMat = new THREE.MeshBasicMaterial({
-    color: COL.beam, wireframe: true, transparent: true, opacity: 0.05,
+    color: COL.beam, wireframe: true, transparent: true, opacity: 0.026,
     blending: THREE.AdditiveBlending, depthWrite: false
   });
   const rimMat = fresnelMaterial(0x5aa8e8, 2.4, 0.3);
@@ -994,7 +1059,7 @@ function makeBrain(glowTex, lite) {
   fiberGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   fiberGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   const fiberLines = new THREE.LineSegments(fiberGeo, new THREE.LineBasicMaterial({
-    vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.NormalBlending
+    vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.NormalBlending
   }));
   fiberLines.renderOrder = 4;
   group.add(fiberLines);

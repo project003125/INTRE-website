@@ -381,11 +381,13 @@
 
         <h4>PCUI 编码格式</h4>
         <div class="code-block">
-            // PCUI 编码格式（核心定义层）<br>
-            {FunctionalCode}.UPLP.v{Version}.{Sequence}#{ModuleSignature}<br>
-            // ModuleSignature 角色标签：C=Core（核心，M4）、I=Impact（受冲击，M2/M3）、<br>
-            //                          S=Support（支撑，M1）、O=Output（输出通道，M6）
+            // 主键（唯一标识，机器认它）<br>
+            PCUI-{YY}-{NNNN}-{K}<br>
+            // 展示串（派生，只供人读，不入持久化引用）<br>
+            {FunctionalCode}.PMFS.v{Version}.{Sequence}#{模块-层[:操作][极性]}<br>
+            // 例：CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP
         </div>
+        <p style="font-size:.92rem">主键校验算法、签名文法、七段结构、三段过闸的完整写法，见 <a href="format.html"><strong>PCUI 条目格式 · 冻结版 v1.0</strong></a>。</p>
 
         <h4>PCUI 条目六要素</h4>
         <div class="table-responsive">

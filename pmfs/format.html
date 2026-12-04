@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4ECD8">
+    <title>INTRE · PCUI 条目格式（冻结版 v1.0）</title>
+    <meta name="description" content="PCUI 条目的格式规范：主键、展示串、坐标映射、过闸记录四段的写法与样例，口径冻结于 v1.0。">
+    <meta property="og:title" content="PCUI 条目格式 · 冻结版 v1.0 · INTRE">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://project003125.github.io/INTRE-website/pmfs/format.html">
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
+    <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
+    <link rel="stylesheet" href="../shared/components.css?v=e439c228">
+    <link rel="stylesheet" href="../shared/module-hero.css?v=3bc56aca">
+    <link rel="stylesheet" href="../shared/domain-switch.css?v=7c30520d">
+    <style>
+        html { scroll-behavior:smooth; }
+        .container { margin:0 auto; padding:2rem; }
+        h1 { font-family:var(--font-body); font-size:2rem; font-weight:700; color:var(--color-slate-900); margin:1.5rem 0 .4rem; letter-spacing:-.02em; }
+        .subhead { font-family:var(--font-body); font-size:1.15rem; color:var(--color-slate-500); margin-bottom:2rem; max-width:880px; }
+        .section-label { font-family:var(--font-body); font-size:var(--text-xl,1.5rem); font-weight:600; color:var(--color-slate-700); margin:2.5rem 0 1rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); padding-bottom:.4rem; display:flex; align-items:center; gap:.5rem; }
+        .section-label i { color:var(--color-navy-400); font-size:1rem; background:var(--color-navy-600-bg); border-radius:50%; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+        h3 { margin:1.8rem 0 .7rem; font-size:1.1rem; color:var(--color-navy-400); }
+        p { margin:0 0 1rem; }
+        .table-responsive { overflow-x:auto; margin:1.2rem 0; border-radius:var(--radius-sm); border:var(--stroke-hairline) solid var(--color-slate-200); }
+        .table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:620px; }
+        .table th { background:var(--color-navy-600); color:#fff; font-weight:600; padding:.8rem 1rem; text-align:left; white-space:nowrap; }
+        .table td { padding:.8rem 1rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); vertical-align:top; }
+        .table tr:last-child td { border-bottom:none; }
+        .code-block { background:var(--color-slate-900); color:var(--color-slate-200); padding:1rem 1.4rem; border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:.85rem; line-height:1.7; overflow-x:auto; margin:1rem 0; }
+        .info-box { background:var(--color-slate-100); border:var(--stroke-hairline) solid var(--color-slate-200); border-radius:var(--radius-sm); padding:1.2rem 1.4rem; margin:1.2rem 0; }
+        .anat { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:1rem 0; font-family:var(--font-mono); font-size:.95rem; }
+        .anat span { padding:.35rem .6rem; border-radius:4px; border:var(--stroke-hairline) solid var(--color-slate-300); background:#fff; }
+        .anat .k { background:var(--color-navy-600); color:#fff; border-color:var(--color-navy-600); }
+        .anat .s { background:var(--color-slate-100); }
+        .anat .sep { border:none; background:none; padding:0 .15rem; color:var(--color-slate-400); }
+        .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:.14rem .5rem; border-radius:999px; }
+        .tag.ok { background:#E6F2EA; color:#1F6B3C; }
+        .tag.no { background:#FBEAEA; color:#8C2F2F; }
+        .tag.wait { background:#F3EFE4; color:#7A6431; }
+        .entry-card { background:#fff; border:var(--stroke-hairline) solid var(--color-slate-200); padding:1.1rem 1.2rem; margin:0 0 1rem; }
+        .entry-card code { font-family:var(--font-mono); font-size:.85rem; color:var(--color-navy-600); word-break:break-all; }
+        .entry-card .meta { font-size:.82rem; color:var(--color-slate-500); margin-top:.4rem; }
+        .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; }
+        @media (max-width:768px) { .grid-2 { grid-template-columns:1fr; } .container { padding:1.5rem; } h1 { font-size:1.7rem; } }
+    </style>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 智能科学域"><span class="ds-full">硅基 · 智能科学域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">智能科学域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../">首页</a>
+            <a href="./" class="active">PMFS</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../pse/">PSCE</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../glossary/">术语表</a>
+        </div>
+    </div>
+</nav>
+    <main id="main-content" class="container">
+        <h1>PCUI 条目格式</h1>
+        <p class="subhead">一个概念在库里的固定写法：一个主键、一串给人看的编码、一张坐标表、三段过闸记录。口径冻结于 <strong>v1.0</strong>；容量与极性两处仍挂着，写在最后一节。</p>
+
+        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 一、四段结构</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>段</th><th>干什么</th><th>写在哪</th><th>稳定性</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>主键</strong></td><td>唯一标识，机器认它</td><td>YAML <code>pcui</code></td><td>终身不变，退役不删</td></tr>
+                    <tr><td><strong>展示串</strong></td><td>给人一眼看到结构</td><td>正文一行，不进 YAML</td><td>派生，随内容改版</td></tr>
+                    <tr><td><strong>坐标映射</strong></td><td>落到 42 维的具体位置</td><td>正文第二节</td><td>随校准演化</td></tr>
+                    <tr><td><strong>过闸记录</strong></td><td>三段各判一次，留读数</td><td>正文末节</td><td>只增不改</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-fingerprint" aria-hidden="true"></i> 二、主键：<code>PCUI-26-0004-3</code></h2>
+        <div class="anat">
+            <span class="k">PCUI</span><span class="sep">-</span><span>26</span><span class="sep">-</span><span>0004</span><span class="sep">-</span><span class="k">3</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>位</th><th>含义</th><th>本枚取值</th></tr></thead>
+                <tbody>
+                    <tr><td><code>PCUI</code></td><td>固定前缀</td><td>—</td></tr>
+                    <tr><td><code>26</code></td><td>首录入库年份后两位</td><td>2026</td></tr>
+                    <tr><td><code>0004</code></td><td>年内四位序号，自 0001 起，不复用、不回收</td><td>第 4 个</td></tr>
+                    <tr><td><code>3</code></td><td>校验位，一位，10 记作 X</td><td>算得 3</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="info-box">
+            <strong>校验位怎么算</strong>：取 <code>260004</code> 六位数字，自右向左第 k 位乘 <code>2^k mod 11</code>，加权求和得 S，再取 <code>(12 − S mod 11) mod 11</code>。<br>
+            本例：S＝86，86 mod 11＝9，12−9＝3，校验位即 <code>3</code>，全码 <code>PCUI-26-0004-3</code>。算法与身份证校验位同表，位长截短到六位。
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-code" aria-hidden="true"></i> 三、展示串：一行看懂结构</h2>
+        <div class="code-block">CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP</div>
+        <div class="anat">
+            <span class="k">CHRONIC_ANXIETY</span><span class="sep">.</span><span>PMFS</span><span class="sep">.</span><span>v0.1</span><span class="sep">.</span><span>000</span><span class="sep">#</span><span class="s">M4-STR</span><span class="sep">+</span><span class="s">M1-RES</span><span class="sep">+</span><span class="s">M2-STR</span><span class="sep">+</span><span class="s">M4-DSP</span><span class="sep">+</span><span class="s">M6-DSP</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>片段</th><th>含义</th><th>本条目取值</th></tr></thead>
+                <tbody>
+                    <tr><td>功能码</td><td>大写英文、下划线分词，描述功能不描述流派</td><td><code>CHRONIC_ANXIETY</code></td></tr>
+                    <tr><td>命名空间</td><td>固定 <code>PMFS</code></td><td><code>PMFS</code></td></tr>
+                    <tr><td>版本</td><td>条目内容版本，只到主.次两位；错字修订不动这里</td><td><code>v0.1</code></td></tr>
+                    <tr><td>序号</td><td>同一功能码下第几条，首条恒 <code>000</code></td><td><code>000</code></td></tr>
+                    <tr><td>签名</td><td>坐标转写：模块-层，多位点用 <code>+</code> 连接</td><td>五个位点</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>位点怎么读</h3>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>位点</th><th>模块</th><th>层</th><th>读作</th></tr></thead>
+                <tbody>
+                    <tr><td><code>M4-STR</code></td><td>M4</td><td>结构</td><td>核心失调落在这里</td></tr>
+                    <tr><td><code>M1-RES</code></td><td>M1</td><td>资源</td><td>资源被这件事持续消耗</td></tr>
+                    <tr><td><code>M2-STR</code></td><td>M2</td><td>结构</td><td>靠一条规则维持住</td></tr>
+                    <tr><td><code>M4-DSP</code></td><td>M4</td><td>调度</td><td>反刍在后台持续运行</td></tr>
+                    <tr><td><code>M6-DSP</code></td><td>M6</td><td>调度</td><td>从回避行为上显出来</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-ruler-combined" aria-hidden="true"></i> 四、签名文法与四条规矩</h2>
+        <div class="code-block">signature := site ("+" site)*
+site      := module "-" layer [":" op]
+module    := M1 | M2 | M3 | M4 | M5 | M6
+layer     := STR | DSP | RES
+op        := GATE | MODULATE | ALIGN | RELINK
+envsite   := S-P        # 环境位：不带操作、不带极性</div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>规矩</th><th>内容</th><th>为什么</th></tr></thead>
+                <tbody>
+                    <tr><td>操作只写全词</td><td><code>GATE</code>／<code>MODULATE</code>／<code>ALIGN</code>／<code>RELINK</code></td><td>单字母 G／M／A／R 在库里已被模块、论证、报告、资源占用，缩写会撞</td></tr>
+                    <tr><td>没记录就省略</td><td>操作段取自过闸记录，无记录整段不写</td><td>操作是判断，不是从文本里解析出来的</td></tr>
+                    <tr><td>极性暂不写</td><td>坐标不带方向，串也不带 <code>↓</code>／<code>↑</code></td><td>量纲未定，先不落方向；两边必须同尺，不能坐标里有一边没有</td></tr>
+                    <tr><td>串不进 YAML</td><td>只写正文一行，供人读</td><td>frontmatter 是被扫描的登记面，写进去等于给自己造一个外键</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-list-ol" aria-hidden="true"></i> 五、条目正文七段</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>段</th><th>要写什么</th><th>本批怎么处理</th></tr></thead>
+                <tbody>
+                    <tr><td>一、核心定义</td><td>理论中立的功能定义，自己的话</td><td>已写，不与本体条文重合</td></tr>
+                    <tr><td>二、坐标映射</td><td>模块×层×维度；参数范围</td><td>参数一律标「待校准」</td></tr>
+                    <tr><td>三、多流派解释</td><td>CBT／精神分析／人本／神经科学四家，逐行带证据等级</td><td>已写，文献待验证段补</td></tr>
+                    <tr><td>四、干预指引</td><td>G-M-A-R 序列，靶点须合法</td><td>已写，按靶点矩阵约束</td></tr>
+                    <tr><td>五、文化变体</td><td>表达差异与权重语义</td><td>权重标「待校准」</td></tr>
+                    <tr><td>六、验证记录</td><td>共识度、临床数据、异议</td><td>只写「未派席 0/5」</td></tr>
+                    <tr><td>七、过闸记录</td><td>采集／形式化／验证三段各一行</td><td>见下节</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-door-open" aria-hidden="true"></i> 六、过闸记录：三段三态</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>段</th><th>判什么</th><th>本批四条读数</th><th>状态</th></tr></thead>
+                <tbody>
+                    <tr><td>A・采集</td><td>来源可回溯、流派 ≥4、变体 ≥1</td><td>来源 2–3 件，流派 4，变体 2</td><td><span class="tag ok">已达标</span></td></tr>
+                    <tr><td>B・形式化</td><td>坐标完整、签名合规、六段齐；编译席位数</td><td>结构齐，编译席 0/5</td><td><span class="tag no">未达标 0/5</span></td></tr>
+                    <tr><td>C・验证</td><td>五重共识（4 个 AI ＋ 1 位主理）</td><td>0/5，席未派</td><td><span class="tag no">未达标 0/5</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="info-box">三态只有三个词：<strong>已达标</strong>（条件具备且过阈）、<strong>未达标</strong>（条件具备但没过，须给分母）、<strong>不可达</strong>（主体或机构按构造不可能有，须写四件事）。席能派而没派，是未达标，不写不可达，也不写「整体通过」。</div>
+
+        <h2 class="section-label"><i class="fas fa-book-open" aria-hidden="true"></i> 七、库里现在这四条</h2>
+        <div class="entry-card">
+            <code>CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP</code>
+            <div class="meta">慢性焦虑 · 主键 PCUI-26-0004-3 · 草案</div>
+        </div>
+        <div class="entry-card">
+            <code>ATTACHMENT_SECURITY.PMFS.v0.1.000#M4-STR+M2-STR+M4-RES+M6-DSP</code>
+            <div class="meta">依恋安全 · 主键 PCUI-26-0003-5 · 草案</div>
+        </div>
+        <div class="entry-card">
+            <code>SPLITTING.PMFS.v0.1.000#M2-STR+M3-DSP+M4-STR+M6-DSP</code>
+            <div class="meta">分裂 · 主键 PCUI-26-0011-5 · 草案</div>
+        </div>
+        <div class="entry-card">
+            <code>CONDITIONED_AVOIDANCE.PMFS.v0.1.000#M2-STR+M1-RES+M4-STR+M6-DSP</code>
+            <div class="meta">条件性回避 · 主键 PCUI-26-0005-1 · 草案</div>
+        </div>
+
+        <h2 class="section-label"><i class="fas fa-snowflake" aria-hidden="true"></i> 八、冻结了什么，还挂着什么</h2>
+        <div class="grid-2">
+            <div class="info-box">
+                <strong>已冻结（v1.0）</strong>
+                <ul>
+                    <li>主键格式与校验算法（四位序号）</li>
+                    <li>展示串五段式与命名空间 <code>PMFS</code></li>
+                    <li>签名文法：模块-层，四动词全词</li>
+                    <li>条目七段与三段过闸形态</li>
+                    <li>命名：<code>10-&lt;功能码&gt;-v0.1.0.md</code></li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <strong>仍挂着（两处）</strong>
+                <ul>
+                    <li><strong>容量</strong>：拟由四位扩到五位，年容量 9,999 → 99,999；属本体主键条文，待正式决策文件签发后才发新号。</li>
+                    <li><strong>极性</strong>：<code>↓</code>／<code>↑</code> 暂不落，等量纲与参数校准；届时条目升次版本，主键不动。</li>
+                </ul>
+            </div>
+        </div>
+
+        <p style="margin-top:2rem;font-size:.85rem;color:var(--color-slate-500)">依据：<code>01-M-02</code> §5.2／§5.3（编码文法本体）、<code>10-S-ENTRY-01</code> v1.0（落地细则）、<code>01-M-08</code> §3.1（靶点矩阵）。本页只作呈现，权威文本在库内。</p>
+    </main>
+    <script src="../shared/nav-toggle-20261102.js?v=4b625e42"></script>
+    <script src="../shared/domain-switch.js?v=aeff9e8d"></script>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+</body>
+</html>

@@ -304,11 +304,6 @@ nav.site-nav {
 /* ===== 页脚 ===== */
 footer {
   background-color: var(--color-navy-800);
-  /* 极淡坐标网格，与 hero 晶格呼应 */
-  background-image:
-    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-  background-size: 48px 48px;
   color: var(--color-white);
   text-align: center;
   padding: var(--space-7) var(--space-4);
@@ -2451,11 +2446,8 @@ table td { border-bottom: 1px solid rgba(15, 23, 42, 0.06); }
 
 .hero {
   background-color: var(--color-navy-900);
-  /* 单色系纵深（06-S-05 §十二：网站 UI 可用单色系渐变）：Navy 900→950 线性 + 两处 Navy 径向光 */
-  background-image:
-    radial-gradient(120% 90% at 78% 22%, color-mix(in srgb, var(--color-navy-500) 35%, transparent), transparent 58%),
-    radial-gradient(90% 80% at 12% 88%, color-mix(in srgb, var(--color-navy-800) 55%, transparent), transparent 62%),
-    linear-gradient(168deg, var(--color-navy-900) 0%, var(--color-navy-950) 100%);
+  background-image: radial-gradient(900px 520px at 18% 18%, color-mix(in srgb, var(--color-navy-500) 35%, transparent), transparent 62%),
+                    radial-gradient(700px 420px at 82% 8%, color-mix(in srgb, var(--color-navy-200) 16%, transparent), transparent 60%);
 }
 
 .hero::after {

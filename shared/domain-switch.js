@@ -13,7 +13,7 @@
   'use strict';
 
   var CARBON = '碳基 · 心理科学域';
-  var SILICON = '硅基 · 智能科学域';
+  var SILICON = '硅基 · 人工智能域';
 
   function isSiliconPath() {
     return /(^|\/)silicon(\/|$)/.test(location.pathname.replace(/\/index\.html$/, ''));

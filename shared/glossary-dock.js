@@ -78,7 +78,7 @@
     list.sort(function (x, y) { return y.c - x.c; });
     return list.slice(0, 8).map(function (x) { return x.t; });
   }
-  var CORE = ['操作算子', 'GATE', 'MODULATE', 'ALIGN', 'RELINK', 'M-R-D-S', 'STR-R', 'S-P'];
+  var CORE = ['算子', 'GATE', 'MODULATE', 'ALIGN', 'RELINK', 'M-R-D-S', 'STR-R', 'S-P'];
   function fallbackTerms() {
     return CORE.map(function (k) {
       for (var i = 0; i < terms.length; i++) if (terms[i].k === k) return terms[i];

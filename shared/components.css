@@ -1167,12 +1167,13 @@ hr {
 .hero-domain-text {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 2px;
   min-width: 0;
 }
 .hero-domain-kicker {
   font-family: var(--font-mono);
   font-size: 0.56rem;
+  line-height: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--hero-domain-en, rgba(245, 158, 11, 0.85));
@@ -1180,13 +1181,14 @@ hr {
 .hero-domain-zh {
   font-size: 1rem;
   font-weight: 500;
+  line-height: 20px;
   letter-spacing: 0.15em;
   color: var(--hero-domain-fg, rgba(255,255,255,0.94));
 }
 @media (max-width: 600px) {
   .hero-domain { gap: 0.6rem; margin-bottom: 1.2rem; }
-  .hero-domain-zh { font-size: 0.92rem; letter-spacing: 0.12em; }
-  .hero-domain-kicker { font-size: 0.52rem; letter-spacing: 0.2em; }
+  .hero-domain-zh { font-size: 0.92rem; line-height: 19px; letter-spacing: 0.12em; }
+  .hero-domain-kicker { font-size: 0.52rem; line-height: 11px; letter-spacing: 0.2em; }
 }
 
 .hero .hero-title {

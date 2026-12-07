@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
 <link rel="stylesheet" href="../shared/domain-switch.css?v=e15c64e2">
-    <link rel="stylesheet" href="../shared/components.css?v=9e157b4e">
+    <link rel="stylesheet" href="../shared/components.css?v=7d4b3f3e">
     <link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -434,7 +434,7 @@
 
 <p>贯穿范围可概括为三句：M-R-D-S 直接贯穿 L0 到 L3，在 L4 与 L5 间接关联；G-M-A-R 直接贯穿 L0 与 L3 到 L5，在 L1 与 L2 间接关联；S-P 贯穿全部六级。这里的“直接”指该级的输入输出显式使用该架构的构件，“间接”指该级只消费其他级转译后的结果。</p>
 
-<p>三架构不占管线级，而是横切管线。同一个 L1 观测块，在 M-R-D-S 下是 42 维坐标读数，在 S-P 下带有环境上下文；同一个 L4 操作序列，在 G-M-A-R 下是四种原子操作的组合，在 M-R-D-S 下是靶点坐标的集合。管线级回答“在哪一步”，架构回答“用什么语法”。两者正交，不能互相替代。</p>
+<p>三架构不占管线级，而是横切管线。同一个 L1 观测块，在 M-R-D-S 下是 42 维坐标读数，在 S-P 下带有环境上下文；同一个 L4 操作序列，在 G-M-A-R 下是四类算子的组合，在 M-R-D-S 下是靶点坐标的集合。管线级回答“在哪一步”，架构回答“用什么语法”。两者正交，不能互相替代。</p>
 
 <p>架构与管线的关系可以用一句话概括：管线回答“什么时候做”，架构回答“按什么语法做”。同一级可以同时受多套架构约束，同一套架构也可以横跨多级。把架构误当成管线级，会制造“架构层”这种不存在的层级。</p>
 

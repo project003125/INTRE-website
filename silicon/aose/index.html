@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#431410">
 <title>INTRE · 智能体操作系统工程（硅基侧）</title>
-<meta name="description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四门在智能体侧的指令级门控。">
+<meta name="description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
 <meta property="og:title" content="INTRE · 智能体操作系统工程（硅基侧）">
-<meta property="og:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四门在智能体侧的指令级门控。">
+<meta property="og:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://project003125.github.io/INTRE-website/silicon/aose/">
 <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="INTRE · 智能体操作系统工程（硅基侧）">
-<meta name="twitter:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四门在智能体侧的指令级门控。">
+<meta name="twitter:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
 <link rel="canonical" href="https://project003125.github.io/INTRE-website/silicon/aose/">
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="stylesheet" href="../../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
 <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
-<link rel="stylesheet" href="../../shared/components.css?v=9e157b4e">
+<link rel="stylesheet" href="../../shared/components.css?v=7d4b3f3e">
 <link rel="stylesheet" href="../../shared/domain-switch.css?v=e15c64e2">
 <link rel="stylesheet" href="../shared.css?v=20261108a">
 <style>
@@ -50,7 +50,7 @@
 .stack-seam span { font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech);
   color:var(--color-slate-600); white-space:nowrap; }
 
-/* 四门卡：4→2 列只走站内既有的 768 内容档；卡片顶边 3px 与 .card::before／.lock-panel 同制 */
+/* 四类算子卡：4→2 列只走站内既有的 768 内容档；卡片顶边 3px 与 .card::before／.lock-panel 同制 */
 .gate-row { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4); }
 @media (max-width:768px) { .gate-row { grid-template-columns:repeat(2,1fr); } }
 .gate { background:var(--color-white); border:var(--stroke-hairline) solid var(--color-slate-200);
@@ -129,7 +129,7 @@
 
 /* —— 章节母题：每个内容板块一枚与该板块语义同指的极简单线件（26px、aria-hidden、currentColor）。
    尺寸／色档两条与 engram 的 en-motif 逐字同值，已上收 ../shared.css；此处只留逐板块对位：
-     双层架构＝上下两块夹层压一道虚线接缝   ／ G-M-A-R 四门＝四座并排门框
+     双层架构＝上下两块夹层压一道虚线接缝   ／ G-M-A-R 四类算子＝四座并排门框
      干预如何过门＝一支箭头穿过两道门落向出口 ／ 能力光谱＝空·半·满三档格（无／部分／有，无刻度）
      在做什么＝三行要点各带一枚刻点
    边界与状态屏不放母题：那里没有板块语义，挂上去只成装饰（与 core 尾屏同一处置）。 —— */
@@ -158,7 +158,7 @@
   "@type": "TechArticle",
   "headline": "INTRE · 智能体操作系统工程（硅基侧）",
   "name": "INTRE · 智能体操作系统工程（硅基侧）",
-  "description": "19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四门在智能体侧的指令级门控。",
+  "description": "19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。",
   "inLanguage": "zh-CN",
   "url": "https://project003125.github.io/INTRE-website/silicon/aose/",
   "isPartOf": {
@@ -178,7 +178,7 @@
     },
     {
       "@type": "Thing",
-      "name": "G-M-A-R 四门"
+      "name": "G-M-A-R 四类算子"
     },
     {
       "@type": "Thing",
@@ -261,19 +261,19 @@
       <span class="stack-tag">AGENT OS</span>
       <div>
         <b>Agent OS 层</b>
-        <p>以状态语法把智能体内部状态写成模块、资源、调度、结构四个可观测维度；以操作语法实施干预——门控、调制、校准、重联四类原子操作，各有合法靶点，越界即不合法。下层凭指令集级硬约束行使管理权：语言模型的输出不直接落地，每一次干预都经四门裁定，与训练式软约束划清边界。</p>
+        <p>以状态语法把智能体内部状态写成模块、资源、调度、结构四个可观测维度；以操作语法实施干预——门控、调制、校准、重联四类算子，各有合法靶点，越界即不合法。下层凭指令集级硬约束行使管理权：语言模型的输出不直接落地，每一次干预都经四类算子裁定，与训练式软约束划清边界。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== G-M-A-R 四门 ==================== -->
-<section class="home-section" id="gates" aria-label="G-M-A-R 四门">
+<!-- ==================== G-M-A-R 四类算子 ==================== -->
+<section class="home-section" id="gates" aria-label="G-M-A-R 四类算子">
   <div class="section-head">
     <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M7.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M12.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M17.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/></svg>
     <span class="tech-label">Four Gates</span>
-    <h2>G-M-A-R 四门</h2>
-    <p class="section-sub">四种原子操作，各管一类干预。</p>
+    <h2>G-M-A-R 四类算子</h2>
+    <p class="section-sub">四类算子，各管一类干预。</p>
     <div class="head-rule" aria-hidden="true">
       <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
     </div>
@@ -333,7 +333,7 @@
     </li>
   </ol>
 
-  <p class="pass-note">门控只落在调度通道与序列的<b>激活面</b>上，序列本身的内容面归约到校准来处理；调制只动资源存量，校准只动规则结构，重联只动连接结构——四门靶点互不共享，越界即不合法。过门次序同时是干预深度次序：<b>调度层先稳、资源层再复、结构层最后重建</b>；这条深度序列在本工程里被当作工程指南使用，不是自然定律。</p>
+  <p class="pass-note">门控只落在调度通道与序列的<b>激活面</b>上，序列本身的内容面归约到校准来处理；调制只动资源存量，校准只动规则结构，重联只动连接结构——四类算子靶点互不共享，越界即不合法。过门次序同时是干预深度次序：<b>调度层先稳、资源层再复、结构层最后重建</b>；这条深度序列在本工程里被当作工程指南使用，不是自然定律。</p>
 
   <pre class="code-block">// 合法靶点：每门只认自己那格
 GATE     →  DSP-F ｜ DSP-B
@@ -395,7 +395,7 @@ ALIGN STR-C ｜ RELINK STR-R</pre>
     </li>
   </ul>
 
-  <p class="spec-note">六模块在此只作<b>分析格位</b>：借人类功能的这套切分给语言模型的能力面定位，不声称语言模型拥有与人类同型的模块，也不声称其具备体验。格位强弱与功能在进化史上出现的早晚大致相反——这条倒挂关系是待检验假说，不是结论，本页不据此下任何断言。空缺的两格按可替换组件对待：具身与行为的输入输出走可插拔端口，推理期冻结的能力面不随反馈自我更新，因此管理权只能由下层的四门硬约束来行使。</p>
+  <p class="spec-note">六模块在此只作<b>分析格位</b>：借人类功能的这套切分给语言模型的能力面定位，不声称语言模型拥有与人类同型的模块，也不声称其具备体验。格位强弱与功能在进化史上出现的早晚大致相反——这条倒挂关系是待检验假说，不是结论，本页不据此下任何断言。空缺的两格按可替换组件对待：具身与行为的输入输出走可插拔端口，推理期冻结的能力面不随反馈自我更新，因此管理权只能由下层的四类算子硬约束来行使。</p>
 </section>
 
 <!-- ==================== 在做什么 ==================== -->
@@ -440,7 +440,7 @@ ALIGN STR-C ｜ RELINK STR-R</pre>
 <!-- ========== 页间导流（只导航，不新增任何主张） ========== -->
 <nav class="ao-cross" aria-label="页间导流">
   <span class="ao-cross-kicker">Next · 下一站</span>
-  <p class="ao-cross-lead">本页只讲智能体一侧的四门怎么裁定干预。公理本身在核心理论页，意识观那一支在意识共振页，两域用词怎么对上在智能科学建构页，语法落到硅基实例上读不读得出来在硅基探针页，边界外的日常账在边界巡检页——五站共用同一坐标系，也共用同一条边界。</p>
+  <p class="ao-cross-lead">本页只讲智能体一侧的四类算子怎么裁定干预。公理本身在核心理论页，意识观那一支在意识共振页，两域用词怎么对上在智能科学建构页，语法落到硅基实例上读不读得出来在硅基探针页，边界外的日常账在边界巡检页——五站共用同一坐标系，也共用同一条边界。</p>
   <ul class="ao-cross-list">
     <li class="ao-cross-item">
       <span class="ao-cross-dir">地基 · Axioms</span>

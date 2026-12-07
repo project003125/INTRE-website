@@ -442,3 +442,9 @@
             
 /* 首页目录抽屉打开时收起检索球，避免两层浮窗叠在右下角 */
 body.toc-open .gx-dock { opacity: 0; pointer-events: none; }
+
+/* 窄屏首屏收起目录胶囊，滚过首屏由脚本加上 .toc-fab-show 再出现 */
+@media (max-width: 600px) {
+  .toc-fab { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+  body.toc-fab-show .toc-fab { opacity: 1; pointer-events: auto; transform: none; }
+}

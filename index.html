@@ -663,6 +663,13 @@
         var tocFabLabel = document.getElementById('toc-fab-label');
         var tocTick = false;
 
+        // 窄屏首屏不摆目录胶囊：让位给首屏统计卡与底部公式条，滚过首屏再出现
+        function syncFabVisibility() {
+            document.body.classList.toggle('toc-fab-show', window.pageYOffset > 320);
+        }
+        window.addEventListener('scroll', syncFabVisibility, { passive: true });
+        syncFabVisibility();
+
         function syncToc() {
             if (!tocSections.length) return;
             var probe = window.scrollY + window.innerHeight * 0.34;

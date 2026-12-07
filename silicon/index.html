@@ -311,6 +311,37 @@ html[data-theme="dark"] td.term,
 html[data-theme="dark"] .layer-term--si,
 html[data-theme="dark"] .read-step__title { color: #E88270; }
 html[data-theme="dark"] .layer-node--here .layer-term--si { color: var(--color-white); }
+
+/* ---------- Hero 名称注（照碳基首页同名件，色转本域暖砂档） ---------- */
+.hero-name {
+    margin: -0.35rem 0 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 243, 238, 0.55);
+    line-height: 1.6;
+}
+.hero-name-en,
+.hero-name-zh { white-space: nowrap; }
+.hero-name-en-wrap { white-space: nowrap; }
+.hero-name-sep { margin: 0 0.55rem; color: rgba(255, 226, 216, 0.58); }
+a.hero-name { display: block; text-decoration: none; }
+a.hero-name:hover .hero-name-en,
+a.hero-name:hover .hero-name-zh,
+a.hero-name:focus-visible .hero-name-en,
+a.hero-name:focus-visible .hero-name-zh {
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 226, 216, 0.32);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+}
+a.hero-name:focus-visible { outline: 2px solid var(--color-amber-500); outline-offset: 4px; }
+@media (max-width: 600px) {
+    .hero-name { margin: -0.25rem 0 1rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+    .hero-name-en-wrap { display: block; }
+    .hero-name-zh { display: block; margin-top: 0.2rem; }
+    .hero-name-sep { margin-right: 0; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -397,6 +428,13 @@ html[data-theme="dark"] .layer-node--here .layer-term--si { color: var(--color-w
       </span>
     </span>
     <h1 class="hero-title">INTRE<span class="accent-dot" aria-hidden="true"></span></h1>
+    <a class="hero-name" href="../about/">
+      <span class="hero-name-en-wrap">
+        <span class="hero-name-en">Internal Regulation Engine</span>
+        <span class="hero-name-sep" aria-hidden="true">｜</span>
+      </span>
+      <span class="hero-name-zh">中文品牌名「慧执」</span>
+    </a>
     <div class="hero-sub">
       <span class="hero-zh">同一套功能层语法，在硅基实例上读</span>
       <span class="hero-divider" aria-hidden="true"></span>

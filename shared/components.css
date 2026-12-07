@@ -1142,6 +1142,53 @@ hr {
   background: rgba(255,255,255,0.04);
   letter-spacing: 0.16em;
 }
+/* 域印徽标（碳基／硅基落地页首屏）：琥珀切角方印＋域眉标＋中文域名 */
+.hero-domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+  text-align: left;
+}
+.hero-domain-seal {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--color-amber-500);
+  color: var(--color-navy-900);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.hero-domain-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+.hero-domain-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--hero-domain-muted, rgba(255,255,255,0.5));
+}
+.hero-domain-zh {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--hero-domain-fg, rgba(255,255,255,0.94));
+}
+@media (max-width: 600px) {
+  .hero-domain { gap: 0.6rem; margin-bottom: 1.2rem; }
+  .hero-domain-zh { font-size: 0.92rem; letter-spacing: 0.12em; }
+  .hero-domain-kicker { font-size: 0.52rem; letter-spacing: 0.2em; }
+}
+
 .hero .hero-title {
   font-size: clamp(5.5rem, 13vw, 9.5rem);
   font-weight: 600;

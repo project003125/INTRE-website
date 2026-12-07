@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="shared/brand.css?v=2dd1a888">
-    <link rel="stylesheet" href="shared/components.css?v=e439c228">
-  <link rel="stylesheet" href="./shared/domain-switch.css?v=7c30520d">
+    <link rel="stylesheet" href="shared/components.css?v=b2fdf075">
+  <link rel="stylesheet" href="./shared/domain-switch.css?v=4ce006b1">
     <!-- 无 JS 兜底：滚动渐显元素默认可见，避免内容永久隐藏 -->
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
     <style>
@@ -89,31 +89,6 @@
             .hero-name-sep { margin-right: 0; }
         }
 
-        /* ---------- Hero 3D 体验入口 ---------- */
-        .hero-cta-3d {
-            margin: 0 auto 1.8rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .hero-cta-3d .btn-amber {
-            padding: 1rem 2.3rem;
-            font-size: 1.05rem;
-            font-weight: 600;
-            box-shadow: var(--shadow-hard-navy-sm);
-        }
-        .hero-cta-3d .btn-amber:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 7px 7px 0 var(--color-navy-975);
-        }
-        .hero-cta-3d-sub {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: var(--tracking-tech);
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.5);
-        }
         /* ---------- Hero 立场入口 ---------- */
         .hero-def-link {
             display: inline-flex;
@@ -237,6 +212,48 @@
             border-radius: var(--radius-sharp);
             padding: 3.6rem 3rem 3.2rem;
         }
+
+        /* ---------- 功能层内 3D 入口（贴着 L2 核心层标记，不另立面板） ---------- */
+        .layer-3d {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 0.9rem;
+            text-decoration: none;
+        }
+        .layer-3d-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.44rem 0.95rem 0.44rem 0.72rem;
+            background: var(--color-amber-500);
+            color: var(--color-navy-900);
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            box-shadow: 3px 3px 0 rgba(10, 30, 61, 0.28);
+            transition: background var(--duration-fast) var(--ease-smooth),
+                        transform var(--duration-fast) var(--ease-smooth),
+                        box-shadow var(--duration-fast) var(--ease-smooth);
+        }
+        .layer-3d:hover .layer-3d-chip {
+            background: var(--color-amber-600);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 rgba(10, 30, 61, 0.32);
+        }
+        .layer-3d-cube { font-size: 0.76rem; }
+        .layer-3d-sub {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: var(--tracking-tech);
+            color: var(--text-muted);
+        }
+        .layer-3d-arrow {
+            font-size: 0.64rem;
+            transition: transform var(--duration-fast) var(--ease-smooth);
+        }
+        .layer-3d:hover .layer-3d-arrow { transform: translateX(3px); }
 
         /* ---------- 融合公式面板（Navy 深底） ---------- */
         .fusion-formula {
@@ -410,8 +427,7 @@
             .cta-section { padding: 2.8rem 1.4rem; }
             .manifesto-quote { padding: 1.9rem 1.4rem 1.9rem 2.3rem; }
             .manifesto-quote p { font-size: 1rem; }
-            .hero-cta-3d { margin-bottom: 1.6rem; }
-            .hero-cta-3d .btn-amber { padding: 0.9rem 1.9rem; font-size: 1rem; }
+            .layer-3d-sub { display: none; }
         }
         @media (max-width: 480px) {
             .fusion-formula code { font-size: 0.8rem; }
@@ -509,6 +525,13 @@
         <div class="geo geo-circle" aria-hidden="true"></div>
 
         <div class="hero-content">
+            <span class="hero-domain">
+                <span class="hero-domain-seal" aria-hidden="true">C</span>
+                <span class="hero-domain-text">
+                    <span class="hero-domain-kicker">Psychology Domain</span>
+                    <span class="hero-domain-zh">智能科学 · 碳基侧</span>
+                </span>
+            </span>
             <h1 class="hero-title">INTRE<span class="accent-dot" aria-hidden="true"></span></h1>
             <a class="hero-name" href="about/">
                 <span class="hero-name-en-wrap">
@@ -523,15 +546,6 @@
                 <span class="hero-en">Formal Modeling · Phenomenon ↔ Neuron</span>
             </div>
             <p class="hero-tagline">让心理状态可计算、可仿真、可干预。</p>
-
-            <div class="hero-cta-3d">
-                <a href="3d-hero/pages/3d-hero.html" class="btn btn-amber">
-                    <i class="fas fa-cube" aria-hidden="true"></i>
-                    进入 3D 体验
-                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </a>
-                <span class="hero-cta-3d-sub">沉浸式功能层探索</span>
-            </div>
 
             <div class="hero-stats">
                 <a class="stat-card" href="pmfs/">
@@ -880,6 +894,14 @@
                     <div class="layer-body">
                         <span class="layer-name">功能层</span><span class="layer-var">Ψ(t) ∈ ℝ⁴²</span>
                         <p class="layer-desc">M-R-D-S 内感架构 + S-P 外感架构。心理状态在此被形式化为 42 维状态向量——INTRE 的运算中心。</p>
+                        <a class="layer-3d" href="3d-hero/pages/3d-hero.html">
+                            <span class="layer-3d-chip">
+                                <i class="fas fa-cube layer-3d-cube" aria-hidden="true"></i>
+                                <span class="layer-3d-label">进入 3D 体验</span>
+                                <i class="fas fa-arrow-right layer-3d-arrow" aria-hidden="true"></i>
+                            </span>
+                            <span class="layer-3d-sub">沉浸式功能层探索</span>
+                        </a>
                     </div>
                 </div>
 

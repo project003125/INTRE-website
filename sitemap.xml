@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://project003125.github.io/INTRE-website/03-a-07/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/about/</loc>
@@ -315,5 +315,33 @@
   <url>
     <loc>https://project003125.github.io/INTRE-website/silicon/sipe/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/animation.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/lecture.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/read.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/script.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/compare/learn.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/pse/flow.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/3d-hero/pages/3d-hero.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

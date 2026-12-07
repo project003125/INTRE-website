@@ -33,7 +33,7 @@ nav.site-nav {
   text-decoration: none;
   color: var(--color-white);
   font-family: var(--font-logo);
-  font-size: 1.3rem;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -54,7 +54,7 @@ nav.site-nav {
   color: rgba(255,255,255,0.75);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.82rem;
+  font-size: 13px;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
   /* 统一最小宽度：active 药丸不因标签宽窄改变自身占位，右对齐排列下邻项不横移。
@@ -91,7 +91,7 @@ nav.site-nav {
   background: none;
   border: none;
   color: var(--color-white);
-  font-size: 1.3rem;
+  font-size: 20px;
   cursor: pointer;
   padding: 0.6rem 0.8rem;
   min-width: 44px;
@@ -183,7 +183,7 @@ nav.site-nav {
 
   .nav-links a {
     padding: 0.75rem 1rem;
-    font-size: 0.9rem;
+    font-size: 14px;
     border-radius: var(--radius-sm);
     min-height: 44px;
     display: flex;
@@ -210,7 +210,7 @@ nav.site-nav {
 
   .nav-links a {
     padding: 0.3rem 0.34rem;
-    font-size: 0.73rem;
+    font-size: 11px;
     min-width: 3.05rem;
   }
 
@@ -325,7 +325,7 @@ footer {
 
 .footer-brand {
   font-family: var(--font-logo);
-  font-size: 1.5rem;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-2);
@@ -333,7 +333,7 @@ footer {
 /* 页脚描述行：原站把它写在 index.html 的内联 style 里，硅基各页引了 DOM 却无规则
    ⇒ 上收为公共件，两域同源（值照原站内联，不改观感）。 */
 .footer-desc {
-  font-size: 0.9rem;
+  font-size: 14px;
   opacity: 0.6;
   margin: 0.3rem 0 2.6rem;
 }
@@ -348,7 +348,7 @@ footer {
 
 .footer-links a {
   color: rgba(255,255,255,0.6);
-  font-size: 0.88rem;
+  font-size: 14px;
   display: inline-block;
   padding: 0.5rem 0.8rem;
   font-weight: 500;
@@ -361,7 +361,7 @@ footer {
 
 .footer-meta {
   color: rgba(255,255,255,0.62);
-  font-size: 0.8rem;
+  font-size: 12px;
   margin-top: var(--space-3);
 }
 
@@ -372,7 +372,7 @@ footer {
   flex-basis: 100%;
   margin: 0.45rem 0 0;
   color: rgba(255,255,255,0.5);
-  font-size: 0.75rem;
+  font-size: 12px;
   line-height: 1.6;
 }
 .footer-credit a {
@@ -416,7 +416,7 @@ img {
   gap: var(--space-2);
   padding: 0.75rem 1.4rem;
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 500;
   border: none;
   border-radius: var(--radius-pill);
@@ -467,7 +467,7 @@ img {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 thead th {
@@ -513,7 +513,7 @@ tbody tr:hover {
   position: absolute;
   bottom: 0.5rem;
   left: 0.8rem;
-  font-size: 0.72rem;
+  font-size: 11px;
   color: var(--color-slate-400);
   background: var(--color-white);
   padding: 0.2rem 0.6rem;
@@ -549,7 +549,7 @@ tbody tr:hover {
 .badge {
   display: inline-block;
   padding: 0.15rem 0.55rem;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
   border-radius: var(--radius-pill);
   line-height: 1.5;
@@ -574,7 +574,7 @@ tbody tr:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -636,7 +636,7 @@ tbody tr:hover {
 .hero-label {
   display: inline-block;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 14px;
   font-weight: 500;
   color: rgba(255,255,255,0.55);
   letter-spacing: 0.15em;
@@ -645,7 +645,7 @@ tbody tr:hover {
 }
 
 .hero-sub {
-  font-size: 1.2rem;
+  font-size: 18px;
   color: rgba(255,255,255,0.7);
   max-width: 680px;
   margin: 0 auto var(--space-6);
@@ -693,7 +693,7 @@ hr {
 
 /* ===== 页面标题 ===== */
 .page-title {
-  font-size: 2rem;
+  font-size: 32px;
   font-weight: 700;
   color: var(--color-slate-900);
   margin: 1.5rem 0 0.4rem;
@@ -715,7 +715,7 @@ hr {
 
 /* ===== 页面副标题 ===== */
 .subhead {
-  font-size: 1.3rem;
+  font-size: 20px;
   font-weight: 400;
   color: var(--color-slate-500);
   margin-bottom: 2rem;
@@ -724,7 +724,7 @@ hr {
 
 /* ===== 章节标签 ===== */
 .section-label {
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-slate-700);
   margin: 2.5rem 0 1rem;
@@ -738,7 +738,7 @@ hr {
 
 .section-label i {
   color: var(--color-navy-400);
-  font-size: 1rem;
+  font-size: 16px;
   background: rgba(59, 111, 181, 0.08);
   border-radius: 50%;
   width: 2.2rem;
@@ -799,7 +799,7 @@ hr {
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 14px;
   min-width: 600px;
 }
 
@@ -826,7 +826,7 @@ hr {
 /* ≤480px：收紧单元格内边距与字号以缩短宽表横向滑动距离；min-width:600 保持不变 */
 @media (max-width: 480px) {
   .table {
-    font-size: 0.9rem;
+    font-size: 14px;
   }
   .table th,
   .table td {
@@ -858,7 +858,7 @@ hr {
   padding: 1rem 1.5rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 13px;
   line-height: 1.65;
   overflow-x: auto;
   margin: 1rem 0;
@@ -910,7 +910,7 @@ hr {
   display: inline-block;
   padding: 0.2rem 0.8rem;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  font-size: 13px;
   font-weight: 600;
   margin-left: 0.5rem;
 }
@@ -924,7 +924,7 @@ hr {
 
 /* ===== 小节标题 h3/h4 ===== */
 .subpage-h3 {
-  font-size: 1.4rem;
+  font-size: 20px;
   font-weight: 600;
   color: var(--color-slate-900);
   margin: 1.8rem 0 1rem;
@@ -946,7 +946,7 @@ hr {
 }
 
 .subpage-h4 {
-  font-size: 1.2rem;
+  font-size: 18px;
   font-weight: 600;
   color: var(--color-navy-400);
   margin: 1.5rem 0 0.8rem;
@@ -961,10 +961,10 @@ hr {
     grid-template-columns: repeat(2, 1fr);
   }
   .page-title {
-    font-size: 1.9rem;
+    font-size: 32px;
   }
   .subhead {
-    font-size: 1.2rem;
+    font-size: 18px;
   }
 }
 
@@ -976,16 +976,16 @@ hr {
     padding: 1.5rem;
   }
   .page-title {
-    font-size: 1.8rem;
+    font-size: 32px;
   }
 }
 
 @media (max-width: 480px) {
   .page-title {
-    font-size: 1.6rem;
+    font-size: 24px;
   }
   .subhead {
-    font-size: 1.1rem;
+    font-size: 16px;
   }
   .container {
     padding: 1.2rem;
@@ -1000,7 +1000,7 @@ hr {
 /* ===== 技术等宽标签（工程身份的核心语汇） ===== */
 .tech-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
@@ -1056,7 +1056,7 @@ hr {
   max-width: 720px;
   margin: 0 auto;
   color: var(--color-slate-500);
-  font-size: 1.08rem;
+  font-size: 16px;
   line-height: 1.7;
 }
 /* 章节头后的几何结构线（三角 + 线 + 圆） */
@@ -1135,7 +1135,7 @@ hr {
 }
 .hero-eyebrow {
   display: inline-block;
-  font-size: 1rem;
+  font-size: 16px;
   color: rgba(255,255,255,0.6);
   border: 1px solid rgba(255,255,255,0.16);
   border-radius: var(--radius-pill);
@@ -1174,14 +1174,14 @@ hr {
 }
 .hero-domain-kicker {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 11px;
   line-height: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--hero-domain-en, rgba(245, 158, 11, 0.85));
 }
 .hero-domain-zh {
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 500;
   line-height: 20px;
   letter-spacing: 0.15em;
@@ -1189,8 +1189,8 @@ hr {
 }
 @media (max-width: 600px) {
   .hero-domain { gap: 0.6rem; margin-bottom: 1.2rem; }
-  .hero-domain-zh { font-size: 0.92rem; line-height: 19px; letter-spacing: 0.12em; }
-  .hero-domain-kicker { font-size: 0.52rem; line-height: 11px; letter-spacing: 0.2em; }
+  .hero-domain-zh { font-size: 14px; line-height: 19px; letter-spacing: 0.12em; }
+  .hero-domain-kicker { font-size: 11px; line-height: 11px; letter-spacing: 0.2em; }
 }
 
 .hero .hero-title {
@@ -1210,7 +1210,7 @@ hr {
   flex-wrap: wrap;
 }
 .hero-sub .hero-zh {
-  font-size: 2.05rem;
+  font-size: 32px;
   font-weight: 600;
   color: rgba(255,255,255,0.92);
   letter-spacing: 0.22em;
@@ -1222,7 +1222,7 @@ hr {
 }
 .hero-sub .hero-en {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 14px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
   color: rgba(255,255,255,0.5);
@@ -1231,14 +1231,14 @@ hr {
 /* 窄屏收字距，避免「⇄ NEURON」被拆到两行 */
 @media (max-width: 480px) {
   .hero-sub .hero-en {
-    font-size: 0.68rem;
+    font-size: 11px;
     letter-spacing: 0.05em;
   }
 }
 
 @media (max-width: 360px) {
   .hero-sub .hero-en {
-    font-size: 0.6rem;
+    font-size: 11px;
     letter-spacing: 0.03em;
   }
 }
@@ -1246,7 +1246,7 @@ hr {
   max-width: 700px;
   margin: 0 auto 2.1rem;
   color: rgba(255,255,255,0.7);
-  font-size: 1.32rem;
+  font-size: 20px;
   line-height: 1.7;
 }
 
@@ -1315,14 +1315,14 @@ a.stat-card:focus-visible {
 }
 .stat-card .stat-num {
   font-family: var(--font-mono);
-  font-size: 2.55rem;
+  font-size: 40px;
   font-weight: 600;
   color: var(--color-white);
   line-height: 1.05;
   display: block;
 }
 .stat-card .stat-num .stat-unit {
-  font-size: 1.2rem;
+  font-size: 18px;
   color: var(--color-amber-500);
   margin-left: 2px;
 }
@@ -1330,7 +1330,7 @@ a.stat-card:focus-visible {
   display: block;
   margin-top: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
   color: rgba(255,255,255,0.55);
@@ -1349,7 +1349,7 @@ a.stat-card:focus-visible {
     padding: 1.25rem 1rem 1.1rem;
   }
   .stat-card .stat-label {
-    font-size: 0.68rem;
+    font-size: 11px;
     letter-spacing: 0.05em;
   }
 }
@@ -1363,7 +1363,7 @@ a.stat-card:focus-visible {
   z-index: 2;
   padding: 0.85rem 1.5rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: rgba(255,255,255,0.65);
   border-top: 1px solid rgba(255,255,255,0.09);
@@ -1381,7 +1381,7 @@ a.stat-card:focus-visible {
   transform: translateX(-50%);
   z-index: 2;
   color: rgba(255,255,255,0.4);
-  font-size: 0.7rem;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-family: var(--font-mono);
@@ -1449,7 +1449,7 @@ a.stat-card:focus-visible {
   display: block;
   margin-top: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
   color: rgba(255,255,255,0.5);
@@ -1460,7 +1460,7 @@ a.stat-card:focus-visible {
 .card .card-code {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   color: var(--color-slate-500);
   border: 1px solid var(--color-slate-200);
@@ -1476,11 +1476,11 @@ a.stat-card:focus-visible {
   gap: 0.4rem;
   margin-top: 0.9rem;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 14px;
   color: var(--color-navy-600);
   text-decoration: none;
 }
-.card .card-link i { transition: transform var(--duration-fast) var(--ease-smooth); font-size: 0.8rem; }
+.card .card-link i { transition: transform var(--duration-fast) var(--ease-smooth); font-size: 12px; }
 .card:hover .card-link i { transform: translateX(4px); }
 
 /* ===== 三层架构可视化（融合区核心） ===== */
@@ -1507,7 +1507,7 @@ a.stat-card:focus-visible {
 .layer-node:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .layer-node .layer-index {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   color: var(--color-slate-500);
   writing-mode: vertical-rl;
@@ -1516,19 +1516,19 @@ a.stat-card:focus-visible {
 }
 .layer-node .layer-body { flex: 1; min-width: 0; }
 .layer-node .layer-name {
-  font-size: 1.25rem;
+  font-size: 20px;
   font-weight: 700;
   color: var(--color-slate-900);
   letter-spacing: -0.01em;
 }
 .layer-node .layer-var {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   color: var(--color-navy-400);
   margin-left: 0.5rem;
 }
 .layer-node .layer-desc {
-  font-size: 0.88rem;
+  font-size: 14px;
   color: var(--color-slate-500);
   margin-top: 0.25rem;
 }
@@ -1551,7 +1551,7 @@ a.stat-card:focus-visible {
   top: -10px;
   right: 16px;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   background: var(--color-amber-500);
   color: var(--color-navy-900);
@@ -1575,7 +1575,7 @@ a.stat-card:focus-visible {
 }
 .layer-arrow .arrow-label {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
 }
@@ -1586,7 +1586,7 @@ a.stat-card:focus-visible {
   width: 1em;
   height: 1em;
   flex: none;
-  font-size: 0.8rem;
+  font-size: 12px;
   line-height: 1;
   color: var(--color-navy-400);
 }
@@ -1624,7 +1624,7 @@ a.stat-card:focus-visible {
 .fusion-channel:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.06); }
 .fusion-channel .fc-code {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   color: var(--color-amber-500);
   display: block;
@@ -1633,12 +1633,12 @@ a.stat-card:focus-visible {
 .fusion-channel .fc-name {
   font-weight: 600;
   color: var(--color-white);
-  font-size: 0.92rem;
+  font-size: 14px;
   display: block;
   margin-bottom: 0.3rem;
 }
 .fusion-channel .fc-desc {
-  font-size: 0.8rem;
+  font-size: 12px;
   color: rgba(255,255,255,0.55);
   line-height: 1.6;
 }
@@ -1664,7 +1664,7 @@ footer { position: relative; }
 }
 .footer-sitemap .fs-col h4 {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
   color: rgba(255,255,255,0.6);
@@ -1674,7 +1674,7 @@ footer { position: relative; }
   display: block;
   color: rgba(255,255,255,0.68);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 14px;
   padding: 0.28rem 0;
   transition: color var(--duration-fast) var(--ease-smooth), transform var(--duration-fast) var(--ease-smooth);
 }
@@ -1686,7 +1686,7 @@ footer { position: relative; }
   gap: 1rem;
   flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: rgba(255,255,255,0.55);
 }
@@ -1730,13 +1730,13 @@ footer { position: relative; }
 @media (max-width: 768px) {
   .hero { padding: 5.5rem 1.2rem 4.5rem; min-height: auto; }
   .hero .hero-title { font-size: clamp(4rem, 18vw, 6rem); margin-bottom: 0.9rem; }
-  .hero-eyebrow { font-size: 0.85rem; margin-bottom: 1rem; }
-  .hero-sub .hero-zh { font-size: 1.5rem; letter-spacing: 0.12em; }
-  .hero-tagline { font-size: 1.1rem; margin-bottom: 1.6rem; }
+  .hero-eyebrow { font-size: 13px; margin-bottom: 1rem; }
+  .hero-sub .hero-zh { font-size: 24px; letter-spacing: 0.12em; }
+  .hero-tagline { font-size: 16px; margin-bottom: 1.6rem; }
   .hero-stats { gap: 0.8rem; }
   .stat-card { padding: 1.1rem 1rem 1rem; }
-  .stat-card .stat-num { font-size: 2rem; }
-  .hero-coord { font-size: 0.6rem; }
+  .stat-card .stat-num { font-size: 32px; }
+  .hero-coord { font-size: 11px; }
   .hero-scroll { display: none; }
   .geo-circle { display: none; }
   .identity-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1807,7 +1807,7 @@ body.sidebar-open { overflow: hidden; }
   display: block;
   padding: 0.28rem 0.75rem;
   margin: 1px 0.35rem;
-  font-size: 0.78rem;
+  font-size: 12px;
   color: var(--color-slate-500);
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -1874,14 +1874,14 @@ body.sidebar-open { overflow: hidden; }
 
 .textbook-sidebar-drawer-title {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 14px;
   color: var(--color-slate-900);
 }
 
 .textbook-sidebar-close {
   background: var(--color-slate-100);
   border: none;
-  font-size: 1.2rem;
+  font-size: 18px;
   color: var(--color-slate-400);
   cursor: pointer;
   padding: 0.4rem 0.6rem;
@@ -1910,7 +1910,7 @@ body.sidebar-open { overflow: hidden; }
 }
 
 .textbook-sidebar-drawer-section {
-  font-size: 0.66rem;
+  font-size: 11px;
   font-weight: 600;
   color: var(--color-slate-400);
   text-transform: uppercase;
@@ -1924,7 +1924,7 @@ body.sidebar-open { overflow: hidden; }
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 0.7rem;
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--color-slate-600);
   text-decoration: none;
   border-radius: var(--radius-md);
@@ -1980,7 +1980,7 @@ body.sidebar-open { overflow: hidden; }
 }
 
 .textbook-sidebar-toggle-label {
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -2043,7 +2043,7 @@ body.sidebar-open .textbook-sidebar-toggle {
 }
 
 .breadcrumb-item {
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--color-slate-500);
   display: flex;
   align-items: center;
@@ -2064,7 +2064,7 @@ body.sidebar-open .textbook-sidebar-toggle {
   content: '\203A';
   margin: 0 0.45rem;
   color: var(--color-slate-400);
-  font-size: 0.9rem;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -2096,7 +2096,7 @@ body.sidebar-open .textbook-sidebar-toggle {
 
   .breadcrumb-list {
     padding: 0.5rem 1.2rem;
-    font-size: 0.78rem;
+    font-size: 12px;
   }
 }
 
@@ -2138,9 +2138,9 @@ body.sidebar-open .textbook-sidebar-toggle {
 
 /* === Inline Style Replacements === */
 
-/* Footer watermark — replaces style="font-size:0.88rem; opacity:0.6; ..." */
+/* Footer watermark — replaces style="font-size:14px; opacity:0.6; ..." */
 .footer-watermark {
-  font-size: 0.88rem;
+  font-size: 14px;
   opacity: 0.6;
   margin: 0.3rem 0 1rem;
 }
@@ -2171,7 +2171,7 @@ body.sidebar-open .textbook-sidebar-toggle {
 
 /* Small code-block — replaces style="font-size:0.8rem" on .code-block */
 .code-block-sm {
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 /* Section spacing — replaces style="margin-bottom:1.5rem" on p */
@@ -2202,17 +2202,17 @@ body.sidebar-open .textbook-sidebar-toggle {
 
 /* UNIP layer-card descriptions */
 .layer-desc {
-  font-size: 0.85rem;
+  font-size: 13px;
   color: var(--color-navy-400);
   margin-bottom: 0.3rem;
 }
 .layer-detail {
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 /* REVER love-definition English text */
 .love-en {
-  font-size: 1rem;
+  font-size: 16px;
   margin-top: 1rem;
 }
 
@@ -2253,7 +2253,7 @@ body.sidebar-open .textbook-sidebar-toggle {
 
 /* Table compact variant */
 .table-compact {
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 /* Textbook index description spacing */
@@ -2275,18 +2275,18 @@ body.sidebar-open .textbook-sidebar-toggle {
 .icon-heart-rever { color: var(--color-rever); }
 
 /* Code block small variant */
-.code-block-xs { font-size: 0.82rem; }
+.code-block-xs { font-size: 13px; }
 
 /* UBMP feature list */
 .feature-list {
   margin: 0.5rem 0 0 1.2rem;
   color: var(--color-slate-700);
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 /* ===== Section heading alias (glossary compatibility) ===== */
 .section-heading {
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-slate-700);
   margin: 2.5rem 0 1rem;
@@ -2300,7 +2300,7 @@ body.sidebar-open .textbook-sidebar-toggle {
 
 .section-heading i {
   color: var(--color-navy-400);
-  font-size: 1rem;
+  font-size: 16px;
   background: rgba(59, 111, 181, 0.08);
   border-radius: 50%;
   width: 2.2rem;
@@ -2342,7 +2342,7 @@ body.sidebar-open .textbook-sidebar-toggle {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 11px;
   letter-spacing: var(--tracking-tech);
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.55);
@@ -2405,12 +2405,15 @@ body.sidebar-open .textbook-sidebar-toggle {
    ============================================================ */
 
 nav.site-nav {
-  background-color: color-mix(in srgb, var(--color-navy-800) 82%, transparent);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 65%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  border-bottom: 1px solid var(--glass-border-dark);
-  box-shadow: 0 8px 32px rgba(10, 30, 61, 0.12);
+  /* 2026-12-07 前端复盘 01：撤 82% 半透明 + 白色渐层 + blur(18px)。
+     实测该组合落在 #F4ECD8 纸上合成 #445A78（S 27.7%），品牌藏青 #122F5C 的 S 是 67.3%；
+     「深蓝玻璃」在顶栏反而把藏青洗成灰蓝。改实底，只留 1px 发丝。 */
+  background-color: var(--color-navy-800);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: none;
 }
 
 main .card,
@@ -2533,7 +2536,7 @@ main .section-label i { display: none; }
 main .section-label::before {
   content: "0" counter(sec);
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 20px;
   font-weight: 600;
   color: var(--color-navy-200);
   letter-spacing: -0.04em;
@@ -3072,4 +3075,14 @@ html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs
   .preview-tag { border-color: #999; color: #333; }
 }
 .preview-tag { margin-right: 0.3em; }
-.table-note { margin: -0.4rem 0 0.9rem; font-size: 0.9rem; color: var(--color-slate-500); }
+.table-note { margin: -0.4rem 0 0.9rem; font-size: 14px; color: var(--color-slate-500); }
+
+/* ============================================================
+   2026-12-07 前端复盘 05：首屏文字五层并置 → 三层
+   只压弱化级与字距，不删字、不改字号档，把焦点还给 INTRE 与主标题。
+   ============================================================ */
+.hero .hero-domain-kicker { opacity: 0.62; }
+.hero .hero-name-en { letter-spacing: 0.06em; opacity: 0.8; }
+.hero .hero-name-zh { opacity: 0.55; }
+.hero .hero-sub .hero-en { letter-spacing: 0.2em; opacity: 0.5; }
+.hero .hero-tagline { opacity: 0.72; }

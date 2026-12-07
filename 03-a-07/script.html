@@ -13,35 +13,35 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink2);
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  font-size:14px;line-height:1.85;-webkit-font-smoothing:antialiased}
 code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.9em;color:var(--ink);background:#1a1e22;padding:1px 5px;border-radius:4px}
 .mapwrap{padding:18px 18px 0;overflow-x:auto}
 .mapwrap svg{display:block;width:100%;height:auto;min-width:3000px}
  .mapwrap.fit svg{min-width:0}
- .mapnote{max-width:1180px;margin:18px auto 0;padding:0 34px;font-size:13.5px;color:var(--ink3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .mapnote{max-width:1180px;margin:18px auto 0;padding:0 34px;font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  .mapnote button{font-family:monospace;font-size:13px;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
  .mapnote button:hover{border-color:var(--g);color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:26px 34px 90px}
 header.top{padding:30px 34px 6px}
-header.top h1{margin:0 0 6px;font-size:30px;color:var(--ink);letter-spacing:.02em}
+header.top h1{margin:0 0 6px;font-size:32px;color:var(--ink);letter-spacing:.02em}
 header.top .sub{font-family:monospace;font-size:14px;color:var(--ink4);letter-spacing:.04em}
 .chips{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:monospace;font-size:14px;color:var(--ink3);border:1px solid var(--line);
   padding:3px 9px;border-radius:999px}
-h2{font-size:21px;color:var(--ink);margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);letter-spacing:.02em}
-h3{font-size:15.5px;color:var(--ink);margin:30px 0 8px}
+h2{font-size:20px;color:var(--ink);margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);letter-spacing:.02em}
+h3{font-size:14px;color:var(--ink);margin:30px 0 8px}
 h3 code,h2 code{background:none;padding:0}
 p{margin:10px 0;color:var(--ink2)}
 blockquote{margin:10px 0;padding:8px 16px;border-left:2px solid var(--g);
-  background:rgba(217,138,78,.06);color:var(--ink3);font-size:14.5px;border-radius:0 6px 6px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14.5px}
+  background:rgba(217,138,78,.06);color:var(--ink3);font-size:14px;border-radius:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14px}
 th{text-align:left;font-weight:500;font-size:14px;color:var(--ink4);letter-spacing:.06em;
   border-bottom:1px solid var(--line);padding:8px 10px}
 td{padding:8px 10px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top}
 td.num{font-family:monospace;color:var(--ink4);white-space:nowrap}
 tr:hover td{background:rgba(255,255,255,.02)}
 strong{color:var(--ink);font-weight:600}
-details{margin:16px 0;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--panel)}
+details{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel)}
 summary{cursor:pointer;color:var(--ink3);font-size:14px;font-family:monospace;letter-spacing:.06em}
 details p{margin:8px 0;font-size:14px;color:var(--ink3)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
@@ -49,7 +49,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 @media (max-width:760px){.wrap{padding:20px 18px 60px}header.top{padding:22px 18px 4px}}
 
 /* ---- 资产说明 / 表头语义 / 打印 ---- */
-.asset{margin:46px 0 8px;padding:22px 26px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.asset{margin:46px 0 8px;padding:22px 26px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .asset h2{margin:0 0 12px;font-size:18px;border:0;padding:0;color:var(--ink)}
 .asset p{margin:8px 0;font-size:14px;line-height:1.8;color:var(--ink3)}
 .asset b{color:var(--ink);font-weight:600}
@@ -74,6 +74,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <meta property="og:description" content="走出洞穴 · 脚本与结构图：五幕 29 个编号模块的逐句台词表、配音实测与结构总览。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://project003125.github.io/INTRE-website/03-a-07/script.html">
+<meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://project003125.github.io/INTRE-website/03-a-07/script.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "走出洞穴 · 脚本与结构图 v2.3.0", "description": "走出洞穴 · 脚本与结构图：五幕 29 个编号模块的逐句台词表、配音实测与结构总览。", "url": "https://project003125.github.io/INTRE-website/03-a-07/script.html", "isPartOf": {"@type": "WebPage", "name": "03-A-07 走出洞穴 · 多媒体专题"}, "publisher": {"@type": "Organization", "name": "INTRE", "url": "https://project003125.github.io/INTRE-website/"}}</script>
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
@@ -89,7 +91,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <noscript><p style="padding:16px;color:#e8ecef">本页正文与表格不依赖 JavaScript；脚本仅用于「适配宽度／查看细节」切换。</p></noscript>
 <header class="top">
   <h1>走出洞穴 · 脚本与结构图</h1>
-  <div class="sub">v2.3.0 · 五幕 29 个编号模块 · 142 句 · 配音 15.2 min（重录）· 成片 15:17</div>
+  <div class="sub">v2.3.0 · 五幕 29 个编号模块 · 142 句 · 配音 15.2 min（重录）· 成片 14:05</div>
 <p class="sub" style="opacity:.72">术语注：本页文字与所列配音均已随正本 v3.1.0 更新为「兼容力」（第 099 句已重录）。</p>
   <div class="chips">
     <span class="chip">画面：上方结构图＝幕／模块／论点</span>
@@ -103,7 +105,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <rect width="3456" height="2136" fill="#0b0d0f"/>
 <g font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
 <text x="40" y="52" font-size="27" fill="#eef1f3" font-weight="600">走出洞穴 · 脚本结构图</text>
-<text x="40" y="80" font-size="14" fill="#7c848c" font-family="monospace">v2.3.0 · 五幕 29 个编号模块 · 142 句 · 成片 15:17　｜　每格＝模块 → 论点 · 时长为成片时基</text>
+<text x="40" y="80" font-size="14" fill="#7c848c" font-family="monospace">v2.3.0 · 五幕 29 个编号模块 · 142 句 · 成片 14:05　｜　每格＝模块 → 论点 · 时长为成片时基</text>
 <path d="M250 143 V359" stroke="#2a2e33" stroke-width="1.2" fill="none"/>
 <rect x="32" y="120" width="200" height="46" rx="12" fill="#15181b" stroke="rgba(255,255,255,.18)"/>
 <text x="52" y="150" font-size="19" fill="#e8ecef" font-weight="600">0 开场</text>
@@ -519,7 +521,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 </div>
 <div class="wrap">
 <blockquote>用途：按幕与模块查阅每一句旁白，兼作录音底稿与动画分镜依据。</blockquote>
-<blockquote>本版状态：<strong>配音已完成</strong>。142 句全部为真音（zh-CN-XiaoxiaoNeural，rate −10%）；逐句表「配音实测(s)」列为音频的原始秒数，合计 16.6 min；成片按 1.2× 播放时基并计入句间换气（0.7s／句）与五张分集卡，实长 15:17——两个数口径不同，并非矛盾。</blockquote>
+<blockquote>本版状态：<strong>配音已完成</strong>。142 句全部为真音（zh-CN-XiaoxiaoNeural，rate −10%）；逐句表「配音实测(s)」列为音频的原始秒数，合计 15.2 min；成片按 1.2× 播放时基并计入句间换气（0.7s／句）与五张分集卡，实长 14:05——两个数口径不同，并非矛盾。</blockquote>
 <blockquote>依据：03-A-07 v3.2.0（2026-11-26，五幕推导序正本）。台词为讲稿化改写，数字与判据以正本为准；本表不新增论点。</blockquote>
 <h2>结构总览</h2>
 <table><thead><tr><th scope="col">幕</th><th scope="col">模块</th><th scope="col">成片时长</th><th scope="col">这个模块要做什么</th></tr></thead><tbody>
@@ -532,7 +534,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <p><b>套件</b>：03-A-07《走出洞穴》三件资产，同一批次 v2.3.0（2026-11-26），同属 03-现象层对接（PHENO）。三件各自为单文件 HTML，可独立打开；同目录放置时可互链跳转。</p>
 <p><b>内容真值源</b>：<a href="../framework-summary/">03-A-07《走出洞穴：心理学变量范式的本体论困境与状态范式的工程探索》v3.2.0</a>（2026-11-26，final · 五幕推导序正本，文字版）。三件均为讲稿化改写与可视化呈现，不新增论点；概念、数字与判据一律以正本为准。</p>
 <p><b>同批三件</b>：<a href="./animation.html">SVG 动画</a>　·　<b>脚本与结构图</b>（本件）　·　<a href="./lecture.html">双范式对照讲解</a>。</p>
-<p><b>结构口径</b>：正本五幕 23 节；动画 36 场（29 个编号模块＋5 张幕间分集卡＋封面与片尾）、142 句旁白、成片 15:17；脚本与结构图按 29 个编号模块逐句列台词与配音实测；讲解页 5 幕 28 节＋附录 A。三者粒度不同，幕序与论证一致。</p>
+<p><b>结构口径</b>：正本五幕 23 节；动画 36 场（29 个编号模块＋5 张幕间分集卡＋封面与片尾）、142 句旁白、成片 14:05；脚本与结构图按 29 个编号模块逐句列台词与配音实测；讲解页 5 幕 28 节＋附录 A。三者粒度不同，幕序与论证一致。</p>
 <p><b>逐句文本</b>：完整旁白见 <a href="./script.html">脚本与结构图</a>，可用于读屏、检索与引用。</p>
 <p><b>使用边界</b>：本成果处于理论建构期。取得 E 级实证证据前，不对外作任何临床或应用效果承诺；AI 席一致性不构成效度证据；洞穴隐喻仅作教学入口与沟通脚手架，不作论证依据或合法性来源（据正本 §5.1 效度分阶、附录 A 与 INTRE 理论评价自律原则）。</p>
 <p><b>建议引用</b>：INTRE 项目（2026）. 03-A-07《走出洞穴》三件资产（SVG 动画／脚本与结构图／双范式对照讲解），v2.3.0，2026-11-26。内容依据：同名正本 v3.2.0。</p>
@@ -541,9 +543,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 <p><strong>三件同批</strong>：本表与 SVG 动画、双范式对照讲解为 03-A-07 的同一批资产，均以正本 v3.2.0 五幕结构为准；三件皆为单文件 HTML，无外部依赖。</p>
 <p><strong>配音</strong>：142 句逐句录制（zh-CN-XiaoxiaoNeural，rate −10%），内嵌于 SVG 动画；五张幕间分集卡为静音转场。</p>
 <p><strong>结构图</strong>：横向展开五幕 29 个编号模块，每格标注模块、论点与成片时长；可横向滚动，或用上方按钮切换适配宽度／查看细节。</p>
-<p><strong>时长口径</strong>：结构总览、分场标题与结构图各格已统一为成片时基（配音秒数 ÷ 1.2 并计入 0.7s 句间换气），与动画进度条逐场对齐；逐句台词表的「配音实测(s)」列保留音频原始秒数，供录音与重录底稿使用。成片 15:17。</p>
+<p><strong>时长口径</strong>：结构总览、分场标题与结构图各格已统一为成片时基（配音秒数 ÷ 1.2 并计入 0.7s 句间换气），与动画进度条逐场对齐；逐句台词表的「配音实测(s)」列保留音频原始秒数，供录音与重录底稿使用。成片 14:05。</p>
 <details><summary>修订记录（v1.0.0 → v2.1.0）</summary>
-<p>v2.1.0 2026-11-08 五幕重构批（依 03-A-07 v2.1.0 首立稿；现行正本 v2.1.2）：全片由 132 句重写为 142 句，结构由「五集 20 模块＋Ⅰ-4C」重排为「五幕 29 模块」——新增三层论断、四层溯源、硬核与保护带、功能系统层、两种缺席、案例并行（S-001 系数表＋轨迹）、两种依赖、管线与诚实清单、光源入模、统摄力、DMD 生成力、翻译成本、效度分阶、镜像风险共 14 个新场景；删除研究者自由度、三次浪潮、第四次单列、两条流水线、共存四规则等旧版独有模块（其内容已并入或被 v2.1 收编）；全量重新配音（edge-tts·Xiaoxiao·−10%），成片 15:17。</p>
+<p>v2.1.0 2026-11-08 五幕重构批（依 03-A-07 v2.1.0 首立稿；现行正本 v2.1.2）：全片由 132 句重写为 142 句，结构由「五集 20 模块＋Ⅰ-4C」重排为「五幕 29 模块」——新增三层论断、四层溯源、硬核与保护带、功能系统层、两种缺席、案例并行（S-001 系数表＋轨迹）、两种依赖、管线与诚实清单、光源入模、统摄力、DMD 生成力、翻译成本、效度分阶、镜像风险共 14 个新场景；删除研究者自由度、三次浪潮、第四次单列、两条流水线、共存四规则等旧版独有模块（其内容已并入或被 v2.1 收编）；全量重新配音（edge-tts·Xiaoxiao·−10%），成片 14:05。</p>
 <p>v1.4.0 2026-10-28 配音回填批（旧版）：132 句成片 13:30；历史底稿见 03-A-07 资产链。</p>
 <p>v1.3.0／v1.2.0／v1.1.x／v1.0.0：压缩与新增、结构重设计、场序统一、首录——历史沿革见旧版件（03-A-07-走出洞穴-脚本与结构图-v1.4.0-2026-10-28.html）。</p>
 </details>

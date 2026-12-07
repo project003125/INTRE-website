@@ -191,7 +191,13 @@
   function jumpToHeading() {
     var m = /[?&]gx=([^&#]+)/.exec(location.search);
     if (!m) return;
-    var want = norm(decodeURIComponent(m[1].replace(/\+/g, ' ')));
+    var rawGx = m[1].replace(/\+/g, ' ');
+    var want;
+    try {
+      want = norm(decodeURIComponent(rawGx));
+    } catch (err) {
+      want = norm(rawGx);   // 非法百分号编码时退回原文，避免 URIError 让整段脚本中断
+    }
     if (!want) return;
     var started = false;
     var go = function () {

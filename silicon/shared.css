@@ -27,13 +27,13 @@
                 background:var(--color-navy-600); opacity:0;
                 transition:opacity var(--duration-normal) var(--ease-smooth); }
 .card:hover::before { opacity:1; }
-.card h2 { font-size:1.35rem; font-weight:700; color:var(--color-navy-600);
+.card h2 { font-size:20px; font-weight:700; color:var(--color-navy-600);
            letter-spacing:0; margin:0.15rem 0 0; }
 /* 卡片标题＝纯 CJK 词组 ⇒ 字距回 brand.css 的 h2:lang(zh){letter-spacing:0} 档
    （原 -0.02em 系拉丁标题习惯残留，实测 21.6px 下每字被压 0.432px）。 */
 /* 四条字值与碳基首页 .card p 同源（原站 0.92rem／1.78／slate-700／flex-grow:1）；
    卡片图标位已改走 .art--card 手写 SVG，故此处不再有 .card-icon */
-.card p { margin-top:0.7rem; font-size:.92rem; line-height:1.78;
+.card p { margin-top:0.7rem; font-size:14px; line-height:1.78;
           color:var(--color-slate-700); flex-grow:1; text-wrap:pretty; }
 /* 写成 .card .card-code：components.css 的 .card .card-code(0,2,0) 原先于此前的单类名
    (0,1,0)，实测落在 0.68rem／.14em 上，本条的 .08em 是空转副本。现按同特异度后置取回，
@@ -96,7 +96,7 @@
    行高 1.9 与 .denial／.lock-panel p 同档（同一区块内三段不再三种 leading）。 */
 .prose { max-width:var(--measure-read); }
 .prose p { line-height:1.9; text-wrap:pretty; }
-.prose .lead { font-size:1.05rem; color:var(--color-slate-900); }
+.prose .lead { font-size:16px; color:var(--color-slate-900); }
 
 /* 要点列表（子页「工程要点」区） */
 .point-list { list-style:none; margin:0; padding:0; display:grid;

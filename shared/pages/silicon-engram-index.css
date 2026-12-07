@@ -1,0 +1,152 @@
+
+/* —— ENGRAM 页自有版式：巡检日志（定宽戳记·细线流水·供证关系图）。
+   颜色只用在册 token；微标签一律 --text-2xs ＋ --tracking-tech；行反馈与 isce 同构。—— */
+.patrol-object { display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; margin-top:var(--space-5);
+  max-width:var(--measure-read);   /* 与同区 .prose 同一 measure：原随容器拉到 1132px，右缘比正文长 396px */
+  font-family:var(--font-mono); font-size:var(--text-sm); color:var(--color-slate-900); }
+.patrol-object .tag { font-size:var(--text-2xs); letter-spacing:var(--tracking-tech); text-transform:uppercase;
+  color:var(--color-navy-600); background:var(--color-navy-600-bg);
+  border:var(--stroke-hairline) solid var(--color-navy-600-border);
+  border-radius:var(--radius-xs); padding:.28rem .62rem; }   /* 与 .lock-tag 同形 */
+
+/* 流水：戳记列定宽，条目只以细线分行；悬停＝淡底＋左端一道域色刻线 */
+.log-list { list-style:none; margin:.4rem 0 0; padding:0; max-width:var(--measure-read);
+  border-top:var(--stroke-hairline) solid var(--color-slate-200); }
+.log-list li { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:0 var(--space-4);
+  align-items:start; padding:.9rem var(--space-2);
+  border-bottom:var(--stroke-hairline) solid var(--color-slate-200);
+  font-size:var(--text-sm); color:var(--color-slate-700); line-height:1.85; text-wrap:pretty;
+  transition:background-color var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth); }
+.log-list li:hover { background-color:var(--color-slate-100); box-shadow:inset 2px 0 0 var(--color-navy-600); }
+.log-stamp { justify-self:start; white-space:nowrap; font-family:var(--font-mono); font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-tech); color:var(--color-slate-600); background:var(--color-white);
+  border:var(--stroke-hairline) solid var(--color-slate-200); border-radius:var(--radius-xs);
+  padding:.3rem .6rem; }
+
+/* 供证关系图：14 号一处出证，两路下游（中列取 max-content，否则 nowrap 的「供证／输入」
+   微标签会被 auto 轨压回 min-content，两端各溢出 2px） */
+.supply-map { display:grid; grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+  gap:var(--space-4); align-items:center; max-width:var(--measure-read); margin-top:var(--space-5); }
+.supply-node { border:var(--stroke-hairline) solid var(--color-slate-200);
+  border-left:3px solid var(--color-navy-600); background:var(--color-white);
+  box-shadow:var(--shadow-xs); border-radius:var(--radius-sm); padding:var(--space-4) var(--space-5); }
+.supply-node--src { grid-row:span 2; }
+/* 节点名＝mono 微标签档（原 .06em 系全站唯一残值，实测 0.84px/14px；同列 .log-stamp
+   与 .supply-wire-tag 均为 --tracking-tech 1.6128px/11.52px）。 */
+.supply-node b { display:block; font-family:var(--font-mono); font-weight:600;
+  font-size:var(--text-sm); letter-spacing:var(--tracking-tech); color:var(--color-navy-600); }
+.supply-node span { display:block; font-size:var(--text-sm); color:var(--color-slate-600); margin-top:var(--space-1); text-wrap:pretty; }
+/* 连线列左右各留 --space-1：nowrap 微标签的末位字距（--tracking-tech）不计入收缩盒宽，
+   不留净空时「供证／输入」会比盒宽出 2px */
+.supply-wire { display:flex; flex-direction:column; align-items:center; gap:var(--space-1);
+  padding:0 var(--space-1); color:var(--color-navy-600); }
+.supply-arrow { font-size:var(--text-xl); line-height:1; }
+.supply-wire-tag { font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech);
+  text-transform:uppercase; color:var(--color-slate-500); white-space:nowrap; }
+.supply-note { grid-column:1 / -1; margin-top:var(--space-4); font-size:var(--text-sm);
+  color:var(--color-slate-600); line-height:1.85; text-wrap:pretty; }
+
+/* 段末状态句 .state-note 已上收 ../shared.css（值与本页原副本同档），本地副本删除 */
+
+@media (max-width:768px) {
+  .log-list li { grid-template-columns:minmax(0,1fr); gap:.45rem; padding:.9rem var(--space-2); }
+  .supply-map { grid-template-columns:minmax(0,1fr); }
+  .supply-node--src { grid-row:auto; }
+  .supply-wire { justify-self:center; }
+  .supply-arrow { transform:rotate(90deg); }
+}
+
+/* —— 巡检回路图示：四工位闭环的卡片几何、连线与箭头、强调态与角标已上收 ../shared.css
+   （与 aose 过门带同一件，本页类名 loop- 以并列选择器并写，DOM 的 class 属性值不动）。
+   连线与箭头只走 --color-navy-500（硅基域即 Crimson 500，按在册边界只作图形与线条、不作文字色），
+   线宽取 --stroke-structure 一档；强调态给「当前位」。本页只留两处与 aose 确有分歧的量：
+   编号带 --tracking-tech（aose 那枚不带）、注行上距 var(--space-4)（aose 是 space-5，
+   因为本页注行紧贴回程带，多一档会顶开）。 —— */
+.loop-no { display:block; font-family:var(--font-mono); font-weight:600; font-size:var(--text-xl);
+  line-height:1; color:var(--color-navy-600); letter-spacing:var(--tracking-tech); }
+/* 回程：开口朝上的三道细虚线（左·下·右），左端一个向上的箭头收回 01 号工位 */
+.loop-return { position:relative; height:3.4rem; }
+.loop-return::before { content:''; position:absolute; top:0; bottom:0; left:1.75rem; right:1.75rem;
+  border:var(--stroke-structure) dashed var(--color-navy-500); border-top:0;
+  border-radius:0 0 var(--radius-sm) var(--radius-sm); }
+.loop-return::after { content:''; position:absolute; top:-5px; left:calc(1.75rem - 3.5px);
+  width:0; height:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent;
+  border-bottom:5px solid var(--color-navy-500); }
+.loop-return-tag { position:absolute; left:50%; top:calc(50% + .2rem); transform:translate(-50%,-50%);
+  max-width:min(100%,26rem); background:var(--color-white); padding:0 var(--space-3);
+  font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech);
+  color:var(--color-slate-600); text-align:center; }
+.loop-note { max-width:var(--measure-read); margin-top:var(--space-4); font-size:var(--text-sm);
+  line-height:1.9; color:var(--color-slate-600); text-wrap:pretty; }
+.loop-note b { color:var(--color-navy-600); font-weight:600; }
+
+/* —— 双分支结构条（本页私有组件）：左栏碳基分支只给定位、不写内容，画成虚线空槽；
+   右栏硅基分支＝本页覆盖范围，用在册 3px 左刻线＋描边提为强调态。 —— */
+.branch-band { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4);
+  margin-top:var(--space-5); }
+.branch-cell { background:var(--color-white); border-radius:var(--radius-sm); padding:var(--space-5); }
+.branch-no { display:block; font-family:var(--font-mono); font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-tech); color:var(--color-slate-600); }
+.branch-name { display:block; margin-top:var(--space-2); font-size:var(--text-md); font-weight:600;
+  color:var(--color-slate-900); text-wrap:balance; }
+.branch-desc { display:block; margin-top:var(--space-2); font-size:var(--text-sm); line-height:1.85;
+  color:var(--color-slate-600); text-wrap:pretty; }
+.branch-mark { display:inline-block; margin-top:var(--space-4); font-family:var(--font-mono);
+  font-size:var(--text-2xs); letter-spacing:var(--tracking-tech); border-radius:var(--radius-xs);
+  padding:.28rem .62rem; border:var(--stroke-hairline) solid; }
+.branch-cell--out { border:var(--stroke-hairline) dashed var(--color-slate-300);
+  background:var(--color-slate-50); }
+.branch-cell--out .branch-mark { color:var(--color-slate-600); border-color:var(--color-slate-300);
+  border-style:dashed; background:var(--color-white); }
+.branch-cell--in { border:var(--stroke-hairline) solid var(--color-navy-600-border);
+  border-left:3px solid var(--color-navy-600); box-shadow:var(--shadow-xs);
+  transition:box-shadow var(--duration-fast) var(--ease-smooth); }
+.branch-cell--in:hover { box-shadow:var(--shadow-sm); }
+.branch-cell--in .branch-name { color:var(--color-navy-600); }
+.branch-cell--in .branch-mark { color:var(--color-navy-600); border-color:var(--color-navy-600-border);
+  background:var(--color-navy-600-bg); }
+.branch-note { max-width:var(--measure-read); margin-top:var(--space-4); font-size:var(--text-sm);
+  line-height:1.9; color:var(--color-slate-600); text-wrap:pretty; }
+.branch-note b { color:var(--color-navy-600); font-weight:600; }
+
+@media (max-width:1024px) {
+  .branch-name { font-size:var(--text-base); }
+}
+/* 窄端：回路带转竖排（改向那条已上收），连线落点比 aose 过门带右移 .15rem——
+   两页节点内距同名同值而箭头终点要落在各自字列上，实测差这一档，不并值。 */
+@media (max-width:768px) {
+  .loop-node + .loop-node::before { top:calc(var(--space-5) * -1); left:calc(var(--space-4) + .75rem);
+    width:0; height:var(--space-5); border-top:0; border-left:var(--stroke-structure) solid var(--color-navy-500); }
+  .loop-node + .loop-node::after { top:calc(var(--space-5) * -1 + var(--space-4));
+    left:calc(var(--space-4) + .75rem - 3.5px); transform:none; border-top:5px solid var(--color-navy-500);
+    border-bottom:0; border-left:3.5px solid transparent; border-right:3.5px solid transparent; }
+  /* 竖排后回程不再是环，收作一条虚线分隔＋同句说明（同一条 DOM，文案不变） */
+  .loop-return { height:auto; padding-top:var(--space-4); border-top:var(--stroke-structure) dashed var(--color-navy-500); }
+  .loop-return::before, .loop-return::after { display:none; }
+  .loop-return-tag { position:static; transform:none; display:block; max-width:var(--measure-read);
+    padding:0; text-align:left; background:transparent; }
+  .branch-band { grid-template-columns:minmax(0,1fr); }
+}
+/* 动效偏好由 ../shared.css 末尾的通则统一兜，本页不再单列 */
+
+/* —— 章节母题：每个内容板块一枚与该板块语义同指的极简单线件（26px、aria-hidden、currentColor）。
+   尺寸／色档与 aose 的 ao-motif 逐字同值，两条已上收 ../shared.css；此处只留逐板块对位：
+     巡检是什么＝放大镜压住一道被扫的平面    ／ 双分支结构＝一干分两枝，碳基一枝画虚线（不在本页）
+     巡检什么＝四行流水，左端一枚戳记         ／ 巡检回路＝首尾相衔的闭环带回程箭头
+     上游供证＝三节点两枚去向箭头（14 → 26 → 19）
+   边界与状态屏不放母题：那里没有板块语义，挂上去只成装饰（与 core 尾屏同一处置）。 —— */
+
+/* —— 页间导流带「下一站」：与 isce／aose 同族同值的浅底版已整件上收 ../shared.css
+   （类名 en- 前缀以并列选择器并写，DOM 的 class 属性值不动）。
+   字色实测过线：navy-600 于白底 6.43、slate-900 于白底 17.4、slate-600 于白底 8.9、
+   悬停 navy-700（硅基域即 Crimson 800）于 slate-50 淡底 9.2。 —— */
+
+/* —— 焦点环：本页正文区的可聚焦元素显式落一遍，不靠公共件兜底。
+   环粗与净空走 brand.css 全局 :focus-visible 那一档（3px ＋ outline-offset 2px），只把色按底另选：
+   本页 #main-content 内的可聚焦件全在页间导流带的六个条目上（实测 6 枚，皆白底）
+   ⇒ 环色取域色 Crimson 600（实测白底 6.43，过非文字 3:1 线）。
+   本页正文区没有深底容器（英雄区与页脚的可聚焦件都不在 #main-content 内），故不按容器另立一档。
+   导航条与切域胶囊的焦点环归公共件（components.css／domain-switch.css 各在册），此处不重复覆写。 —— */
+#main-content a:focus-visible, #main-content button:focus-visible {
+  outline: 3px solid var(--color-navy-600);
+  outline-offset: 2px; }

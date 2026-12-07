@@ -241,7 +241,11 @@ details[open] summary::before{transform:rotate(45deg);margin-top:-1px}
 }
 .totop.on{opacity:1;pointer-events:auto}
 .totop:hover{color:var(--accent)}
-@media (max-width:720px){.totop{bottom:66px}.paper{padding-bottom:100px}}
+@media (max-width:720px){
+  /* 右下角三件套自上而下：返回顶部 128 起、检索球 72、字号工具条 10，互不压字 */
+  .totop{right:12px;bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+  .paper{padding-bottom:200px}
+}
 
 /* ---------- reduced motion & print ---------- */
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

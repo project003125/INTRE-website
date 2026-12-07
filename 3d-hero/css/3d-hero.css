@@ -786,13 +786,14 @@ body.force-text .veil {
   .brand span { font-size: 0.54rem; padding-left: 9px; }
   .render-status { display: none; }
   .text-mode { font-size: 0.64rem; }
-  .act-rail { right: 4px; gap: 16px; }
-  .act-rail a { grid-template-columns: 12px 8px; font-size: 0.48rem; gap: 4px; min-height: 32px; }
+  /* 序号栏贴右缘会被 390/320 视口裁掉「01」的最后一位，往里收并给数字与刻度各留够列宽 */
+  .act-rail { right: 16px; gap: 14px; }
+  .act-rail a { grid-template-columns: 18px 10px; font-size: 0.5rem; letter-spacing: 0.02em; gap: 5px; min-height: 32px; }
   .act-rail a i { width: 8px; }
   .act-rail a[aria-current="step"] i { width: 10px; }
   .act-inner { padding: 84px 40px 44px 16px; min-height: 100svh; }
   .act-index { right: 16px; bottom: 2vh; font-size: clamp(5.4rem, 30vw, 9rem); }
-  .eyebrow { font-size: 0.54rem; letter-spacing: 0.14em; margin-bottom: 16px; }
+  .eyebrow { font-size: 0.62rem; letter-spacing: 0.12em; margin-bottom: 16px; }
   h2 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
   .glass-panel { border-radius: 18px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .hero-layout { align-items: center; }
@@ -873,4 +874,14 @@ body.force-text .veil {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- 触屏与窄屏收尾（2026-12-07 移动端返修） ---------- */
+@media (hover:none), (max-width:520px) {
+  /* 数字键切幕在手机上无从按起 */
+  #act-1 .hint { display: none; }
+}
+@media (max-width:520px) {
+  /* 巨号章节水印与右下检索球同处一角，窄屏让位给正文 */
+  .act-index { display: none; }
 }

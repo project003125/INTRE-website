@@ -100,6 +100,14 @@
     .chapter-nav{flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
     .chapter-nav a{flex:0 0 auto;padding:6px 8px}
   }
+  /* 窄屏不再单行横滚：站点导航换行摆全，章节条接在下面吸顶 */
+  @media (max-width:600px){
+    .global-nav{position:static}
+    .global-nav-inner{height:auto;flex-wrap:wrap;justify-content:flex-start;padding:8px 0 6px;row-gap:4px}
+    .global-links{flex-wrap:wrap;overflow:visible;row-gap:2px;-webkit-mask-image:none;mask-image:none}
+    .global-links a{padding:.3rem .5rem;font-size:11px}
+    .chapter-bar{top:0}
+  }
 
   .brand{display:flex;align-items:baseline;gap:10px;flex:0 0 auto}
   .brand-mark{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.03em}

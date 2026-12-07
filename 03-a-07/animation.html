@@ -83,7 +83,10 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 #start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:13vh;
   gap:18px;background:rgba(3,5,8,.42);cursor:pointer;transition:opacity .6s ease}
 #start .btn{border:1px solid rgba(217,138,78,.85);color:var(--amber2);padding:14px 36px;font-size:16px;letter-spacing:.22em;background:rgba(5,8,12,.82);border-radius:4px}
-#start .hint{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:#a8b0ba;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#start .hint{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:#a8b0ba;text-shadow:0 1px 10px rgba(0,0,0,.9);max-width:86vw;text-align:center;line-height:1.7}
+/* 触屏没有空格/方向键/M/S/F，键位串既不适用又会撑出屏幕 */
+@media (hover:none){#start .hint{display:none}}
+@media (max-width:600px){#start .hint{font-size:11px;letter-spacing:.04em}}
 #start.gone{opacity:0;pointer-events:none}
 
 /* ---- 资产说明面板 / 可访问性 / 打印 ---- */
@@ -122,6 +125,8 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   #asset .acard a{color:#111;text-decoration:none}
   #assetClose{display:none}
 }
+/* 底部控制条占 80px，检索球上移一格避让 */
+@media (max-width:760px){ body .gx-dock{ bottom: calc(96px + env(safe-area-inset-bottom,0px)); } }
 </style>
 <meta name="intre-version" content="v2.4.0">
 <meta property="og:title" content="走出洞穴 · SVG 动画 v2.4.0 · 五幕 · 14:05">
@@ -1728,6 +1733,6 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 })();
 </script>
     <script src="../shared/glossary-data.js?v=c15ba368" defer></script>
-    <script src="../shared/glossary-dock.js?v=20261202b" defer></script>
+    <script src="../shared/glossary-dock.js?v=20261207b" defer></script>
 </body>
 </html>

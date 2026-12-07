@@ -3086,3 +3086,18 @@ html[data-theme="dark"] .op-card .op-target { color: #D8BE94; }  /* --color-pmfs
 .hero .hero-name-zh { opacity: 0.55; }
 .hero .hero-sub .hero-en { letter-spacing: 0.2em; opacity: 0.5; }
 .hero .hero-tagline { opacity: 0.72; }
+
+/* 术语缩写不断行（.nw 由 glossary-dock.js 扩写；此处兜底给未跑该脚本的页面） */
+.nw{white-space:nowrap;}
+
+/* ---------- 移动端排版返修（2026-12-07） ---------- */
+@media (max-width: 480px) {
+  /* 主副题换行后，分隔竖线会独占一行，只剩一根孤线 */
+  .hero-sub .hero-divider { display: none; }
+  .hero-sub { gap: 0.55rem; }
+}
+
+/* 首屏英文副题在 400 以下收紧字距，避免「FORMAL MODELING · …」断成两行 */
+@media (max-width: 400px) {
+  .hero .hero-sub .hero-en { font-size: 10px; letter-spacing: 0.08em; }
+}

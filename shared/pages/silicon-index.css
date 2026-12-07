@@ -313,5 +313,6 @@ a.hero-name:focus-visible { outline: 2px solid var(--color-amber-500); outline-o
     .hero-name { margin: -0.85rem 0 1rem; font-size: 11px; letter-spacing: 0.06em; }
     .hero-name-en-wrap { display: block; }
     .hero-name-zh { display: block; margin-top: 0.2rem; }
-    .hero-name-sep { margin-right: 0; }
+    /* 两行排版时竖线只剩行尾一根孤线，窄屏去掉 */
+    .hero-name-sep { display: none; }
 }

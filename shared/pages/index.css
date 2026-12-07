@@ -59,7 +59,8 @@
             }
             .hero-name-en-wrap { display: block; }
             .hero-name-zh { display: block; margin-top: 0.2rem; }
-            .hero-name-sep { margin-right: 0; }
+            /* 两行排版时竖线只剩行尾一根孤线，窄屏去掉 */
+            .hero-name-sep { display: none; }
         }
 
         /* ---------- Hero 立场入口 ---------- */
@@ -439,3 +440,5 @@
             .overview-cta i:last-child{transition:transform .18s ease;}
             .overview-cta:hover i:last-child{transform:translateX(4px);}
             
+/* 首页目录抽屉打开时收起检索球，避免两层浮窗叠在右下角 */
+body.toc-open .gx-dock { opacity: 0; pointer-events: none; }

@@ -6,6 +6,11 @@
 .gx-dock[data-open="true"] .gx-tab{display:none;}
 .gx-dock[data-open="false"] .gx-panel{display:none;}
 .gx-dock.gx-dragging{transition:none;}
+/* 阅读时让位：向下滚动收起、停手回来（只在触屏窄屏启用，由 JS 打类） */
+.gx-dock{transition:transform .22s ease,opacity .22s ease;}
+.gx-dock.gx-away{transform:translateY(16px);opacity:0;pointer-events:none;}
+/* 术语缩写（M-R-D-S、G-M-A-R 一类）整体不断行，由 glossary-dock.js 打上 .nw */
+.nw{white-space:nowrap;}
 /* 浮窗固定夜间配色：即使站点切到 light，也不在深色页面上弹出一块白卡 */
 html[data-theme="light"] .gx-dock{--bg-surface:#101D31;--bg-surface-2:#16263D;--text-strong:#F1F6FB;--text-body:#DCE6F2;--text-muted:#A9B9CD;--border-subtle:rgba(255,255,255,.14);--color-amber-500:#F59E0B;--color-amber-400:#FBBF24;}
 
@@ -74,8 +79,17 @@ mark{background:rgba(245,158,11,.2);color:var(--text-strong,#F1F6FB);border-radi
 .gx-more{font-size:11px;color:var(--link,#8FB7E8);text-decoration:none;white-space:nowrap;}
 .gx-more:hover{color:var(--link-hover,#BAD3F2);}
 
+@media (max-width:760px){
+  /* 窄屏统一一档：球占 72–116，页内浮钮排在 128 起 */
+  .gx-dock{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));}
+}
 @media (max-width:560px){
-  .gx-dock{right:12px;bottom:72px;}
   .gx-panel{max-height:min(70vh,560px);}
   .gx-title{font-size:11px;letter-spacing:.1em;}
+  /* 触屏没有 ⌘K 这一档快捷键，别把桌面键位印在手机上 */
+  .gx-kbd{display:none;}
+  .gx-hint{font-size:11px;}
+}
+@media (hover:none){
+  .gx-kbd{display:none;}
 }

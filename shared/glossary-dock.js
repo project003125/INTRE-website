@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
   if (/\/glossary\//.test(location.pathname)) return;
 
-  var CSS_V = '20261202a';
+  var CSS_V = '20261207b';
   var INDEX_V = '20261201g';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
@@ -130,6 +130,8 @@
   var results = dock.querySelector('.gx-results');
   var hint = dock.querySelector('.gx-hint');
   var KEY = 'intre-gx-dock';
+  var TOUCH = !!(window.matchMedia && (matchMedia('(hover:none)').matches || matchMedia('(max-width:560px)').matches));
+  var HINT_IDLE = TOUCH ? '点按结果打开 · 拖动标题条可移位' : '↑↓ 选择 · ↵ 打开 · Esc 关闭';
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(p) { var s = load(); for (var k in p) s[k] = p[k]; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -291,7 +293,7 @@
     });
     g.appendChild(ul);
     results.appendChild(g);
-    hint.textContent = '↑↓ 选择 · ↵ 打开 · Esc 关闭';
+    hint.textContent = HINT_IDLE;
     paintActive();
   }
 
@@ -347,7 +349,7 @@
       gs.appendChild(uls); results.appendChild(gs);
     }
 
-    hint.textContent = '共 ' + total + ' 条 · ↑↓ 选择 · ↵ 打开';
+    hint.textContent = '共 ' + total + ' 条 · ' + (TOUCH ? '点按打开' : '↑↓ 选择 · ↵ 打开');
     paintActive();
   }
 
@@ -401,6 +403,7 @@
     dock.setAttribute('data-open', on ? 'true' : 'false');
     tab.setAttribute('aria-expanded', on ? 'true' : 'false');
     dock.style.transform = '';
+    if (on) dock.classList.remove('gx-away');
     if (on) {
       // 拖过位置的浮标：让面板向左侧展开，右缘贴住图标，避免从图标往右顶出屏幕
       if (tr && dock.style.left) {
@@ -584,6 +587,54 @@
       place(r.left, r.top);
     }, 120);
   });
+
+  // 窄屏阅读时让位：向下滚动收起，回滚或到页底再出现（面板展开时不打扰）
+  var lastY = window.pageYOffset || 0;
+  var narrow = window.matchMedia ? matchMedia('(max-width:760px)') : { matches: false };
+  window.addEventListener('scroll', function () {
+    if (!narrow.matches || dock.getAttribute('data-open') === 'true' || dock.classList.contains('gx-dragging')) return;
+    var y = window.pageYOffset || 0, dy = y - lastY;
+    lastY = y;
+    var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    if (y < 140 || atEnd) { dock.classList.remove('gx-away'); return; }
+    if (dy > 6) dock.classList.add('gx-away');
+    else if (dy < -6) dock.classList.remove('gx-away');
+  }, { passive: true });
+
+  // 缩写与日期里的连字符不是断行点：A-B-C、2026-11-22 包成不可折行的片段，
+  // 避免行尾断成「G-M- / A-R」或「2026-11- / 22」
+  function keepHyphenTokens(rootEl) {
+    if (!rootEl || !document.createTreeWalker) return;
+    var src = '(?:[A-Z]{1,4}(?:-[A-Z0-9]{1,4}){1,4}|\\d{4}-\\d{1,2}-\\d{1,2})';
+    var reTest = new RegExp(src);
+    var re = new RegExp(src, 'g');
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null), node, nodes = [];
+    while ((node = walker.nextNode())) {
+      var p = node.parentNode;
+      if (p && /^(SCRIPT|STYLE|CODE|PRE|KBD|TEXTAREA|svg)$/i.test(p.nodeName)) continue;
+      if (reTest.test(node.nodeValue)) nodes.push(node);
+    }
+    nodes.forEach(function (n) {
+      var text = n.nodeValue, last = 0, m, frag = document.createDocumentFragment();
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var sp = document.createElement('span');
+        sp.className = 'nw';
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (!last) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { keepHyphenTokens(document.body); });
+  } else {
+    keepHyphenTokens(document.body);
+  }
 
   jumpToHeading();
 })();

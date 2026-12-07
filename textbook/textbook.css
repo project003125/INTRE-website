@@ -662,7 +662,8 @@ body .textbook-sidebar-drawer-section {
 .toc-toggle-btn {
     display: none;
     position: fixed;
-    bottom: calc(1.55rem + 44px + env(safe-area-inset-bottom, 0px)); right: 1.2rem;
+    /* 与右下检索球同列堆叠：球占 72–116，这枚落在 128 起，避免压在球上 */
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 1.2rem;
     z-index: 205;
     background: var(--color-white);
     color: var(--color-navy-700);
@@ -901,9 +902,9 @@ body.toc-open {
 @media (max-width: 959px) {
     .toc-toggle-btn {
         display: flex;
-        /* 上移，为右下角章节按钮（44px 圆钮）让位，
-           两浮动按钮垂直堆叠，避免坐标相同而重叠 */
-        bottom: calc(1.55rem + 44px + env(safe-area-inset-bottom, 0px));
+        /* 与右下检索球同列：球 72–116，目录钮 128 起，两枚 12px 间隔不叠 */
+        bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+        right: 12px;
     }
     /* 章节抽屉打开时，隐藏页内目录浮动按钮，避免压在抽屉之上 */
     body.sidebar-open .toc-toggle-btn {

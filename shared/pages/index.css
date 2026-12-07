@@ -284,7 +284,9 @@
             background-size: 44px 44px;
             pointer-events: none;
         }
-        .cta-section > * { position: relative; z-index: 1; }
+        /* 只抬内容件：装饰圆 .geo 是绝对定位画布，被抬成 relative 后会占掉一整块高度，
+           把标题压到面板下缘（2026-12-07 修） */
+        .cta-section > :not(.geo) { position: relative; z-index: 1; }
         .cta-section h3 {
             font-size: 40px;
             font-weight: 700;

@@ -277,7 +277,9 @@ html { scroll-snap-type: y proximity; }
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size:44px 44px;
 }
-.cta-section > *, .def-plate > * { position:relative; z-index:1; }
+/* 抬层只针对内容件：装饰件 .geo 是绝对定位的画布，抬成 relative 会变成一块实体占高，
+   把整条导流带的文字顶到面板底部（2026-12-07 修） */
+.cta-section > :not(.geo), .def-plate > :not(.geo) { position:relative; z-index:1; }
 
 /* —— 章节母题（aose 的 ao-／engram 的 en-）：与上方 .art 同族，是「板块标题上一枚
        26px 单线件」这一档的唯一出处；与 .art--card(28)／--corner(64)／--mast(40) 不并值，

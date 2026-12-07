@@ -417,7 +417,7 @@ html[data-theme="dark"] body[data-domain="silicon"] .strip-num,
 html[data-theme="dark"] body[data-domain="silicon"] .section-label { color: #F3C08C; }
 html[data-theme="dark"] body[data-domain="silicon"] .hero-eyebrow { color: var(--link); }
 /* 域印徽标：硅基首屏（绛红底）转暖砂字，方印仍取琥珀 */
-body[data-domain="silicon"] .hero-domain { --hero-domain-fg: #FFF3EE; --hero-domain-muted: rgba(255, 226, 216, 0.55); }
+body[data-domain="silicon"] .hero-domain { --hero-domain-fg: #FFF3EE; --hero-domain-en: rgba(255, 216, 196, 0.8); }
 
 /* 定义件主干（components 夜间写死 #C4D3E5 冷蓝白）与点出的说法 */
 html[data-theme="dark"] body[data-domain="silicon"] .def-main { color: var(--text-body); }

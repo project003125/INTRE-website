@@ -20,12 +20,12 @@
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
-    <link rel="stylesheet" href="../shared/components.css?v=7d4b3f3e">
+    <link rel="stylesheet" href="../shared/components.css?v=ea902400">
     <link rel="stylesheet" href="../shared/module-hero.css?v=3bc56aca">
   <link rel="stylesheet" href="../shared/domain-switch.css?v=e15c64e2">
     <style>
         html { scroll-behavior: smooth; }
-        .container { margin:0 auto; padding:2rem; }
+        .container { margin:0 auto; padding:2rem 1.5rem; }
         h1 { font-family:var(--font-body); font-size:2rem; font-weight:700; color:var(--color-slate-900); margin:1.5rem 0 0.4rem; letter-spacing:-0.02em; }
         .subhead { font-family:var(--font-body); font-size:1.3rem; font-weight:400; color:var(--color-slate-500); margin-bottom:2rem; max-width:900px; }
         .section-label { font-family:var(--font-body); font-size:var(--text-xl,1.5rem); font-weight:600; color:var(--color-slate-700); margin:2.5rem 0 1rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); padding-bottom:0.4rem; padding-left:0; display:flex; align-items:center; gap:.5rem; }
@@ -106,7 +106,7 @@
         </div>
 
         <!-- 一、五层编译流水线 -->
-        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 一、五层编译流水线</h2>
+        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 五层编译流水线</h2>
         <p class="section-intro">UPLP 将自然语言编译为语义似然的核心流程，按 L1-I §3.1 契约固定阶段划分：分词 → 词汇匹配 → 坐标映射 → 置信度加权；本节在此基础上增加"似然输出"封装层，构成 S1-S5 五层。</p>
 
         <div class="grid-5">
@@ -147,7 +147,7 @@
         </div>
 
         <!-- 二、语义似然输出 -->
-        <h2 class="section-label"><i class="fas fa-wave-square" aria-hidden="true"></i> 二、语义似然输出</h2>
+        <h2 class="section-label"><i class="fas fa-wave-square" aria-hidden="true"></i> 语义似然输出</h2>
         <p>UPLP 的最终输出为按 L1-I §2.4 观测块封装的语义似然 p(y<sub>s</sub>|Ψ)，由 PSCE 状态层（L2+）消费并与行为、神经通道联合融合。</p>
 
         <div class="table-responsive">
@@ -178,7 +178,7 @@
         </div>
 
         <!-- 三、仪器参数 -->
-        <h2 class="section-label"><i class="fas fa-sliders-h" aria-hidden="true"></i> 三、仪器参数</h2>
+        <h2 class="section-label"><i class="fas fa-sliders-h" aria-hidden="true"></i> 仪器参数</h2>
         <p>UPLP 的仪器参数由 L1-I §3.1 登记其存在与归属，<strong>定义与校准属 UPLP 本体</strong>（01-M-07 §四）。全部参数当前为<strong>理论设定值，需 PSCE-C 实证校准</strong>，参数修订属 L1 仪器层，不触发 PMFS 架构级修订。</p>
 
         <div class="table-responsive">
@@ -198,7 +198,7 @@
         </div>
 
         <!-- 四、降级模式 -->
-        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 四、降级模式</h2>
+        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 降级模式</h2>
         <p>UPLP 的降级模式按降级协议执行：<strong>缺一模态 → 精度下降不瘫痪</strong>。语义模态的降级分两个粒度。</p>
 
         <div class="table-responsive">
@@ -221,7 +221,7 @@
         </div>
 
         <!-- 五、强反例协议 -->
-        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 五、强反例协议</h2>
+        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 强反例协议</h2>
         <p>UPLP 的核心主张是可证伪的。若出现满足条件的强反例，相应主张应被修正或放弃。</p>
 
         <div class="table-responsive">
@@ -237,7 +237,7 @@
         </div>
 
         <!-- 六、知识生产流水线（新增 / 移入 L1-S） -->
-        <h2 class="section-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> 六、知识生产流水线</h2>
+        <h2 class="section-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> 知识生产流水线</h2>
         <p class="section-intro">知识生产流水线（PCC-P → PCF-P → PCV-P）已从 L0 内容中移出，重新定位为 <strong>L1-S 的离线校准流程</strong>。它是离线、非运行时的，持续为编译流水线供给、修正 PSL-L/PCUI-L 的术语实例层（术语实例层按数据驱动修订，不触发架构级审查）。</p>
 
         <div class="grid-3">

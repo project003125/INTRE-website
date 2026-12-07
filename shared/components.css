@@ -18,6 +18,8 @@ nav.site-nav {
 .nav-container {
   max-width: var(--grid-container);
   margin: 0 auto;
+  /* 与 .container 的 1.5rem 横向内距同轴：logo 左沿 = 正文左沿（全站 151px 轴） */
+  padding: 0 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;

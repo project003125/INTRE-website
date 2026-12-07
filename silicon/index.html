@@ -314,7 +314,8 @@ html[data-theme="dark"] .layer-node--here .layer-term--si { color: var(--color-w
 
 /* ---------- Hero 名称注（照碳基首页同名件，色转本域暖砂档） ---------- */
 .hero-name {
-    margin: -0.35rem 0 1.15rem;
+    /* 与字标同比例收紧（同碳基首页） */
+    margin: calc(-0.175 * clamp(5.5rem, 13vw, 9.5rem)) 0 1.15rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.1em;
@@ -337,7 +338,7 @@ a.hero-name:focus-visible .hero-name-zh {
 }
 a.hero-name:focus-visible { outline: 2px solid var(--color-amber-500); outline-offset: 4px; }
 @media (max-width: 600px) {
-    .hero-name { margin: -0.25rem 0 1rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+    .hero-name { margin: -0.85rem 0 1rem; font-size: 0.72rem; letter-spacing: 0.06em; }
     .hero-name-en-wrap { display: block; }
     .hero-name-zh { display: block; margin-top: 0.2rem; }
     .hero-name-sep { margin-right: 0; }

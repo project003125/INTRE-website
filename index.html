@@ -47,7 +47,8 @@
 
         /* ---------- Hero 名称注 ---------- */
         .hero-name {
-            margin: -0.35rem 0 1.15rem;
+            /* 与字标同比例收紧：字标每缩小一档，负偏移跟着缩，避免窄屏贴得过近 */
+            margin: calc(-0.175 * clamp(5.5rem, 13vw, 9.5rem)) 0 1.15rem;
             font-family: var(--font-mono);
             font-size: 0.78rem;
             letter-spacing: 0.1em;
@@ -80,7 +81,7 @@
         html[data-theme="dark"] .hero-name { color: rgba(255,255,255,0.52); }
         @media (max-width: 600px) {
             .hero-name {
-                margin: -0.25rem 0 1rem;
+                margin: -0.85rem 0 1rem;
                 font-size: 0.72rem;
                 letter-spacing: 0.06em;
             }

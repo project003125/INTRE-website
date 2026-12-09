@@ -8,7 +8,7 @@
         /* 页面标题 */
         h1 {
             font-family: var(--font-body);
-            font-size: 32px;
+            font-size: var(--text-2xl);
             font-weight: 700;
             color: var(--color-slate-900);
             margin: 1.5rem 0 0.4rem;
@@ -17,7 +17,7 @@
 
         .subhead {
             font-family: var(--font-body);
-            font-size: 20px;
+            font-size: var(--text-lg);
             font-weight: 400;
             color: var(--color-slate-500);
             margin-bottom: 2rem;
@@ -40,7 +40,7 @@
 
         .section-label i {
             color: var(--color-navy-400);
-            font-size: 16px;
+            font-size: var(--text-base);
             background: var(--color-navy-600-bg);
             border-radius: 50%;
             width: 2.2rem;
@@ -87,7 +87,7 @@
         .table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14px;
+            font-size: var(--text-sm);
             min-width: 600px;
         }
 
@@ -145,10 +145,10 @@
                 grid-template-columns: repeat(2, 1fr);
             }
             h1 {
-                font-size: 32px;
+                font-size: var(--text-2xl);
             }
             .subhead {
-                font-size: 18px;
+                font-size: var(--text-md);
             }
         }
 
@@ -157,12 +157,12 @@
                 grid-template-columns: 1fr;
             }
             .container { padding: 1.5rem; }
-            h1 { font-size: 32px; }
-            .subhead { font-size: 16px; }
+            h1 { font-size: var(--text-2xl); }
+            .subhead { font-size: var(--text-base); }
         }
         @media (max-width: 480px) {
-            h1 { font-size: 24px; }
-            .subhead { font-size: 16px; }
+            h1 { font-size: var(--text-xl); }
+            .subhead { font-size: var(--text-base); }
             .section-label { font-size: var(--text-lg, 1.25rem); }
             .container { padding: 1.2rem; }
         }
@@ -181,7 +181,7 @@
             padding: 1rem 1.5rem;
             border-radius: var(--radius-sm);
             font-family: var(--font-mono);
-            font-size: 13px;
+            font-size: var(--text-xs);
             line-height: 1.65;
             overflow-x: auto;
             margin: 1rem 0;
@@ -191,7 +191,7 @@
         .badge {
             background-color: var(--color-navy-400);
             color: var(--color-white);
-            font-size: 12px;
+            font-size: var(--text-xs);
             font-weight: 600;
             padding: 0.2rem 0.6rem;
             border-radius: var(--radius-pill);
@@ -205,7 +205,7 @@
             color: var(--color-white);
             padding: 0.3rem 1rem;
             border-radius: var(--radius-pill);
-            font-size: 14px;
+            font-size: var(--text-sm);
             font-weight: 600;
             margin-right: 0.5rem;
             margin-bottom: 0.5rem;
@@ -217,14 +217,14 @@
             border-radius: var(--radius-sm);
             padding: 2rem;
             margin: 2rem 0;
-            font-size: 18px;
+            font-size: var(--text-md);
             font-weight: 500;
             text-align: center;
         }
 
         .love-definition i {
             color: var(--color-navy-400);
-            font-size: 32px;
+            font-size: var(--text-2xl);
             margin-bottom: 1rem;
         }
 
@@ -249,7 +249,7 @@
         }
 
         .table-compact {
-            font-size: 13px;
+            font-size: var(--text-xs);
         }
 
         .case-study {
@@ -271,12 +271,12 @@
     .table td:first-child strong { color: #4f46e5; }
     /* 夜间：indigo-600 在深底 2.4:1，提亮到 indigo-300 */
     html[data-theme="dark"] .table td:first-child strong { color: #A5B4FC; }
-    .code-block { overflow-x: auto; border-radius: 12px; }
+    .code-block { overflow-x: auto; border-radius: var(--radius-control); }
     .code-block code, .code-block { line-height: 1.7; }
     .card { transition: transform .18s ease, box-shadow .18s ease; }
     .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
-    .info-box, .case-study { border-radius: 12px; }
+    .info-box, .case-study { border-radius: var(--radius-control); }
     @media (max-width: 768px) {
-        .code-block { font-size: 13px; }
+        .code-block { font-size: var(--text-xs); }
         main h2.section-label { border-left-width: 3px; }
     }

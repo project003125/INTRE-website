@@ -180,10 +180,10 @@
 
 /* RESPONSIVE —— 断点只用 brand.css 在册三档 */
 @media (max-width:1024px) {
-  .page-header h1 { font-size:32px; }
+  .page-header h1 { font-size: var(--text-2xl); }
 }
 @media (max-width:768px) {
-  .page-header h1 { font-size:32px; }
+  .page-header h1 { font-size: var(--text-2xl); }
   .page-header-inner { padding:2rem var(--space-4) var(--space-5); }
   .glossary-content { padding:var(--space-5) var(--space-4) var(--space-6); }
   .section-heading { padding-left:2.2rem; }
@@ -207,7 +207,7 @@
   .def-meta { gap:var(--space-1) var(--space-4); }
 }
 @media (max-width:480px) {
-  .page-header h1 { font-size:24px; }
+  .page-header h1 { font-size: var(--text-xl); }
   .page-header-inner { padding:1.5rem var(--space-3) var(--space-4); }
   .glossary-content { padding:var(--space-4) var(--space-3) var(--space-5); }
   .chain-list { gap:.2rem; }

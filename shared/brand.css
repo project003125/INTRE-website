@@ -75,6 +75,16 @@
   --color-pse:   #7B6080;
   --color-rever: #8B6050;
 
+  /* 通道色「加深版」— 只用于白字小面积实底（徽章）。
+     原为散落在 .badge-* 里的六个十六进制值，白字对比度按 AA 校准过；
+     2026-12-09 收为令牌，避免再出现「同一通道两个色值」。 */
+  --color-pmfs-ink:  #6E5F4B;
+  --color-uplp-ink:  #3D5C4D;
+  --color-unip-ink:  #3F5263;
+  --color-ubmp-ink:  #6B5947;
+  --color-pse-ink:   #5C4563;
+  --color-rever-ink: #6B4838;
+
   /* ---- 语义层（组件只认这一层；夜间由本件末段整体覆盖） ---- */
   --bg-page:        color-mix(in srgb, var(--color-navy-50) 28%, #fff);
   --bg-surface:     var(--color-white);
@@ -89,6 +99,8 @@
   --accent-text:    var(--color-amber-700);   /* 琥珀强调文字：浅底取 700，深底由夜间段上提一档 */
   --text-emphasis:  #8A4B12;                  /* 正文内强调（strong / mark）：暖砂色，避免与深蓝底同色相 */
   --shadow-raise:   0 8px 28px rgba(10, 30, 61, 0.10);
+  --bg-code:        #0f172a;                  /* 代码面：不随主题反相，明暗两档各自取值 */
+  --text-code:      #e2e8f0;
 
   /* ---- 排版系统 ---- */
   /* 字体族（遵循 06-S-05 品牌视觉规范）
@@ -99,13 +111,16 @@
   --font-chinese: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono:    'JetBrains Mono', 'Consolas', 'Monaco', monospace;
 
-  /* ---- 字号体系 · 十档（2026-12-07 前端复盘收口） ----
-     全站只允许这十档：11 / 12 / 13 / 14 / 16 / 18 / 20 / 24 / 32 / 40（px）。
-     展示级另设 56 / 72（--text-4xl / --text-5xl），仅 Hero 与封面可用。
+  /* ---- 字号体系 · 九档正文档 + 两档展示级（2026-12-09 收口） ----
+     正文档：11 / 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40（px）——只有这九个屏幕字号。
+     展示级：56 / 72（--text-4xl / --text-5xl），仅 Hero 与封面可用。
+     2026-12-09 归并：原 13px 并入 12px（--text-xs），原散落的 10px 并入 11px（--text-2xs）；
+     13px 与 12px 只差 1px 却各占一档，是当时视觉不齐的主因之一。
      归并规则：< 24px 一律向下取档（不把正文撑大），≥ 24px 就近取档。
+     例外：印刷样式用 pt；装饰性巨字（如 170px 章节序号）允许 px 字面量，但须写在同一行注释里。
      新增样式请引用本表，勿写新字面量。 */
   --text-2xs: 0.6875rem;  /* 11px — 微型标签 */
-  --text-xs:  0.8125rem; /* 13px — 小标签 */
+  --text-xs:  0.75rem;   /* 12px — 小标签 */
   --text-sm:  0.875rem;  /* 14px — 小正文/代码 */
   --text-base: 1rem;     /* 16px — 正文 */
   --text-md:  1.125rem;  /* 18px — 中号 */
@@ -127,6 +142,7 @@
   --radius-xs:    2px;
   --radius-sm:    4px;
   --radius-md:    8px;
+  --radius-control: 12px;  /* 紧凑控件：32–48px 的按钮/标签/输入框/浮层小件 */
   --radius-lg:   16px;   /* R5 · 玻璃表格/信息盒 */
   --radius-xl:   20px;   /* R6 · 玻璃卡片/面板 */
   --radius-2xl:  24px;   /* R7 · 浮层/Hero 卡 */
@@ -144,6 +160,7 @@
   --blur-glass:        18px;
   --blur-glass-strong: 28px;
   --glass-bg:          rgba(255, 255, 255, 0.52);
+  --glass-solid:       #FAF5E5;               /* 无毛玻璃回退面（纸色）；各域在 domain-switch.css 覆盖 */
   --glass-bg-strong:   rgba(255, 255, 255, 0.70);
   --glass-bg-dark:     rgba(10, 30, 61, 0.52);
   --glass-border:      rgba(255, 255, 255, 0.62);
@@ -214,7 +231,7 @@ img, video, svg {
 }
 
 html {
-  font-size: 16px;
+  font-size: var(--text-base);
   scroll-behavior: smooth;
   /* 跨页稳定：滚动条有无不改变布局视口宽，顶栏等右对齐元素不再横移 */
   scrollbar-gutter: stable;
@@ -234,7 +251,7 @@ body {
   color: var(--text-body);
   line-height: 1.7;
   font-weight: 400;
-  font-size: 16px;
+  font-size: var(--text-base);
   transition: background-color var(--duration-medium) var(--ease-smooth),
               color var(--duration-medium) var(--ease-smooth);
 }
@@ -242,7 +259,7 @@ body {
 /* ---- 排版层级 ---- */
 h1 {
   font-family: var(--font-body);
-  font-size: 40px;
+  font-size: var(--text-3xl);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -256,7 +273,7 @@ h1:lang(zh) {
 
 h2 {
   font-family: var(--font-body);
-  font-size: 24px;
+  font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -321,7 +338,7 @@ a[data-emphasis="amber"]:hover {
 /* 等宽包裹 */
 code, pre, .mono {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -382,7 +399,7 @@ code, pre, .mono {
   color: var(--color-white);
   padding: 0.5rem 1rem;
   z-index: 10000;
-  font-size: 14px;
+  font-size: var(--text-sm);
   text-decoration: none;
   border-radius: 0 0 var(--radius-sm) 0;
   clip: rect(0, 0, 0, 0);
@@ -466,6 +483,9 @@ html[data-theme="dark"] {
   --link-hover:     #BAD3F2;
   --accent-text:    var(--color-amber-500);   /* #B45309 在深底仅 ~3.2:1，暗色上提一档 */
   --text-emphasis:  #EFC98B;                  /* 暖砂·正文强调：深蓝底上 ~10.8:1，不与底色同色相 */
+  --bg-code:        #0B1626;
+  --text-code:      #D6E3F3;
+  --color-pmfs-light: #D8BE94;                /* 深底上的 pmfs 文字（--color-pmfs 在深底仅 2.7:1） */
   --shadow-raise:   0 8px 28px rgba(0, 0, 0, 0.45);
 
   /* 玻璃面（06-S-05 §十二「深蓝玻璃」夜间取值，保留不透明回退） */

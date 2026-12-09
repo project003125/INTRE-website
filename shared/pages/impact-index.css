@@ -50,19 +50,19 @@
         .method-card .mc-code {
             display: block;
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: var(--text-2xs);
             letter-spacing: 0.12em;
             color: var(--color-amber-700);
             text-transform: uppercase;
         }
         .method-card h3 {
             margin: 0.5rem 0 0.45rem;
-            font-size: 16px;
+            font-size: var(--text-base);
             color: var(--color-navy-600);
         }
         .method-card p {
             margin: 0;
-            font-size: 13px;
+            font-size: var(--text-xs);
             line-height: 1.7;
             color: var(--color-slate-600);
         }
@@ -74,7 +74,7 @@
             background: var(--color-slate-50);
             color: var(--color-slate-700);
             font-family: var(--font-mono);
-            font-size: 13px;
+            font-size: var(--text-xs);
             line-height: 1.7;
         }
 
@@ -94,7 +94,7 @@
             background: var(--color-navy-600);
             color: var(--color-white);
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: var(--text-2xs);
             font-weight: 500;
             letter-spacing: var(--tracking-tech);
             text-transform: uppercase;
@@ -108,7 +108,7 @@
             padding: 0.9rem 1rem;
             border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
             color: var(--color-slate-700);
-            font-size: 14px;
+            font-size: var(--text-sm);
             line-height: 1.65;
             vertical-align: top;
         }
@@ -118,7 +118,7 @@
             display: block;
             margin-bottom: 0.2rem;
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: var(--text-2xs);
             letter-spacing: var(--tracking-tech);
             text-transform: uppercase;
             color: var(--color-slate-500);
@@ -126,13 +126,13 @@
         .im-name {
             display: block;
             color: var(--color-navy-600);
-            font-size: 14px;
+            font-size: var(--text-sm);
             font-weight: 600;
         }
         .im-code {
             margin-right: 0.25rem;
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: var(--text-xs);
             color: var(--color-amber-700);
         }
         .im-tier {
@@ -141,7 +141,7 @@
             padding: 0.12rem 0.5rem;
             border-radius: var(--radius-pill);
             font-family: var(--font-mono);
-            font-size: 11px;
+            font-size: var(--text-2xs);
             font-weight: 600;
             letter-spacing: 0.04em;
             text-align: center;
@@ -154,7 +154,7 @@
             border-top: var(--stroke-hairline) solid var(--color-slate-200);
             background: var(--color-slate-50);
             color: var(--color-slate-500);
-            font-size: 12px;
+            font-size: var(--text-xs);
             line-height: 1.7;
         }
         .page-actions {
@@ -223,7 +223,7 @@
                 display: block;
                 margin-bottom: 0.1rem;
                 font-family: var(--font-mono);
-                font-size: 11px;
+                font-size: var(--text-2xs);
                 letter-spacing: var(--tracking-tech);
                 text-transform: uppercase;
                 color: var(--color-slate-500);
@@ -234,6 +234,6 @@
             html[data-theme="dark"] .impact-matrix tbody tr:hover td { background: transparent; }
         }
         @media (max-width: 480px) {
-            main h1 { font-size: 32px; letter-spacing: -0.02em; }
+            main h1 { font-size: var(--text-2xl); letter-spacing: -0.02em; }
         }
     

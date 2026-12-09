@@ -5,7 +5,7 @@
         .pse-hero { margin: 1rem 0 2.5rem; padding: 0; }
         .lede {
             max-width: 780px;
-            font-size: 16px;
+            font-size: var(--text-base);
             line-height: 1.75;
             color: var(--color-slate-700);
             margin: 0 0 1rem;
@@ -20,7 +20,7 @@
             display: inline-flex;
             align-items: center;
             gap: .35rem;
-            font-size: 12px;
+            font-size: var(--text-xs);
             padding: .22rem .6rem;
             border-radius: 999px;
             border: var(--stroke-hairline) solid var(--color-slate-200);
@@ -69,13 +69,13 @@
         .node .lvl {
             display: block;
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
+            font-size: var(--text-2xs);
             letter-spacing: .08em;
             color: var(--color-navy-600);
             text-align: center;
         }
         .node h3 {
-            font-size: 14px;
+            font-size: var(--text-sm);
             text-align: center;
             margin: .15rem 0 .4rem;
             padding: 0;
@@ -83,7 +83,7 @@
             color: var(--color-slate-900);
         }
         .node p {
-            font-size: 12px;
+            font-size: var(--text-xs);
             line-height: 1.55;
             color: var(--color-slate-500);
             text-align: center;
@@ -91,7 +91,7 @@
         }
         .node .out {
             display: block;
-            font-size: 11px;
+            font-size: var(--text-2xs);
             text-align: center;
             color: var(--color-slate-700);
             padding-top: .5rem;
@@ -103,7 +103,7 @@
             flex-wrap: wrap;
             justify-content: space-between;
             gap: .6rem;
-            font-size: 12px;
+            font-size: var(--text-xs);
             color: var(--color-slate-500);
         }
         .roadmap-foot strong { color: var(--color-slate-700); }
@@ -112,7 +112,7 @@
             display: inline-flex; align-items: center; gap: .45rem;
             padding: .6rem 1rem; border-radius: var(--radius-sm);
             background: var(--color-navy-600); color: var(--color-white);
-            font-size: 13px; text-decoration: none;
+            font-size: var(--text-xs); text-decoration: none;
         }
         .btn-link.ghost {
             background: transparent; color: var(--color-navy-600);
@@ -121,7 +121,7 @@
 
         .section-label {
             font-family: var(--font-body);
-            font-size: 20px;
+            font-size: var(--text-lg);
             font-weight: 600;
             color: var(--color-slate-700);
             margin: 2.8rem 0 1rem;
@@ -133,7 +133,7 @@
         }
         .section-label i {
             color: var(--color-navy-600);
-            font-size: 14px;
+            font-size: var(--text-sm);
             background: var(--color-navy-50, var(--color-slate-100));
             border-radius: 50%;
             width: 2rem; height: 2rem;
@@ -149,16 +149,16 @@
             padding: 1.4rem;
         }
         .demo-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .9rem; }
-        .demo-head h3 { margin: 0; border: none; padding: 0; font-size: 16px; }
+        .demo-head h3 { margin: 0; border: none; padding: 0; font-size: var(--text-base); }
         .sim-badge {
-            font-size: 11px; padding: .18rem .55rem; border-radius: 999px;
+            font-size: var(--text-2xs); padding: .18rem .55rem; border-radius: 999px;
             background: color-mix(in srgb, var(--color-amber-500) 16%, transparent);
             color: var(--color-slate-700);
         }
         .steps { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
         .step-btn {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
+            font-size: var(--text-2xs);
             padding: .38rem .6rem;
             border-radius: var(--radius-sm);
             border: var(--stroke-hairline) solid var(--color-slate-300);
@@ -170,25 +170,25 @@
         .step-btn:focus-visible { outline: 2px solid var(--color-amber-500); outline-offset: 2px; }
         .demo-panel { display: none; background: var(--color-white); border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: 1.2rem 1.2rem 1.1rem; }
         .demo-panel.active { display: block; }
-        .demo-panel h4 { margin: 0 0 .35rem; font-size: 16px; color: var(--color-slate-900); }
-        .demo-panel .kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--color-navy-600); letter-spacing: .06em; }
+        .demo-panel h4 { margin: 0 0 .35rem; font-size: var(--text-base); color: var(--color-slate-900); }
+        .demo-panel .kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--text-2xs); color: var(--color-navy-600); letter-spacing: .06em; }
         .demo-panel p { color: var(--color-slate-700); line-height: 1.7; }
         .demo-panel ul { margin: .4rem 0 .2rem 1.1rem; color: var(--color-slate-700); line-height: 1.7; }
         .demo-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: .9rem; }
         .demo-nav button {
             padding: .45rem .85rem; border-radius: var(--radius-sm);
             border: var(--stroke-hairline) solid var(--color-slate-300);
-            background: var(--color-white); color: var(--color-slate-700); cursor: pointer; font-size: 12px;
+            background: var(--color-white); color: var(--color-slate-700); cursor: pointer; font-size: var(--text-xs);
         }
         .demo-nav button:disabled { opacity: .45; cursor: default; }
 
         .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: .8rem; }
         .mini-card { background: var(--color-slate-100); border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: .8rem; }
-        .mini-card .tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--color-navy-600); }
-        .mini-card p { font-size: 12px; margin: .25rem 0 0; color: var(--color-slate-700); }
+        .mini-card .tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--text-2xs); color: var(--color-navy-600); }
+        .mini-card p { font-size: var(--text-xs); margin: .25rem 0 0; color: var(--color-slate-700); }
 
         .meters { display: grid; gap: .55rem; margin-top: .6rem; }
-        .meter-row { display: grid; grid-template-columns: 8.5rem 1fr 4.2rem; align-items: center; gap: .6rem; font-size: 12px; color: var(--color-slate-700); }
+        .meter-row { display: grid; grid-template-columns: 8.5rem 1fr 4.2rem; align-items: center; gap: .6rem; font-size: var(--text-xs); color: var(--color-slate-700); }
         .meter-track { height: 8px; background: var(--color-slate-200); border-radius: 999px; overflow: hidden; }
         .meter-fill { height: 100%; background: var(--color-navy-600); border-radius: 999px; }
         .meter-fill.warn { background: var(--color-amber-500); }
@@ -196,11 +196,11 @@
         .chart-wrap { margin-top: .8rem; border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: .5rem; background: var(--color-white); }
         .chart { width: 100%; height: auto; display: block; }
         .chart .grid { stroke: var(--color-slate-200); stroke-width: 1; }
-        .chart .axis { fill: var(--color-slate-500); font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+        .chart .axis { fill: var(--color-slate-500); font-size: var(--text-2xs); font-family: 'JetBrains Mono', monospace; }
         .chart .base { fill: none; stroke: var(--color-amber-500); stroke-width: 2.4; }
         .chart .plan { fill: none; stroke: var(--color-navy-600); stroke-width: 2.4; }
         .chart .risk { fill: color-mix(in srgb, var(--color-amber-500) 12%, transparent); }
-        .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 12px; color: var(--color-slate-500); margin-top: .35rem; }
+        .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: var(--text-xs); color: var(--color-slate-500); margin-top: .35rem; }
         .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: .3rem; }
 
         .case-note {
@@ -209,12 +209,12 @@
             border-left: 3px solid var(--color-amber-500);
             background: color-mix(in srgb, var(--color-amber-500) 8%, transparent);
             color: var(--color-slate-700);
-            font-size: 13px;
+            font-size: var(--text-xs);
             line-height: 1.65;
         }
 
         .table-responsive { overflow-x: auto; margin-top: .6rem; border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); }
-        .table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+        .table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 640px; }
         .table th { background: var(--color-navy-600); color: var(--color-white); font-weight: 600; padding: .7rem .8rem; text-align: left; }
         .table td { padding: .65rem .8rem; border-bottom: var(--stroke-hairline) solid var(--color-slate-200); background: var(--color-white); color: var(--color-slate-700); vertical-align: top; }
         .table tr:last-child td { border-bottom: none; }
@@ -222,18 +222,18 @@
 
         .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin: 1.2rem 0; }
         .card { background: var(--color-white); border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: 1.1rem 1.1rem; }
-        .card h3 { margin: .1rem 0 .4rem; font-size: 14px; color: var(--color-slate-900); }
-        .card p { font-size: 13px; color: var(--color-slate-700); line-height: 1.65; margin: 0; }
-        .card a { display: inline-block; margin-top: .6rem; font-size: 12px; color: var(--color-navy-600); text-decoration: none; }
+        .card h3 { margin: .1rem 0 .4rem; font-size: var(--text-sm); color: var(--color-slate-900); }
+        .card p { font-size: var(--text-xs); color: var(--color-slate-700); line-height: 1.65; margin: 0; }
+        .card a { display: inline-block; margin-top: .6rem; font-size: var(--text-xs); color: var(--color-navy-600); text-decoration: none; }
 
         .two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
         .boundary { border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: 1rem 1.1rem; background: var(--color-white); }
-        .boundary h3 { margin: 0 0 .45rem; font-size: 14px; border: none; padding: 0; }
-        .boundary ul { margin: 0 0 0 1.1rem; padding: 0; color: var(--color-slate-700); font-size: 13px; line-height: 1.75; }
+        .boundary h3 { margin: 0 0 .45rem; font-size: var(--text-sm); border: none; padding: 0; }
+        .boundary ul { margin: 0 0 0 1.1rem; padding: 0; color: var(--color-slate-700); font-size: var(--text-xs); line-height: 1.75; }
         .boundary.no { border-color: color-mix(in srgb, var(--color-amber-500) 40%, transparent); }
 
         .readnext { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
-        .readnext a { font-size: 12px; padding: .45rem .75rem; border: var(--stroke-hairline) solid var(--color-slate-300); border-radius: var(--radius-sm); color: var(--color-navy-600); text-decoration: none; background: var(--color-white); }
+        .readnext a { font-size: var(--text-xs); padding: .45rem .75rem; border: var(--stroke-hairline) solid var(--color-slate-300); border-radius: var(--radius-sm); color: var(--color-navy-600); text-decoration: none; background: var(--color-white); }
 
         @media (max-width: 980px) {
             .roadmap { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -241,7 +241,7 @@
             .grid-3 { grid-template-columns: 1fr; }
         }
         @media (max-width: 720px) {
-            .pse-full strong { font-size: 16px; }
+            .pse-full strong { font-size: var(--text-base); }
             .roadmap { grid-template-columns: repeat(2, minmax(0,1fr)); }
             .mini-grid, .two-col { grid-template-columns: 1fr; }
             .meter-row { grid-template-columns: 7rem 1fr 3.6rem; }

@@ -38,7 +38,7 @@
     display: block;
     margin-top: 0.3rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     letter-spacing: var(--tracking-tech);
     text-transform: uppercase;
     color: var(--color-white-65);
@@ -50,7 +50,7 @@
     margin-top: 0.45rem;
     padding: 0.16rem 0.5rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     letter-spacing: var(--tracking-tech);
     text-transform: uppercase;
     line-height: 1.6;
@@ -105,7 +105,7 @@
     right: var(--space-4);
     padding: 0.2rem 0.7rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     letter-spacing: var(--tracking-tech);
     background: var(--color-amber-500);
@@ -289,7 +289,7 @@ html[data-theme="dark"] .layer-node--here .layer-term--si { color: var(--color-w
     /* 与字标同比例收紧（同碳基首页） */
     margin: calc(-0.175 * clamp(5.5rem, 13vw, 9.5rem)) 0 1.15rem;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-xs);
     letter-spacing: 0.1em;
     color: rgba(255, 243, 238, 0.55);
     line-height: 1.6;
@@ -310,7 +310,7 @@ a.hero-name:focus-visible .hero-name-zh {
 }
 a.hero-name:focus-visible { outline: 2px solid var(--color-amber-500); outline-offset: 4px; }
 @media (max-width: 600px) {
-    .hero-name { margin: -0.85rem 0 1rem; font-size: 11px; letter-spacing: 0.06em; }
+    .hero-name { margin: -0.85rem 0 1rem; font-size: var(--text-2xs); letter-spacing: 0.06em; }
     .hero-name-en-wrap { display: block; }
     .hero-name-zh { display: block; margin-top: 0.2rem; }
     /* 两行排版时竖线只剩行尾一根孤线，窄屏去掉 */

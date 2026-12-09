@@ -228,10 +228,14 @@ details[open] summary::before{transform:rotate(45deg);margin-top:-1px}
 .dock button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 #tocBtn{display:none}
 @media (max-width:720px){
-  .dock{right:10px;bottom:10px}
+  .dock{right:var(--fab-edge,16px);bottom:var(--fab-1,16px)}
   .dock button{width:44px;height:44px}
   #tocBtn{display:grid}
   #printBtn{display:none}
+  /* 顶栏三个入口在 350px 里挤成一行会各自折半，返回与脚本链接先占一行，
+     篇名（.mast-kicker）落到第二行整行显示——它本来就被省略号截断。 */
+  .mast-top{flex-wrap:wrap;row-gap:6px;letter-spacing:.06em}
+  .mast-kicker{flex:1 1 100%;order:3;font-size: var(--text-2xs);letter-spacing:.08em}
 }
 .totop{
   position:fixed;right:14px;bottom:66px;z-index:90;width:44px;height:44px;
@@ -242,8 +246,9 @@ details[open] summary::before{transform:rotate(45deg);margin-top:-1px}
 .totop.on{opacity:1;pointer-events:auto}
 .totop:hover{color:var(--accent)}
 @media (max-width:720px){
-  /* 右下角三件套自上而下：返回顶部 128 起、检索球 72、字号工具条 10，互不压字 */
-  .totop{right:12px;bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+  /* 右下角三件套接全站浮层栈：工具条 --fab-1、检索球 --fab-2、返回顶部 --fab-3，
+     右沿统一 --fab-edge。原先 10 / 12 / 12 三个右沿，且与检索球的 72 起算不同轴。 */
+  .totop{right:var(--fab-edge,16px);bottom:var(--fab-3,136px)}
   .paper{padding-bottom:200px}
 }
 

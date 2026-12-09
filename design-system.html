@@ -671,6 +671,49 @@
   </div>
 
   <div class="spec">
+    <div class="spec-label"><b>移动档（≤640px）</b><span>mobile tier · 2026-12-09</span></div>
+    <div class="spec-body">
+      <p style="margin:0 0 14px;font-size:var(--text-sm);line-height:1.8;color:var(--text-body);">
+        九档正文档按 1440 宽定尺，390 屏的内容宽只有约 350px。三档标题原样搬过去各多吃一行空间——框架页 32px 标题排成三行 106px、首页中文副题 32px 加 0.22em 字距撑满两沿。所以在 640 这一档把标题降一级，正文不动。
+      </p>
+      <div class="tok-list">
+        <div class="tok-row"><code>--text-4xl</code><span class="dem">56 → 36px　仅 Hero 与封面</span></div>
+        <div class="tok-row"><code>--text-3xl</code><span class="dem">40 → 28px　页面大标题</span></div>
+        <div class="tok-row"><code>--text-2xl</code><span class="dem">32 → 24px　区块标题</span></div>
+        <div class="tok-row"><code>--text-base 及以下</code><span class="dem">不动。移动端正文字号不该缩，缩了更费眼</span></div>
+        <div class="tok-row"><code>--text-5xl</code><span class="dem">不动。首页大字走 18vw 自适应，本身不溢出</span></div>
+      </div>
+      <p class="spec-note">断点取 640 而不是 768：iPad 竖屏内容宽 728，32px 标题在那里是舒展的，跟着手机一起收档会显得怯。</p>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>浮层栈</b><span>floating stack</span></div>
+    <div class="spec-body">
+      <p style="margin:0 0 14px;font-size:var(--text-sm);line-height:1.8;color:var(--text-body);">
+        右下角的固定控件（检索球、目录胶囊、章节键、字号工具条、返回顶部）此前各写各的：右沿 10 / 12 / 16 / 19.2 四套，起算 8 / 10 / 16 / 72 / 128 五套，390 屏上像三堆东西斜着摞。现在全部落在一条竖轴上，自下而上按格排队。
+      </p>
+      <div class="tok-list">
+        <div class="tok-row"><code>--fab-edge</code><span class="dem">18px（移动 16px）— 右沿与底沿</span></div>
+        <div class="tok-row"><code>--fab-size</code><span class="dem">48px — 单件见方尺寸</span></div>
+        <div class="tok-row"><code>--fab-gap</code><span class="dem">12px — 相邻两件间距</span></div>
+        <div class="tok-row"><code>--fab-1 / -2 / -3</code><span class="dem">16 / 76 / 136px — 自下而上三格，已含 safe-area</span></div>
+      </div>
+      <p class="spec-note">新增浮层接这三格，别写新的 bottom 值。抽屉打开时（<code>body.toc-open</code> / <code>body.sidebar-open</code>）检索球自动让位。</p>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>触控命中区</b><span>tap target</span></div>
+    <div class="spec-body">
+      <p style="margin:0 0 14px;font-size:var(--text-sm);line-height:1.8;color:var(--text-body);">
+        390 屏实测：品牌开关 36×32、参考文献 summary 292×28、返回链接 82×28、统计卡里的通道词 27×16——都点不准。规则是 <b>散链接不小于 40px 高</b>；列表型密集链接（页脚站点图、chip 导航）保持 33–40px，那是通行实践，拉到 44 会把节奏打散。
+      </p>
+      <p class="spec-note">补法用 <code>padding-block</code>，不做伪元素外扩——后者在并排小链接上会互相吃点击。</p>
+    </div>
+  </div>
+
+  <div class="spec">
     <div class="spec-label"><b>四列网格</b><span>.grid-4</span></div>
     <div class="spec-body scrollx">
       <div class="grid-4" style="gap:12px;">

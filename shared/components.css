@@ -163,14 +163,15 @@ nav.site-nav {
   }
 
   /* 窄屏两行制里，纸色开关跟在品牌行右端、紧挨汉堡（order 见下方两行制规则）。
-     触控尺寸放大一档：胶囊 3px 内衬 + 按钮内距，约 44×36 的可点区。 */
+     实测原 padding 0.5rem 0.62rem 只有 36×32，拇指点在 390 屏上要瞄。
+     加到 0.7rem 0.72rem 得 39×40，与 44px 的汉堡键同一触控档。 */
   nav.site-nav .paper-toggle {
     order: 2;
     margin-left: 0;
     padding: 3px;
   }
   nav.site-nav .paper-toggle button {
-    padding: 0.5rem 0.62rem;
+    padding: 0.7rem 0.72rem;
   }
   nav.site-nav .paper-toggle .pt-ico {
     width: 16px;
@@ -1242,6 +1243,15 @@ hr {
   color: rgba(255,255,255,0.5);
 }
 
+/* 中文副题 0.22em 是给 32px 大标题配的字距；移动端字阶收到 24px 之后
+   13 字 × (24 + 5.28) 仍有 375px 宽，会把 350px 的内容宽顶满。收到 0.12em 才留白。 */
+@media (max-width: 600px) {
+  .hero-sub .hero-zh {
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+}
+
 /* 窄屏收字距，避免「⇄ NEURON」被拆到两行 */
 @media (max-width: 480px) {
   .hero-sub .hero-en {
@@ -1969,8 +1979,9 @@ body.sidebar-open { overflow: hidden; }
 .textbook-sidebar-toggle {
   display: none;
   position: fixed;
-  bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
-  right: 1.2rem;
+  /* 接浮层栈最底一格：教材页的章节键是页面级主操作，坐 --fab-1，检索球在它上面一格 */
+  bottom: var(--fab-1, calc(16px + env(safe-area-inset-bottom, 0px)));
+  right: var(--fab-edge, 16px);
   z-index: 205;
   background: var(--color-white);
   color: var(--color-navy-700);
@@ -2602,6 +2613,24 @@ main .section-label::before {
   nav.site-nav {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+  }
+
+  /* 浮层栈要占掉右下角两格（≈124px），正文必须让出同等高度，
+     否则滚到页尾时最后一屏永远压在检索球和目录胶囊底下。 */
+  main {
+    padding-bottom: calc(var(--fab-size) * 2 + var(--fab-gap) + var(--fab-edge));
+  }
+  /* 阅读页 main.page 自有一套三件套与 200px 让位，别叠成两层 */
+  main.page {
+    padding-bottom: 0;
+  }
+
+  /* 抽屉打开时检索球让位：首页目录是 .toc-open、教材章节是 .sidebar-open。
+     两套抽屉都从底部升起，球若不动就压在面板标题上。 */
+  body.sidebar-open .gx-dock,
+  body.toc-open .gx-dock {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

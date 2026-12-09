@@ -381,15 +381,16 @@
         /* ---------- 窄屏目录抽屉 ---------- */
         .toc-fab { display: none; }
         @media (max-width: 1239px) {
-            .toc-rail { display: none; position: fixed; right: 16px; bottom: 68px; top: auto; z-index: 120; width: min(230px, calc(100vw - 32px)); max-height: 66vh; overflow: auto; }
+            .toc-rail { display: none; position: fixed; right: var(--fab-edge, 16px); bottom: var(--fab-3, 96px); top: auto; z-index: 120; width: min(230px, calc(100vw - 32px)); max-height: 66vh; overflow: auto; }
             body.toc-open .toc-rail { display: block; }
             .toc-fab {
                 display: inline-flex; align-items: center; gap: 0.45rem;
-                position: fixed; right: 16px; bottom: 16px; z-index: 121;
+                position: fixed; right: var(--fab-edge, 16px); bottom: var(--fab-1, 16px); z-index: 121;
                 padding: 0.7rem 1rem; border: 0; border-radius: 999px;
                 background: var(--color-navy-600); color: #fff;
                 box-shadow: 0 6px 18px rgba(15,23,42,0.22);
                 font-size: var(--text-xs); font-weight: 600; cursor: pointer;
+                min-height: 44px;
             }
             .toc-fab span { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.06em; opacity: 0.75; }
         }
@@ -406,8 +407,11 @@
             .layer-3d-sub { display: none; }
         }
         @media (max-width: 480px) {
-            .fusion-formula code { font-size: var(--text-xs); }
-            .fusion-formula { padding: 1.1rem 1rem; }
+            /* 融合公式在 360 视口原样溢出 60px（下标 b,t / s,t / n,t 那一串）。
+               字号收一档到 11px、字距收到 -0.03em、内距收到 0.85rem，
+               实测刚好落进 288px 的可用宽；真放不下仍可横滑（code 带 overflow-x）。 */
+            .fusion-formula code { font-size: var(--text-2xs); letter-spacing: -0.03em; }
+            .fusion-formula { padding: 1rem 0.85rem; }
         }
 
         /* ---------- 夜间覆盖（方法卡 / 页面目录） ---------- */

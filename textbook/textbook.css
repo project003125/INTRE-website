@@ -662,8 +662,8 @@ body .textbook-sidebar-drawer-section {
 .toc-toggle-btn {
     display: none;
     position: fixed;
-    /* 与右下检索球同列堆叠：球占 72–116，这枚落在 128 起，避免压在球上 */
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 1.2rem;
+    /* 桌面档不显示；移动档由下方 ≤959 规则接浮层栈（--fab-3） */
+    bottom: var(--fab-3, 136px); right: var(--fab-edge, 16px);
     z-index: 205;
     background: var(--color-white);
     color: var(--color-navy-700);
@@ -898,20 +898,22 @@ body.toc-open {
     .toc-sidebar { width: 248px; }
 }
 
-/* Mobile: show toggle button for bottom-sheet TOC */
+/* Mobile: 章节目录只留一个入口
+   ----------------------------------------------------------------
+   教材章节页同时存在两个目录键：页内静态的 .toc-toggle-btn（开 .toc-sidebar 左栏）
+   和 sidebar.js 注入的 .textbook-sidebar-toggle（开底部抽屉）。390 屏上两枚胶囊
+   加检索球竖成一列，压掉正文近六行；抽屉那份带分区、41 条全量章节、当前章高亮，
+   是升级版，故有抽屉时撤掉旧键。
+   注意不能无条件隐藏：框架总述等页没有 sidebar.js，旧键是唯一入口。
+   用 :has 按“存在抽屉”决定；老浏览器不支持时退化成两枚都在（功能不丢）。 */
 @media (max-width: 959px) {
     .toc-toggle-btn {
         display: flex;
-        /* 与右下检索球同列：球 72–116，目录钮 128 起，两枚 12px 间隔不叠 */
-        bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-        right: 12px;
+        bottom: var(--fab-3, 136px);
+        right: var(--fab-edge, 16px);
     }
-    /* 章节抽屉打开时，隐藏页内目录浮动按钮，避免压在抽屉之上 */
-    body.sidebar-open .toc-toggle-btn {
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(16px);
-    }
+    body:has(.textbook-sidebar-toggle) .toc-toggle-btn { display: none; }
+    body:not(:has(.textbook-sidebar-toggle)) .toc-toggle-btn { bottom: var(--fab-1, 16px); }
 }
 
 /* ========== RESPONSIVE ========== */

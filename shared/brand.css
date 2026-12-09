@@ -131,6 +131,20 @@
   --text-4xl: 3.5rem;    /* 56px — 展示级 */
   --text-5xl: 4.5rem;    /* 72px — 展示级 */
 
+  /* ---- 浮层栈（右下角固定控件）----
+     全站浮层只允许落在这一条竖轴上：右沿 --fab-edge、自下而上 48px 见方、
+     间距 --fab-gap、整体抬 safe-area。之前首页 12/16、教材 19、阅读页 10/12
+     四套右沿各写各的，视觉上是三堆东西斜着摞。新增浮层请接这条轴。 */
+  --fab-edge: 18px;
+  --fab-gap: 12px;
+  --fab-size: 48px;
+  --fab-safe: env(safe-area-inset-bottom, 0px);
+  --fab-1: calc(var(--fab-edge) + var(--fab-safe));
+  --fab-2: calc(var(--fab-1) + var(--fab-size) + var(--fab-gap));
+  --fab-3: calc(var(--fab-2) + var(--fab-size) + var(--fab-gap));
+
+  /* ---- 移动字阶覆盖见文末「移动档」段（≤768px），此处只留桌面基准 ---- */
+
   /* ---- 线宽体系 (Design Tokens) ---- */
   --stroke-core:      2.5px;
   --stroke-structure: 1.5px;
@@ -266,9 +280,12 @@ h1 {
   color: var(--color-slate-900);
 }
 
+/* 中文 h1 行高单独一档：1.1 是给拉丁大写设计的（字身矮、不需要行距），
+   中文块字面撑满 em 框，三行 32px 标题按 1.1 排会粘成一片。1.2 才留出字间空气。 */
 h1[lang|="zh"],
 h1:lang(zh) {
   letter-spacing: 0;
+  line-height: 1.2;
 }
 
 h2 {
@@ -522,4 +539,54 @@ html[data-theme="dark"] {
     --border-subtle: rgba(15, 23, 42, 0.12);
     --gradient-page: none;
   }
+}
+
+/* ==========================================================
+   移动档（≤640px）：移动字阶覆盖
+   ----------------------------------------------------------
+   桌面九档 + 两档展示级是屏幕字号的唯一来源，但它按 1440 宽定尺。
+   390 视口内容宽只有 ≈350px，三档标题原样搬过去会各多吃掉一行空间：
+   · 框架页 h1 32px × 三行 = 106px；
+   · 首页中文副题 32px + 0.22em 字距 = 撑满左右两沿；
+   · 阅读页 h2 26px 在 350px 里只剩 13 字/行。
+   正文（base 及以下）不动——移动端正文字号不该缩，缩了更费眼。
+   展示级 5xl 不动：首页大字走 18vw 自适应，本身不溢出。
+   断点取 640 而非 768：iPad 竖屏内容宽 728，32px 标题在那里是舒展的，
+   跟着手机一起收档会显得怯。
+   ========================================================== */
+@media (max-width: 640px) {
+  :root {
+    --text-4xl: 2.25rem;  /* 56 → 36 */
+    --text-3xl: 1.75rem;  /* 40 → 28 */
+    --text-2xl: 1.5rem;   /* 32 → 24 */
+    --fab-edge: 16px;
+  }
+
+  /* KaTeX 兜底：长公式在 350px 内容宽里放不下时，让它自己横滑，
+     而不是被 body 裁掉右半截（实测 textbook/ch18 行内公式溢出 137px、
+     ch07 溢出 79px，两处都落在 .katex 的 .mord 上）。
+     行内公式要 display:inline-block + overflow 才滚得动，光给 max-width 无效。 */
+  .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .katex-display > .katex { max-width: 100%; }
+  /* 加 main 前缀：教材页把 katex.min.css 排在 brand.css 之后，
+     同是 .katex 单类选择器时后加载的会赢，不带前缀这条就白写。 */
+  main .katex {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 触控命中区：390 屏上小于 28px 高的散链接，补到 40–44。
+     不动 33–40px 那批（页脚站点图、chip 导航）——那是列表型密集链接，
+     拉到 44 会把整块节奏打散，也超出通行实践（GitHub / Apple 页脚同为 30+）。
+     这里修的是真正点不准的：logo 34、参考文献 summary 28、返回链接 28。 */
+  nav.site-nav .nav-logo { padding-block: 5px; }
+  main details > summary { padding-block: 8px; }
+  .fs-jump, .fs-back { padding-block: 7px; }
+  .footer-brand a { padding-block: 10px; }
+  /* 统计卡里的通道词（行为／语义／神经）只有 27×16，纵向补 4px 又不撑爆卡片 */
+  .stat-channels .ch a { display: inline-block; padding-block: 4px; }
 }

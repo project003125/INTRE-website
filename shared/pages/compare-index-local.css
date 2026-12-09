@@ -22,3 +22,14 @@
         html[data-theme="dark"] .defense-card .dc-title { color: var(--text-strong); }
         html[data-theme="dark"] .defense-card .dc-desc { color: var(--text-muted); }
         html[data-theme="dark"] .defense-card .dc-kicker { color: var(--color-amber-500); }
+
+/* 导读块：about / impact / textbook 三页各自写了 padding，本页从 <style> 迁出时漏了这一条，
+   实测 .intro-box 的 padding 为 0 —— 390 视口下正文左右直接顶到暖白色块两沿。
+   取值与 about-local.css 同档（1.1rem 1.25rem）。 */
+.intro-box {
+    margin: 0 0 1.6rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-sharp);
+}
+.intro-box p { margin: 0 0 0.55rem; line-height: 1.75; }
+.intro-box p:last-child { margin-bottom: 0; }

@@ -82,8 +82,11 @@ mark{background:rgba(245,158,11,.2);color:var(--text-strong,#F1F6FB);border-radi
 .gx-more:hover{color:var(--link-hover,#BAD3F2);}
 
 @media (max-width:760px){
-  /* 窄屏统一一档：球占 72–116，页内浮钮排在 128 起 */
-  .gx-dock{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));}
+  /* 接全站浮层栈：右沿 --fab-edge，让出最底一格（--fab-1）给页面自己的按钮，
+     检索球固定坐第二格（--fab-2）。原先这行是写死的 12px / 72px，
+     首页目录胶囊在 16px / 8px、教材章节键在 19px / 19px，三套右沿差 7px。 */
+  .gx-dock{right:var(--fab-edge,16px);bottom:var(--fab-2,76px);}
+  .gx-dock[data-open="false"] .gx-tab{width:var(--fab-size,48px);height:var(--fab-size,48px);}
 }
 @media (max-width:560px){
   .gx-panel{max-height:min(70vh,560px);}

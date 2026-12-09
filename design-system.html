@@ -866,6 +866,139 @@ table.gd-index th:nth-child(2),table.gd-index td:nth-child(2){width:52%;}
   </div>
 </section>
 
+<section class="gd-sec" id="layers">
+  <h2>十二 · 站点分层<span>Layers</span></h2>
+  <p class="gd-lead">仓库里有 103 个 HTML，但只有 96 个是真页面，而且它们不是同一种东西。判据很硬：引没引 <code>brand.css</code>。引了就是体系内，没引就是自成一国——先分清，再谈规范，否则改一个令牌会以为全站生效。</p>
+
+  <div class="spec">
+    <div class="spec-label"><b>四层结构</b><span>2026-12-09 扫描</span></div>
+    <div class="spec-body" style="padding:0;overflow-x:auto;">
+      <table class="gd-index">
+        <thead><tr><th>层</th><th>判据与数量</th><th>规则</th></tr></thead>
+        <tbody>
+          <tr><td>核心页</td><td>引 <code>brand + components</code>，<b>80 页</b></td><td>样式只准写在 <code>shared/</code>；页面里不出现 <code>&lt;style&gt;</code>，也不写 <code>style=""</code></td></tr>
+          <tr><td>独立子站</td><td>自带一套 CSS，<b>16 页</b></td><td>三类：长文（03-a-07 五页）、图解页（method、pse/flow）、题库（compare/learn）。可留独立样式，但字号与圆角必须跟令牌同一个台阶</td></tr>
+          <tr><td>存根</td><td><code>meta refresh</code> 跳目录，<b>4 页</b></td><td>教材 ch26–29 是重编后的占位，别给它加样式，改也白改</td></tr>
+          <tr><td>实验区</td><td>下划线目录与 lab，<b>3 页</b></td><td><code>_redesign-demo</code>、<code>_font-lab</code>、<code>rct4-lab</code> 属过程资产，上线前应从站点根排除</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="spec-note">剩下 81 个页面不在这张表里：教材 43 页走 <code>textbook.css</code>，其实属核心层的变体，只是多引了一层书籍排版。</p>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>依赖矩阵</b><span>每个样式文件被多少页引用</span></div>
+    <div class="spec-body" style="padding:0;overflow-x:auto;">
+      <table class="gd-index">
+        <thead><tr><th>文件</th><th>引用页数</th><th>性质</th></tr></thead>
+        <tbody>
+          <tr><td><code>fonts.css</code> / <code>vendor/fa.css</code></td><td>93</td><td>字体与图标底座，谁来都得引</td></tr>
+          <tr><td><code>brand.css</code> / <code>components.css</code></td><td>80</td><td>令牌与组件，体系内的身份证</td></tr>
+          <tr><td><code>domain-switch.css</code></td><td>79</td><td>纸面与域色；那一页差的是设计系统自己</td></tr>
+          <tr><td><code>vendor/katex</code></td><td>43</td><td>公式，只在教材与题库出现</td></tr>
+          <tr><td><code>module-hero.css</code></td><td>7</td><td>六个通道落地页 + pmfs/format</td></tr>
+          <tr><td><code>silicon/shared.css</code></td><td>7</td><td>硅基域内页共用</td></tr>
+          <tr><td><code>verify.css</code></td><td>5</td><td>可验可驳五页</td></tr>
+          <tr><td><code>pages/*.css</code></td><td>1</td><td>一页一件，属页面专属，不是公共件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="spec-note">93 与 80 之间差的 13 页，就是独立子站加两个工具页。<code>pages/</code> 下十三个文件全是一页引用——它们是页面皮肤，不该往里加通用件。</p>
+  </div>
+</section>
+
+<section class="gd-sec" id="inventory">
+  <h2>十三 · 清单：数字说什么<span>Inventory</span></h2>
+  <p class="gd-lead">清单不能靠回忆维护。跑一遍 <code>node scripts/inventory.mjs</code>，五张表当场出来：类名定义了多少、用了多少、定义完没人动的是哪些、内联样式堆在哪几页。</p>
+
+  <div class="spec">
+    <div class="spec-label"><b>六个指标</b><span>inventory.mjs 输出</span></div>
+    <div class="spec-body" style="padding:0;overflow-x:auto;">
+      <table class="gd-index">
+        <thead><tr><th>指标</th><th>数字</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr><td>类名</td><td>1630 定义 / 1302 在用</td><td>差额里 190 个是自家样式里的孤儿——重构完忘了删，或者当初就写多了</td></tr>
+          <tr><td>钩子类</td><td>13 个</td><td><code>.k-panels</code> <code>.quiz-app</code> <code>.coord-left</code> 这类只作 JS 挂载点或语义容器，没有任何样式。不算错，但以后新增请带 <code>js-</code> 前缀，别让人以为漏写</td></tr>
+          <tr><td>缺图标</td><td>0</td><td>修前 2 处：<code>fa-list-ol</code>、<code>fa-file-lines</code> 不在 64 个图标的自托管子集里，页面上是空白。已换成 <code>fa-list</code> 与 <code>fa-file-signature</code></td></tr>
+          <tr><td>页内 <code>&lt;style&gt;</code></td><td>149 KB / 80 页</td><td>平均每页 1.9 KB 的局部补丁，最大的两页 16 KB（都在实验区）。核心页里的补丁应迁回 <code>shared/pages</code></td></tr>
+          <tr><td>手写 inline</td><td>448 条</td><td>其中 120 条是本页示例自身的排版；其余散在 26 页，多是宽度与背景的一次性微调</td></tr>
+          <tr><td>公式产物</td><td>1362 条</td><td>KaTeX 渲染出来的 <code>style</code>，手改无效、下次渲染重写，永久豁免</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="spec-note">同类判读：样式没失控，是「补丁层」没清。补丁的共同特征是不在 <code>shared/</code> 里，所以改令牌改不到它，久而久之就长出第二套值。</p>
+  </div>
+</section>
+
+<section class="gd-sec" id="howto">
+  <h2>十四 · 怎么用<span>How to Use</span></h2>
+  <p class="gd-lead">规范的价值在于「想做什么，直接有现成的」。下表左边是你脑子里的意图，右边是已经写好的东西——先查表，查不到再新增，新增了就回来登记。</p>
+
+  <div class="spec">
+    <div class="spec-label"><b>选型表</b><span>意图 → 类名</span></div>
+    <div class="spec-body" style="padding:0;overflow-x:auto;">
+      <table class="gd-index">
+        <thead><tr><th>要做什么</th><th>用什么</th><th>不用什么</th></tr></thead>
+        <tbody>
+          <tr><td>段落旁的补充说明</td><td><code>.info-box</code></td><td>不要用 <code>blockquote</code> 兼职，它是引用</td></tr>
+          <tr><td>一句要立住的主张</td><td><code>.manifesto-quote</code></td><td>不要加大字号 + 加粗硬堆</td></tr>
+          <tr><td>代码或 front-matter</td><td><code>.code-block</code>（小号加 <code>.code-block-sm</code>）</td><td>不要 <code>&lt;pre&gt;</code> 直接上，底色是令牌给的</td></tr>
+          <tr><td>列多的表</td><td><code>.table-responsive &gt; table.table</code></td><td>不要让表把版心撑宽</td></tr>
+          <tr><td>章节开头</td><td><code>.section-head</code> + <code>.tech-label</code> + <code>.rule-line</code></td><td>不要手画分隔线</td></tr>
+          <tr><td>身份与通道</td><td><code>.badge-pmfs</code> … <code>.badge-rever</code>、<code>.channel-badge</code></td><td>不要自己调色，六个 ink 档已按 AA 校准</td></tr>
+          <tr><td>栏目入口</td><td><code>.subpage-card</code></td><td>不要用 <code>.card</code> 改长相</td></tr>
+          <tr><td>行动入口</td><td><code>.btn .btn-primary</code> / <code>.btn-outline</code></td><td>每屏只留一个主按钮</td></tr>
+          <tr><td>四个数字</td><td><code>.stat-card</code>；五格用 <code>.identity-strip</code></td><td>不要新写一套数字卡</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="spec-note">这些组件的可视图在第五、六、七、八节，能直接看效果；这里是它们的对应关系。</p>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>一段可以照抄的页面骨架</b><span>章节头 + 旁注 + 表</span></div>
+    <div class="spec-body">
+<pre class="code-block" style="margin:0;">&lt;section class="section"&gt;
+  &lt;div class="section-head"&gt;
+    &lt;span class="tech-label"&gt;SECTION 03&lt;/span&gt;
+    &lt;h2&gt;三层融合&lt;/h2&gt;
+    &lt;div class="rule-line"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="info-box"&gt;旁注写在这里，别另起样式&lt;/div&gt;
+
+  &lt;div class="table-responsive"&gt;
+    &lt;table class="table"&gt;…&lt;/table&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+    </div>
+    <p class="spec-note">这一段里没有任何 px、没有任何颜色——它靠的正是 <code>shared/components.css</code> 的五、六节。</p>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>六个高频错误</b><span>写之前对一眼</span></div>
+    <div class="spec-body">
+      <div style="line-height:1.95;font-size:var(--text-sm);color:var(--text-muted);">
+        <p style="margin:0 0 6px;"><b>一</b>　页面里写 <code>&lt;style&gt;</code> 改全局类。改令牌阶段改不到它，两套值从此分叉。<b>改</b>：动 <code>shared/</code>，或给这一页加专属文件。</p>
+        <p style="margin:0 0 6px;"><b>二</b>　自造修饰符。<code>.btn-ghost</code>、<code>.card-sm</code>、<code>.is-active</code> 三种写法混着来。<b>改</b>：统一 <code>--</code>，旧类保留别名。</p>
+        <p style="margin:0 0 6px;"><b>三</b>　只写 hover。键盘用户永远看不到反馈。<b>改</b>：四态同桌，<code>focus-visible</code> 不能省。</p>
+        <p style="margin:0 0 6px;"><b>四</b>　用 <code>!important</code> 压特异度。压得住一次，压不住下一次。<b>改</b>：先看层级有没有写错，再考虑加选择器权重。</p>
+        <p style="margin:0 0 6px;"><b>五</b>　深色下把颜色写成白。<code>#fff</code> 会连着主色一起翻错。<b>改</b>：用 <code>--text-strong</code> 这类语义令牌，它自己会翻。</p>
+        <p style="margin:0;"><b>六</b>　新组件不登记。三个月后没人知道它存在，于是又写一个。<b>改</b>：加进第十节的类名表，跑一遍 inventory。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="spec-label"><b>改样式前的两步</b><span>三十秒</span></div>
+    <div class="spec-body">
+<pre class="code-block" style="margin:0;">node scripts/style-audit.mjs --warn   # 现在欠多少：字号 / 色值 / 圆角 / !important
+node scripts/inventory.mjs            # 站上有几页、几层、谁在裸写样式</pre>
+    </div>
+    <p class="spec-note">改完再跑一次，两个数字都不该变大。变大了，说明这一轮是在还债还是在借债，一眼就看得出来。</p>
+  </div>
+</section>
+
 </main>
 
 <script>

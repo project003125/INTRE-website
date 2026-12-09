@@ -1,0 +1,55 @@
+/* changelog/index.html · 页面专属样式
+   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
+   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+
+/* 页头与表格版式沿用 credits 页，组件表里没有全局版 */
+        .page-header {
+            background: var(--color-slate-100);
+            border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+        }
+        .page-header-inner {
+            max-width: var(--grid-container);
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--color-slate-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+        .page-header .sub { font-size: var(--text-base); color: var(--color-slate-600); font-weight: 400; }
+
+        .log-wrap { max-width: 940px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+        .log-lede { font-size: var(--text-base); line-height: 1.75; color: var(--ink-muted, #4E5C6B); margin: 1.6rem 0 2rem; }
+        .log-h2 {
+            font-size: var(--text-base); color: var(--ink, #16202B);
+            margin: 2.4rem 0 .9rem; padding-bottom: .45rem;
+            border-bottom: 1px solid var(--border-faint, rgba(26,23,18,.12));
+        }
+        .log-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+        .log-table th, .log-table td {
+            text-align: left; vertical-align: top; padding: .7rem .8rem;
+            border-bottom: 1px solid var(--border-faint, rgba(26,23,18,.12));
+        }
+        .log-table th { font-weight: 600; color: var(--ink, #16202B); white-space: nowrap; }
+        .log-table td code { font-family: var(--font-mono, monospace); font-size: .86em; }
+        .log-table .old { color: var(--ink-muted, #4E5C6B); }
+        .log-table .nowrap { white-space: nowrap; }
+        .log-note {
+            margin-top: 2.2rem; padding: 1.1rem 1.2rem;
+            border-left: 3px solid var(--accent, #C9A227);
+            background: var(--paper-card, #FBF6E4);
+        }
+        .log-note h2 { font-size: var(--text-base); margin: 0 0 .6rem; }
+        .log-note p { margin: .45rem 0; line-height: 1.75; font-size: var(--text-sm); }
+        .log-note a { color: var(--link, #143F6B); }
+        @media (max-width: 720px) {
+            .log-table, .log-table thead, .log-table tbody, .log-table tr, .log-table td { display: block; width: 100%; }
+            .log-table thead { display: none; }
+            .log-table tr { border-bottom: 1px solid var(--border-subtle, rgba(26,23,18,.22)); padding: .5rem 0; }
+            .log-table td { border: 0; padding: .25rem 0; }
+            .log-table td::before { content: attr(data-label) "："; color: var(--ink-muted, #4E5C6B); }
+        }

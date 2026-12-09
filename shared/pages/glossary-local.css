@@ -1,0 +1,250 @@
+/* glossary/index.html · 页面专属样式
+   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
+   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+
+html { scroll-behavior: smooth; }
+
+        /* GLOSSARY SEARCH */
+        .glossary-search {
+            display: flex; align-items: center; gap: .5rem;
+            max-width: 420px; margin: 1rem auto 0;
+            background: var(--color-white);
+            border: var(--stroke-hairline) solid var(--color-slate-200);
+            border-radius: var(--radius-sm);
+            padding: .55rem .9rem;
+        }
+        .glossary-search i { color: var(--color-navy-400); }
+        .glossary-search input {
+            flex: 1; min-width: 0; border: none; outline: none;
+            font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-slate-900);
+            background: transparent;
+        }
+        .glossary-search-count { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-slate-500); white-space: nowrap; }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: var(--color-slate-100);
+            border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+        }
+
+        .page-header-inner {
+            max-width: var(--grid-container);
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--color-slate-900);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+
+        .page-header .sub {
+            font-size: var(--text-base);
+            color: var(--color-slate-600);
+            font-weight: 400;
+        }
+
+        .page-header .stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+            font-size: var(--text-xs);
+            color: var(--color-slate-400);
+        }
+
+        .page-header .stats i {
+            margin-right: 0.3rem;
+        }
+
+        /* CONTENT */
+        .glossary-content {
+            max-width: var(--grid-container);
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .section-heading {
+            font-size: var(--text-xl, 1.5rem);
+            font-weight: 600;
+            color: var(--color-navy-600);
+            margin: 2.5rem 0 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: var(--stroke-hairline) solid var(--color-navy-400);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-heading i {
+            color: var(--color-navy-400);
+            font-size: var(--text-base);
+        }
+
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .term-item {
+            padding: 0.7rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: var(--stroke-hairline) solid var(--color-slate-100);
+            transition: background 0.15s ease;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--color-slate-900);
+        }
+
+        .term-item:hover {
+            background: var(--color-slate-100);
+        }
+
+        .term-item strong {
+            font-weight: 600;
+            color: var(--color-navy-600);
+            margin-right: 0.3rem;
+        }
+
+        .term-item .sep {
+            color: var(--color-slate-400);
+            margin: 0 0.2rem;
+        }
+
+        .term-item .def {
+            color: var(--color-slate-700);
+        }
+
+        .glossary-note {
+            background: var(--color-slate-100);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
+            margin: 2rem 0;
+            font-size: var(--text-xs);
+            color: var(--color-slate-700);
+            border: var(--stroke-hairline) solid var(--color-slate-200);
+        }
+
+        .glossary-note i {
+            margin-right: 0.4rem;
+            color: var(--color-navy-400);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .page-header h1 { font-size: var(--text-2xl); }
+            .term-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: var(--text-2xl); }
+            .page-header-inner { padding: 2rem 1.2rem 1.5rem; }
+            .glossary-content { padding: 1.5rem 1.2rem 2rem; }
+            .term-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 1.2rem; }
+            .glossary-search-count { white-space: normal; }
+            h1 { font-size: var(--text-xl); }
+            .page-header h1 { font-size: var(--text-xl); }
+            .page-header-inner { padding: 1.5rem 1rem 1.2rem; }
+            .glossary-content { padding: 1.2rem 1rem 1.5rem; }
+            .subhead { font-size: var(--text-sm); }
+            .section-heading { font-size: var(--text-lg, 1.25rem); }
+            .card { padding: 1rem; }
+        }
+
+        /* === GLOSSARY POLISH === */
+        
+        html { scroll-behavior: smooth; }
+        
+        /* Term item hover interaction */
+        .term-item {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .term-item:hover {
+            background: var(--color-slate-100);
+            transform: translateX(3px);
+            border-color: var(--color-navy-600-border);
+        }
+        
+        /* Section heading refinement */
+        .section-heading {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        .section-heading i {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--color-navy-600-bg-subtle);
+            border-radius: 50%;
+            width: 1.8rem;
+            height: 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xs);
+        }
+        
+        /* Page header accent */
+        .page-header {
+            background-color: var(--color-slate-100);
+            position: relative;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background-color: var(--color-navy-600);
+        }
+        
+        /* h1 accent underline */
+        .page-header h1 {
+            position: relative;
+            padding-bottom: 0.6rem;
+        }
+        .page-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2.5px;
+            background-color: var(--color-navy-600);
+            border-radius: var(--radius-xs);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--color-slate-100); }
+        ::-webkit-scrollbar-thumb { background: var(--color-slate-400); border-radius: var(--radius-xs); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-slate-500); }
+        
+        ::selection { background: rgba(31,72,128,0.15); color: var(--color-slate-900); }
+        
+        /* Glossary note refinement */
+        .glossary-note {
+            border: var(--stroke-hairline) solid var(--color-slate-200);
+            background-color: var(--color-slate-100);
+        }
+
+        /* 注释条里的外链（版本记录）要有可点的样子 */
+        .glossary-note a {
+            color: var(--link, #143F6B);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }

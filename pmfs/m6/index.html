@@ -19,71 +19,7 @@
     <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
     <link rel="stylesheet" href="../../shared/components.css?v=20261207b">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=e15c64e2">
-    <style>
-        html { scroll-behavior: smooth; }
-        .mod-hero {
-            max-width: var(--grid-container, 1200px); margin: 0 auto;
-            padding: 2.6rem 1.5rem 1.4rem;
-        }
-        .mod-eyebrow {
-            font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em;
-            color: var(--color-slate-500); text-transform: uppercase;
-        }
-        .mod-hero h1 {
-            font-family: var(--font-body); font-weight: 700;
-            font-size: clamp(1.9rem, 3.4vw, 2.4rem); line-height: 1.2;
-            color: var(--color-navy-950); margin: .35rem 0 .5rem; letter-spacing: -.02em;
-        }
-        .mod-hero .mod-lead { font-size: 14px; color: var(--color-slate-600); }
-        .def-version {
-            display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
-            margin: 1.1rem 0 0; font-family: var(--font-mono); font-size: 12px;
-            letter-spacing: .04em; color: var(--color-slate-500);
-        }
-        .def-chip {
-            background: var(--color-navy-600); color: #fff; font-size: 11px; font-weight: 600;
-            letter-spacing: .1em; padding: .14rem .45rem; border-radius: 2px;
-        }
-        .mod-body { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
-        .mod-body h2 {
-            font-size: 14px; font-weight: 600; font-family: var(--font-mono); letter-spacing: .1em;
-            color: var(--color-navy-600); margin: 2.4rem 0 .8rem;
-            text-transform: uppercase; border-bottom: 1px solid var(--color-slate-200);
-            padding-bottom: .45rem;
-        }
-        .mod-quote {
-            font-size: 18px; font-weight: 500; line-height: 1.9;
-            color: var(--color-slate-800); border-left: 3px solid var(--accent, #C9A227);
-            padding: .2rem 0 .2rem 1.1rem; margin: 1.2rem 0 0;
-        }
-        .mod-body p { color: var(--color-slate-700); line-height: 1.9; font-size: 16px; }
-        .mod-body .kv { color: var(--color-slate-700); line-height: 1.9; font-size: 16px; }
-        .mod-note {
-            margin-top: 2.6rem; padding: .9rem 1.1rem; font-size: 13px; line-height: 1.75;
-            color: var(--color-slate-600); background: var(--color-slate-100);
-            border: 1px solid var(--color-slate-200); border-radius: 2px;
-        }
-        .mod-note a { color: var(--link, #143F6B); }
-        .mod-nav {
-            max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem;
-            display: flex; justify-content: space-between; gap: 1rem; font-size: 14px;
-        }
-        .mod-nav a { color: var(--link, #143F6B); }
-        .risk-flag {
-            font-family: var(--font-mono); font-size: 11px; color: #8B3226;
-            border: 1px solid rgba(139, 50, 38, .35); border-radius: 2px;
-            padding: .05rem .32rem; margin-left: .35rem; white-space: nowrap;
-        }
-        /* 子页只有两列表，取消通用 .table 的 600px 地板，让窄屏整表可读 */
-        .mod-body .table { min-width: 0; }
-        .mod-body .table th, .mod-body .table td { min-width: 0; }
-        .mod-body .table td:first-child, .mod-body .table th:first-child { white-space: nowrap; }
-        @media (max-width: 720px) {
-            .mod-quote { font-size: 16px; }
-            .mod-body .table { font-size: 14px; }
-            .mod-body .table th, .mod-body .table td { padding: .55rem .6rem; }
-        }
-    </style>
+        <link rel="stylesheet" href="../../shared/pages/pmfs-module-local.css">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>

@@ -1,0 +1,28 @@
+/* pmfs/format.html · 页面专属样式
+   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
+   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+
+html { scroll-behavior:smooth; }
+        .container { margin:0 auto; padding:2rem 1.5rem; }
+        h1 { font-family:var(--font-body); font-size: var(--text-2xl); font-weight:700; color:var(--color-slate-900); margin:1.5rem 0 .4rem; letter-spacing:-.02em; }
+        .subhead { font-family:var(--font-body); font-size: var(--text-md); color:var(--color-slate-500); margin-bottom:2rem; max-width:880px; }
+        .section-label { font-family:var(--font-body); font-size:var(--text-xl,1.5rem); font-weight:600; color:var(--color-slate-700); margin:2.5rem 0 1rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); padding-bottom:.4rem; display:flex; align-items:center; gap:.5rem; }
+        .section-label i { color:var(--color-navy-400); font-size: var(--text-base); background:var(--color-navy-600-bg); border-radius:50%; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+        h3 { margin:1.8rem 0 .7rem; font-size: var(--text-base); color:var(--color-navy-400); }
+        p { margin:0 0 1rem; }
+        .table-responsive { overflow-x:auto; margin:1.2rem 0; border-radius:var(--radius-sm); border:var(--stroke-hairline) solid var(--color-slate-200); }
+        .table { width:100%; border-collapse:collapse; font-size: var(--text-sm); min-width:620px; }
+        .table th { background:var(--color-navy-600); color:#fff; font-weight:600; padding:.8rem 1rem; text-align:left; white-space:nowrap; }
+        .table td { padding:.8rem 1rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); vertical-align:top; }
+        .table tr:last-child td { border-bottom:none; }
+        .code-block { background:var(--color-slate-900); color:var(--color-slate-200); padding:1rem 1.4rem; border-radius:var(--radius-sm); font-family:var(--font-mono); font-size: var(--text-xs); line-height:1.7; overflow-x:auto; margin:1rem 0; }
+        .info-box { background:var(--color-slate-100); border:var(--stroke-hairline) solid var(--color-slate-200); border-radius:var(--radius-sm); padding:1.2rem 1.4rem; margin:1.2rem 0; }
+        .anat { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:1rem 0; font-family:var(--font-mono); font-size: var(--text-sm); }
+        .anat span { padding:.35rem .6rem; border-radius:4px; border:var(--stroke-hairline) solid var(--color-slate-300); background:#fff; }
+        .anat .k { background:var(--color-navy-600); color:#fff; border-color:var(--color-navy-600); }
+        .anat .s { background:var(--color-slate-100); }
+        .anat .sep { border:none; background:none; padding:0 .15rem; color:var(--color-slate-400); }
+        .entry-card { background:#fff; border:var(--stroke-hairline) solid var(--color-slate-200); padding:1.1rem 1.2rem; margin:0 0 1rem; }
+        .entry-card code { font-family:var(--font-mono); font-size: var(--text-xs); color:var(--color-navy-600); word-break:break-all; }
+        .entry-card .meta { font-size: var(--text-xs); color:var(--color-slate-500); margin-top:.4rem; }
+        @media (max-width:768px) { .container { padding:1.5rem; } h1 { font-size: var(--text-xl); } }

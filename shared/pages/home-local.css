@@ -1,0 +1,5 @@
+/* index + silicon/index · 页面专属样式
+   来源：这几个页共用同一段 <style>，2026-12-09 合并迁出。
+   规范：只放这一组页独有的规则。 */
+
+.reveal{opacity:1 !important;transform:none !important;}

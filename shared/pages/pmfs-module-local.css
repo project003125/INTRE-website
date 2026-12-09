@@ -1,0 +1,67 @@
+/* pmfs/m1–m6 · 页面专属样式
+   来源：这几个页共用同一段 <style>，2026-12-09 合并迁出。
+   规范：只放这一组页独有的规则。 */
+
+html { scroll-behavior: smooth; }
+        .mod-hero {
+            max-width: var(--grid-container, 1200px); margin: 0 auto;
+            padding: 2.6rem 1.5rem 1.4rem;
+        }
+        .mod-eyebrow {
+            font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: .16em;
+            color: var(--color-slate-500); text-transform: uppercase;
+        }
+        .mod-hero h1 {
+            font-family: var(--font-body); font-weight: 700;
+            font-size: clamp(1.9rem, 3.4vw, 2.4rem); line-height: 1.2;
+            color: var(--color-navy-950); margin: .35rem 0 .5rem; letter-spacing: -.02em;
+        }
+        .mod-hero .mod-lead { font-size: var(--text-sm); color: var(--color-slate-600); }
+        .def-version {
+            display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+            margin: 1.1rem 0 0; font-family: var(--font-mono); font-size: var(--text-xs);
+            letter-spacing: .04em; color: var(--color-slate-500);
+        }
+        .def-chip {
+            background: var(--color-navy-600); color: #fff; font-size: var(--text-2xs); font-weight: 600;
+            letter-spacing: .1em; padding: .14rem .45rem; border-radius: 2px;
+        }
+        .mod-body { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3.5rem; }
+        .mod-body h2 {
+            font-size: var(--text-sm); font-weight: 600; font-family: var(--font-mono); letter-spacing: .1em;
+            color: var(--color-navy-600); margin: 2.4rem 0 .8rem;
+            text-transform: uppercase; border-bottom: 1px solid var(--color-slate-200);
+            padding-bottom: .45rem;
+        }
+        .mod-quote {
+            font-size: var(--text-md); font-weight: 500; line-height: 1.9;
+            color: var(--color-slate-800); border-left: 3px solid var(--accent, #C9A227);
+            padding: .2rem 0 .2rem 1.1rem; margin: 1.2rem 0 0;
+        }
+        .mod-body p { color: var(--color-slate-700); line-height: 1.9; font-size: var(--text-base); }
+        .mod-body .kv { color: var(--color-slate-700); line-height: 1.9; font-size: var(--text-base); }
+        .mod-note {
+            margin-top: 2.6rem; padding: .9rem 1.1rem; font-size: var(--text-xs); line-height: 1.75;
+            color: var(--color-slate-600); background: var(--color-slate-100);
+            border: 1px solid var(--color-slate-200); border-radius: 2px;
+        }
+        .mod-note a { color: var(--link, #143F6B); }
+        .mod-nav {
+            max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem;
+            display: flex; justify-content: space-between; gap: 1rem; font-size: var(--text-sm);
+        }
+        .mod-nav a { color: var(--link, #143F6B); }
+        .risk-flag {
+            font-family: var(--font-mono); font-size: var(--text-2xs); color: #8B3226;
+            border: 1px solid rgba(139, 50, 38, .35); border-radius: 2px;
+            padding: .05rem .32rem; margin-left: .35rem; white-space: nowrap;
+        }
+        /* 子页只有两列表，取消通用 .table 的 600px 地板，让窄屏整表可读 */
+        .mod-body .table { min-width: 0; }
+        .mod-body .table th, .mod-body .table td { min-width: 0; }
+        .mod-body .table td:first-child, .mod-body .table th:first-child { white-space: nowrap; }
+        @media (max-width: 720px) {
+            .mod-quote { font-size: var(--text-base); }
+            .mod-body .table { font-size: var(--text-sm); }
+            .mod-body .table th, .mod-body .table td { padding: .55rem .6rem; }
+        }

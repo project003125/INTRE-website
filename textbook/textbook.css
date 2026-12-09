@@ -1029,3 +1029,6 @@ html[data-theme="dark"] .toc-toggle-btn.is-open {
     color: var(--color-white);
     border-color: var(--color-navy-600);
 }
+
+/* 第 05 章表格：编号列之后不折行（2026-12-09 由此页 <style> 并入） */
+.t-codes td:nth-child(n+3){white-space:nowrap}

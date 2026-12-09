@@ -20,28 +20,7 @@
     <link rel="stylesheet" href="../shared/brand.css?v=2dd1a888">
     <link rel="stylesheet" href="../shared/components.css?v=20261207b">
     <link rel="stylesheet" href="../shared/domain-switch.css?v=e15c64e2">
-    <style>
-        .entry-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.9rem; margin:1rem 0 1.6rem; }
-        .entry-card { background:var(--color-white); border-radius:var(--radius-sharp); border:var(--stroke-hairline) solid var(--color-slate-200); padding:1rem 1.1rem; display:flex; flex-direction:column; gap:.45rem; text-decoration:none; color:inherit; transition:all .2s var(--ease-smooth); }
-        .entry-card:hover { border-color:var(--color-amber-500, #b8860b); box-shadow:0 6px 18px -12px rgba(0,0,0,.35); transform:translateY(-2px); }
-        .ec-code { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--color-slate-500, #64748b); text-transform:uppercase; }
-        .ec-title { font-size:16px; font-weight:600; }
-        .ec-desc { font-size:13px; line-height:1.6; color:var(--color-slate-600, #475569); }
-        .learn-cta { margin:.4rem 0 1.6rem; }
-        .defense-card { display:flex; flex-direction:column; gap:.35rem; margin:0 0 1.4rem; padding:1.05rem 1.2rem; background:var(--color-navy-50, #eef3fa); border-left:4px solid var(--color-amber-700, #b8860b); border-radius:var(--radius-sharp); text-decoration:none; color:inherit; transition:transform .2s var(--ease-smooth), box-shadow .2s var(--ease-smooth); }
-        .defense-card:hover { transform:translateY(-2px); box-shadow:0 8px 20px -14px rgba(0,0,0,.4); }
-        .dc-kicker { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--color-amber-700, #b8860b); text-transform:uppercase; }
-        .dc-title { font-size:16px; font-weight:600; }
-        .dc-desc { font-size:13px; line-height:1.65; color:var(--color-slate-600, #475569); }
-        /* 夜间：浅蓝立场卡在深底上会让继承的亮色正文完全消失 */
-        html[data-theme="dark"] .defense-card {
-            background: var(--bg-surface-2);
-            border-left-color: var(--color-amber-500);
-        }
-        html[data-theme="dark"] .defense-card .dc-title { color: var(--text-strong); }
-        html[data-theme="dark"] .defense-card .dc-desc { color: var(--text-muted); }
-        html[data-theme="dark"] .defense-card .dc-kicker { color: var(--color-amber-500); }
-    </style>
+        <link rel="stylesheet" href="../shared/pages/compare-index-local.css">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>

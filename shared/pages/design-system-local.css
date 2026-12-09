@@ -1,0 +1,87 @@
+/* design-system.html · 页面专属样式
+   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
+   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+
+/* ------------------------------------------------------------------
+   本页自身的排版（不属于站点组件，只为陈列组件服务）
+   ------------------------------------------------------------------ */
+.gd-head{max-width:1180px;margin:0 auto;padding:56px 24px 8px;}
+.gd-kicker{font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-text);}
+.gd-head h1{margin:14px 0 12px;font-size:var(--text-3xl);line-height:1.15;color:var(--color-navy-800);letter-spacing:-.01em;}
+.gd-head p{margin:0;max-width:760px;font-size:var(--text-base);line-height:1.85;color:var(--text-muted);}
+.gd-bar{max-width:1180px;margin:22px auto 0;padding:0 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.gd-bar button{appearance:none;cursor:pointer;font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.1em;padding:7px 13px;border-radius:var(--radius-pill);border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-muted);}
+.gd-bar button[aria-pressed="true"]{background:var(--color-navy-600);border-color:var(--color-navy-600);color:#fff;}
+
+.gd-main{max-width:1180px;margin:0 auto;padding:26px 24px 96px;}
+.gd-sec{margin:56px 0 0;}
+html,body{overflow-x:hidden;}
+.gd-sec > h2{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:var(--text-xl);color:var(--color-navy-800);}
+.gd-sec > h2 span{font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.18em;color:var(--color-slate-400);font-weight:400;}
+.gd-lead{margin:0 0 22px;font-size:var(--text-sm);line-height:1.85;color:var(--text-muted);max-width:820px;}
+
+/* 陈列框：标签 + 取景 */
+.spec{border:1px solid var(--border-subtle);background:var(--bg-surface);margin:0 0 18px;position:relative;max-width:100%;}
+.spec > .spec-label{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border-faint);font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.08em;color:var(--color-slate-500);background:color-mix(in srgb,var(--color-navy-50) 18%,#fff);}
+.spec > .spec-label b{color:var(--color-navy-700);font-weight:600;letter-spacing:0;}
+.spec > .spec-body{padding:24px;}
+.spec > .spec-body.flush{padding:0;overflow:hidden;}
+.spec > .spec-body.dark{background:var(--color-navy-950);}
+/* 宽组件（五格数字带、三卡横排、四列网格）在窄屏改为框内横滚，避免挤出纸面 */
+.spec > .spec-body.scrollx{overflow-x:auto;}
+.spec > .spec-body.scrollx > *{min-width:560px;}
+.spec-note{margin:0;padding:10px 14px;border-top:1px solid var(--border-faint);font-size:var(--text-2xs);line-height:1.7;color:var(--color-slate-500);}
+.gd-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+.gd-row.tall{align-items:stretch;}
+.gd-row > *{min-width:0;}
+
+/* 令牌陈列 */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;}
+.sw{border:1px solid var(--border-faint);background:#fff;}
+.sw-chip{height:56px;border-bottom:1px solid var(--border-faint);}
+.sw-meta{padding:7px 9px;}
+.sw-meta code{display:block;font-family:var(--font-mono);font-size: var(--text-2xs);color:var(--color-slate-600);letter-spacing:.01em;word-break:break-all;}
+.sw-meta span{display:block;font-family:var(--font-mono);font-size: var(--text-2xs);color:var(--color-slate-400);margin-top:2px;}
+
+.tok-list{border:1px solid var(--border-faint);background:#fff;}
+.tok-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;padding:9px 12px;border-bottom:1px solid var(--border-faint);font-size:var(--text-xs);align-items:center;}
+.tok-row:last-child{border-bottom:0;}
+.tok-row code{font-family:var(--font-mono);font-size: var(--text-2xs);color:var(--color-navy-700);}
+.tok-row .dem{color:var(--color-slate-500);font-family:var(--font-mono);font-size: var(--text-2xs);}
+
+.type-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-faint);align-items:baseline;}
+.type-row:last-child{border-bottom:0;}
+.type-row code{font-family:var(--font-mono);font-size: var(--text-2xs);color:var(--color-navy-700);}
+
+.rule-note{margin:0 0 16px;padding:12px 14px;border-left:3px solid var(--color-amber-500);background:color-mix(in srgb,var(--color-amber-500) 7%,#fff);font-size:var(--text-xs);line-height:1.8;color:var(--color-slate-700);}
+.rule-note b{color:var(--color-navy-700);}
+
+table.gd-index{width:100%;border-collapse:collapse;font-size:var(--text-xs);table-layout:fixed;}
+table.gd-index th,table.gd-index td{padding:8px 10px;border-bottom:1px solid var(--border-faint);text-align:left;vertical-align:top;}
+table.gd-index th{font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.1em;text-transform:uppercase;color:var(--color-slate-500);background:color-mix(in srgb,var(--color-navy-50) 16%,#fff);}
+table.gd-index code{font-family:var(--font-mono);font-size: var(--text-2xs);color:var(--color-navy-700);overflow-wrap:anywhere;word-break:break-word;font-weight:400;}
+table.gd-index td:first-child{width:120px;color:var(--color-slate-700);font-weight:600;}
+table.gd-index th:nth-child(2),table.gd-index td:nth-child(2){width:52%;}
+
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.term{border:1px solid var(--border-subtle);background:#fff;padding:16px 16px 14px;position:relative;}
+.term::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--color-navy-600);}
+.term.is-ours::before{background:var(--color-amber-500);}
+.term h3{margin:0 0 2px;font-size:var(--text-base);color:var(--color-navy-800);}
+.term .en{display:block;font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.08em;color:var(--color-slate-400);margin-bottom:9px;}
+.term p{margin:0;font-size:var(--text-xs);line-height:1.8;color:var(--color-slate-600);}
+.term .us{display:inline-block;margin-top:10px;font-family:var(--font-mono);font-size: var(--text-2xs);letter-spacing:.06em;color:var(--color-amber-700);}
+
+/* 让站内绝对定位装饰在陈列框里老实呆着 */
+.spec-body .geo{position:absolute;}
+.spec-body.rel{position:relative;overflow:hidden;}
+.spec-body .toc-rail{position:static;display:block;}
+.gd-main .hero{min-height:0;padding:56px 20px 40px;}
+.gd-main .hero-title{font-size:var(--text-4xl);}
+
+/* ---- 文档页自身工具类（2026-12-09）：把演示用的行内样式收成类 ---- */
+.spec > .spec-body.ds-flush { padding: 0; overflow-x: auto; }
+.ds-prose { display: block; line-height: 1.95; font-size: var(--text-sm); color: var(--text-muted); }
+.ds-li { margin: 0 0 6px; }
+.ds-li--end { margin: 0; }
+.ds-pre { margin: 0; }

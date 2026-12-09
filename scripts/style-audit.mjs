@@ -81,7 +81,12 @@ for (const file of walk(join(ROOT, SCAN_DIR))) {
     }
 
     if (!isToken) {
-      if (/#[0-9a-fA-F]{3,8}\b/.test(text) && !/url\(|filter:|mask|clip-path/i.test(text)) {
+      /* var(--token, #fallback) 里的 fallback 是「组件不依赖外部令牌」的保险，不算散落色值 */
+      let bare = text;
+      for (let k = 0; k < 3; k++) bare = bare.replace(/var\([^()]*(?:\([^()]*\)[^()]*)*\)/g, '');
+      /* 令牌定义必须有值（--x:#hex），只审计「使用」：把自定义属性赋值整段剥掉再找色值 */
+      const useOnly = bare.replace(/--[\w-]+\s*:\s*[^;}]+/g, '');
+      if (/#[0-9a-fA-F]{3,8}\b/.test(useOnly) && !/url\(|filter:|mask|clip-path/i.test(text)) {
         findings.push({ rel, n, level: 'warn', rule: 'hex 颜色字面量', text: text.trim() });
       }
     }
@@ -121,6 +126,16 @@ const fileCount = walk(join(ROOT, SCAN_DIR)).length;
 console.log(`\nINTRE 样式合规自检 · ${fileCount} 个 CSS 文件\n${'─'.repeat(58)}`);
 console.log(`error ${errors.length} · warn ${warns.length}`);
 
+/* 按层拆账：共享层（所有人共用的件）与页面皮肤（一页一件的色盘）标准不同 */
+const isSkin = (rel) => /^shared\/pages\//.test(rel);   /* pages/ 下都是一页一件的皮肤，标准不同于公共件 */
+const split = (list) => {
+  const sharedN = list.filter((f) => !isSkin(f.rel)).length;
+  return `共享层 ${sharedN} · 页面皮肤 ${list.length - sharedN}`;
+};
+for (const [rule, list] of group(warns)) {
+  console.log(`   ${rule.padEnd(18)} ${split(list)}`);
+}
+console.log('');
 for (const [rule, list] of group(errors)) {
   console.log(`\n✖ ${rule} · ${list.length} 处（必须改）`);
   for (const f of list) console.log(`   ${f.rel}:${f.n}  ${f.text}`);

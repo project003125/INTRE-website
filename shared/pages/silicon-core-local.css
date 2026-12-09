@@ -1,0 +1,74 @@
+/* silicon/core/index.html · 页面专属样式
+   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
+   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+
+/* 页级覆写：切域胶囊非当前项提至白档（公共件同病灶，首页同位置亦不过线，全站修复待裁） */
+.domain-switch a:not([aria-current="page"]) { color: var(--color-white); }
+
+/* 网页版 PPT 外壳（分屏／页码／封面／装饰／极简页脚）已上收至 ../shared.css，
+   翻页脚本走 ../deck.js —— 本页原先那份带旧 bug 的本地副本随之删除，
+   与 icre 同源：吸附上边让开 3.2rem 粘性导航、封面按 100svh 减导航取高、
+   mono 字距统一走 --tracking-tech。
+   本轮封面重构的样式仍留本页本地：那几件（kicker 胶囊／cover-title／母题放大档）
+   只有这一页在用，无第二家可并，上收只成公共件里的孤儿规则。 */
+
+/* —— 封面屏 ——
+   构成：kicker 胶囊 → 大号标题（含 amber accent-dot）→ 两行主张 → mono 英文小标
+        → 母题图形（共用横梁＋左右两列四格＋中缝虚线）。
+   原右上角那枚 64px 角标（.art--corner--tr）缩成一坨、与主张无结构关系，已撤；
+   同一支母题按 172px 放大画成封面的视觉主体，压在英文小标下方收住下半屏重心。
+   整块居中那一条（.cover .cover-inner）与 icre 同值，已上收 ../shared.css。 */
+/* 通栏细标改胶囊：与 .glance span 同法（深底 0.5px 白边＋rgba(255,255,255,.06) 底）；
+   字色不在此处声明，沿用 shared.css 的 .cover .kicker{color:white}——
+   实测白字压在胶囊淡底上 8.47，而改走 white-65 会掉到 4.49（不过线）。 */
+.cover .kicker { display:inline-block; margin:0 0 var(--space-5); padding:.34rem .82rem;
+  border:var(--stroke-hairline) solid rgba(255,255,255,.26); background:rgba(255,255,255,.06);
+  border-radius:var(--radius-pill); }
+/* 标题提到与 aose 封面（.hero .hero-title--page = --text-4xl）同级；字距对 CJK 转微正同那条 */
+.cover .cover-title { font-size:var(--text-4xl); line-height:1.14; letter-spacing:.04em;
+  margin:0 0 var(--space-5); }
+/* 主张段原先只有 max-width 而 margin:0 ⇒ 块贴在 slide-inner 左缘、居中文字随之左偏
+   （896−704)/2＝96px。补 auto 边距把封面下半截真正配回中轴。 */
+.cover .slide-lines { margin:0 auto var(--space-4); }
+.cover .claim-en { margin-top:0; }
+/* 母题＝纯装饰（aria-hidden），深底描边一律 rgba(255,255,255,.x) 档，与 icre 封面波纹同法；
+   无 transition／animation ⇒ 天然满足 prefers-reduced-motion */
+.cover-motif { display:block; width:172px; height:146px; margin:var(--space-6) auto 0;
+  color:rgba(255,255,255,.30); }
+.cover-motif .m-beam { stroke:rgba(255,255,255,.46); }
+.cover-motif .m-seam { stroke:rgba(255,255,255,.22); }
+/* 窄端：母题退到 140px 档、标题退一档，480 以下再退一档，避免四字标题吃掉整屏 */
+@media (max-width:768px) { .cover .cover-title { font-size:var(--text-3xl); } }
+@media (max-width:480px) {
+  .cover .cover-title { font-size:var(--text-2xl); }
+  .cover-motif { width:140px; height:119px; margin-top:var(--space-5); }
+}
+
+/* —— 六步屏的推演链进度轨（.chain／.chain span／.chain .on）与屏内母题（.step-mark）
+   两条窄端档与 icre 七步屏逐字同值，已一并上收 ../shared.css；本页无本地分歧值。
+   六格＝00~05，与屏内 .step-no 同字不同级；只挂六步屏：结论／边界屏无步序号，
+   挂上去会谎报次序。序标对读屏是噪声 ⇒ DOM 上 aria-hidden。
+   六枚母题语义逐屏对位：
+     00 三段各断为二＝各学科语言互不通约      01 两轴一交点＝反推出底层坐标与指令集
+     02 一道分三叉＝横向泛化到多学科          03 三层堆叠＝纵向具象为可观测执行栈
+     04 两个同形节点相连＝碳硅同一问题的两实例 05 闭合环心带顶扣＝公理封顶且链回扣起点 —— */
+
+/* —— 收尾两屏（结论／边界）：只补一处上间距，不动文案口径 ——
+   lock-panel／denial 的 measure 归 ../shared.css 的
+   「.slide-inner .state-note, .slide-inner .lock-panel, .slide-inner .denial」一条：
+   本页 .tail 是 section.slide 上的类名，.slide-inner 在其内，两屏的三个块都是它的后代 ⇒ 该条必然命中，
+   且 var(--measure-deck) 与本屏正文 .slide-lines 同宽；本页原写的 40rem 是同值副本，故删。 */
+.tail .state-note { margin-top:var(--space-5); }   /* 只补上间距，下 1.4rem 沿用 shared.css 逐字值 */
+
+/* —— 末页导流屏「下一站」：.leg-list／.leg／.leg-code／.leg-name／.leg-desc／.leg-home
+   连同 480 单列档与降级档，与 icre 那份逐字同值，已整件上收 ../shared.css。 —— */
+
+/* —— 焦点环：本页正文区的可聚焦元素显式落一遍，不靠公共件兜底。
+   环粗与净空走 brand.css 全局 :focus-visible 那一档（3px ＋ outline-offset 2px），只把色按底另选：
+   本页十屏里唯一落在 #main-content 内的可聚焦件是尾屏的「下一站」卡列与回首页一行，
+   全部压在白底上 ⇒ 环色取域色 Crimson 600（实测白底 6.43，过非文字 3:1 线）。
+   封面屏虽是深底，屏内无链接与按钮（实测 #main-content 聚焦件 5 枚皆在尾屏），故不按容器另立一档。
+   导航条与切域胶囊的焦点环归公共件（components.css／domain-switch.css 各在册），此处不重复覆写。 —— */
+#main-content a:focus-visible, #main-content button:focus-visible {
+  outline: 3px solid var(--color-navy-600);
+  outline-offset: 2px; }

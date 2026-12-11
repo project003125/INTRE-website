@@ -34,7 +34,8 @@ KEEP_ABSOLUTE = ('404.html',)
 
 CARBON_ITEMS = [('home', ''), ('pmfs', 'pmfs'), ('uplp', 'uplp'), ('unip', 'unip'),
                 ('ubmp', 'ubmp'), ('pse', 'pse'), ('rever', 'rever'),
-                ('textbook', 'textbook'), ('compare', 'compare'), ('glossary', 'glossary')]
+                ('textbook', 'textbook'), ('compare', 'compare'), ('downloads', 'downloads'),
+                ('glossary', 'glossary')]
 SILICON_ITEMS = [('core', 'silicon/core'), ('aose', 'silicon/aose'), ('icre', 'silicon/icre'),
                  ('isce', 'silicon/isce'), ('sipe', 'silicon/sipe'), ('engram', 'silicon/engram')]
 

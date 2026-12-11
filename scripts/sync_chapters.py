@@ -511,6 +511,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <a href="/INTRE-website/rever/">REVER</a>
                 <a href="/INTRE-website/textbook/" class="active">教材</a>
                 <a href="/INTRE-website/compare/">对比</a>
+                <a href="/INTRE-website/downloads/">资料</a>
                 <a href="/INTRE-website/glossary/">术语表</a>
             </div>
         </div>

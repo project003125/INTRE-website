@@ -165,6 +165,7 @@ def build(key, mod, prev_mod, next_mod):
             <a href="../../rever/">REVER</a>
             <a href="../../textbook/">教材</a>
             <a href="../../compare/">对比</a>
+            <a href="../../downloads/">资料</a>
             <a href="../../glossary/">术语表</a>
         </div>
     </div>

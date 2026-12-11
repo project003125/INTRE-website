@@ -163,19 +163,29 @@ nav.site-nav {
   }
 
   /* 窄屏两行制里，纸色开关跟在品牌行右端、紧挨汉堡（order 见下方两行制规则）。
-     实测原 padding 0.5rem 0.62rem 只有 36×32，拇指点在 390 屏上要瞄。
-     加到 0.7rem 0.72rem 得 39×40，与 44px 的汉堡键同一触控档。 */
+     2026-12-11 收档：0.7rem 0.72rem 得 39×38＋白底选中态，在 390 屏上比品牌字
+     和汉堡键都抢眼（胶囊 86×46，是导航里最高的一件），真机放大字号时白圆还会
+     溢出胶囊描边。按钮改定尺 32×32（padding 归零、图标 14），胶囊 68×36；
+     命中区用透明 ::after 兜回 44 高，视觉收小但不要求点得更准。 */
   nav.site-nav .paper-toggle {
     order: 2;
     margin-left: 0;
-    padding: 3px;
+    padding: 2px;
   }
   nav.site-nav .paper-toggle button {
-    padding: 0.7rem 0.72rem;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    position: relative;
+  }
+  nav.site-nav .paper-toggle button::after {
+    content: "";
+    position: absolute;
+    inset: -6px -2px;
   }
   nav.site-nav .paper-toggle .pt-ico {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
 
   .nav-links {

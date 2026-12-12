@@ -197,7 +197,7 @@ html { scroll-snap-type: y proximity; }
 .cover { background:var(--color-navy-800); min-height:calc(100vh - 3.2rem); }
 @supports (min-height: 100svh) { .cover { min-height:calc(100svh - 3.2rem); } }  /* 移动端动态工具条不再吃掉页码与波纹下缘 */
 .cover .kicker, .cover .pageno { color:var(--color-white); }
-.cover .slide-title { color:var(--color-white); font-size:var(--text-3xl); }
+.cover .slide-title { color:var(--color-white); font-size:var(--text-4xl); }
 /* 封面主张段：① 行宽并到 --measure-read（原 44rem 系全站唯一散值，aose .stack 的 44rem 上一轮已并入 46rem）；
    ② 补左右 auto 边距——此前只有 max-width 而 margin:0，块贴在 .slide-inner 左缘，
    居中文字随之左偏（实测 1440 下左留白 0／右留白 192px，中轴偏 96px）。 */

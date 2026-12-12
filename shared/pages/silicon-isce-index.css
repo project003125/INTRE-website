@@ -9,8 +9,10 @@
 .page-header-inner { max-width: var(--grid-container); margin:0 auto;
   padding: 2.5rem var(--space-5) var(--space-6); text-align:center; }
 /* 页头标题＝8 个汉字 ⇒ 字距走 brand.css 的 h1:lang(zh){letter-spacing:0} 档
-   （原 -0.03em 系拉丁标题习惯，实测 32px 下每字被压 .96px，CJK 首笔与末笔相接）。 */
-.page-header h1 { font-size:var(--text-2xl); font-weight:700; color:var(--color-slate-900);
+   （原 -0.03em 系拉丁标题习惯，实测 32px 下每字被压 .96px，CJK 首笔与末笔相接）。
+   字号取硅基子页统一的页题档 --text-4xl（56px，同 aose/engram 的 hero-title--page），
+   原先停在 --text-2xl(32px)，比其余五页小一档、在硅基导航里明显发虚。 */
+.page-header h1 { font-size:var(--text-4xl); font-weight:700; color:var(--color-slate-900);
   letter-spacing:0; margin-bottom:var(--space-1); position:relative; padding-bottom:.6rem; }
 .page-header h1::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
   width:50px; height:var(--stroke-core); background-color:var(--color-navy-600); border-radius:var(--radius-xs); }
@@ -180,7 +182,7 @@
 
 /* RESPONSIVE —— 断点只用 brand.css 在册三档 */
 @media (max-width:1024px) {
-  .page-header h1 { font-size: var(--text-2xl); }
+  .page-header h1 { font-size: var(--text-3xl); }
 }
 @media (max-width:768px) {
   .page-header h1 { font-size: var(--text-2xl); }

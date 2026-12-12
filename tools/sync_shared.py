@@ -32,8 +32,8 @@ SKIP_DIRS = ('_font-lab', '_redesign-demo', 'rct4-lab', 'intre-site-audit', 'rct
 BASE = '/INTRE-website/'
 KEEP_ABSOLUTE = ('404.html',)
 
-CARBON_ITEMS = [('pmfs', 'pmfs'), ('uplp', 'uplp'), ('unip', 'unip'),
-                ('ubmp', 'ubmp'), ('pse', 'pse'), ('rever', 'rever'),
+CARBON_ITEMS = [('pmfs', 'pmfs'), ('pse', 'pse'), ('uplp', 'uplp'), ('unip', 'unip'),
+                ('ubmp', 'ubmp'), ('rever', 'rever'),
                 ('textbook', 'textbook'), ('compare', 'compare'), ('review', 'review'),
                 ('downloads', 'downloads'), ('glossary', 'glossary'), ('statement', 'statement')]
 SILICON_ITEMS = [('core', 'silicon/core'), ('aose', 'silicon/aose'), ('icre', 'silicon/icre'),

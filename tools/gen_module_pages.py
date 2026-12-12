@@ -157,10 +157,10 @@ def build(key, mod, prev_mod, next_mod):
         <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
         <div class="nav-links" id="nav-menu">
             <a href="../">PMFS</a>
+            <a href="../../pse/">PSCE</a>
             <a href="../../uplp/">UPLP</a>
             <a href="../../unip/">UNIP</a>
             <a href="../../ubmp/">UBMP</a>
-            <a href="../../pse/">PSCE</a>
             <a href="../../rever/">REVER</a>
             <a href="../../textbook/">教材</a>
             <a href="../../compare/">对比</a>

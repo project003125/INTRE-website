@@ -1,0 +1,58 @@
+/* page-header.css · 导航页页头统一规格（2026-12-12）
+   目的：导航可直达的 12 个页面，页头标题只有两档，不再各页随手取值。
+   一档 = 中文页标题（教材／对比／复核／下载／术语／自述）：40px，Inter 700。
+   二档 = 拉丁缩写英雄（PMFS／PSCE／UPLP／UNIP／UBMP／REVER）：64px 上限，品牌展示级。
+   加载顺序：置于各页本地样式之后，用同等特异性覆盖，不改各页版式骨架。 */
+
+/* ---- 一档：中文页标题 ---- */
+.page-header h1,
+main#main-content > h1:first-child {
+    font-family: var(--font-body);
+    font-size: clamp(2.25rem, 1.9rem + 0.9vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+/* 中文标题不收紧字距：块字面撑满 em 框，负字距会粘连 */
+.page-header h1:lang(zh),
+main#main-content > h1:first-child:lang(zh) {
+    letter-spacing: 0;
+}
+
+/* 自述页此前缺页头骨架，与复核／下载对齐 */
+.page-header {
+    background: var(--color-slate-100);
+    border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+}
+.page-header-inner {
+    max-width: var(--grid-container);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+}
+.page-header .sub,
+main#main-content > h1:first-child + .subhead {
+    font-size: var(--text-base);
+    font-weight: 400;
+    color: var(--color-slate-600);
+}
+
+/* ---- 二档：拉丁缩写英雄 ---- */
+#main-content .mod-hero h1 {
+    font-size: clamp(3rem, 2.2rem + 2.6vw, 4rem);
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* ---- 窄屏各降一档，比例关系不变 ---- */
+@media (max-width: 720px) {
+    .page-header h1,
+    main#main-content > h1:first-child { font-size: 2rem; }
+    #main-content .mod-hero h1 { font-size: 2.75rem; }
+}
+@media (max-width: 480px) {
+    .page-header h1,
+    main#main-content > h1:first-child { font-size: 1.75rem; }
+    #main-content .mod-hero h1 { font-size: 2.25rem; }
+}

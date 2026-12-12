@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4ECD8">
@@ -12,22 +11,38 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://project003125.github.io/INTRE-website/pse/flow.html">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/brand.css?v=949c93e3">
+<link rel="stylesheet" href="../shared/components.css?v=4372dbe1">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=59f7379f">
 <link rel="stylesheet" href="../shared/pages/pse-flow.css">
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="../">INTRE<small>功能状态心理学 · 开放知识入口</small></a>
-  <nav>
-        <a href="./">PSCE 总览</a>
-    <a href="../rever/">REVER</a>
-    <a href="../textbook/ch12.html">教材第 12 章</a>
-    <a href="https://github.com/project003125/INTRE-website">GitHub</a>
-  </nav>
-</header>
+<body data-domain="carbon" lang="zh">
+<a href="#main-content" class="skip-nav">跳转到主要内容</a>
+<nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../pmfs/">PMFS</a>
+            <a href="./" class="active">PSCE</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../review/">复核</a>
+            <a href="../downloads/">下载</a>
+            <a href="../glossary/">术语</a>
+            <a href="../statement/">自述</a>
+        </div>
+    </div>
+</nav>
 
-<main class="wrap">
+<main id="main-content" class="wrap">
   <div class="eyebrow">PSCE · 运转动画 · 模拟演示</div>
   <h1>一次主诉，走完六级管线</h1>
   <p class="lede">把 PSCE 想成一台车载导航：预装高精地图，装着激光雷达与摄像头，用自己的 GPU 本地计算，全程受交规约束。车开一程，就是一次从观测到干预、再回到观测的闭环。案例为模拟数据，不构成临床结论。</p>
@@ -599,7 +614,9 @@
   document.documentElement.setAttribute('data-theme', 'dark');
 })();
 </script>
-    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+    <script src="../shared/nav-toggle-20261102.js?v=4b625e42"></script>
+<script src="../shared/domain-switch.js?v=11c6f749"></script>
+<script src="../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../shared/glossary-data.js?v=3389ec6d" defer></script>
     <script src="../shared/glossary-dock.js?v=398feb73" defer></script>
 </body>

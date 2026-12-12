@@ -107,6 +107,9 @@ nav.site-nav {
   border: none;
   color: var(--color-white);
   font-size: var(--text-lg);
+  /* 行高锁死：本按钮的高度不该随各页 body 的 line-height（1.6 / 1.7）漂移，
+     否则同一枚汉堡在 method 页比首页高 7px，导航条高度随之不齐。 */
+  line-height: 1;
   cursor: pointer;
   padding: 0.6rem 0.8rem;
   min-width: 44px;

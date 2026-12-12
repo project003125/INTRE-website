@@ -1,20 +1,40 @@
 /* principal/index.html · 页面专属样式
-   叙述页，正文骨架复用通用排版；只补角色卡与时间线两处。 */
+   叙述页，正文骨架复用通用排版；只补角色卡、页头兜底与时间线几处。 */
+
+/* 页头兜底：与 shared/pages/page-header.css 同值。
+   写在这里是为了让本页单独也站得住（样式表顺序或缓存出问题时版式不塌）。 */
+.page-header {
+    background: var(--color-slate-100);
+    border-bottom: var(--stroke-hairline) solid var(--color-slate-200);
+}
+.page-header-inner {
+    max-width: var(--grid-container);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+}
+.page-header h1 {
+    font-family: var(--font-body); font-size: clamp(2.25rem, 1.9rem + 0.9vw, 2.5rem);
+    font-weight: 700; line-height: 1.2; letter-spacing: 0;
+    color: var(--color-slate-900); margin-bottom: .4rem;
+}
+.page-header .sub { font-size: var(--text-base); font-weight: 400; color: var(--color-slate-600); }
+
 .principal-wrap { max-width: 760px; margin: 0 auto; padding: 0 1.2rem 4rem; }
 .principal-lede {
     font-size: var(--text-base); line-height: 1.85; color: var(--ink-muted, #4E5C6B);
     margin: 1.8rem 0 2.4rem;
 }
 .principal-role {
-    display: flex; flex-wrap: wrap; gap: 1.4rem 2.2rem;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem;
     padding: 1.1rem 1.2rem; margin: 0 0 2.4rem;
     border: 1px solid var(--border-faint, rgba(26,23,18,.12));
     border-left: 3px solid var(--accent, #C9A227);
     background: var(--paper-card, #FBF6E4);
 }
-.principal-role div { min-width: 9rem; }
+.principal-role div { min-width: 0; }
 .principal-role dt { font-size: var(--text-xs); color: var(--ink-muted, #4E5C6B); margin-bottom: .25rem; }
-.principal-role dd { margin: 0; font-size: var(--text-sm); color: var(--ink, #16202B); font-weight: 600; }
+.principal-role dd { margin: 0; font-size: var(--text-sm); color: var(--ink, #16202B); font-weight: 600; line-height: 1.55; }
 
 .principal-wrap h2 {
     font-size: var(--text-lg); color: var(--ink, #16202B);
@@ -25,8 +45,9 @@
 .principal-wrap ol, .principal-wrap ul { margin: .8rem 0; padding-left: 1.3rem; }
 .principal-wrap li { font-size: var(--text-sm); line-height: 1.85; margin: .5rem 0; }
 
-@media (max-width: 560px) {
-    .principal-role { flex-direction: column; gap: .8rem; }
+@media (max-width: 900px) { .principal-role { gap: 1rem 1.6rem; } }
+@media (max-width: 520px) {
+    .principal-role { grid-template-columns: 1fr; gap: .9rem; }
 }
 
 .principal-note {

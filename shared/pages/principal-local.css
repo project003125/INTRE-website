@@ -36,3 +36,10 @@
 }
 .principal-note h2 { margin: 0 0 .6rem; padding: 0; border: 0; font-size: var(--text-base); }
 .principal-note p { margin: 0; }
+/* 「走过的路」留白位，待主理补写后删除 */
+.principal-wrap p.principal-tbd {
+    margin: .9rem 0 .4rem; padding: .9rem 1rem;
+    border-left: 2px dashed var(--line, #D6DEE6);
+    color: var(--ink-muted, #4E5C6B);
+    font-size: var(--text-sm);
+}

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../shared/brand.css?v=949c93e3">
 <link rel="stylesheet" href="../shared/components.css?v=4372dbe1">
 <link rel="stylesheet" href="../shared/domain-switch.css?v=59f7379f">
-<link rel="stylesheet" href="../shared/pages/pse-flow.css">
+<link rel="stylesheet" href="../shared/pages/pse-flow.css?v=20261212a">
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 </head>
@@ -48,241 +48,252 @@
   <p class="lede">把 PSCE 想成一台车载导航：预装高精地图，装着激光雷达与摄像头，用自己的 GPU 本地计算，全程受交规约束。车开一程，就是一次从观测到干预、再回到观测的闭环。案例为模拟数据，不构成临床结论。</p>
 
   <div class="player" id="player" aria-label="PSCE 运转流程动画">
-    <div class="windshield" aria-hidden="true">
-      <canvas id="roadCanvas"></canvas>
-      <div class="wipers"><i></i><i></i></div>
-      <div class="hud-badge" id="layerBadge">L0 · 本体</div>
-      <div class="hud-right mono">SIM · 林晓 · 28</div>
-      <div class="rain-note mono" id="weather">夜 · 雨 · 城市高架</div>
-    </div>
+    <div class="stage">
+      <canvas id="road" aria-hidden="true"></canvas>
 
-    <div class="screen">
-      <!-- 01 -->
-      <section class="scene active" data-scene="0">
-        <div class="scene-body boot">
-          <div class="boot-left rise">
-            <div class="boot-lines mono">
-              <div>PMFS // L0 ONTOLOGY — 无运行时</div>
-              <div class="ok">坐标系 6 模块 × 7 维度 = 42 ✓</div>
-              <div class="ok">词汇库 PSL-L ✓ &nbsp; 结构约束 ✓</div>
-              <div class="dim">“入睡困难” → M1 资源 · M4 唤醒；不新造概念</div>
-            </div>
-            <div class="idcard">
-              <span class="tag">SUBJECT · 模拟</span>
-              <strong>林晓 · 28 · 产品经理</strong>
-              <p>近三个月入睡困难、白天耗竭、对未来反复担忧</p>
-            </div>
-          </div>
-          <div class="grid42 rise d1" id="grid42"></div>
+      <div class="hud" aria-hidden="true">
+        <div class="hud-top">
+          <span class="hud-badge" id="layerBadge">L0 · 本体</span>
+          <span class="hud-chip" id="hudSubject">SIM · 林晓 · 28</span>
+          <span class="hud-chip" id="weather">夜 · 雨 · 城市高架</span>
         </div>
-      </section>
+        <ol class="rail" id="rail">
+          <li>L0 本体</li>
+          <li>L1 观测</li>
+          <li>L2 估计</li>
+          <li>L3 推演</li>
+          <li>L4 规划</li>
+          <li>REVER</li>
+          <li>L5 执行</li>
+          <li>闭环</li>
+        </ol>
+      </div>
 
-      <!-- 02 -->
-      <section class="scene" data-scene="1">
-        <div class="scene-body ports">
-          <div class="port card rise">
-            <span class="tag">UPLP · 语义</span>
-            <p class="quote">最近总睡不好，白天撑不住，脑子停不下来。</p>
-            <p class="footnote">编译 → M1 · M4 分量，附置信度</p>
-          </div>
-          <div class="port card rise d1">
-            <span class="tag">UBMP · 行为</span>
-            <div class="telemetry"><span>入睡潜伏期</span><b>95 min</b></div>
-            <div class="telemetry"><span>PHQ-9</span><b>12</b></div>
-            <div class="telemetry"><span>日均步数</span><b>−28%</b></div>
-          </div>
-          <div class="port card rise d2">
-            <span class="tag">UNIP · 神经 <em>未上线</em></span>
-            <div class="lidar"><div class="sweep"></div><div class="half"></div></div>
-            <p class="footnote">HRV 偏低（示例读数）· 半幅无信息</p>
-          </div>
-          <div class="merge mono rise d3">三路 → y<sub>t</sub> + σ<sub>t</sub> · 无信息位 = 0.5 ± 0.2887</div>
-        </div>
-      </section>
-
-      <!-- 03 -->
-      <section class="scene" data-scene="2">
-        <div class="scene-body estimate">
-          <div class="map-mini card rise">
-            <svg viewBox="0 0 320 240" aria-hidden="true">
-              <path d="M-20 200 C 80 190 110 150 170 120 S 290 90 340 70" fill="none" stroke="rgba(120,160,220,.25)" stroke-width="26" stroke-linecap="round"/>
-              <path d="M-20 200 C 80 190 110 150 170 120 S 290 90 340 70" fill="none" stroke="rgba(31,72,128,.6)" stroke-width="2" stroke-dasharray="8 8"/>
-              <ellipse class="ellipse" cx="160" cy="130" rx="54" ry="34" fill="rgba(59,111,181,.18)" stroke="#6fa5e0" stroke-width="1.5"/>
-              <circle cx="160" cy="130" r="4" fill="#9fc0e8"/>
-            </svg>
-            <span class="footnote">定位环收缩：后验椭圆越小越确定 · 数据口径 0–1，资源表 0–100（0.28 ≈ 28/100）</span>
-          </div>
-          <div class="gauges rise d1">
-            <div class="gauge"><span class="lbl">M1-RES-D 调度资源</span><div class="bar"><i style="--v:.28"></i></div><span class="val">0.28 ± .06</span></div>
-            <div class="gauge"><span class="lbl">M1-RES-B 基底资源</span><div class="bar"><i style="--v:.42"></i></div><span class="val">0.42 ± .07</span></div>
-            <div class="gauge"><span class="lbl">M3-DSP-F 前台调度</span><div class="bar"><i style="--v:.22"></i></div><span class="val">0.22 ± .05</span></div>
-            <div class="gauge"><span class="lbl">M3-DSP-B 后台反刍</span><div class="bar"><i style="--v:.86"></i></div><span class="val">0.86 ± .04</span></div>
-            <div class="gauge"><span class="lbl">M4-DSP-B 自动威胁评估</span><div class="bar"><i style="--v:.74"></i></div><span class="val">0.74 ± .07</span></div>
-            <div class="gauge rulecard">
-              <div class="ring" style="--v:.78">
-                <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="24" pathLength="100"/><circle class="fg" cx="28" cy="28" r="24" pathLength="100"/></svg>
-                <b>0.78<small>±.08</small></b>
+      <div class="screen">
+        <!-- 01 · L0 本体 -->
+        <section class="scene active" data-scene="0">
+          <div class="scene-body lay-2">
+            <div class="vizwrap">
+              <span class="viznote">42 维坐标系 · 6 模块 × 7 维度</span>
+              <canvas class="viz" data-viz="0" aria-label="42 维坐标系点亮动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="fx-card bootlog fx-mono">
+                <div class="tag">PMFS // L0 ONTOLOGY — 无运行时</div>
+                <div class="line" style="--d:0">坐标系 6 模块 × 7 维度 = 42 <b>✓</b></div>
+                <div class="line" style="--d:1">词汇库 PSL-L <b>✓</b> · 结构约束 <b>✓</b></div>
+                <div class="line dim" style="--d:2">“入睡困难” → M1 资源 · M4 唤醒；不新造概念</div>
               </div>
-              <div>
-                <span class="tag">M2-STR-R · 规则</span>
-                <p class="rule">加班才能证明自己</p>
+              <div class="idcard fx-reveal" style="--d:3">
+                <span class="tag">SUBJECT · 模拟</span>
+                <strong>林晓 · 28 · 产品经理</strong>
+                <p>近三个月入睡困难、白天耗竭、对未来反复担忧</p>
               </div>
-              <span class="derived">派生读数：规则主导度</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 04 -->
-      <section class="scene" data-scene="3">
-        <div class="scene-body dynamics">
-          <svg class="roadviz rise" viewBox="0 0 900 300" aria-hidden="true">
-            <defs>
-              <linearGradient id="riskGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="rgba(245,158,11,.22)"/><stop offset="1" stop-color="rgba(245,158,11,.02)"/>
-              </linearGradient>
-            </defs>
-            <line x1="30" y1="250" x2="870" y2="250" stroke="rgba(120,160,220,.25)"/>
-            <g stroke="rgba(120,160,220,.14)">
-              <line x1="30" y1="250" x2="30" y2="256"/><line x1="240" y1="250" x2="240" y2="256"/>
-              <line x1="450" y1="250" x2="450" y2="256"/><line x1="660" y1="250" x2="660" y2="256"/>
-              <line x1="870" y1="250" x2="870" y2="256"/>
-            </g>
-            <text x="24" y="274">0</text><text x="234" y="274">2 周</text><text x="444" y="274">4 周</text><text x="654" y="274">6 周</text><text x="852" y="274">8 周</text>
-            <rect class="risk" x="520" y="70" width="260" height="180" fill="url(#riskGrad)" stroke="rgba(245,158,11,.35)" stroke-dasharray="5 5"/>
-            <text x="536" y="92" fill="rgba(253,230,138,.85)">风险时点 · 第 4–6 周</text>
-            <path class="scan" d="M520 70 V250" stroke="rgba(245,158,11,.5)" stroke-dasharray="3 4"/>
-            <path d="M30 235 C 210 232 330 215 470 185 S 690 135 870 118" fill="none" stroke="#D97706" stroke-width="3"/>
-            <path d="M30 235 C 200 220 300 170 400 140 S 640 105 870 100" fill="none" stroke="#6fa5e0" stroke-width="3"/>
-            <text x="40" y="46" fill="rgba(111,165,224,.95)">蓝线 · 先稳调度、再补资源</text>
-            <text x="40" y="62" fill="rgba(217,119,6,.95)">红线 · 不干预</text>
-          </svg>
-          <div class="chips">
-            <span>未来状态分布</span><span>级联路径</span><span>风险时点</span><span>哪一段最值得改</span>
+        <!-- 02 · L1 观测 -->
+        <section class="scene" data-scene="1">
+          <div class="scene-body lay-stack">
+            <div class="vizwrap">
+              <span class="viznote">三路感知 → 42 维观测向量 y_t + σ_t</span>
+              <canvas class="viz" data-viz="1" aria-label="三路感知合成观测向量动画"></canvas>
+            </div>
+            <div class="row3">
+              <div class="fx-card port fx-reveal" style="--d:0">
+                <span class="tag">UPLP · 语义</span>
+                <p class="quote">最近总睡不好，白天撑不住，脑子停不下来。</p>
+                <p class="footnote">编译 → M1 · M4 分量，附置信度</p>
+              </div>
+              <div class="fx-card port fx-reveal" style="--d:1">
+                <span class="tag">UBMP · 行为</span>
+                <div class="telemetry"><span>入睡潜伏期</span><b>95 min</b></div>
+                <div class="telemetry"><span>PHQ-9</span><b>12</b></div>
+                <div class="telemetry"><span>日均步数</span><b>−28%</b></div>
+              </div>
+              <div class="fx-card port fx-reveal" style="--d:2">
+                <span class="tag">UNIP · 神经 <em>未上线</em></span>
+                <p class="footnote">HRV 偏低（示例读数）· 半幅无信息</p>
+                <p class="footnote">缺失位记 0.5 ± 0.2887，不编读数</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 05 -->
-      <section class="scene" data-scene="4">
-        <div class="scene-body plan">
-          <div class="cand card picked rise">
-            <span class="tag">A · 先稳后补</span>
-            <p>GATE 抑制反刍 ＋ MODULATE 补资源</p>
-            <div class="stats"><b>62%</b><span>八周成功概率 · 低代价</span></div>
+        <!-- 03 · L2 状态估计 -->
+        <section class="scene" data-scene="2">
+          <div class="scene-body lay-2b">
+            <div class="vizwrap">
+              <span class="viznote">粒子滤波 · 先验 → 后验</span>
+              <canvas class="viz" data-viz="2" aria-label="后验分布收敛动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="gauges">
+                <div class="gauge"><span class="lbl">M1-RES-D 调度资源</span><div class="bar"><i style="--v:.28"></i></div><span class="val">0.28 ± .06</span></div>
+                <div class="gauge"><span class="lbl">M1-RES-B 基底资源</span><div class="bar"><i style="--v:.42"></i></div><span class="val">0.42 ± .07</span></div>
+                <div class="gauge"><span class="lbl">M3-DSP-F 前台调度</span><div class="bar"><i style="--v:.22"></i></div><span class="val">0.22 ± .05</span></div>
+                <div class="gauge"><span class="lbl">M3-DSP-B 后台反刍</span><div class="bar"><i style="--v:.86"></i></div><span class="val">0.86 ± .04</span></div>
+                <div class="gauge"><span class="lbl">M4-DSP-B 自动威胁评估</span><div class="bar"><i style="--v:.74"></i></div><span class="val">0.74 ± .07</span></div>
+                <div class="rulecard fx-reveal" style="--d:4">
+                  <div class="ring" style="--v:.78">
+                    <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="24" pathLength="100"/><circle class="fg" cx="28" cy="28" r="24" pathLength="100"/></svg>
+                    <b>0.78<small>±.08</small></b>
+                  </div>
+                  <div>
+                    <span class="tag">M2-STR-R · 规则</span>
+                    <p class="rule">加班才能证明自己</p>
+                  </div>
+                  <span class="derived">派生读数：规则主导度</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="cand card rise d1">
-            <span class="tag">B · 直接改信念</span>
-            <p>ALIGN 规则修正</p>
-            <div class="stats"><b>48%</b><span>中代价</span></div>
-          </div>
-          <div class="cand card rise d2">
-            <span class="tag">C · 环境重联</span>
-            <p>RELINK ＋ 环境调整</p>
-            <div class="stats"><b>55%</b><span>高代价</span></div>
-          </div>
-          <div class="constraints mono rise d3">约束：资源 0.28 / 1.00 · 八周窗口 · 伦理门控 —— 选最稳的，不选最炫的</div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 06 -->
-      <section class="scene" data-scene="5">
-        <div class="scene-body rever">
-          <div class="gates">
-            <span style="--i:0">G0</span><span style="--i:1">G1</span><span style="--i:2">G2</span><span style="--i:3">G3</span><span style="--i:4">G4</span><span style="--i:5">G5</span><span style="--i:6">EC</span>
+        <!-- 04 · L3 动力学 -->
+        <section class="scene" data-scene="3">
+          <div class="scene-body lay-full">
+            <div class="vizwrap">
+              <span class="viznote">八周推演 · 轨迹族与风险时点</span>
+              <canvas class="viz" data-viz="3" aria-label="八周轨迹族与风险时点动画"></canvas>
+            </div>
+            <div class="chips">
+              <span>未来状态分布</span><span>级联路径</span><span>风险时点</span><span>哪一段最值得改</span>
+            </div>
           </div>
-          <div class="rail" aria-hidden="true"></div>
-          <div class="verdict">
-            <div class="reject rise d2"><span class="mono">拦截</span>计划稿“全天压制反刍”——违背自主性与可执行性</div>
-            <div class="accept rise d3"><span class="mono">放行</span>改为“每晚 20 分钟担忧窗口”后通过（模拟示例）</div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 07 -->
-      <section class="scene" data-scene="6">
-        <div class="scene-body exec">
-          <div class="ops">
-            <div class="op" style="--i:0"><b>GATE</b><span>第 1–2 周 · 担忧窗口，抑制反刍</span></div>
-            <div class="op" style="--i:1"><b>MODULATE</b><span>睡眠卫生 · 白天小憩，补资源</span></div>
-            <div class="op" style="--i:2"><b>ALIGN</b><span>第 3–4 周 · 首次会谈，修规则</span></div>
-            <div class="op" style="--i:3"><b>RELINK</b><span>与主管协商，减少连轴会议</span></div>
+        <!-- 05 · L4 规划 -->
+        <section class="scene" data-scene="4">
+          <div class="scene-body lay-2b">
+            <div class="vizwrap">
+              <span class="viznote">约束下搜索 · 三条候选路线</span>
+              <canvas class="viz" data-viz="4" aria-label="候选路线比较动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="fx-card cand picked fx-reveal" style="--d:0">
+                <span class="tag">A · 先稳后补</span>
+                <p>GATE 抑制反刍 ＋ MODULATE 补资源</p>
+                <div class="stats"><b>62%</b><span>八周成功概率 · 低代价</span></div>
+                <div class="meter"><i style="--v:.62"></i></div>
+              </div>
+              <div class="fx-card cand fx-reveal" style="--d:1">
+                <span class="tag">B · 直接改信念</span>
+                <p>ALIGN 规则修正</p>
+                <div class="stats"><b>48%</b><span>中代价</span></div>
+                <div class="meter"><i style="--v:.48"></i></div>
+              </div>
+              <div class="fx-card cand fx-reveal" style="--d:2">
+                <span class="tag">C · 环境重联</span>
+                <p>RELINK ＋ 环境调整</p>
+                <div class="stats"><b>55%</b><span>高代价</span></div>
+                <div class="meter"><i style="--v:.55"></i></div>
+              </div>
+              <div class="constraints fx-mono fx-reveal" style="--d:3">约束：资源 0.28 / 1.00 · 八周窗口 · 伦理门控 —— 选最稳的，不选最炫的</div>
+            </div>
           </div>
-          <div class="log mono rise d2">
-            <div>W1–2 依从率 85% · 潜伏期 95 → 70 min</div>
-            <div>W3–4 资源 0.28 → 0.47 · ALIGN 会谈 ×1</div>
-            <div>记录：剂量 · 依从性 · 异常事件</div>
-          </div>
-          <div class="strslow rise d3">
-            <div class="slow"><span class="mono">STR-R 规则</span><div class="mini"><i style="--v:.78"></i></div><span>月级 · 缓动</span></div>
-            <div class="slow"><span class="mono">STR-C 连接</span><div class="mini"><i style="--v:.64"></i></div><span>月级 · 缓动</span></div>
-            <div class="slow"><span class="mono">STR-S 序列</span><div class="mini"><i style="--v:.42"></i></div><span>月级 · 缓动</span></div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 08 -->
-      <section class="scene" data-scene="7">
-        <div class="scene-body loop">
-          <div class="loopviz rise">
-            <svg viewBox="0 0 640 220" aria-hidden="true">
-              <g font-family="JetBrains Mono, monospace">
-                <rect x="20" y="70" width="92" height="44" rx="6" fill="rgba(16,31,54,.9)" stroke="rgba(120,160,220,.4)"/>
-                <text x="66" y="97" text-anchor="middle">L1 观测</text>
-                <rect x="142" y="70" width="92" height="44" rx="6" fill="rgba(16,31,54,.9)" stroke="rgba(120,160,220,.4)"/>
-                <text x="188" y="97" text-anchor="middle">L2 估计</text>
-                <rect x="264" y="70" width="92" height="44" rx="6" fill="rgba(16,31,54,.9)" stroke="rgba(120,160,220,.4)"/>
-                <text x="310" y="97" text-anchor="middle">L3 推演</text>
-                <rect x="386" y="70" width="92" height="44" rx="6" fill="rgba(16,31,54,.9)" stroke="rgba(120,160,220,.4)"/>
-                <text x="432" y="97" text-anchor="middle">L4 规划</text>
-                <rect x="508" y="70" width="92" height="44" rx="6" fill="rgba(16,31,54,.9)" stroke="rgba(120,160,220,.4)"/>
-                <text x="554" y="97" text-anchor="middle">L5 执行</text>
-                <g stroke="rgba(120,160,220,.5)" stroke-width="1.5">
-                  <line x1="112" y1="92" x2="142" y2="92"/><line x1="234" y1="92" x2="264" y2="92"/>
-                  <line x1="356" y1="92" x2="386" y2="92"/><line x1="478" y1="92" x2="508" y2="92"/>
-                </g>
-                <path class="flow" d="M554 114 V160 H66 V114" fill="none" stroke="#6fa5e0" stroke-width="2"/>
-                <text x="310" y="185" text-anchor="middle" fill="rgba(111,165,224,.9)">执行记录回传 · 下一轮从新观测开始</text>
-              </g>
-            </svg>
+        <!-- 06 · REVER -->
+        <section class="scene" data-scene="5">
+          <div class="scene-body lay-2b">
+            <div class="vizwrap">
+              <span class="viznote">六门控一回环 · 越界即弹回</span>
+              <canvas class="viz" data-viz="5" aria-label="伦理门控回环动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="gates">
+                <span style="--i:0">G0</span><span style="--i:1">G1</span><span style="--i:2">G2</span><span style="--i:3">G3</span><span style="--i:4">G4</span><span style="--i:5">G5</span><span style="--i:6">EC</span>
+              </div>
+              <div class="verdict">
+                <div class="reject fx-reveal" style="--d:3"><span class="fx-mono">拦截</span>计划稿“全天压制反刍”——违背自主性与可执行性</div>
+                <div class="accept fx-reveal" style="--d:5"><span class="fx-mono">放行</span>改为“每晚 20 分钟担忧窗口”后通过（模拟示例）</div>
+              </div>
+            </div>
           </div>
-          <div class="update mono rise d1">
-            <div>新观测：资源 0.47 ± .05</div>
-            <div>反刍 0.86 → 0.61</div>
-            <div>第 4–6 周风险区：收窄</div>
-            <div>屏幕自动刷新路线</div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 09 -->
-      <section class="scene" data-scene="8">
-        <div class="scene-body anomaly">
-          <div class="alert rise"><i>ALERT</i>车道偏离 · 第 4 周突发加班周（模拟补写）</div>
-          <div class="seq rise d1"><span>中止</span>→<span>回滚 L4</span>→<span>重规划</span></div>
-          <div class="log mono rise d2">
-            <div>依从率 85% → 60% · 反刍回升 · HRV 走低</div>
-            <div>新方案：只保“担忧窗口 ＋ 睡眠优先”，降剂量</div>
-            <div>恢复上行：不硬开，先活下来</div>
+        <!-- 07 · L5 执行 -->
+        <section class="scene" data-scene="6">
+          <div class="scene-body lay-2">
+            <div class="vizwrap">
+              <span class="viznote">八周执行 · 三条读数同步推进</span>
+              <canvas class="viz" data-viz="6" aria-label="执行期读数推进动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="ops">
+                <div class="op" style="--i:0"><b>GATE</b><span>第 1–2 周 · 担忧窗口，抑制反刍</span></div>
+                <div class="op" style="--i:1"><b>MODULATE</b><span>睡眠卫生 · 白天小憩，补资源</span></div>
+                <div class="op" style="--i:2"><b>ALIGN</b><span>第 3–4 周 · 首次会谈，修规则</span></div>
+                <div class="op" style="--i:3"><b>RELINK</b><span>与主管协商，减少连轴会议</span></div>
+              </div>
+              <div class="log fx-mono fx-reveal" style="--d:4">
+                <div>W1–2 依从率 85% · 潜伏期 95 → 70 min</div>
+                <div>W3–4 资源 0.28 → 0.47 · ALIGN 会谈 ×1</div>
+                <div>记录：剂量 · 依从性 · 异常事件</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 10 -->
-      <section class="scene" data-scene="9">
-        <div class="scene-body ending">
-          <div class="final rise">
-            <div class="mono">第 8 周 · 维持期</div>
-            <h2>潜伏期 40 分钟 · 反刍时长下降</h2>
-            <p class="slogan">不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。</p>
-            <p class="bound mono">模拟数据 · 非临床结论 · 参数尚未临床校准</p>
+        <!-- 08 · 闭环 -->
+        <section class="scene" data-scene="7">
+          <div class="scene-body lay-2">
+            <div class="vizwrap">
+              <span class="viznote">记录回传 · 下一轮从新观测开始</span>
+              <canvas class="viz" data-viz="7" aria-label="闭环回传动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="update fx-mono">
+                <div class="fx-reveal" style="--d:0">新观测：资源 <b>0.47 ± .05</b></div>
+                <div class="fx-reveal" style="--d:1">反刍 <b>0.86 → 0.61</b></div>
+                <div class="fx-reveal" style="--d:2">第 4–6 周风险区：<b>收窄</b></div>
+                <div class="fx-reveal" style="--d:3">屏幕自动刷新路线</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div class="subtitle"><p id="subtitle">先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。</p></div>
-      <div class="scene-num mono" id="sceneNum">01 / 10</div>
-      <div class="progress"><i id="progressBar"></i></div>
+        <!-- 09 · 异常支路 -->
+        <section class="scene" data-scene="8">
+          <div class="scene-body lay-2">
+            <div class="vizwrap">
+              <span class="viznote">第 4 周偏离 · 中止 → 回滚 → 重规划</span>
+              <canvas class="viz" data-viz="8" aria-label="异常偏离与回滚动画"></canvas>
+            </div>
+            <div class="side">
+              <div class="alert fx-reveal" style="--d:0"><i>ALERT</i>车道偏离 · 第 4 周突发加班周（模拟补写）</div>
+              <div class="seq fx-reveal" style="--d:1"><span>中止</span><em>→</em><span>回滚 L4</span><em>→</em><span>重规划</span></div>
+              <div class="log fx-mono fx-reveal" style="--d:2">
+                <div>依从率 85% → 60% · 反刍回升 · HRV 走低</div>
+                <div>新方案：只保“担忧窗口 ＋ 睡眠优先”，降剂量</div>
+                <div>恢复上行：不硬开，先活下来</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 · 收尾 -->
+        <section class="scene" data-scene="9">
+          <div class="scene-body lay-full">
+            <div class="vizwrap">
+              <span class="viznote">第 8 周 · 维持期读数</span>
+              <canvas class="viz" data-viz="9" aria-label="维持期读数动画"></canvas>
+            </div>
+            <div class="final">
+              <div class="fx-mono">第 8 周 · 维持期</div>
+              <h2>潜伏期 40 分钟 · 反刍时长下降</h2>
+              <p class="slogan">不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。</p>
+              <p class="bound fx-mono">模拟数据 · 非临床结论 · 参数尚未临床校准</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="subtitle"><p id="subtitle">先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。</p></div>
+        <div class="scene-num fx-mono" id="sceneNum">01 / 10</div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </div>
     </div>
   </div>
 
@@ -329,61 +340,81 @@
 <script>
 (function(){
   "use strict";
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var TAU = Math.PI * 2;
 
-  /* ---------- 42 维网格 ---------- */
-  var dims = ['RES-D','RES-B','DSP-F','DSP-B','STR-R','STR-C','STR-S'];
-  var mods = ['M1','M2','M3','M4','M5','M6'];
-  var grid = document.getElementById('grid42');
-  if (grid){
-    var html = '<span></span>' + dims.map(function(d){return '<span class="h">'+d+'</span>';}).join('');
-    var i = 0;
-    mods.forEach(function(m){
-      html += '<span class="m">'+m+'</span>';
-      dims.forEach(function(){ html += '<span class="c" style="--i:'+(i++)+'"></span>'; });
-    });
-    grid.innerHTML = html;
+  /* ---------- 小工具 ---------- */
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function ease(t){ t=clamp(t,0,1); return t*t*(3-2*t); }
+  function easeOut(t){ t=clamp(t,0,1); return 1-Math.pow(1-t,3); }
+  function seg(t,a,b){ return clamp((t-a)/(b-a),0,1); }
+  function rnd(s){ var x=Math.sin(s*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function rr(c,x,y,w,h,r){ if(c.roundRect){ c.beginPath(); c.roundRect(x,y,w,h,r); } else { c.beginPath(); c.rect(x,y,w,h); } }
+
+  var C = {
+    ink:'#e9eff9', dim:'rgba(233,239,249,.62)', faint:'rgba(233,239,249,.34)',
+    blue:'#6fa5e0', blue2:'#9fc0e8', blueSoft:'rgba(111,165,224,.22)',
+    amber:'#F59E0B', amberSoft:'rgba(245,158,11,.2)', amberInk:'#FDE68A',
+    green:'#8fd3a8', grid:'rgba(120,160,220,.14)', line:'rgba(120,160,220,.25)'
+  };
+  var FM = "'JetBrains Mono',ui-monospace,Consolas,monospace";
+  var FS = "'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif";
+  function T(c,s,x,y,o){
+    o=o||{};
+    c.font=(o.w||'400')+' '+(o.s||11)+'px '+(o.mono?FM:FS);
+    c.fillStyle=o.c||C.dim; c.textAlign=o.a||'left'; c.textBaseline=o.b||'alphabetic';
+    c.fillText(s,x,y);
   }
 
   /* ---------- 场景数据 ---------- */
-  var scenes = [
-    {badge:'L0 · 本体', sub:'先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。',
+  var SCENES = [
+    {badge:'L0 · 本体', rail:0, dur:9000, weather:'夜 · 雨 · 城市高架', road:{speed:.35,rain:.95,dawn:0,curve:0},
+     sub:'先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。',
      capA:'车机预装高精地图：没有它，任何定位都无从谈起。',
-     capC:'档案卡：林晓，28 岁，产品经理；近三个月入睡困难、白天耗竭、反复担忧。', dur:8000},
-    {badge:'L1 · 观测', sub:'三路证据，不是三个结论。雷达未上线——缺失就标“无信息”，不编读数。',
+     capC:'档案卡：林晓，28 岁，产品经理；近三个月入睡困难、白天耗竭、反复担忧。'},
+    {badge:'L1 · 观测', rail:1, dur:9500, weather:'夜 · 雨 · 城市高架', road:{speed:.55,rain:1,dawn:0,curve:0},
+     sub:'三路证据，不是三个结论。雷达未上线——缺失就标“无信息”，不编读数。',
      capA:'摄像头听人说话，遥测读车况，雷达扫环境；三路合成一张带置信度的感知帧。',
-     capC:'原话“最近总睡不好……”；潜伏期 95 分钟、PHQ-9 = 12、步数 −28%；HRV 偏低（示例读数）。', dur:9500},
-    {badge:'L2 · 状态估计', sub:'不告诉你“你是什么病”，只回答：现在在哪、有多确定。',
+     capC:'原话“最近总睡不好……”；潜伏期 95 分钟、PHQ-9 = 12、步数 −28%；HRV 偏低（示例读数）。'},
+    {badge:'L2 · 状态估计', rail:2, dur:9500, weather:'夜 · 雨 · 城市高架', road:{speed:.5,rain:.95,dawn:0,curve:0},
+     sub:'不告诉你“你是什么病”，只回答：现在在哪、有多确定。',
      capA:'定位环收缩：后验椭圆越小越确定；给的是 42 维后验，不是诊断标签。',
-     capC:'资源 0.28、反刍 0.86；规则卡“加班才能证明自己”读数 0.78——标量只是派生投影。', dur:9500},
-    {badge:'L3 · 动力学', sub:'不开这一路会怎样、开了会怎样——先看清，再动手。',
+     capC:'资源 0.28、反刍 0.86；规则卡“加班才能证明自己”读数 0.78——标量只是派生投影。'},
+    {badge:'L3 · 动力学', rail:3, dur:9500, weather:'夜 · 雨 · 城市高架', road:{speed:.7,rain:.9,dawn:0,curve:0},
+     sub:'不开这一路会怎样、开了会怎样——先看清，再动手。',
      capA:'导航透视未来路况：不干预的轨迹与改变后的轨迹，都算出来。',
-     capC:'八周模拟：不干预第 4–6 周风险升高；先稳调度、再补资源可提前分流。', dur:9500},
-    {badge:'L4 · 规划', sub:'选的不是最强解，是当前油量和时间窗下最稳的解。',
+     capC:'八周模拟：不干预第 4–6 周风险升高；先稳调度、再补资源可提前分流。'},
+    {badge:'L4 · 规划', rail:4, dur:9000, weather:'夜 · 雨 · 城市高架', road:{speed:.35,rain:.85,dawn:0,curve:0},
+     sub:'选的不是最强解，是当前油量和时间窗下最稳的解。',
      capA:'路口三选一：在资源预算、操作组合与伦理约束下比较候选路线。',
-     capC:'A 先稳后补 62% 低代价被选中；B 改信念 48%；C 环境重联 55% 高代价。', dur:9000},
-    {badge:'REVER · 伦理护栏', sub:'路再快，越过护栏的路线不存在——伦理不是终点检查，是全程护栏。',
+     capC:'A 先稳后补 62% 低代价被选中；B 改信念 48%；C 环境重联 55% 高代价。'},
+    {badge:'REVER · 伦理护栏', rail:5, dur:9000, weather:'夜 · 雨 · 城市高架', road:{speed:.3,rain:.8,dawn:0,curve:0},
+     sub:'路再快，越过护栏的路线不存在——伦理不是终点检查，是全程护栏。',
      capA:'交规常驻：车道保持、限速、礼让、紧急制动，逐层亮起并否决越界路线。',
-     capC:'“全天压制反刍”被拦——违背自主性与可执行性；改为“每晚 20 分钟担忧窗口”（模拟示例）。', dur:8500},
-    {badge:'L5 · 执行', sub:'四个动作不是四个概念，是方向盘、油门、校准和改道。',
+     capC:'“全天压制反刍”被拦——违背自主性与可执行性；改为“每晚 20 分钟担忧窗口”（模拟示例）。'},
+    {badge:'L5 · 执行', rail:6, dur:11000, weather:'夜 · 雨 · 城市高架', road:{speed:1,rain:.7,dawn:0,curve:0},
+     sub:'四个动作不是四个概念，是方向盘、油门、校准和改道。',
      capA:'自动驾驶执行：转方向、给油、校准、改道，并记录剂量与依从性。',
-     capC:'W1–2 依从 85%、潜伏期 95→70；W3–4 资源 0.28→0.47；RELINK 协商减少连轴会。', dur:11000},
-    {badge:'闭环 · 回 L1', sub:'执行不是终点。每一次记录，都是下一轮的观测。',
+     capC:'W1–2 依从 85%、潜伏期 95→70；W3–4 资源 0.28→0.47；RELINK 协商减少连轴会。'},
+    {badge:'闭环 · 回 L1', rail:7, dur:9000, weather:'夜 · 雨渐小', road:{speed:.8,rain:.6,dawn:0,curve:0},
+     sub:'执行不是终点。每一次记录，都是下一轮的观测。',
      capA:'传感器重新采样，定位重算，路线自动刷新——导航不会停在一次规划上。',
-     capC:'新观测：资源 0.47、反刍 0.86→0.61；第 4–6 周风险区明显收窄。', dur:9000},
-    {badge:'异常支路 · 回滚', sub:'开不下去就不硬开：中止、回滚、重规划。',
+     capC:'新观测：资源 0.47、反刍 0.86→0.61；第 4–6 周风险区明显收窄。'},
+    {badge:'异常支路 · 回滚', rail:7, dur:9500, weather:'夜 · 雨 · 加班周', road:{speed:.9,rain:.95,dawn:0,curve:.85},
+     sub:'开不下去就不硬开：中止、回滚、重规划。',
      capA:'车道偏离警报：降速、中止当前方案，退回路口重新选路。',
-     capC:'第 4 周突发加班：依从 85→60%、反刍回升；改“只保担忧窗口＋睡眠优先”后再上行（模拟补写）。', dur:9000},
-    {badge:'收尾 · 边界声明', sub:'它不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。模拟数据 · 非临床结论。',
+     capC:'第 4 周突发加班：依从 85→60%、反刍回升；改“只保担忧窗口＋睡眠优先”后再上行（模拟补写）。'},
+    {badge:'收尾 · 边界声明', rail:7, dur:9500, weather:'清晨 · 雨停', road:{speed:.5,rain:.04,dawn:1,curve:0},
+     sub:'它不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。模拟数据 · 非临床结论。',
      capA:'雨停出隧道：这一程结束，下一程从新的观测开始。',
-     capC:'第 8 周：潜伏期 40 分钟、反刍时长下降、进入维持期。', dur:9500}
+     capC:'第 8 周：潜伏期 40 分钟、反刍时长下降、进入维持期。'}
   ];
 
-  var rainByScene = [0.95,1,0.95,0.9,0.85,0.8,0.7,0.6,0.95,0.05];
-  var dawnByScene = [0,0,0,0,0,0,0,0,0,1];
-  var weatherByScene = ['夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨 · 城市高架','夜 · 雨渐小','夜 · 雨 · 加班周','清晨 · 雨停'];
-
-  var els = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var els   = [].slice.call(document.querySelectorAll('.scene'));
+  var vizs  = [].slice.call(document.querySelectorAll('.viz'));
+  var rail  = [].slice.call(document.querySelectorAll('#rail li'));
   var subtitle = document.getElementById('subtitle');
   var badge = document.getElementById('layerBadge');
   var sceneNum = document.getElementById('sceneNum');
@@ -397,214 +428,846 @@
   var btnRestart = document.getElementById('btnRestart');
   var weather = document.getElementById('weather');
 
-  var cur = 0, playing = !reduceMotion, elapsed = 0, last = performance.now();
+  var cur = 0, playing = !RM, elapsed = 0, sceneT = 0, still = false;
 
-  scenes.forEach(function(s, i){
+  SCENES.forEach(function(s,i){
     var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = String(i+1).padStart(2,'0');
-    b.title = s.badge;
-    b.addEventListener('click', function(){ goTo(i, true); });
+    b.type='button'; b.textContent = pad(i+1); b.title = s.badge;
+    b.addEventListener('click', function(){ goTo(i); });
     ticks.appendChild(b);
   });
-  var tickBtns = Array.prototype.slice.call(ticks.children);
+  var tickBtns = [].slice.call(ticks.children);
 
-  function goTo(i, manual){
-    cur = (i + scenes.length) % scenes.length;
-    elapsed = 0;
-    els.forEach(function(el, k){ el.classList.toggle('active', k === cur); });
-    var s = scenes[cur];
+  function goTo(i){
+    cur = (i + SCENES.length) % SCENES.length;
+    elapsed = 0; sceneT = 0;
+    els.forEach(function(el,k){ el.classList.toggle('active', k===cur); });
+    var s = SCENES[cur];
     subtitle.textContent = s.sub;
     badge.textContent = s.badge;
     capA.textContent = s.capA;
     capC.textContent = s.capC;
-    sceneNum.textContent = String(cur+1).padStart(2,'0') + ' / ' + String(scenes.length).padStart(2,'0');
-    if (weather) weather.textContent = weatherByScene[cur] || '夜 · 雨 · 城市高架';
-    tickBtns.forEach(function(b, k){ b.classList.toggle('on', k === cur); });
+    sceneNum.textContent = pad(cur+1) + ' / ' + pad(SCENES.length);
+    weather.textContent = s.weather;
+    rail.forEach(function(li,k){ li.classList.toggle('on', k===s.rail); li.classList.toggle('done', k<s.rail); li.classList.toggle('amber', k===5); });
+    tickBtns.forEach(function(b,k){ b.classList.toggle('on', k===cur); });
     progressBar.style.width = '0%';
   }
 
   function setPlaying(v){
-    playing = v;
-    btnPlay.textContent = v ? '暂停' : '播放';
-    last = performance.now();
+    if (v && still){ still = false; document.body.classList.remove('still'); sceneT = 0; elapsed = 0; }
+    playing = v; btnPlay.textContent = v ? '暂停' : '播放';
   }
   btnPlay.addEventListener('click', function(){ setPlaying(!playing); });
-  btnPrev.addEventListener('click', function(){ goTo(cur - 1, true); });
-  btnNext.addEventListener('click', function(){ goTo(cur + 1, true); });
-  btnRestart.addEventListener('click', function(){ goTo(0, true); setPlaying(true); });
-
+  btnPrev.addEventListener('click', function(){ goTo(cur-1); });
+  btnNext.addEventListener('click', function(){ goTo(cur+1); });
+  btnRestart.addEventListener('click', function(){ goTo(0); setPlaying(true); });
   document.addEventListener('keydown', function(e){
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.code === 'ArrowLeft') { goTo(cur - 1, true); e.preventDefault(); }
-    else if (e.code === 'ArrowRight') { goTo(cur + 1, true); e.preventDefault(); }
-    else if (e.code === 'Space') { setPlaying(!playing); e.preventDefault(); }
+    if (e.code === 'ArrowLeft'){ goTo(cur-1); e.preventDefault(); }
+    else if (e.code === 'ArrowRight'){ goTo(cur+1); e.preventDefault(); }
+    else if (e.code === 'Space'){ setPlaying(!playing); e.preventDefault(); }
   });
 
-  /* ---------- 画布：夜路 + 雨 ---------- */
-  var cv = document.getElementById('roadCanvas');
-  var ctx = cv ? cv.getContext('2d') : null;
-  var W = 0, H = 0, DPR = 1;
-  var rain = [];
-  function resize(){
-    if (!cv) return;
+  /* =========================================================
+     风挡：夜路连续仿真（随幕切换速度 / 雨量 / 曲率 / 天色与叠加层）
+     ========================================================= */
+  var rc = document.getElementById('road');
+  var rx = rc.getContext('2d');
+  var RW = 0, RH = 0, RD = 1, off = 0;
+  var RS = {speed:.35, rain:.95, dawn:0, curve:0};
+  var drops = [], blds = [];
+
+  function fitRoad(){
+    var r = rc.getBoundingClientRect();
+    RD = Math.min(window.devicePixelRatio || 1, 2);
+    RW = Math.max(1, r.width); RH = Math.max(1, r.height);
+    rc.width = Math.round(RW*RD); rc.height = Math.round(RH*RD);
+    setupProj();
+    drops = [];
+    for (var i=0;i<210;i++) drops.push({x:Math.random()*RW, y:Math.random()*RH, v:420+Math.random()*620, l:7+Math.random()*13, a:.05+Math.random()*.16, z:Math.random()});
+    blds = [];
+    var x = -RW*0.08;
+    for (var k=0;k<46;k++){
+      var w = RW*(0.02+rnd(k*3.3)*0.045);
+      blds.push({x:x, w:w, h:RH*(0.05+rnd(k*7.1)*0.17), seed:k});
+      x += w + RW*0.004;
+      if (x > RW*1.1) break;
+    }
+  }
+
+  function proj(s, lane, curve){
+    var sc = S0/(s+S0);
+    var y = HORIZON + (RH-HORIZON)*sc;
+    var x = CX + (lane*HW + curve*0.00035*s*s) * sc * (BW/HW);
+    return {x:x, y:y, sc:sc};
+  }
+  var S0 = 6, HW = 5.25, CAMH = 3.5, HORIZON = 0, CX = 0, BW = 0;
+  function setupProj(){ HORIZON = RH*0.44; CX = RW/2; BW = RW*0.44; }
+
+  function roadLine(c, laneFn, s0, s1, step, style, lw){
+    c.beginPath();
+    for (var s=s0; s<=s1; s+=step){
+      var q = proj(s, laneFn(s), RS.curve);
+      if (s===s0) c.moveTo(q.x,q.y); else c.lineTo(q.x,q.y);
+    }
+    c.strokeStyle = style; c.lineWidth = lw||1; c.stroke();
+  }
+
+  function drawRoad(dt, t){
+    var s = SCENES[cur].road, k = Math.min(1, dt*2.2);
+    RS.speed = lerp(RS.speed, s.speed, k);
+    RS.rain  = lerp(RS.rain,  s.rain,  k);
+    RS.dawn  = lerp(RS.dawn,  s.dawn,  k*0.6);
+    RS.curve = lerp(RS.curve, s.curve, k);
+    off += dt * RS.speed * 26;
+
+    var c = rx, W = RW, H = RH, d = RS.dawn, cr = RS.curve;
+    c.setTransform(RD,0,0,RD,0,0);
+    c.clearRect(0,0,W,H);
+
+    // 天空
+    var g = c.createLinearGradient(0,0,0,HORIZON);
+    g.addColorStop(0, 'rgb('+Math.round(lerp(4,52,d))+','+Math.round(lerp(8,58,d))+','+Math.round(lerp(18,84,d))+')');
+    g.addColorStop(1, 'rgb('+Math.round(lerp(14,142,d))+','+Math.round(lerp(22,110,d))+','+Math.round(lerp(40,104,d))+')');
+    c.fillStyle = g; c.fillRect(0,0,W,HORIZON+1);
+
+    // 天际线
+    var par = -cr*W*0.05;
+    for (var i=0;i<blds.length;i++){
+      var b = blds[i], bx = b.x + par;
+      c.fillStyle = 'rgb('+Math.round(lerp(8,34,d))+','+Math.round(lerp(13,38,d))+','+Math.round(lerp(24,52,d))+')';
+      c.fillRect(bx, HORIZON-b.h, b.w, b.h+1);
+      var cols = Math.max(2, Math.floor(b.w/7));
+      for (var wy=0; wy<Math.floor(b.h/9); wy++){
+        for (var wx=0; wx<cols; wx++){
+          if (rnd(b.seed*13.7+wy*3.1+wx*1.7) > 0.62){
+            c.fillStyle = 'rgba('+Math.round(lerp(255,255,d))+','+Math.round(lerp(214,236,d))+','+Math.round(lerp(150,200,d))+','+(0.55*(1-d*0.7))+')';
+            c.fillRect(bx+3+wx*7, HORIZON-b.h+5+wy*9, 3, 4);
+          }
+        }
+      }
+    }
+    // 地平线辉光
+    var hg = c.createLinearGradient(0,HORIZON-H*0.16,0,HORIZON);
+    hg.addColorStop(0,'rgba(0,0,0,0)');
+    hg.addColorStop(1,'rgba('+Math.round(lerp(90,255,d))+','+Math.round(lerp(120,214,d))+','+Math.round(lerp(190,160,d))+','+(0.18+0.5*d)+')');
+    c.fillStyle = hg; c.fillRect(0,HORIZON-H*0.16,W,H*0.16);
+
+    // 路面
+    c.beginPath();
+    var p0 = proj(0,-1,cr), p1 = proj(0,1,cr), p2 = proj(300,1,cr), p3 = proj(300,-1,cr);
+    c.moveTo(p3.x,p3.y); c.lineTo(p2.x,p2.y); c.lineTo(p1.x,p1.y); c.lineTo(p0.x,p0.y); c.closePath();
+    var rg = c.createLinearGradient(0,HORIZON,0,H);
+    rg.addColorStop(0,'rgba(24,30,44,.95)');
+    rg.addColorStop(1,'rgba(8,11,18,.98)');
+    c.fillStyle = rg; c.fill();
+
+    // 湿反射
+    c.save(); c.clip();
+    var sh = c.createLinearGradient(0,HORIZON,0,H);
+    sh.addColorStop(0,'rgba(130,160,210,'+(0.02+0.1*d)+')');
+    sh.addColorStop(1,'rgba(170,195,235,'+(0.05+0.12*d)+')');
+    c.fillStyle = sh; c.fillRect(0,HORIZON,W,H-HORIZON);
+    // 灯光倒影
+    for (var li=0; li<10; li++){
+      var ls = ((li*45 - (off%45)) + 450) % 450;
+      if (ls < 2 || ls > 260) continue;
+      var lq = proj(ls, 1.55, cr);
+      var lg = c.createLinearGradient(0,lq.y,0,lq.y+H*0.22);
+      lg.addColorStop(0,'rgba(255,226,170,'+(0.30*lq.sc*2.2)+')');
+      lg.addColorStop(1,'rgba(255,226,170,0)');
+      c.fillStyle = lg; c.fillRect(lq.x-1.5, lq.y, 3, H*0.22);
+    }
+    c.restore();
+
+    // 边线
+    c.strokeStyle = 'rgba(210,225,245,.34)'; c.lineWidth = 2;
+    c.beginPath();
+    for (var s2=0; s2<=300; s2+=10){ var e1=proj(s2,-1,cr); if(s2===0)c.moveTo(e1.x,e1.y); else c.lineTo(e1.x,e1.y); }
+    c.stroke();
+    c.beginPath();
+    for (var s3=0; s3<=300; s3+=10){ var e2=proj(s3,1,cr); if(s3===0)c.moveTo(e2.x,e2.y); else c.lineTo(e2.x,e2.y); }
+    c.stroke();
+
+    // 车道虚线
+    c.strokeStyle = 'rgba(226,236,250,.55)';
+    for (var k2=0; k2<26; k2++){
+      var sd = k2*12 - (off % 12);
+      if (sd < 0.5) continue;
+      for (var ln=-1; ln<=1; ln+=2){
+        var a1 = proj(sd, ln/3, cr), a2 = proj(sd+5, ln/3, cr);
+        c.lineWidth = Math.max(1, 7*a1.sc);
+        c.beginPath(); c.moveTo(a1.x,a1.y); c.lineTo(a2.x,a2.y); c.stroke();
+      }
+    }
+
+    // 护栏
+    [-1.16, 1.16].forEach(function(L){
+      c.beginPath();
+      for (var s4=0; s4<=200; s4+=10){ var r1=proj(s4,L,cr); if(s4===0)c.moveTo(r1.x,r1.y); else c.lineTo(r1.x,r1.y); }
+      c.strokeStyle = 'rgba(180,200,228,.28)'; c.lineWidth = 1.6; c.stroke();
+      c.strokeStyle = 'rgba(180,200,228,.22)'; c.lineWidth = 1;
+      for (var s5=0; s5<=160; s5+=8){
+        var sd2 = s5 - (off % 8);
+        if (sd2 < 0.5) continue;
+        var b1 = proj(sd2, L, cr), hh = 1.1*(RH-HORIZON)/CAMH*b1.sc;
+        c.beginPath(); c.moveTo(b1.x,b1.y); c.lineTo(b1.x,b1.y-hh); c.stroke();
+      }
+    });
+
+    // 路灯
+    for (var l2=0; l2<12; l2++){
+      var sp = ((l2*45 - (off%45)) + 540) % 540;
+      if (sp < 1 || sp > 280) continue;
+      var side = (l2 % 2 === 0) ? 1.55 : -1.55;
+      var base = proj(sp, side, cr), ph = 9*(RH-HORIZON)/CAMH*base.sc;
+      c.strokeStyle = 'rgba(150,170,200,.4)'; c.lineWidth = Math.max(1, 3*base.sc);
+      c.beginPath(); c.moveTo(base.x, base.y); c.lineTo(base.x, base.y-ph); c.stroke();
+      var gl = c.createRadialGradient(base.x, base.y-ph, 0, base.x, base.y-ph, 26*base.sc*3+8);
+      gl.addColorStop(0,'rgba(255,232,180,.85)');
+      gl.addColorStop(1,'rgba(255,232,180,0)');
+      c.fillStyle = gl; c.beginPath(); c.arc(base.x, base.y-ph, 26*base.sc*3+8, 0, TAU); c.fill();
+    }
+
+    // 叠加层（随幕）
+    OVERLAYS[cur](c, t, W, H, cr);
+
+    // 大灯光斑
+    [-0.35, 0.35].forEach(function(L){
+      var q = proj(2, L, cr);
+      var lg2 = c.createRadialGradient(q.x, H, 4, q.x, H, H*0.8);
+      lg2.addColorStop(0,'rgba(255,240,205,'+(0.13*(1-d*0.8))+')');
+      lg2.addColorStop(1,'rgba(255,240,205,0)');
+      c.fillStyle = lg2; c.fillRect(0,0,W,H);
+    });
+
+    // 雨
+    if (!RM && RS.rain > 0.02){
+      c.lineWidth = 1;
+      for (var di=0; di<drops.length; di++){
+        var dr = drops[di];
+        dr.y += dr.v*dt*(0.6+dr.z*0.6);
+        dr.x -= dr.v*dt*0.16;
+        if (dr.y > H+20 || dr.x < -30){ dr.y = -20; dr.x = Math.random()*W*1.2; }
+        if (di/drops.length > RS.rain) continue;
+        c.strokeStyle = 'rgba(205,222,248,'+(dr.a*(0.4+RS.rain))+')';
+        c.beginPath(); c.moveTo(dr.x,dr.y); c.lineTo(dr.x+2.2, dr.y+dr.l); c.stroke();
+      }
+    }
+
+    // 雨刮（雨停即收）
+    var wp = (t % 4.6) / 4.6;
+    var wa = wp < 0.55 ? 0 : (wp < 0.75 ? ease((wp-0.55)/0.2) : 1-ease((wp-0.75)/0.2));
+    var wAlpha = clamp(RS.rain*1.4, 0, 1);
+    if (wAlpha > 0.02){
+      [[0.24, 1], [0.76, -1]].forEach(function(p){
+        var px = W*p[0], py = H*1.02, len = W*0.26;
+        var ang = (-1.35 + wa*0.95) * p[1] + (p[1] > 0 ? 0 : Math.PI);
+        var ex = px + Math.cos(ang)*len, ey = py + Math.sin(ang)*len;
+        c.strokeStyle = 'rgba(8,12,20,'+(0.9*wAlpha)+')'; c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(px,py); c.lineTo(ex,ey); c.stroke();
+        c.strokeStyle = 'rgba(190,210,240,'+(0.22*wAlpha)+')'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(px,py); c.lineTo(ex,ey); c.stroke();
+      });
+    }
+
+    // 暗角
+    var vg = c.createRadialGradient(W/2, H*0.55, H*0.25, W/2, H*0.55, Math.max(W,H)*0.85);
+    vg.addColorStop(0,'rgba(0,0,0,0)');
+    vg.addColorStop(1,'rgba(0,0,0,'+(0.5-0.25*d)+')');
+    c.fillStyle = vg; c.fillRect(0,0,W,H);
+  }
+
+  /* ---------- 风挡叠加层 ---------- */
+  var OVERLAYS = [
+    /* 01 地图网格 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,2.2)); if (a<=0) return;
+      [-1,-.5,0,.5,1].forEach(function(L){ roadLine(c,function(){return L;},1,220,10,'rgba(120,170,235,'+(0.3*a)+')',1); });
+      for (var s=4; s<=200; s+=10){
+        var q1=proj(s,-1,cr), q2=proj(s,1,cr);
+        c.strokeStyle='rgba(120,170,235,'+(0.34*a*Math.min(1,q1.sc*4))+')'; c.lineWidth=1;
+        c.beginPath(); c.moveTo(q1.x,q1.y); c.lineTo(q2.x,q2.y); c.stroke();
+      }
+      var band = lerp(2,200,seg(t,0.4,3.2));
+      var b1=proj(band,-1,cr), b2=proj(band,1,cr);
+      c.strokeStyle='rgba(190,225,255,'+(0.75*(1-seg(t,0.4,3.2)*0.6))+')'; c.lineWidth=2;
+      c.beginPath(); c.moveTo(b1.x,b1.y); c.lineTo(b2.x,b2.y); c.stroke();
+    },
+    /* 02 三路感知扇面 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1.4)); if (a<=0) return;
+      var bx=W/2, by=H*1.02, R=H*1.15, sw=Math.sin(t*0.9)*0.05;
+      function cone(a0,a1,col){ c.beginPath(); c.moveTo(bx,by); c.arc(bx,by,R,a0,a1); c.closePath(); c.fillStyle=col; c.fill(); }
+      cone(-Math.PI/2-0.62+sw, -Math.PI/2-0.24+sw, 'rgba(111,165,224,'+(0.16*a)+')');
+      cone(-Math.PI/2-0.16+sw, -Math.PI/2+0.16+sw, 'rgba(143,208,168,'+(0.14*a)+')');
+      cone(-Math.PI/2+0.24+sw, -Math.PI/2+0.62+sw, 'rgba(245,158,11,'+(0.12*a)+')');
+      c.save();
+      c.beginPath(); c.moveTo(bx,by); c.arc(bx,by,R,-Math.PI/2+0.43+sw,-Math.PI/2+0.62+sw); c.closePath();
+      c.fillStyle='rgba(5,10,20,'+(0.7*a)+')'; c.fill(); c.restore();
+      var lab=[['语义',-0.43,C.blue2],['行为',0,C.green],['神经',0.43,C.amberInk]];
+      lab.forEach(function(L){
+        var ang=-Math.PI/2+L[1]+sw, rr2=R*0.78;
+        T(c,L[0],bx+Math.cos(ang)*rr2,by+Math.sin(ang)*rr2,{mono:1,s:11,c:L[2],a:'center',b:'middle'});
+      });
+    },
+    /* 03 定位环 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1.2)); if (a<=0) return;
+      var q = proj(26,0,cr), k = lerp(2.6,1,easeOut(seg(t,0.3,2.6)));
+      var rx2 = BW*q.sc*0.62*k, ry2 = rx2*0.3;
+      [1,1.6,2.2].forEach(function(m,i){
+        c.beginPath(); c.ellipse(q.x,q.y,rx2*m,ry2*m,0,0,TAU);
+        c.strokeStyle='rgba(111,165,224,'+(a*(i===0?0.85:0.35))+')'; c.lineWidth=i===0?1.8:1; c.stroke();
+      });
+      c.fillStyle='rgba(159,192,232,'+a+')'; c.beginPath(); c.arc(q.x,q.y,3.2,0,TAU); c.fill();
+      T(c,'后验 ±σ',q.x,q.y-ry2*2.2-8,{mono:1,s:11,c:C.blue2,a:'center'});
+    },
+    /* 04 推演路线 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1.2)); if (a<=0) return;
+      var end = lerp(3,70,easeOut(seg(t,0.3,3.2)));
+      var q1=proj(18,0.15,cr), q2=proj(40,0.15,cr), q3=proj(40,1.15,cr), q4=proj(18,1.15,cr);
+      c.beginPath(); c.moveTo(q1.x,q1.y); c.lineTo(q2.x,q2.y); c.lineTo(q3.x,q3.y); c.lineTo(q4.x,q4.y); c.closePath();
+      c.fillStyle='rgba(245,158,11,'+(0.22*a)+')'; c.fill();
+      c.strokeStyle='rgba(245,158,11,'+(0.55*a)+')'; c.setLineDash([4,4]); c.lineWidth=1; c.stroke(); c.setLineDash([]);
+      roadLine(c,function(s){return 0.15+0.6*seg(s,8,36);},3,end,3,'rgba(217,119,6,'+(0.9*a)+')',2.4);
+      roadLine(c,function(){return -0.35;},3,end,3,'rgba(111,165,224,'+(0.95*a)+')',2.4);
+      if (end>30){
+        var lb=proj(22,-0.42,cr), lr=proj(30,0.85,cr);
+        T(c,'先稳后补',lb.x,lb.y-6,{s:11,c:C.blue2,a:'right'});
+        T(c,'不干预',lr.x,lr.y-6,{s:11,c:C.amberInk,a:'left'});
+      }
+      var rz=proj(29,0.65,cr); T(c,'风险区',rz.x,rz.y,{s:11,c:C.amberInk,a:'center',b:'middle'});
+    },
+    /* 05 三岔路口 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1.2)); if (a<=0) return;
+      var lock = t > 2.4, scan = Math.floor(t/0.8)%3;
+      [[-0.75,'A'],[0,'B'],[0.75,'C']].forEach(function(B,i){
+        var on = lock ? i===0 : i===scan;
+        roadLine(c,function(s){ return lerp(0,B[0],seg(s,8,30)); },8,80,3,
+          on ? 'rgba(143,192,244,'+(0.95*a)+')' : 'rgba(150,170,200,'+((lock?0.25:0.45)*a)+')', on?3:1.6);
+        var q=proj(34,B[0],cr);
+        T(c,B[1],q.x,q.y-8,{mono:1,s:12,c:on?C.blue2:'rgba(219,231,247,.5)',a:'center'});
+      });
+      var o=proj(8,0,cr); c.fillStyle='rgba(159,192,232,'+a+')'; c.beginPath(); c.arc(o.x,o.y,3,0,TAU); c.fill();
+    },
+    /* 06 伦理门控 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1)); if (a<=0) return;
+      var gates=[8,13,18,23,28,33];
+      gates.forEach(function(gs,i){
+        var on = t > 0.6+i*0.45;
+        var l=proj(gs,-1.12,cr), r=proj(gs,1.12,cr), ph=4.2*(RH-HORIZON)/CAMH*l.sc;
+        c.strokeStyle = on ? 'rgba(245,158,11,'+(0.85*a)+')' : 'rgba(245,158,11,'+(0.25*a)+')';
+        c.lineWidth = Math.max(1.4, 5*l.sc);
+        c.beginPath(); c.moveTo(l.x,l.y); c.lineTo(l.x,l.y-ph); c.lineTo(r.x,r.y-ph); c.lineTo(r.x,r.y); c.stroke();
+      });
+      // 计划稿：越界被弹回
+      var ph1 = seg(t,1.4,3.4), ph2 = seg(t,3.4,4.3);
+      var s1 = lerp(3, 24, easeOut(ph1)) - 7*easeOut(ph2);
+      if (t>1.4 && t<4.4){
+        roadLine(c,function(){return 0.85;},3,Math.max(4,s1),2,'rgba(233,239,249,'+(0.85*a)+')',2);
+        var f=proj(23,0.85,cr);
+        if (ph2>0 && ph2<1){ c.fillStyle='rgba(245,158,11,'+(0.5*(1-ph2))+')'; c.beginPath(); c.arc(f.x,f.y-6,14,0,TAU); c.fill(); }
+      }
+      // 修订稿：回到车道内通过
+      if (t>4.3){
+        var s2 = lerp(16,80,easeOut(seg(t,4.3,7.2)));
+        roadLine(c,function(s){ return lerp(0.85,0,seg(s,16,30)); },16,s2,3,'rgba(143,208,168,'+(0.95*a)+')',2.4);
+      }
+    },
+    /* 07 驾驶执行 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1)); if (a<=0) return;
+      roadLine(c,function(){return 0;},3,80,3,'rgba(111,165,224,'+(0.85*a)+')',2.6);
+      var pulse = (t*0.5)%1, ps = lerp(3,70,pulse);
+      var pq = proj(ps,0,cr);
+      c.fillStyle='rgba(190,225,255,'+(0.9*a*(1-pulse*0.5))+')'; c.beginPath(); c.arc(pq.x,pq.y,Math.max(2,6*pq.sc),0,TAU); c.fill();
+      [[12,'W1–2 · GATE ＋ MODULATE',-1],[26,'W3–4 · ALIGN ＋ RELINK',1]].forEach(function(m,i){
+        var show = t > 1.2+i*1.6; if(!show) return;
+        var q=proj(m[0],0,cr);
+        c.strokeStyle='rgba(159,192,232,'+(0.8*a)+')'; c.lineWidth=1.4;
+        c.beginPath(); c.moveTo(q.x,q.y); c.lineTo(q.x,q.y-18); c.stroke();
+        T(c,m[1],q.x+m[2]*8,q.y-24,{mono:1,s:10.5,c:C.blue2,a:m[2]>0?'left':'right'});
+      });
+      var sw = Math.sin(t*1.3)*0.5, wcx=W*0.1, wcy=H*0.66, wr=H*0.13;
+      c.beginPath(); c.arc(wcx,wcy,wr,0,TAU); c.strokeStyle='rgba(159,192,232,'+(0.4*a)+')'; c.lineWidth=2; c.stroke();
+      c.beginPath(); c.moveTo(wcx,wcy); c.lineTo(wcx+Math.sin(sw)*wr*0.8, wcy-Math.cos(sw)*wr*0.8);
+      c.strokeStyle='rgba(143,192,244,'+(0.9*a)+')'; c.lineWidth=3; c.stroke();
+      T(c,'转向',wcx,wcy+wr+12,{s:10.5,c:C.dim,a:'center'});
+    },
+    /* 08 闭环回传 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,1)); if (a<=0) return;
+      roadLine(c,function(){return -0.3;},3,80,3,'rgba(111,165,224,'+(0.85*a)+')',2.2);
+      c.setLineDash([5,5]);
+      roadLine(c,function(){return 0.3;},3,80,3,'rgba(143,208,168,'+(0.8*a)+')',2);
+      c.setLineDash([]);
+      var u=(t*0.45)%1, q1=proj(lerp(3,70,u),0.3,cr), q2=proj(lerp(70,3,u),-0.3,cr);
+      c.fillStyle='rgba(143,208,168,'+(0.95*a)+')'; c.beginPath(); c.arc(q1.x,q1.y,Math.max(2,6*q1.sc),0,TAU); c.fill();
+      c.fillStyle='rgba(190,225,255,'+(0.95*a)+')'; c.beginPath(); c.arc(q2.x,q2.y,Math.max(2,6*q2.sc),0,TAU); c.fill();
+      var lq=proj(20,0.3,cr); T(c,'回传 → 新观测',lq.x+10,lq.y-6,{s:11,c:C.green});
+    },
+    /* 09 车道偏离 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.2,0.8)); if (a<=0) return;
+      var dev = ease(seg(t,0.3,1.8)) - ease(seg(t,2.6,4.2));
+      roadLine(c,function(){return 0.85*dev;},3,80,3,'rgba(111,165,224,'+(0.85*a)+')',2.4);
+      if (dev>0.15){
+        var q=proj(18,1.05,cr);
+        c.fillStyle='rgba(245,158,11,'+(0.5*dev)+')';
+        c.beginPath(); c.moveTo(q.x,q.y-16); c.lineTo(q.x+9,q.y); c.lineTo(q.x-9,q.y); c.closePath(); c.fill();
+        T(c,'偏离',q.x,q.y-22,{mono:1,s:10.5,c:C.amberInk,a:'center'});
+      }
+      if (t>2.6){
+        var b=proj(26,-0.3,cr);
+        T(c,'回滚 L4 → 重规划',b.x,b.y-8,{s:11,c:C.blue2,a:'center'});
+      }
+    },
+    /* 10 清晨 */
+    function(c,t,W,H,cr){
+      var a = ease(seg(t,0.3,2.5));
+      var g=c.createRadialGradient(W/2,HORIZON,0,W/2,HORIZON,H*0.9);
+      g.addColorStop(0,'rgba(255,214,150,'+(0.55*a)+')');
+      g.addColorStop(1,'rgba(255,214,150,0)');
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+      roadLine(c,function(){return 0;},4,200,6,'rgba(111,165,224,'+(0.5*(1-a*0.7))+')',2);
+    }
+  ];
+
+  /* =========================================================
+     仪表屏：十幕数据动画
+     ========================================================= */
+  function fitViz(cv){
     var r = cv.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(1, r.width); H = Math.max(1, r.height);
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    rain = [];
-    for (var i = 0; i < 170; i++) rain.push(newDrop(true));
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, r.width), h = Math.max(1, r.height);
+    if (cv._w !== w || cv._h !== h || cv._d !== d){ cv.width = Math.round(w*d); cv.height = Math.round(h*d); cv._w=w; cv._h=h; cv._d=d; }
+    var c = cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h);
+    return {c:c, w:w, h:h};
   }
-  function newDrop(anywhere){
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -20,
-      v: 500 + Math.random() * 700,
-      l: 8 + Math.random() * 12,
-      a: .06 + Math.random() * .16
-    };
-  }
-  function lerp(a, b, t){ return a + (b - a) * t; }
-  function draw(ts){
-    var dt = Math.min(0.05, (ts - last) / 1000);
-    last = ts;
-    if (!ctx) { requestAnimationFrame(draw); return; }
-    var rainAmt = rainByScene[cur] == null ? .8 : rainByScene[cur];
-    var dawn = dawnByScene[cur] || 0;
-    var t = ts / 1000;
 
-    // sky
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, 'rgb(' + Math.round(lerp(4, 34, dawn)) + ',' + Math.round(lerp(8, 30, dawn)) + ',' + Math.round(lerp(18, 44, dawn)) + ')');
-    g.addColorStop(1, 'rgb(' + Math.round(lerp(10, 66, dawn)) + ',' + Math.round(lerp(18, 58, dawn)) + ',' + Math.round(lerp(34, 76, dawn)) + ')');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    var horizon = H * 0.44;
-    var cx = W / 2;
-    var vw = Math.max(6, W * 0.035);     // 消失点半宽
-    var bw = W * 0.8;                    // 底部半宽
-
-    function halfW(p){ var e = p * p; return vw + (bw - vw) * e; }
-
-    // road
-    ctx.beginPath();
-    ctx.moveTo(cx - vw, horizon);
-    ctx.lineTo(cx + vw, horizon);
-    ctx.lineTo(cx + bw, H);
-    ctx.lineTo(cx - bw, H);
-    ctx.closePath();
-    var rg = ctx.createLinearGradient(0, horizon, 0, H);
-    rg.addColorStop(0, 'rgba(20,26,38,.9)');
-    rg.addColorStop(1, 'rgba(8,10,16,.95)');
-    ctx.fillStyle = rg; ctx.fill();
-
-    // wet sheen
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(cx - vw, horizon);
-    ctx.lineTo(cx + vw, horizon);
-    ctx.lineTo(cx + bw, H);
-    ctx.lineTo(cx - bw, H);
-    ctx.closePath();
-    ctx.clip();
-    var sheen = ctx.createLinearGradient(cx, horizon, cx, H);
-    sheen.addColorStop(0, 'rgba(120,150,200,0)');
-    sheen.addColorStop(.7, 'rgba(120,150,200,.05)');
-    sheen.addColorStop(1, 'rgba(170,190,230,.10)');
-    ctx.fillStyle = sheen; ctx.fillRect(0, horizon, W, H - horizon);
-    ctx.restore();
-
-    // edges
-    ctx.strokeStyle = 'rgba(200,215,235,.28)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx - vw, horizon); ctx.lineTo(cx - bw, H);
-    ctx.moveTo(cx + vw, horizon); ctx.lineTo(cx + bw, H);
-    ctx.stroke();
-
-    // center dashes
-    var speed = 0.22;
-    ctx.strokeStyle = 'rgba(220,230,245,.5)';
-    for (var k = 0; k < 26; k++){
-      var p0 = ((k / 26) + (t * speed) % 1) % 1;
-      var p1 = Math.min(1, p0 + 0.03);
-      if (p0 >= 1) continue;
-      for (var lane = -1; lane <= 1; lane += 2){
-        var x0 = cx + lane * halfW(p0) / 3;
-        var x1 = cx + lane * halfW(p1) / 3;
-        var y0 = horizon + (H - horizon) * Math.pow(p0, 2.1);
-        var y1 = horizon + (H - horizon) * Math.pow(p1, 2.1);
-        ctx.lineWidth = Math.max(1, 3 * p0 * p0);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  /* 01 · 42 维坐标系 */
+  var COLS=['RES-D','RES-B','DSP-F','DSP-B','STR-R','STR-C','STR-S'], ROWS=['M1','M2','M3','M4','M5','M6'];
+  var HOT={'0-0':1,'0-1':1,'2-2':1,'2-3':1,'3-3':1,'1-4':1};
+  function viz0(c,w,h,t){
+    var padL=Math.min(44,w*0.075), padT=Math.max(34,h*0.14), padR=12, padB=10;
+    var cw=(w-padL-padR)/7, ch=(h-padT-padB)/6, g=Math.max(2,Math.min(cw,ch)*0.12);
+    var sweep=lerp(-2,14,seg(t,0.3,2.8));
+    for (var k=0;k<7;k++) T(c,COLS[k],padL+k*cw+cw/2,padT-8,{mono:1,s:Math.max(8,Math.min(10,cw*0.2)),c:C.faint,a:'center'});
+    for (var r=0;r<6;r++){
+      T(c,ROWS[r],padL-8,padT+r*ch+ch/2,{mono:1,s:Math.max(8.5,Math.min(11,ch*0.42)),c:C.blue2,a:'right',b:'middle'});
+      for (var q=0;q<7;q++){
+        var i=r*7+q, d=i*0.022, a=easeOut(seg(t,d,d+0.45));
+        if (a<=0) continue;
+        var x=padL+q*cw+g/2, y=padT+r*ch+g/2, ww=cw-g, hh=ch-g, rad=Math.min(4,hh*0.2);
+        var hot=HOT[r+'-'+q], pulse=hot?0.5+0.5*Math.sin(t*2.4+i):0;
+        rr(c,x,y,ww,hh,rad);
+        c.fillStyle = hot ? 'rgba(111,165,224,'+((0.26+0.32*pulse)*a)+')' : 'rgba(59,111,181,'+(0.2*a)+')';
+        c.fill();
+        c.strokeStyle = hot ? 'rgba(159,192,232,'+(0.8*a)+')' : 'rgba(120,160,220,'+(0.28*a)+')';
+        c.lineWidth=1; c.stroke();
+        var sw=Math.abs((r+q)-sweep);
+        if (sw<1.3){ rr(c,x,y,ww,hh,rad); c.fillStyle='rgba(200,228,255,'+(0.4*(1-sw/1.3)*a)+')'; c.fill(); }
       }
     }
-
-    // headlight pools
-    var lg1 = ctx.createRadialGradient(cx - W * .12, H, 4, cx - W * .12, H, H * .75);
-    lg1.addColorStop(0, 'rgba(255,240,205,.10)');
-    lg1.addColorStop(1, 'rgba(255,240,205,0)');
-    ctx.fillStyle = lg1; ctx.fillRect(0, 0, W, H);
-    var lg2 = ctx.createRadialGradient(cx + W * .12, H, 4, cx + W * .12, H, H * .75);
-    lg2.addColorStop(0, 'rgba(255,240,205,.10)');
-    lg2.addColorStop(1, 'rgba(255,240,205,0)');
-    ctx.fillStyle = lg2; ctx.fillRect(0, 0, W, H);
-
-    // rain
-    if (!reduceMotion){
-      ctx.strokeStyle = 'rgba(205,220,245,' + (0.55 * rainAmt) + ')';
-      ctx.lineWidth = 1;
-      for (var i = 0; i < rain.length; i++){
-        var d = rain[i];
-        d.y += d.v * dt;
-        d.x -= d.v * dt * 0.18;
-        if (d.y > H + 20 || d.x < -30){ rain[i] = newDrop(false); continue; }
-        if (i / rain.length > rainAmt) continue;
-        ctx.globalAlpha = d.a * (0.35 + rainAmt);
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x + 2, d.y + d.l);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    // vignette
-    var vg = ctx.createRadialGradient(cx, H * .55, H * .2, cx, H * .55, Math.max(W, H) * .85);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,.5)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-
-    requestAnimationFrame(draw);
   }
 
-  window.addEventListener('resize', resize);
-  resize();
-  requestAnimationFrame(draw);
+  /* 02 · 三路 → 观测向量 */
+  var OBS=[], NOINFO=[5,6,12,13,19,20,26,27,33,34,40,41];
+  (function(){ for (var i=0;i<42;i++) OBS.push(0.12+rnd(i*3.1)*0.72);
+    OBS[0]=.28; OBS[1]=.42; OBS[16]=.22; OBS[17]=.86; OBS[24]=.74; OBS[11]=.78; })();
+  function viz1(c,w,h,t){
+    var lw=Math.min(80,w*0.13), x0=lw, x1=w*0.6, sx=w*0.66, sw=w-sx-12;
+    var lanes=[['UPLP · 语义',h*0.2,'tok'],['UBMP · 行为',h*0.5,'bar'],['UNIP · 神经',h*0.8,'wave']];
+    lanes.forEach(function(L,i){
+      var y=L[1], span=x1-x0;
+      T(c,L[0],8,y,{mono:1,s:Math.max(8.5,Math.min(10.5,w*0.02)),c:i===2?C.amberInk:C.blue2,b:'middle'});
+      c.strokeStyle=C.grid; c.lineWidth=1; c.beginPath(); c.moveTo(x0,y+h*0.15); c.lineTo(x1,y+h*0.15); c.stroke();
+      if (L[2]==='tok'){
+        for (var k=0;k<7;k++){
+          var u=((k/7)+(t*0.16))%1, x=x0+u*span, a=u<0.88?1:(1-u)/0.12;
+          rr(c,x,y-6,Math.max(8,span*0.07),12,3); c.fillStyle='rgba(159,192,232,'+(0.6*a)+')'; c.fill();
+        }
+      } else if (L[2]==='bar'){
+        var data=[.95,.6,.42,.75,.3,.88,.5,.66,.4];
+        for (var b=0;b<9;b++){
+          var u2=((b/9)+(t*0.14))%1, x2=x0+u2*span, bh=data[b]*h*0.2;
+          c.fillStyle='rgba(143,208,168,'+(0.65*(1-u2*0.5))+')';
+          c.fillRect(x2, y+h*0.14-bh, Math.max(5,span*0.05), bh);
+        }
+      } else {
+        c.beginPath();
+        for (var xw=x0; xw<=x1; xw+=2){
+          var v=Math.sin(xw*0.09+t*3)*0.5+Math.sin(xw*0.023-t*1.4)*0.35, yy=y-v*h*0.08;
+          if (xw===x0) c.moveTo(xw,yy); else c.lineTo(xw,yy);
+        }
+        c.strokeStyle='rgba(245,158,11,.6)'; c.lineWidth=1.4; c.stroke();
+        var mid=(x0+x1)/2;
+        c.fillStyle='rgba(5,10,20,.78)'; c.fillRect(mid,y-h*0.14,x1-mid,h*0.28);
+        c.strokeStyle='rgba(150,170,200,.35)'; c.setLineDash([3,3]); c.strokeRect(mid,y-h*0.14,x1-mid,h*0.28); c.setLineDash([]);
+        T(c,'半幅无信息',(mid+x1)/2,y,{s:Math.max(8.5,Math.min(10,w*0.019)),c:C.faint,a:'center',b:'middle'});
+      }
+      c.strokeStyle='rgba(120,160,220,.32)'; c.lineWidth=1; c.beginPath();
+      c.moveTo(x1,y); c.bezierCurveTo(x1+(sx-x1)*0.5,y,sx-34,h/2,sx-10,h/2); c.stroke();
+    });
+    c.fillStyle='rgba(159,192,232,.9)'; c.beginPath(); c.arc(sx-10,h/2,4,0,TAU); c.fill();
+    T(c,'y_t + σ_t',sx-10,h/2-10,{mono:1,s:Math.max(8.5,Math.min(10,w*0.019)),c:C.blue2,a:'center'});
+
+    var cols=7, rows=6, cw=sw/cols, ch=(h*0.86)/rows, top=h*0.07;
+    for (var i2=0;i2<42;i2++){
+      var r=Math.floor(i2/7), q=i2%7, a2=easeOut(seg(t,0.5+i2*0.028,0.9+i2*0.028));
+      if (a2<=0) continue;
+      var x3=sx+q*cw+1.5, y3=top+r*ch+1.5, ww=cw-3, hh=ch-3;
+      var noinfo=NOINFO.indexOf(i2)>=0;
+      rr(c,x3,y3,ww,hh,2);
+      c.fillStyle='rgba(120,160,220,'+(0.08*a2)+')'; c.fill();
+      if (noinfo){
+        c.strokeStyle='rgba(150,170,200,'+(0.3*a2)+')'; c.lineWidth=1; c.setLineDash([2,2]); c.stroke(); c.setLineDash([]);
+      } else {
+        var v2=OBS[i2]*a2;
+        c.fillStyle='rgba(111,165,224,'+(0.55*a2)+')';
+        c.fillRect(x3, y3+hh-hh*v2, ww, hh*v2);
+        c.strokeStyle='rgba(159,192,232,'+(0.5*a2)+')'; c.lineWidth=1; c.stroke();
+      }
+    }
+  }
+
+  /* 03 · 粒子滤波 */
+  var PARTS=[];
+  (function(){ for (var i=0;i<300;i++){
+    var a=rnd(i*1.7)*TAU, r=Math.sqrt(rnd(i*2.9));
+    PARTS.push({sx:Math.cos(a)*r*1.7, sy:Math.sin(a)*r*1.1, tx:Math.cos(a)*r*0.42, ty:Math.sin(a)*r*0.27, ph:rnd(i*5.3)*TAU});
+  }})();
+  function viz2(c,w,h,t){
+    var cx=w*0.5, cy=h*0.54, ux=w*0.34, uy=h*0.32;
+    c.strokeStyle='rgba(120,160,220,.12)'; c.lineWidth=1;
+    for (var gx=0; gx<w; gx+=w/10){ c.beginPath(); c.moveTo(gx,0); c.lineTo(gx,h); c.stroke(); }
+    for (var gy=0; gy<h; gy+=h/6){ c.beginPath(); c.moveTo(0,gy); c.lineTo(w,gy); c.stroke(); }
+    c.beginPath(); c.moveTo(w*0.05,h*0.82); c.bezierCurveTo(w*0.3,h*0.78,w*0.42,h*0.55,w*0.6,h*0.42); c.bezierCurveTo(w*0.74,h*0.33,w*0.86,h*0.3,w*0.97,h*0.26);
+    c.strokeStyle='rgba(31,72,128,.55)'; c.lineWidth=2; c.setLineDash([7,7]); c.stroke(); c.setLineDash([]);
+    var e=easeOut(seg(t,0.2,2.8));
+    for (var i=0;i<PARTS.length;i++){
+      var P=PARTS[i], j=Math.sin(t*1.5+P.ph)*(1-e)*0.06;
+      var x=cx+(lerp(P.sx,P.tx,e)+j)*ux, y=cy+(lerp(P.sy,P.ty,e)+j)*uy;
+      c.fillStyle='rgba(159,192,232,'+(0.35+0.35*e)+')';
+      c.fillRect(x-1,y-1,2,2);
+    }
+    var rx1=ux*lerp(1.7,0.42,e), ry1=uy*lerp(1.1,0.27,e);
+    c.beginPath(); c.ellipse(cx,cy,rx1,ry1,0,0,TAU); c.strokeStyle='rgba(111,165,224,'+(0.35+0.5*e)+')'; c.lineWidth=1.6; c.stroke();
+    c.beginPath(); c.ellipse(cx,cy,rx1*2,ry1*2,0,0,TAU); c.strokeStyle='rgba(111,165,224,'+(0.18+0.2*e)+')'; c.setLineDash([4,4]); c.stroke(); c.setLineDash([]);
+    c.strokeStyle='rgba(159,192,232,'+(0.7*e)+')'; c.lineWidth=1;
+    c.beginPath(); c.moveTo(cx-8,cy); c.lineTo(cx+8,cy); c.moveTo(cx,cy-8); c.lineTo(cx,cy+8); c.stroke();
+    T(c,'先验（宽）',cx,cy-uy*1.15,{s:Math.max(9,Math.min(11,w*0.022)),c:C.faint,a:'center',b:'middle'});
+    if (e>0.05) T(c,'后验 ±σ',cx,cy+ry1*2+14,{mono:1,s:Math.max(9,Math.min(11,w*0.022)),c:C.blue2,a:'center',b:'middle'});
+    T(c,'σ 随证据收窄',w-12,h-12,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.dim,a:'right'});
+  }
+
+  /* 04 · 轨迹族 */
+  var RED=[], BLUE=[];
+  (function(){
+    for (var k=0;k<36;k++){
+      var r=[], b=[];
+      for (var wk=0; wk<=8; wk+=0.5){
+        var nz=(rnd(k*7.7+wk*1.3)-0.5);
+        r.push(0.86 + 0.10*(wk/8) + nz*0.16*(0.25+wk/8));
+        b.push(0.86 - 0.25*seg(wk,0,4) - 0.16*seg(wk,4,8) + nz*0.14*(0.25+wk/8));
+      }
+      RED.push(r); BLUE.push(b);
+    }
+  })();
+  function viz3(c,w,h,t){
+    var padL=38, padR=14, padT=40, padB=24;
+    var X=function(wk){ return padL+(wk/8)*(w-padL-padR); };
+    var Y=function(v){ return h-padB-((v-0.2)/0.8)*(h-padT-padB); };
+    c.strokeStyle=C.grid; c.lineWidth=1;
+    [0.2,0.4,0.6,0.8,1.0].forEach(function(v){ c.beginPath(); c.moveTo(padL,Y(v)); c.lineTo(w-padR,Y(v)); c.stroke(); T(c,v.toFixed(1),padL-6,Y(v),{mono:1,s:9.5,c:C.faint,a:'right',b:'middle'}); });
+    [0,2,4,6,8].forEach(function(wk){ c.beginPath(); c.moveTo(X(wk),h-padB); c.lineTo(X(wk),h-padB+4); c.stroke(); T(c,wk+' 周',X(wk),h-padB+16,{mono:1,s:9.5,c:C.faint,a:'center'}); });
+    var ra=ease(seg(t,0.8,1.8));
+    c.fillStyle='rgba(245,158,11,'+(0.13*ra)+')'; c.fillRect(X(4),Y(1.0),X(6)-X(4),Y(0.7)-Y(1.0));
+    c.strokeStyle='rgba(245,158,11,'+(0.45*ra)+')'; c.setLineDash([4,4]); c.strokeRect(X(4),Y(1.0),X(6)-X(4),Y(0.7)-Y(1.0)); c.setLineDash([]);
+    T(c,'风险时点 · 第 4–6 周',X(5),Y(1.0)-8,{s:Math.max(9,Math.min(11,w*0.02)),c:C.amberInk,a:'center'});
+
+    var wmax=lerp(0,8,easeOut(seg(t,0.3,4.4))), n=Math.floor(wmax/0.5);
+    function drawSet(S,col,alpha){
+      for (var k=0;k<S.length;k++){
+        c.beginPath();
+        for (var i=0;i<=n;i++){ var x=X(i*0.5), y=Y(clamp(S[k][i],0.2,1)); if(i===0)c.moveTo(x,y); else c.lineTo(x,y); }
+        c.strokeStyle=col.replace('A',alpha); c.lineWidth=1; c.stroke();
+      }
+    }
+    drawSet(RED,'rgba(217,119,6,A)',0.16);
+    drawSet(BLUE,'rgba(111,165,224,A)',0.16);
+    function mean(S,col,lw){
+      c.beginPath();
+      for (var i=0;i<=n;i++){ var m=0; for (var k=0;k<S.length;k++) m+=S[k][i]; m/=S.length; var x=X(i*0.5), y=Y(clamp(m,0.2,1)); if(i===0)c.moveTo(x,y); else c.lineTo(x,y); }
+      c.strokeStyle=col; c.lineWidth=lw; c.stroke();
+    }
+    mean(RED,'#D97706',2.6); mean(BLUE,'#6fa5e0',2.6);
+    var cx=X(wmax);
+    c.strokeStyle='rgba(233,239,249,.5)'; c.lineWidth=1; c.beginPath(); c.moveTo(cx,Y(1.0)); c.lineTo(cx,Y(0.2)); c.stroke();
+    T(c,'不干预',X(0.5),Y(0.985),{s:Math.max(9.5,Math.min(11,w*0.021)),c:C.amberInk});
+    T(c,'先稳调度、再补资源',X(0.5),Y(0.93),{s:Math.max(9.5,Math.min(11,w*0.021)),c:C.blue2});
+  }
+
+  /* 05 · 候选路线 */
+  function viz4(c,w,h,t){
+    var ox=w*0.08, oy=h*0.5, gx=w*0.92, gy=h*0.44;
+    var routes=[
+      {c1:[w*0.34,h*0.1], c2:[w*0.64,h*0.14], lab:'A · 62%', cost:'低代价', col:C.blue},
+      {c1:[w*0.4,h*0.52], c2:[w*0.62,h*0.46], lab:'B · 48%', cost:'中代价', col:'rgba(150,170,200,.8)'},
+      {c1:[w*0.34,h*0.8], c2:[w*0.64,h*0.76], lab:'C · 55%', cost:'高代价', col:'rgba(150,170,200,.8)'}
+    ];
+    c.strokeStyle=C.grid; c.lineWidth=1;
+    for (var gx2=0; gx2<w; gx2+=w/12){ c.beginPath(); c.moveTo(gx2,0); c.lineTo(gx2,h); c.stroke(); }
+    var lock = t>2.4, scan = Math.floor(t/0.8)%3;
+    routes.forEach(function(R,i){
+      var on = lock ? i===0 : i===scan;
+      c.beginPath(); c.moveTo(ox,oy); c.bezierCurveTo(R.c1[0],R.c1[1],R.c2[0],R.c2[1],gx,gy);
+      c.strokeStyle = on ? R.col : 'rgba(150,170,200,.3)';
+      c.lineWidth = on ? 3.2 : 1.6;
+      if (!on && lock) c.setLineDash([5,5]);
+      c.stroke(); c.setLineDash([]);
+      var mx=(ox+gx)/2, my=(R.c1[1]+R.c2[1])/2;
+      T(c,R.lab,mx,my-10,{mono:1,s:Math.max(10,Math.min(12,w*0.024)),c:on?C.blue2:'rgba(219,231,247,.5)',a:'center'});
+      T(c,R.cost,mx,my+14,{s:Math.max(9,Math.min(10.5,w*0.021)),c:on?C.dim:C.faint,a:'center'});
+    });
+    c.fillStyle='rgba(159,192,232,.95)'; c.beginPath(); c.arc(ox,oy,5,0,TAU); c.fill();
+    c.strokeStyle='rgba(159,192,232,.95)'; c.lineWidth=2; c.beginPath(); c.arc(gx,gy,7,0,TAU); c.stroke();
+    T(c,'起点',ox,oy+18,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.dim,a:'center'});
+    T(c,'八周目标',gx,gy+20,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.dim,a:'center'});
+    var bx=w*0.16, bw2=w*0.68, by=h-16;
+    c.fillStyle='rgba(120,160,220,.14)'; rr(c,bx,by,bw2,6,3); c.fill();
+    c.fillStyle='rgba(111,165,224,.9)'; rr(c,bx,by,bw2*0.28*easeOut(seg(t,0.4,1.8)),6,3); c.fill();
+    T(c,'资源预算 0.28 / 1.00',bx,by-8,{mono:1,s:Math.max(9,Math.min(10.5,w*0.021)),c:C.dim});
+  }
+
+  /* 06 · 门控回环 */
+  function viz5(c,w,h,t){
+    var cx=w*0.42, cy=h*0.56, R=Math.min(w,h)*0.33;
+    c.beginPath(); c.arc(cx,cy,R,0,TAU); c.strokeStyle='rgba(245,158,11,.28)'; c.lineWidth=1.6; c.stroke();
+    c.beginPath(); c.arc(cx,cy,R*1.22,-Math.PI/2+Math.PI*1.5,-Math.PI/2);
+    c.strokeStyle='rgba(245,158,11,.4)'; c.setLineDash([4,4]); c.lineWidth=1.4; c.stroke(); c.setLineDash([]);
+    var ea=-Math.PI/2+Math.PI*1.5, ex=cx+Math.cos(ea)*R*1.22, ey=cy+Math.sin(ea)*R*1.22;
+    c.fillStyle='rgba(245,158,11,.6)'; c.beginPath(); c.arc(ex,ey,3,0,TAU); c.fill();
+    T(c,'EC 伦理回环',cx-R*1.22-10,cy+4,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.amberInk,a:'right',b:'middle'});
+    var names=['G0','G1','G2','G3','G4','G5'];
+    var prog = t<3 ? lerp(0,4,ease(seg(t,0.3,3))) : (t<4.3 ? lerp(4,2,ease(seg(t,3,4.3))) : lerp(2,6,ease(seg(t,4.3,7.2))));
+    for (var i=0;i<6;i++){
+      var ang=-Math.PI/2+i*(TAU/6), x=cx+Math.cos(ang)*R, y=cy+Math.sin(ang)*R;
+      var lit = prog >= i;
+      c.beginPath(); c.arc(x,y,6,0,TAU);
+      c.fillStyle = lit ? 'rgba(245,158,11,.9)' : 'rgba(16,31,54,.9)'; c.fill();
+      c.strokeStyle='rgba(245,158,11,.6)'; c.lineWidth=1.2; c.stroke();
+      T(c,names[i],cx+Math.cos(ang)*(R+18),cy+Math.sin(ang)*(R+18),{mono:1,s:Math.max(9,Math.min(11,w*0.022)),c:lit?C.amberInk:C.faint,a:'center',b:'middle'});
+    }
+    if (t>2.8 && t<4.5){
+      var a4=-Math.PI/2+4*(TAU/6), fx=cx+Math.cos(a4)*R, fy=cy+Math.sin(a4)*R;
+      c.beginPath(); c.arc(fx,fy,14,0,TAU); c.fillStyle='rgba(245,158,11,'+(0.45*(1-seg(t,2.8,4.5)))+')'; c.fill();
+    }
+    var pa=-Math.PI/2+prog*(TAU/6);
+    var reject = t>=3 && t<4.3;
+    c.beginPath(); c.arc(cx+Math.cos(pa)*R, cy+Math.sin(pa)*R, 5, 0, TAU);
+    c.fillStyle = reject ? '#F59E0B' : (t>=4.3 ? '#8fd3a8' : '#e9eff9'); c.fill();
+    T(c, t<4.3 ? '计划稿 ✕ 越界' : '修订稿 ✓ 通过', cx, cy, {s:Math.max(10,Math.min(12.5,w*0.025)),c:t<4.3?C.amberInk:C.green,a:'center',b:'middle'});
+    T(c, t<4.3 ? 'G4 拦截' : 'G0–G5 全通过', cx, cy+18, {mono:1,s:Math.max(9,Math.min(10.5,w*0.021)),c:C.faint,a:'center',b:'middle'});
+    // 右侧图例
+    var lx2 = cx + R*1.5;
+    if (lx2 + 90 < w){
+      var rows=[['#F59E0B','计划稿 → G4 拦截'],['#8fd3a8','修订稿 → 全通过']];
+      rows.forEach(function(rw,i){
+        var yy = cy - 22 + i*22;
+        c.fillStyle = rw[0]; c.beginPath(); c.arc(lx2, yy, 4, 0, TAU); c.fill();
+        T(c, rw[1], lx2+12, yy, {s:Math.max(9.5,Math.min(11,w*0.022)),c:C.dim,b:'middle'});
+      });
+    }
+  }
+
+  /* 07 / 09 · 时间线 */
+  var SERIES={
+    res:[.28,.31,.36,.41,.47,.50,.52,.54,.55],
+    rum:[.86,.82,.76,.69,.61,.57,.53,.49,.45],
+    lat:[.79,.73,.67,.62,.58,.52,.45,.38,.33],
+    adh:[.85,.85,.82,.80,.60,.66,.74,.79,.82]
+  };
+  function timeline(c,w,h,t,opt){
+    var padL=38, padR=96, padT=40, padB=26;
+    var X=function(wk){ return padL+(wk/8)*(w-padL-padR); };
+    var Y=function(v){ return h-padB-(v)*(h-padT-padB); };
+    c.strokeStyle=C.grid; c.lineWidth=1;
+    [0,.25,.5,.75,1].forEach(function(v){ c.beginPath(); c.moveTo(padL,Y(v)); c.lineTo(w-padR,Y(v)); c.stroke(); T(c,v.toFixed(2),padL-6,Y(v),{mono:1,s:9.5,c:C.faint,a:'right',b:'middle'}); });
+    [0,2,4,6,8].forEach(function(wk){ T(c,wk+' 周',X(wk),h-padB+16,{mono:1,s:9.5,c:C.faint,a:'center'}); });
+    if (opt.bands){
+      opt.bands.forEach(function(b){
+        var a=ease(seg(t,b.t0,b.t0+0.8));
+        c.fillStyle='rgba(111,165,224,'+(0.1*a)+')'; c.fillRect(X(b.a),Y(1),X(b.b)-X(b.a),Y(0)-Y(1));
+        T(c,b.lab,(X(b.a)+X(b.b))/2,Y(1)-6,{mono:1,s:Math.max(8.5,Math.min(10,w*0.02)),c:C.blue2,a:'center'});
+      });
+    }
+    if (opt.alert){
+      var aa=ease(seg(t,opt.alert.t0,opt.alert.t0+0.8));
+      c.strokeStyle='rgba(245,158,11,'+(0.85*aa)+')'; c.lineWidth=1.6; c.setLineDash([4,4]);
+      c.beginPath(); c.moveTo(X(4),Y(1)); c.lineTo(X(4),Y(0)); c.stroke(); c.setLineDash([]);
+      c.fillStyle='rgba(245,158,11,'+aa+')'; c.beginPath(); c.moveTo(X(4),Y(1)-14); c.lineTo(X(4)+7,Y(1)-2); c.lineTo(X(4)-7,Y(1)-2); c.closePath(); c.fill();
+      T(c,'第 4 周 · 加班周',X(4)+12,Y(1)-6,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.amberInk});
+      if (aa>0.4){
+        c.strokeStyle='rgba(159,192,232,'+(0.8*aa)+')'; c.lineWidth=1.4;
+        c.beginPath(); c.moveTo(X(4),Y(0.55)); c.quadraticCurveTo(X(3),Y(0.42),X(2.2),Y(0.55)); c.stroke();
+        T(c,'回滚 L4 → 重规划',X(2.2),Y(0.55)-10,{s:Math.max(9,Math.min(10.5,w*0.021)),c:C.blue2,a:'center'});
+      }
+    }
+    var wmax=lerp(0,8,easeOut(seg(t,opt.t0,opt.t1))), n=Math.floor(wmax+0.001);
+    opt.lines.forEach(function(L){
+      c.beginPath();
+      for (var i=0;i<=n;i++){ var x=X(i), y=Y(L.d[i]); if(i===0)c.moveTo(x,y); else c.lineTo(x,y); }
+      c.strokeStyle=L.col; c.lineWidth=2.4;
+      if (L.dash) c.setLineDash([5,4]);
+      c.stroke(); c.setLineDash([]);
+      var lx=X(n), ly=Y(L.d[n]);
+      c.fillStyle=L.col; c.beginPath(); c.arc(lx,ly,3,0,TAU); c.fill();
+      T(c,L.lab+' '+L.fmt(L.d[n]),lx+8,ly,{mono:1,s:Math.max(8.5,Math.min(10,w*0.02)),c:L.col,b:'middle'});
+    });
+  }
+  function viz6(c,w,h,t){
+    timeline(c,w,h,t,{t0:0.3,t1:5.2,
+      bands:[{a:0.2,b:2,lab:'GATE ＋ MODULATE',t0:0.4},{a:2.4,b:4,lab:'ALIGN ＋ RELINK',t0:1.6}],
+      lines:[
+        {d:SERIES.res, col:'#6fa5e0', lab:'资源', fmt:function(v){return v.toFixed(2);}},
+        {d:SERIES.rum, col:'#F59E0B', lab:'反刍', fmt:function(v){return v.toFixed(2);}},
+        {d:SERIES.lat, col:'#8fd3a8', lab:'潜伏期', fmt:function(v){return Math.round(v*120)+' min';}, dash:true}
+      ]});
+  }
+  function viz8(c,w,h,t){
+    timeline(c,w,h,t,{t0:0.2,t1:4.6, alert:{t0:1.2},
+      lines:[
+        {d:SERIES.adh, col:'#e9eff9', lab:'依从率', fmt:function(v){return Math.round(v*100)+'%';}},
+        {d:SERIES.rum2, col:'#F59E0B', lab:'反刍', fmt:function(v){return v.toFixed(2);}},
+        {d:SERIES.res2, col:'#6fa5e0', lab:'资源', fmt:function(v){return v.toFixed(2);}}
+      ]});
+  }
+  SERIES.rum2=[.86,.82,.76,.69,.72,.66,.58,.50,.45];
+  SERIES.res2=[.28,.31,.36,.41,.44,.48,.52,.55,.57];
+
+  /* 08 · 闭环 */
+  function viz7(c,w,h,t){
+    var names=['L1 观测','L2 估计','L3 推演','L4 规划','L5 执行'];
+    var bw=Math.min(96,w*0.15), gap=(w-bw*5)/6, y=h*0.42;
+    for (var i=0;i<5;i++){
+      var x=gap+i*(bw+gap);
+      rr(c,x,y-bw*0.28,bw,bw*0.56,6);
+      c.fillStyle='rgba(16,31,54,.9)'; c.fill();
+      c.strokeStyle='rgba(120,160,220,.4)'; c.lineWidth=1; c.stroke();
+      T(c,names[i],x+bw/2,y,{mono:1,s:Math.max(9,Math.min(11,w*0.022)),c:C.ink,a:'center',b:'middle'});
+      if (i<4){
+        c.strokeStyle='rgba(120,160,220,.5)'; c.lineWidth=1.5;
+        c.beginPath(); c.moveTo(x+bw,y); c.lineTo(x+bw+gap,y); c.stroke();
+      }
+    }
+    var x0=gap+bw/2, x4=gap+4*(bw+gap)+bw/2, yb=y+bw*0.28;
+    c.beginPath(); c.moveTo(x4,yb); c.lineTo(x4,yb+h*0.2); c.lineTo(x0,yb+h*0.2); c.lineTo(x0,yb);
+    c.strokeStyle='rgba(111,165,224,.75)'; c.lineWidth=2; c.setLineDash([6,5]); c.stroke(); c.setLineDash([]);
+    T(c,'执行记录回传 · 下一轮从新观测开始',(x0+x4)/2,yb+h*0.2+16,{s:Math.max(9.5,Math.min(11,w*0.022)),c:C.blue2,a:'center'});
+    for (var k=0;k<7;k++){
+      var u=((k/7)+(t*0.22))%1, px=lerp(x4,x0,u), py=yb+h*0.2;
+      c.fillStyle='rgba(143,208,168,'+(0.9*(1-Math.abs(u-0.5)*0.6))+')';
+      c.beginPath(); c.arc(px,py,2.6,0,TAU); c.fill();
+    }
+    var ex=w*0.86, ey=h*0.18, e=easeOut(seg(t,0.8,3));
+    c.beginPath(); c.ellipse(ex,ey,h*0.15,h*0.09,0,0,TAU);
+    c.strokeStyle='rgba(150,170,200,.5)'; c.setLineDash([3,3]); c.lineWidth=1; c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.ellipse(ex,ey,h*0.15*lerp(1,0.55,e),h*0.09*lerp(1,0.55,e),0,0,TAU);
+    c.strokeStyle='rgba(111,165,224,.9)'; c.lineWidth=1.6; c.stroke();
+    T(c,'σ 收窄',ex,ey+h*0.16,{mono:1,s:Math.max(8.5,Math.min(10,w*0.02)),c:C.blue2,a:'center'});
+  }
+
+  /* 10 · 维持期 */
+  function viz9(c,w,h,t){
+    var e=easeOut(seg(t,0.3,2.8));
+    var tiles=[
+      {lab:'入睡潜伏期', v:Math.round(lerp(95,40,e)), unit:'min', sub:'95 → 40', col:C.blue},
+      {lab:'后台反刍', v:lerp(0.86,0.61,e).toFixed(2), unit:'', sub:'0.86 → 0.61', col:C.amber},
+      {lab:'依从率', v:Math.round(lerp(0,85,e)), unit:'%', sub:'维持期', col:C.green}
+    ];
+    var tw=w/3;
+    tiles.forEach(function(TL,i){
+      var cx=tw*i+tw/2, a=ease(seg(t,0.2+i*0.3,0.9+i*0.3));
+      if (a<=0) return;
+      T(c,TL.lab,cx,h*0.2,{s:Math.max(10,Math.min(12,w*0.024)),c:C.dim,a:'center',b:'middle'});
+      T(c,String(TL.v)+(TL.unit?(TL.unit==='%'?TL.unit:' '+TL.unit):''),cx,h*0.42,{mono:1,w:'500',s:Math.max(18,Math.min(30,w*0.055)),c:TL.col,a:'center',b:'middle'});
+      T(c,TL.sub,cx,h*0.6,{mono:1,s:Math.max(9,Math.min(10.5,w*0.021)),c:C.faint,a:'center',b:'middle'});
+    });
+    var padL=tw*0.5, padR=tw*0.5, y0=h*0.68, y1=h*0.86;
+    var lat=[95,88,80,74,70,62,54,46,40];
+    c.beginPath();
+    for (var i2=0;i2<lat.length;i2++){
+      var x=padL+(i2/8)*(w-padL-padR), y=y1-((lat[i2]-30)/70)*(y1-y0);
+      if (i2===0) c.moveTo(x,y); else c.lineTo(x,y);
+    }
+    c.strokeStyle='rgba(111,165,224,.85)'; c.lineWidth=2; c.stroke();
+    var lx=padL+8/8*(w-padL-padR), ly=y1-((40-30)/70)*(y1-y0);
+    c.fillStyle='rgba(159,192,232,.95)'; c.beginPath(); c.arc(lx,ly,3.5,0,TAU); c.fill();
+    T(c,'潜伏期 95 → 40 min（八周）',padL,h-8,{mono:1,s:Math.max(9,Math.min(10.5,w*0.021)),c:C.dim});
+  }
+
+  var VIZ=[viz0,viz1,viz2,viz3,viz4,viz5,viz6,viz7,viz8,viz9];
 
   /* ---------- 主循环 ---------- */
-  function loop(ts){
+  function frame(ts){
+    var dt = Math.min(0.05, (ts - (frame._t || ts))/1000);
+    frame._t = ts;
     if (playing){
-      elapsed += Math.min(120, ts - (loop._t || ts));
-      var dur = scenes[cur].dur;
-      var pct = Math.min(1, elapsed / dur);
-      progressBar.style.width = (pct * 100).toFixed(2) + '%';
-      if (elapsed >= dur) goTo(cur + 1, false);
+      elapsed += dt*1000; sceneT += dt;
+      var dur = SCENES[cur].dur, pct = Math.min(1, elapsed/dur);
+      progressBar.style.width = (pct*100).toFixed(2)+'%';
+      if (elapsed >= dur) goTo(cur+1);
     }
-    loop._t = ts;
-    requestAnimationFrame(loop);
+    var p = still ? 1 : clamp(elapsed/SCENES[cur].dur, 0, 1);
+    if (still){
+      var tg = SCENES[cur].road;
+      RS.speed = tg.speed; RS.rain = tg.rain; RS.dawn = tg.dawn; RS.curve = tg.curve;
+      progressBar.style.width = '100%';
+    }
+    drawRoad(still ? 0 : dt, still ? 99 : sceneT);
+    var cv = vizs[cur];
+    if (cv && cv.getBoundingClientRect().width > 0){
+      var g = fitViz(cv);
+      VIZ[cur](g.c, g.w, g.h, still ? 99 : sceneT, p);
+    }
+    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(loop);
 
-  var hashScene = parseInt((location.hash || '').replace('#', ''), 10);
-  if (hashScene >= 1 && hashScene <= scenes.length){
-    document.body.classList.add('still');
-    goTo(hashScene - 1, true);
-    setPlaying(false);
-  } else {
-    goTo(0, false);
-    setPlaying(!reduceMotion);
+  window.addEventListener('resize', function(){ fitRoad(); });
+  fitRoad();
+
+  function applyHash(){
+    var m = /^#(\d+)$/.exec(location.hash || '') || /[?&]scene=(\d+)/.exec(location.search || '');
+    var n = m ? parseInt(m[1], 10) : 0;
+    if (n >= 1 && n <= SCENES.length){
+      still = true;
+      document.body.classList.add('still');
+      goTo(n-1);
+      setPlaying(false);
+      return true;
+    }
+    return false;
   }
+  window.addEventListener('hashchange', applyHash);
+
+  if (!applyHash()){
+    if (RM){
+      still = true;
+      document.body.classList.add('still');
+      goTo(0);
+      setPlaying(false);
+    } else {
+      goTo(0);
+      setPlaying(true);
+    }
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 <script>

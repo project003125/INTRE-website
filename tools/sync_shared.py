@@ -214,6 +214,19 @@ def main():
             if new_nav != nav_html:
                 body = body[:m.start()] + new_nav + body[m.end():]
                 nav_changed += 1
+        # 自带旧导航壳的页面（如 method/ 的 .global-nav）：结构不动，只把条目刷成与全站一致，
+        # 免得栏目改名、增减项后又被落在后面。
+        m = re.search(r'<div class="global-links">(.*?)</div>', body, re.S)
+        if m:
+            rendered = render_nav(page, body)
+            inner = re.search(r'<div class="nav-links"[^>]*>(.*?)</div>', rendered, re.S)
+            if inner:
+                links = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', inner.group(1))
+                new_links = '\n' + '\n'.join(
+                    '      <a href="%s">%s</a>' % (href, label.strip()) for href, label in links) + '\n    '
+                if new_links != m.group(1):
+                    body = body[:m.start(1)] + new_links + body[m.end(1):]
+                    nav_changed += 1
         if not only_nav:
             body = ensure_theme_color(body, page)
             body = ensure_footer_credit(body, page)

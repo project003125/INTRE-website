@@ -166,7 +166,7 @@ def build(key, mod, prev_mod, next_mod):
             <a href="../../compare/">对比</a>
             <a href="../../review/">复核</a>
             <a href="../../downloads/">下载</a>
-            <a href="../../glossary/">术语表</a>
+            <a href="../../glossary/">术语</a>
             <a href="../../statement/">自述</a>
         </div>
     </div>

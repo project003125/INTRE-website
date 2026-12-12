@@ -27,6 +27,17 @@
     --radius:16px;
     --shadow:0 20px 60px rgba(49,40,29,.08),0 2px 8px rgba(49,40,29,.04);
     --max:1180px;
+    /* 本页未引入 brand.css，字号阶梯需自带；数值与品牌一致，否则 var(--text-*) 全部失效、
+       一律回落到继承字号（此前标签/眉标/表格字都偏大，就是这一条引起的）。 */
+    --text-2xs:0.6875rem;
+    --text-xs:0.75rem;
+    --text-sm:0.875rem;
+    --text-base:1rem;
+    --text-md:1.125rem;
+    --text-lg:1.25rem;
+    --text-xl:1.5rem;
+    --text-2xl:2rem;
+    --text-3xl:2.5rem;
   }
   /* 夜间：与全站同一套深底。本页原是纸面长图，只换色不改版式。 */
   html[data-theme="dark"]{
@@ -130,6 +141,7 @@
   .eyebrow{
     display:flex;align-items:center;gap:10px;margin:0 0 12px;
     font-family:var(--mono);font-size: var(--text-2xs);letter-spacing:.19em;color:var(--red-deep);text-transform:uppercase;
+    word-break:keep-all;
   }
   .eyebrow::before{content:"";width:26px;height:1px;background:var(--red)}
   .section-heading h2{

@@ -1,0 +1,3 @@
+/* research/index.html · 页面专属样式
+   版式与 /downloads/ 同构，直接复用下载页的列表样式，避免两套骨架。 */
+@import url("downloads-local.css");

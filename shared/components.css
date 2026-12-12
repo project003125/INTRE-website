@@ -68,14 +68,14 @@ nav.site-nav {
   text-decoration: none;
   font-weight: 500;
   font-size: var(--text-xs);
-  padding: 0.3rem 0.62rem;
+  padding: 0.3rem 0.5rem;
   border-radius: var(--radius-sm);
   /* 统一最小宽度：active 药丸不因标签宽窄改变自身占位，右对齐排列下邻项不横移。
      2026-12-02：4.25→3.85rem —— 纸色胶囊入列后导航正好顶满 1180 容器，
      胶囊与「首页」之间只剩 11px，视觉上黏成一串；这一档收窄后恢复到 ~60px 呼吸位。
      2026-12-12：3.85→3.55rem、内距 0.7→0.62rem —— 导航增至 11 项后末项折行；
-     字号不动，只收药丸留白与最小占位，1279px 实测仍单行。 */
-  min-width: 3.55rem;
+     同日再加「研档」至 12 项，再收至 3.3rem／0.5rem，字号不动，1081–1920 实测单行。 */
+  min-width: 3.3rem;
   box-sizing: border-box;
   text-align: center;
   transition: transform var(--duration-fast) var(--ease-smooth), box-shadow var(--duration-fast) var(--ease-smooth);
@@ -235,13 +235,13 @@ nav.site-nav {
   }
 
   .nav-links a {
-    padding: 0.3rem 0.26rem;
+    padding: 0.3rem 0.22rem;
     font-size: var(--text-2xs);
-    min-width: 2.6rem;
+    min-width: 2.4rem;
   }
 
   .nav-links {
-    gap: 0.08rem;
+    gap: 0.06rem;
   }
 
   /* 同一档里把域胶囊的左右内距收一档（整名两段仍读得全），给纸色胶囊腾位 */

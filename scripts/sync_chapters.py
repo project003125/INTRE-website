@@ -502,17 +502,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <a href="/INTRE-website/" class="nav-logo">INTRE</a>
             <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
             <div class="nav-links" id="nav-menu">
-                <a href="/INTRE-website/">首页</a>
                 <a href="/INTRE-website/pmfs/">PMFS</a>
                 <a href="/INTRE-website/uplp/">UPLP</a>
                 <a href="/INTRE-website/unip/">UNIP</a>
                 <a href="/INTRE-website/ubmp/">UBMP</a>
-                <a href="/INTRE-website/pse/">PSE</a>
+                <a href="/INTRE-website/pse/">PSCE</a>
                 <a href="/INTRE-website/rever/">REVER</a>
                 <a href="/INTRE-website/textbook/" class="active">教材</a>
                 <a href="/INTRE-website/compare/">对比</a>
-                <a href="/INTRE-website/downloads/">资料</a>
+                <a href="/INTRE-website/research/">研档</a>
+                <a href="/INTRE-website/downloads/">下载</a>
                 <a href="/INTRE-website/glossary/">术语表</a>
+                <a href="/INTRE-website/principal/">主理</a>
             </div>
         </div>
     </nav>

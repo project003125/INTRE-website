@@ -60,7 +60,7 @@ export function createHeroScene(canvas, options = {}) {
     try {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.55, 0.8));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.25, 0.45, 0.88));
       composer.addPass(new OutputPass());
     } catch (error) {
       composer = null;
@@ -82,7 +82,7 @@ export function createHeroScene(canvas, options = {}) {
   const hero = makeCore(glowTex, lite);
   const phenomena = makeVortex(glowTex, lite);
   const lattice = makeLattice(glowTex);
-  const brain = makeBrain(glowTex, lite);
+  const brain = makeBrain(glowTex, lite, () => { if (reduced && !disposed) renderOnce(); });
 
   scene.add(dust);
   scene.add(hero.group);
@@ -98,9 +98,9 @@ export function createHeroScene(canvas, options = {}) {
   const ANCHORS = ['#act-1 .hero-copy', '#act-2 .section-copy', '#act-3 .function-workspace', '#act-4 .neural-copy'];
   const DESK_POS = [[2.15, 0.1, -0.4], [2.0, 0.05, 0], [2.15, 0.15, 0], [2.45, -0.02, 0]];
   const MOB_POS = [[0, 0.6, -1.4], [0, 0.35, -1.8], [0, 0.15, -1.6], [0, -0.1, -1.2]];
-  const MOB_SCALE = [0.42, 0.8, 0.95, 1.1];
+  const MOB_SCALE = [0.76, 0.52, 0.85, 0.91];
   // 移动端主体纵向落点：镜头跟随主体，故屏幕位置由纵向偏移决定
-  const MOB_YSHIFT = [2.7, 0.5, 0.5, 0.5];
+  const MOB_YSHIFT = [0, 0, 0, 0];
   const aimShifts = [1.55, 1.55, 1.55, 1.55];
   const aimYShifts = [0, 0, 0, 0];
   const solver = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
@@ -148,13 +148,13 @@ export function createHeroScene(canvas, options = {}) {
 
     const mobile = w <= 760;
     fadeScale[2] = mobile ? 0.14 : 1;
-    fadeScale[0] = mobile ? 0.55 : 1;
+    fadeScale[0] = mobile ? 0.96 : 1;
 
     worlds.forEach((world, i) => {
       const group = world.group;
       if (mobile) {
         group.position.set(...MOB_POS[i]);
-        group.scale.setScalar(MOB_SCALE[i]);
+        group.scale.setScalar(MOB_SCALE[i]*Math.min(1,(w/h)*2.4));
         aimShifts[i] = 0;
         aimYShifts[i] = MOB_YSHIFT[i];
         return;
@@ -194,10 +194,10 @@ export function createHeroScene(canvas, options = {}) {
 
   function weights(p) {
     return [
-      1 - smoothstep(0.20, 0.35, p),
-      smoothstep(0.20, 0.35, p) * (1 - smoothstep(0.57, 0.70, p)),
-      smoothstep(0.57, 0.70, p) * (1 - smoothstep(0.84, 0.95, p)),
-      smoothstep(0.84, 0.95, p)
+      1 - smoothstep(0.13, 0.27, p),
+      smoothstep(0.13, 0.27, p) * (1 - smoothstep(0.45, 0.61, p)),
+      smoothstep(0.45, 0.61, p) * (1 - smoothstep(0.79, 0.93, p)),
+      smoothstep(0.79, 0.93, p)
     ];
   }
 
@@ -255,7 +255,13 @@ export function createHeroScene(canvas, options = {}) {
       camPos.z + Math.sin(t * 0.13) * 0.06
     );
     const damping = 1 - Math.exp(-dt * 0.0055);
-    lookTarget.lerp(aim, damping);
+    if (reduced) lookTarget.copy(aim);
+    else lookTarget.lerp(aim, damping);
+    if (canvas.clientWidth <= 760) {
+      const x = canvas.clientWidth, y = canvas.clientHeight;
+      const down = .205*w[0]+.278*w[1]+.193*w[3];
+      camera.setViewOffset(x,y,x*.027,-down*y,x,y);
+    } else if (camera.view?.enabled) camera.clearViewOffset();
     camera.lookAt(lookTarget);
   }
 
@@ -336,7 +342,7 @@ export function createHeroScene(canvas, options = {}) {
       brain.rings.rotation.y = t * 0.14;
       brain.rings.rotation.x = Math.sin(t * 0.2) * 0.12;
       brain.scan.update(t);
-      brain.coreLight.intensity = 1.3 + Math.sin(t * 1.5) * 0.45;
+      brain.coreLight.intensity = .36 + Math.sin(t * .6) * .05;
       if (lattice.group.visible) {
         lattice.group.rotation.y = Math.sin(t * 0.16) * 0.16 - 0.04;
         lattice.group.rotation.x = -0.1 + Math.cos(t * 0.2) * 0.03;
@@ -895,11 +901,11 @@ function makeLattice(glowTex) {
 
 /* ---------------- 神经层：解剖脑 + DTI ---------------- */
 
-function makeBrain(glowTex, lite) {
+function makeBrain(glowTex, lite, onReady) {
   const group = new THREE.Group();
   group.rotation.set(-0.08, -0.95, -0.02);
 
-  const coreLight = new THREE.PointLight(0x66c8ff, 1.5, 3.0, 2);
+  const coreLight = new THREE.PointLight(0x66c8ff, .37, 3.0, 2);
   group.add(coreLight);
   const fill = new THREE.PointLight(0x7a6bff, 0.9, 4.2);
   fill.position.set(-1.2, 0.5, -0.9);
@@ -954,9 +960,9 @@ function makeBrain(glowTex, lite) {
   };
 
   const cortex = new THREE.MeshStandardMaterial({
-    color: 0x6fa6c8, emissive: 0x0b3356, emissiveIntensity: 0.38,
-    roughness: 0.55, metalness: 0.22, transparent: true, opacity: 0.22,
-    depthWrite: false, side: THREE.DoubleSide
+    color: 0x387cbd, emissive: 0x0c304d, emissiveIntensity: 0.32,
+    roughness: 0.55, metalness: 0.12, transparent: true, opacity: 0.56,
+    depthWrite: true, side: THREE.FrontSide
   });
   const cerebellum = new THREE.MeshStandardMaterial({
     color: 0x5a8fb0, emissive: 0x082641, emissiveIntensity: 0.5,
@@ -970,8 +976,8 @@ function makeBrain(glowTex, lite) {
     color: COL.beam, wireframe: true, transparent: true, opacity: 0.026,
     blending: THREE.AdditiveBlending, depthWrite: false
   });
-  const rimMat = fresnelMaterial(0x5aa8e8, 2.4, 0.3);
-  const rimViolet = fresnelMaterial(0x7f6bff, 3.4, 0.14);
+  const rimMat = fresnelMaterial(0x82c4ff, 2.4, 0.18);
+  const rimViolet = fresnelMaterial(0x5f8fff, 3.4, 0.04);
 
   fetch('../assets/brain-anatomy.bin')
     .then(response => {
@@ -1021,6 +1027,7 @@ function makeBrain(glowTex, lite) {
         }
       }
       fades.push(...registerFades(group).filter(m => !fades.includes(m)));
+      onReady();
     })
     .catch(() => { group.userData.anatomyUnavailable = true; });
 
@@ -1030,10 +1037,8 @@ function makeBrain(glowTex, lite) {
     return null;
   }
 
-  const fades = registerFades(group);
-
-  const { fibers } = buildFibers(lite ? 0.34 : 0.58, 20261101, 0.62, lite ? 32 : 48);
-  const keep = new Set(['CC', 'CST', 'AF', 'CG', 'SLF', 'ILF', 'UF', 'IFOF', 'FX', 'OR']);
+  const { fibers } = buildFibers(lite ? 0.115 : 0.207, 20261101, 2.12, lite ? 32 : 48);
+  const keep = new Set(['CC', 'CST', 'AF', 'CG', 'SLF', 'ILF', 'UF', 'IFOF', 'FX', 'OR', 'CR', 'ATR']);
   const positions = [];
   const colors = [];
   const color = new THREE.Color();
@@ -1042,13 +1047,26 @@ function makeBrain(glowTex, lite) {
 
   for (const fiber of fibers) {
     if (!keep.has(fiber.tract.id)) continue;
+    // Reject procedural outliers at the fans before drawing either paths or signals.
+    let inside = true;
+    for (let i=0; i<fiber.pts.length; i+=3) {
+      const x=fiber.pts[i], y=fiber.pts[i+1], z=fiber.pts[i+2];
+      if (x*x/.46 + (y-.06)**2/.45 + z*z/.64 > 1.04) {
+        inside = false;
+        break;
+      }
+    }
+    if (!inside) continue;
     paths.push(fiber.pts);
     const samples = fiber.pts.length / 3;
     for (let i = 0; i < samples - 1; i++) {
       for (const j of [i, i + 1]) {
         positions.push(fiber.pts[j * 3], fiber.pts[j * 3 + 1], fiber.pts[j * 3 + 2]);
         const c = decFromTangent(fiber.tan[j * 3], fiber.tan[j * 3 + 1], fiber.tan[j * 3 + 2]);
-        color.setRGB(0.06 + c[0] * 0.85, 0.07 + c[1] * 0.8, 0.1 + c[2] * 0.88, THREE.SRGBColorSpace);
+        const [x,z,y]=c.map(v=>v*v);
+        const total=x+z+y;
+        color.setRGB((.9*x+.31*z+.31*y)/total,(.51*x+.77*z+.58*y)/total,
+          (.48*x+.71*z+.98*y)/total,THREE.SRGBColorSpace);
         colors.push(color.r, color.g, color.b);
         if (i % 9 === 0 && j === i) sparks.push(fiber.pts[j * 3], fiber.pts[j * 3 + 1], fiber.pts[j * 3 + 2]);
       }
@@ -1059,7 +1077,7 @@ function makeBrain(glowTex, lite) {
   fiberGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   fiberGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   const fiberLines = new THREE.LineSegments(fiberGeo, new THREE.LineBasicMaterial({
-    vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.NormalBlending
+    vertexColors: true, transparent: true, opacity: 0.16, depthTest: false, depthWrite: false, blending: THREE.NormalBlending
   }));
   fiberLines.renderOrder = 4;
   group.add(fiberLines);
@@ -1067,7 +1085,7 @@ function makeBrain(glowTex, lite) {
   const sparkGeo = new THREE.BufferGeometry();
   sparkGeo.setAttribute('position', new THREE.Float32BufferAttribute(sparks, 3));
   const sparkPoints = new THREE.Points(sparkGeo, new THREE.PointsMaterial({
-    map: glowTex, color: COL.ice, size: 0.03, transparent: true, opacity: 0.25,
+    map: glowTex, color: COL.ice, size: 0.009, transparent: true, opacity: 0.08,
     blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
   }));
   sparkPoints.renderOrder = 5;
@@ -1138,7 +1156,8 @@ function makeBrain(glowTex, lite) {
     }
   };
 
-  return { group, fades: registerFades(group), signals, rings, scan, coreLight };
+  const fades = registerFades(group);
+  return { group, fades, signals, rings, scan, coreLight };
 }
 
 function makeDust(count, glowTex) {

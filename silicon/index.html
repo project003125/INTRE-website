@@ -19,9 +19,9 @@
 
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
-<link rel="stylesheet" href="../shared/brand.css?v=949c93e3">
-<link rel="stylesheet" href="../shared/components.css?v=4372dbe1">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=59f7379f">
+<link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
+<link rel="stylesheet" href="../shared/components.css?v=eedfddaf">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=338c376a">
 <link rel="stylesheet" href="shared.css?v=20261207b">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="../shared/pages/silicon-index.css?v=5ed566f5">
@@ -71,6 +71,8 @@
 }
 </script>
 
+    <link rel="stylesheet" href="../shared/classic.css?v=870cbf37">
+    <script defer src="../shared/classic-sky.js?v=7d281e4d"></script>
 </head>
 
 <body data-domain="silicon">
@@ -95,7 +97,7 @@
 <main id="main-content">
 
 <!-- ==================== HERO ==================== -->
-<section class="hero">
+<section class="hero classic-hero">
   <!-- 调度图景粒子画布（与碳基首页 stateSpaceCanvas 同一视觉语言，色取自域 token） -->
   <canvas class="hero-canvas" id="dispatchCanvas" aria-hidden="true"></canvas>
   <!-- 几何语汇：三角 = 三层架构（内联 SVG，与碳基首页同源；公共件对 .geo-triangle 只给定位与透明度，几何须自带） -->
@@ -129,8 +131,8 @@
     </div>
     <p class="hero-tagline">在行的几项智能科学工程，共用一套语法，守住同一条边界。</p>
     <div class="glance" role="list" aria-label="工程速览">
-      <span role="listitem">01 / 核心理论</span><span role="listitem">19 / AOSE</span><span role="listitem">20 / ICRE</span>
-      <span role="listitem">22 / ISCE</span><span role="listitem">26 / SIPE</span><span role="listitem">14 / ENGRAM 分支</span>
+      <span role="listitem"><a href="core/">01 / 核心理论</a></span><span role="listitem"><a href="aose/">19 / AOSE</a></span><span role="listitem"><a href="icre/">20 / ICRE</a></span>
+      <span role="listitem"><a href="isce/">22 / ISCE</a></span><span role="listitem"><a href="sipe/">26 / SIPE</a></span><span role="listitem"><a href="engram/">14 / ENGRAM 分支</a></span>
     </div>
     <!-- 结构计数卡＝碳基 .hero-stats 同名件。四格一律是坐标结构数（两域／三轴／四算子／五层），
          不碰任何测量值；工程数不在这里重复（上面速览条已逐一列名）。
@@ -158,29 +160,7 @@
 
 <!-- ==================== 结构计数带 · 本页骨架的可数项 ==================== -->
 <!-- 四枚牌全是结构性计数（工程数／语法套数／层坐标数／对外读数），非实证读数 -->
-<section class="identity-strip" aria-label="结构计数">
-  <div class="identity-grid">
-    <div class="identity-item reveal">
-      <span class="identity-num">06</span>
-      <span class="identity-label">在行工程 · ACTIVE PROJECTS</span>
-    </div>
-    <div class="identity-item reveal" data-delay="1">
-      <span class="identity-num">02</span>
-      <span class="identity-label">套语法 · GRAMMARS</span>
-      <span class="identity-note">M-R-D-S / G-M-A-R</span>
-    </div>
-    <div class="identity-item reveal" data-delay="2">
-      <span class="identity-num">03</span>
-      <span class="identity-label">层坐标 · LAYERS</span>
-      <span class="identity-note">R1–R3</span>
-    </div>
-    <div class="identity-item reveal" data-delay="3">
-      <span class="identity-num">00</span>
-      <span class="identity-label">对外读数 · EXTERNAL READINGS</span>
-      <span class="identity-flag">Locked · 锁空</span>
-    </div>
-  </div>
-</section>
+
 
 <div class="container">
 
@@ -238,6 +218,29 @@
       <p>对接 AI Agent 可观测性与控制平面，为 26 号供 R-D-S／G-M-A-R 边界的上游经验证据。</p>
     </div></a>
   </div>
+<section class="identity-strip" aria-label="结构计数">
+  <div class="identity-grid">
+    <div class="identity-item reveal">
+      <span class="identity-num">06</span>
+      <span class="identity-label">在行工程 · ACTIVE PROJECTS</span>
+    </div>
+    <div class="identity-item reveal" data-delay="1">
+      <span class="identity-num">02</span>
+      <span class="identity-label">套语法 · GRAMMARS</span>
+      <span class="identity-note">M-R-D-S / G-M-A-R</span>
+    </div>
+    <div class="identity-item reveal" data-delay="2">
+      <span class="identity-num">03</span>
+      <span class="identity-label">层坐标 · LAYERS</span>
+      <span class="identity-note">R1–R3</span>
+    </div>
+    <div class="identity-item reveal" data-delay="3">
+      <span class="identity-num">00</span>
+      <span class="identity-label">对外读数 · EXTERNAL READINGS</span>
+      <span class="identity-flag">Locked · 锁空</span>
+    </div>
+  </div>
+</section>
 </section>
 
 <!-- ==================== 立场陈述 ==================== -->
@@ -515,198 +518,7 @@
         revealEls.forEach(function (el) { io.observe(el); });
     }
 
-    /* ---------- 调度图景画布 ---------- */
-    var canvas = document.getElementById('dispatchCanvas');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var hero = canvas.parentElement;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0;
-    var particles = [];
-    var LINK_DIST = 130;          // 与碳基首页同一档：连线阈值 / 速度 / 密度公式一致
-    var PACKET_SPEED = 0.006;     // 数据包沿连线巡游的相位步进
-
-    /* 品牌色经探针解析：var() 在计算值层被替换为 token 实际色，
-       因此只登记 token 名，不在脚本里写死任何十六进制色值。 */
-    var probe = document.createElement('span');
-    probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;' +
-                          'overflow:hidden;visibility:hidden;pointer-events:none;';
-    document.body.appendChild(probe);
-
-    function readToken(name, fallback) {
-        probe.style.color = 'var(' + name + ')';
-        var s = window.getComputedStyle(probe).color;
-        var m = s && s.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/);
-        return m ? { r: +m[1], g: +m[2], b: +m[3] } : fallback;
-    }
-
-    var COL_NODE = { r: 255, g: 255, b: 255 };
-    var COL_DOT = { r: 255, g: 255, b: 255 };
-    var COL_ACCENT = { r: 255, g: 255, b: 255 };
-    var domainMark = '__never__';
-
-    function syncTokens(force) {
-        var mark = document.body.getAttribute('data-domain');
-        if (!force && mark === domainMark) return;
-        domainMark = mark;
-        COL_NODE = readToken('--color-navy-400', COL_NODE);     // 节点与连线（域主色）
-        COL_DOT = readToken('--color-white', COL_DOT);          // 普通观测点
-        COL_ACCENT = readToken('--color-amber-500', COL_ACCENT);// 琥珀重点（两域同值）
-    }
-
-    function resize() {
-        syncTokens(false);
-        W = hero.offsetWidth;
-        H = hero.offsetHeight;
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seed();
-    }
-
-    function seed() {
-        particles = [];
-        var count = Math.max(36, Math.min(80, Math.round(W * H / 16000)));
-        for (var i = 0; i < count; i++) {
-            var roll = Math.random();
-            var type = roll < 0.08 ? 'hub' : (roll < 0.14 ? 'accent' : 'dot');
-            particles.push({
-                x: Math.random() * W,
-                y: Math.random() * H,
-                vx: (Math.random() - 0.5) * 0.28,
-                vy: (Math.random() - 0.5) * 0.28,
-                r: type === 'hub' ? 3 : (type === 'accent' ? 2.2 : 1.4),
-                type: type,
-                phase: Math.random()
-            });
-        }
-    }
-
-    function rgba(c, a) {
-        return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-
-        /* 连线：同一套语法把节点织成调度网（透明度随距离衰减，与碳基同档） */
-        var i, j, a, b, dx, dy, d;
-        for (i = 0; i < particles.length; i++) {
-            for (j = i + 1; j < particles.length; j++) {
-                a = particles[i]; b = particles[j];
-                dx = a.x - b.x; dy = a.y - b.y;
-                d = Math.sqrt(dx * dx + dy * dy);
-                if (d < LINK_DIST) {
-                    ctx.strokeStyle = rgba(COL_NODE, (1 - d / LINK_DIST) * 0.16);
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(b.x, b.y);
-                    ctx.stroke();
-                }
-            }
-        }
-
-        /* 节点：hub＝方形调度位（包豪斯几何语汇，带同色描边光框）；
-           accent＝琥珀重点；dot＝白色观测点 */
-        for (i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            if (p.type === 'hub') {
-                ctx.fillStyle = rgba(COL_NODE, 0.85);
-                ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-                ctx.strokeStyle = rgba(COL_NODE, 0.25);
-                ctx.lineWidth = 1;
-                ctx.strokeRect(p.x - p.r - 4, p.y - p.r - 4, (p.r + 4) * 2, (p.r + 4) * 2);
-            } else {
-                ctx.fillStyle = p.type === 'accent' ? rgba(COL_ACCENT, 0.8) : rgba(COL_DOT, 0.5);
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        /* 数据包：hub 向最近节点沿连线巡游，寓意「同一语法在实例间被读取」 */
-        var sent = 0;
-        for (i = 0; i < particles.length && sent < 4; i++) {
-            var hub = particles[i];
-            if (hub.type !== 'hub') continue;
-            var target = null, best = LINK_DIST;
-            for (j = 0; j < particles.length; j++) {
-                var q = particles[j];
-                if (q === hub) continue;
-                dx = hub.x - q.x; dy = hub.y - q.y;
-                d = Math.sqrt(dx * dx + dy * dy);
-                if (d < best) { best = d; target = q; }
-            }
-            if (!target) continue;
-            sent++;
-            ctx.fillStyle = rgba(COL_NODE, 0.9);
-            ctx.beginPath();
-            ctx.arc(hub.x + (target.x - hub.x) * hub.phase,
-                    hub.y + (target.y - hub.y) * hub.phase, 1.6, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-
-    function step() {
-        for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
-            if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
-            p.phase += PACKET_SPEED;
-            if (p.phase > 1) p.phase = 0;
-        }
-        draw();
-        rafId = window.requestAnimationFrame(step);
-    }
-
-    /* 离屏/后台暂停 rAF，省电省 CPU（与碳基首页同一处理） */
-    var rafId = null;
-    var isVisible = true;
-    var inViewport = true;
-
-    function startAnim() {
-        if (!rafId && isVisible && inViewport && !reduceMotion) {
-            rafId = window.requestAnimationFrame(step);
-        }
-    }
-    function stopAnim() {
-        if (rafId) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-        }
-    }
-
-    document.addEventListener('visibilitychange', function () {
-        isVisible = !document.hidden;
-        if (isVisible) startAnim(); else stopAnim();
-    });
-
-    if ('IntersectionObserver' in window) {
-        var ioCanvas = new IntersectionObserver(function (entries) {
-            inViewport = entries[0].isIntersecting;
-            if (inViewport) startAnim(); else stopAnim();
-        }, { threshold: 0.01 });
-        ioCanvas.observe(canvas);
-    }
-
-    resize();
-    window.addEventListener('resize', function () {
-        resize();
-        if (reduceMotion) draw(); // 静态降级时 resize 也要重绘一帧
-    });
-
-    if (reduceMotion) {
-        draw(); // 降级：仅绘制静态一帧
-    } else {
-        startAnim();
-    }
-})();
+    })();
 </script>
 <script src="../shared/domain-switch.js?v=11c6f749"></script>
 <script src="../shared/gate.js?v=07914efb" defer></script>

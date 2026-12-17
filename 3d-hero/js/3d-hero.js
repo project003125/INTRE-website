@@ -37,7 +37,12 @@ function readProgress() {
   const max = document.documentElement.scrollHeight - innerHeight;
   progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
   if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
-  sceneController?.setProgress(progress);
+  // Map each chapter to its camera keyframe even when the text wraps.
+  const index = Math.max(0, acts.findLastIndex(act => act.getBoundingClientRect().top <= 1));
+  const start = acts[index].getBoundingClientRect().top;
+  const end = acts[index+1]?.getBoundingClientRect().top || innerHeight;
+  const fraction = Math.max(0, Math.min(1, -start / Math.max(1, end-start)));
+  sceneController?.setProgress((index + fraction) / 3);
 }
 
 function syncActiveFromScroll() {
@@ -179,7 +184,7 @@ async function initScene() {
     const testCanvas = document.createElement('canvas');
     const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
     if (!gl) throw new Error('WebGL unavailable');
-    const { createHeroScene } = await import('./brain-scene.js?v=20261204a');
+    const { createHeroScene } = await import('./brain-scene.js?v=af6df6d4');
     sceneController = createHeroScene(document.querySelector('#scene'), {
       lite: params.has('lite'),
       reducedMotion,
@@ -192,7 +197,7 @@ async function initScene() {
       onNodePick: index => showDetailByIndex(index, true)
     });
     sceneController.setAct(activeAct);
-    sceneController.setProgress(progress);
+    readProgress();
     document.querySelector('#render-status').textContent = params.has('lite') ? 'LITE' : '3D';
   } catch (error) {
     console.warn('3D 场景不可用，已切换文字模式。');

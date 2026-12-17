@@ -885,3 +885,57 @@ body.force-text .veil {
   /* 巨号章节水印与右下检索球同处一角，窄屏让位给正文 */
   .act-index { display: none; }
 }
+
+/* Keep the orbital composition and the side rail of the classic experience. */
+.eyebrow {color:#efc581; font-size:12px; letter-spacing:.17em}
+.eyebrow::before {content:""; display:inline-block; width:29px; height:1px; background:#deb473; vertical-align:middle; margin-right:12px}
+.glass-panel {border:1px solid #92bcdf38; box-shadow:0 18px 60px #0209183b; background:linear-gradient(132deg,#102b48e8,#06162ce8)}
+.act-rail a[aria-current=step] {color:#ffdc9c}
+.section-note,.hint {font-size:12px; color:#adcae5}
+.formula-chip {color:#ffe2ac; border-color:#ddb36e63}
+.act-index {opacity:.6}
+.topbar .brand,.topbar .text-mode {color:#f4f8ff}
+.dec-legend {gap:18px}
+.dec-legend span,.channel-links small,.experience-footer {font-size:13px}
+.dec-legend i {box-shadow:none}
+.dec-legend .dec-x {background:#f7aaa5}
+.dec-legend .dec-y {background:#89d9b7}
+.dec-legend .dec-z {background:#86bafc}
+body .gx-dock .gx-tab {border-radius:9px; background:#122f50; border:1px solid #f7cb8455; box-shadow:none}
+@media(min-width:761px) {
+  .hero-copy {width:min(42vw,710px)}
+  .hero-copy h1 {font-size:clamp(80px,11vw,185px); letter-spacing:-.025em}
+  .hero-statement {font-size:clamp(23px,2vw,34px)}
+  .function-layout :is(.function-workspace,.function-heading,.function-caption) {width:min(52vw,815px)}
+  .act-rail a {font-size:11px}
+}
+@media(min-width:761px) and (max-width:1090px) {
+  .function-layout :is(.function-workspace,.function-heading,.function-caption) {width:min(62vw,630px)}
+  .function-workspace {grid-template-columns:minmax(0,1fr) 38%}
+  .neural-copy,.section-copy {width:43vw; padding:24px}
+  .neural-copy h2,.section-copy h2 {font-size:42px}
+}
+@media(max-width:760px) {
+  .hero-layout,.split-layout,.neural-layout {align-items:flex-start; justify-content:flex-start; padding-top:clamp(76px,11vh,110px)}
+  .hero-copy h1 {font-size:clamp(60px,21.2vw,106px); margin-bottom:18px}
+  .hero-copy .eyebrow {margin-bottom:17px}
+  .hero-statement {font-size:clamp(18px,4.5vw,23px); margin-bottom:16px}
+  .section-copy,.neural-copy {margin-bottom:0; padding:20px 18px; width:100%}
+  .neural-copy h2,.section-copy h2 {font-size:34px; margin-bottom:14px}
+  .section-copy h2 br {display:none}
+  .channel-links {margin-top:10px}
+  .channel-links a {min-height:38px}
+  .eyebrow,.section-note,.dec-legend span {font-size:10px}
+  .dec-legend {gap:12px}
+  .top-actions {padding-right:38px}
+  body .gx-dock[data-open=false]:not(.gx-dragging) {right:10px; top:9px; bottom:auto}
+  body .gx-dock .gx-tab {width:35px; height:35px; background:none; border:none}
+}
+
+
+@media (max-width:760px) {
+  body:not(.force-text):not(.no-webgl) .veil {background:linear-gradient(180deg,#03122580,transparent 66%)}
+  .act-rail {right:5px}
+  .act-inner {padding-right:40px}
+  .neural-copy .section-note {margin-top:9px}
+}

@@ -110,6 +110,7 @@ window.addEventListener('storage', function (e) {
 
     function setMenuState(menu, button, isOpen) {
         menu.classList.toggle('open', isOpen);
+        if (!isOpen) menu.querySelectorAll('details[open]').forEach(item => item.open = false);
         button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         // 仅移动端管理 aria-hidden；桌面端导航恒可见，不设此属性
         if (isMobile()) {
@@ -120,7 +121,7 @@ window.addEventListener('storage', function (e) {
     }
 
     function getMenuItems(menu) {
-        return Array.from(menu.querySelectorAll('a'));
+        return Array.from(menu.querySelectorAll('summary, a')).filter(item => item.getClientRects().length);
     }
 
     function trapFocus(event, menu) {
@@ -257,3 +258,25 @@ window.addEventListener('storage', function (e) {
     window.addEventListener('load', scan);
     window.addEventListener('orientationchange', scan);
 })();
+
+// Group the six carbon research links while preserving their original URLs.
+(() => {
+ const nav=document.querySelector('.site-nav .nav-links');
+ if(!nav)return;
+ const links=Array.from(nav.querySelectorAll(':scope > a')).slice(0,6);
+ if(links.map(a=>a.textContent.trim()).join(' ')!=='PMFS PSCE UPLP UNIP UBMP REVER')return;
+   const menu=document.createElement('details');
+   menu.className='research-menu';
+   menu.innerHTML='<summary>研究模块</summary><div></div>';
+   const names=['状态语法','仿真引擎','语义端口','神经端口','行为端口','伦理护栏'];
+   links.forEach((a,i)=>{
+     const desc=document.createElement('span');desc.textContent=names[i];a.append(desc);menu.lastChild.append(a);
+   });
+   if(menu.querySelector('a.active'))menu.firstChild.className='active';
+   nav.prepend(menu);
+   document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+   document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+   document.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstChild.focus();e.stopImmediatePropagation()}
+   },true);
+ })();

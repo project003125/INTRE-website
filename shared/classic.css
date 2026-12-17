@@ -194,3 +194,13 @@
   #main-content .classic-hero .hero-stats .stat-card .stat-channels {gap:1px}
   #main-content .stat-channels .ch i {margin:0 .16em}
 }
+
+html[data-theme] body[data-domain] #main-content .classic-hero[data-sky] {
+ --sky:#05162f;--halo:#113864;
+ background:radial-gradient(ellipse 40% 65% at 3% 48%,var(--halo),transparent),radial-gradient(ellipse 39% 63% at 97% 24%,var(--halo),transparent),var(--sky)
+}
+html[data-theme] body[data-domain=silicon] #main-content .classic-hero[data-sky] {--sky:#290a15;--halo:#661c2b}
+html[data-theme] body[data-domain] #main-content .classic-hero[data-sky] .hero-canvas {opacity:.60}
+@media(max-width:760px){
+ html[data-theme] body[data-domain] #main-content .classic-hero[data-sky] .hero-canvas{mask-image:linear-gradient(90deg,black,transparent 21%,transparent 79%,black)}
+}

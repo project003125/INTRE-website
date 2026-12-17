@@ -14,11 +14,11 @@
 <link rel="stylesheet" href="../shared/brand.css?v=949c93e3">
 <link rel="stylesheet" href="../shared/components.css?v=4372dbe1">
 <link rel="stylesheet" href="../shared/domain-switch.css?v=59f7379f">
-<link rel="stylesheet" href="../shared/pages/pse-flow.css?v=20261212a">
+<link rel="stylesheet" href="../shared/pages/pse-flow.css?v=20261217a">
 <link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 </head>
-<body data-domain="carbon" lang="zh">
+<body class="pf-page" data-domain="carbon" lang="zh">
 <a href="#main-content" class="skip-nav">跳转到主要内容</a>
 <nav class="site-nav">
     <div class="nav-container">
@@ -42,299 +42,383 @@
     </div>
 </nav>
 
-<main id="main-content" class="wrap">
-  <div class="eyebrow">PSCE · 运转动画 · 模拟演示</div>
-  <h1>一次主诉，走完六级管线</h1>
-  <p class="lede">把 PSCE 想成一台车载导航：预装高精地图，装着激光雷达与摄像头，用自己的 GPU 本地计算，全程受交规约束。车开一程，就是一次从观测到干预、再回到观测的闭环。案例为模拟数据，不构成临床结论。</p>
-
-  <div class="player" id="player" aria-label="PSCE 运转流程动画">
-    <div class="stage">
-      <canvas id="road" aria-hidden="true"></canvas>
-
-      <div class="hud" aria-hidden="true">
-        <div class="hud-top">
-          <span class="hud-badge" id="layerBadge">L0 · 本体</span>
-          <span class="hud-chip" id="hudSubject">SIM · 林晓 · 28</span>
-          <span class="hud-chip" id="weather">夜 · 雨 · 城市高架</span>
+<main id="main-content" class="pf-main">
+  <header class="pf-hero">
+    <div class="pf-wrap">
+      <div class="pf-hero-grid">
+        <div class="pf-hero-copy">
+          <p class="pf-eyebrow">PSCE · 运转动画 · 模拟演示</p>
+          <h1>一次主诉，走完六级管线</h1>
+          <p class="pf-lede">把 PSCE 想成一台车载导航：预装高精地图，装着激光雷达与摄像头，用自己的 GPU 本地计算，全程受交规约束。车开一程，就是一次从观测到干预、再回到观测的闭环。案例为模拟数据，不构成临床结论。</p>
         </div>
-        <ol class="rail" id="rail">
-          <li>L0 本体</li>
-          <li>L1 观测</li>
-          <li>L2 估计</li>
-          <li>L3 推演</li>
-          <li>L4 规划</li>
-          <li>REVER</li>
-          <li>L5 执行</li>
-          <li>闭环</li>
-        </ol>
+        <figure class="pf-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 540 264" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="pf-art-amber" d="M44 120 V102 Q44 90 56 90 H482 Q494 90 494 102 V120"/>
+            <text class="pf-art-t pf-art-amber-t" x="269" y="74" text-anchor="middle">REVER · 全程伦理护栏</text>
+            <line class="pf-art-line" x1="44" y1="152" x2="494" y2="152"/>
+            <path class="pf-art-loop" d="M494 164 C494 216 462 224 420 224 H208 C166 224 134 216 134 164"/>
+            <path class="pf-art-arrow" d="M134 163 l-6 11 h12 z"/>
+            <text class="pf-art-t" x="269" y="252" text-anchor="middle">闭环 · 回到观测</text>
+            <g>
+              <circle class="pf-art-halo" cx="44" cy="152" r="11" style="animation-delay:.1s"/>
+              <circle class="pf-art-dot" cx="44" cy="152" r="5"/>
+              <text class="pf-art-lab" x="44" y="186" text-anchor="middle">L0</text>
+              <text class="pf-art-sub" x="44" y="204" text-anchor="middle">本体</text>
+            </g>
+            <g>
+              <circle class="pf-art-halo" cx="134" cy="152" r="11" style="animation-delay:.45s"/>
+              <circle class="pf-art-dot" cx="134" cy="152" r="5"/>
+              <text class="pf-art-lab" x="134" y="186" text-anchor="middle">L1</text>
+              <text class="pf-art-sub" x="134" y="204" text-anchor="middle">观测</text>
+            </g>
+            <g>
+              <circle class="pf-art-halo" cx="224" cy="152" r="11" style="animation-delay:.8s"/>
+              <circle class="pf-art-dot" cx="224" cy="152" r="5"/>
+              <text class="pf-art-lab" x="224" y="186" text-anchor="middle">L2</text>
+              <text class="pf-art-sub" x="224" y="204" text-anchor="middle">估计</text>
+            </g>
+            <g>
+              <circle class="pf-art-halo" cx="314" cy="152" r="11" style="animation-delay:1.15s"/>
+              <circle class="pf-art-dot" cx="314" cy="152" r="5"/>
+              <text class="pf-art-lab" x="314" y="186" text-anchor="middle">L3</text>
+              <text class="pf-art-sub" x="314" y="204" text-anchor="middle">推演</text>
+            </g>
+            <g>
+              <circle class="pf-art-halo" cx="404" cy="152" r="11" style="animation-delay:1.5s"/>
+              <circle class="pf-art-dot" cx="404" cy="152" r="5"/>
+              <text class="pf-art-lab" x="404" y="186" text-anchor="middle">L4</text>
+              <text class="pf-art-sub" x="404" y="204" text-anchor="middle">规划</text>
+            </g>
+            <g>
+              <circle class="pf-art-halo" cx="494" cy="152" r="11" style="animation-delay:1.85s"/>
+              <circle class="pf-art-dot" cx="494" cy="152" r="5"/>
+              <text class="pf-art-lab" x="494" y="186" text-anchor="middle">L5</text>
+              <text class="pf-art-sub" x="494" y="204" text-anchor="middle">执行</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <div class="pf-wrap">
+    <div class="pf-player" id="player" aria-label="PSCE 运转流程动画">
+      <div class="pf-roadwrap">
+        <canvas id="road" aria-hidden="true"></canvas>
       </div>
 
-      <div class="screen">
-        <!-- 01 · L0 本体 -->
-        <section class="scene active" data-scene="0">
-          <div class="scene-body lay-2">
-            <div class="vizwrap">
-              <span class="viznote">42 维坐标系 · 6 模块 × 7 维度</span>
-              <canvas class="viz" data-viz="0" aria-label="42 维坐标系点亮动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="fx-card bootlog fx-mono">
-                <div class="tag">PMFS // L0 ONTOLOGY — 无运行时</div>
-                <div class="line" style="--d:0">坐标系 6 模块 × 7 维度 = 42 <b>✓</b></div>
-                <div class="line" style="--d:1">词汇库 PSL-L <b>✓</b> · 结构约束 <b>✓</b></div>
-                <div class="line dim" style="--d:2">“入睡困难” → M1 资源 · M4 唤醒；不新造概念</div>
-              </div>
-              <div class="idcard fx-reveal" style="--d:3">
-                <span class="tag">SUBJECT · 模拟</span>
-                <strong>林晓 · 28 · 产品经理</strong>
-                <p>近三个月入睡困难、白天耗竭、对未来反复担忧</p>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div class="pf-hud" aria-hidden="true">
+        <div class="pf-hud-top">
+          <span class="pf-badge" id="layerBadge">L0 · 本体</span>
+          <span class="pf-chip" id="hudSubject">SIM · 林晓 · 28</span>
+          <span class="pf-chip pf-weather" id="weather">夜 · 雨 · 城市高架</span>
+        </div>
+        <div class="pf-route">
+          <span class="pf-scene-num" id="sceneNum">01 / 10</span>
+          <ol class="pf-rail" id="rail">
+            <li><em>L0 本体</em></li>
+            <li><em>L1 观测</em></li>
+            <li><em>L2 估计</em></li>
+            <li><em>L3 推演</em></li>
+            <li><em>L4 规划</em></li>
+            <li><em>REVER</em></li>
+            <li><em>L5 执行</em></li>
+            <li><em>闭环</em></li>
+          </ol>
+        </div>
+      </div>
 
-        <!-- 02 · L1 观测 -->
-        <section class="scene" data-scene="1">
-          <div class="scene-body lay-stack">
-            <div class="vizwrap">
-              <span class="viznote">三路感知 → 42 维观测向量 y_t + σ_t</span>
-              <canvas class="viz" data-viz="1" aria-label="三路感知合成观测向量动画"></canvas>
-            </div>
-            <div class="row3">
-              <div class="fx-card port fx-reveal" style="--d:0">
-                <span class="tag">UPLP · 语义</span>
-                <p class="quote">最近总睡不好，白天撑不住，脑子停不下来。</p>
-                <p class="footnote">编译 → M1 · M4 分量，附置信度</p>
+      <div class="pf-console">
+        <div class="pf-screen">
+          <!-- 01 · L0 本体 -->
+          <section class="scene active" data-scene="0">
+            <div class="pf-body pf-l2">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">42 维坐标系 · 6 模块 × 7 维度</span>
+                <canvas class="viz" data-viz="0" aria-label="42 维坐标系点亮动画"></canvas>
               </div>
-              <div class="fx-card port fx-reveal" style="--d:1">
-                <span class="tag">UBMP · 行为</span>
-                <div class="telemetry"><span>入睡潜伏期</span><b>95 min</b></div>
-                <div class="telemetry"><span>PHQ-9</span><b>12</b></div>
-                <div class="telemetry"><span>日均步数</span><b>−28%</b></div>
-              </div>
-              <div class="fx-card port fx-reveal" style="--d:2">
-                <span class="tag">UNIP · 神经 <em>未上线</em></span>
-                <p class="footnote">HRV 偏低（示例读数）· 半幅无信息</p>
-                <p class="footnote">缺失位记 0.5 ± 0.2887，不编读数</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 03 · L2 状态估计 -->
-        <section class="scene" data-scene="2">
-          <div class="scene-body lay-2b">
-            <div class="vizwrap">
-              <span class="viznote">粒子滤波 · 先验 → 后验</span>
-              <canvas class="viz" data-viz="2" aria-label="后验分布收敛动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="gauges">
-                <div class="gauge"><span class="lbl">M1-RES-D 调度资源</span><div class="bar"><i style="--v:.28"></i></div><span class="val">0.28 ± .06</span></div>
-                <div class="gauge"><span class="lbl">M1-RES-B 基底资源</span><div class="bar"><i style="--v:.42"></i></div><span class="val">0.42 ± .07</span></div>
-                <div class="gauge"><span class="lbl">M3-DSP-F 前台调度</span><div class="bar"><i style="--v:.22"></i></div><span class="val">0.22 ± .05</span></div>
-                <div class="gauge"><span class="lbl">M3-DSP-B 后台反刍</span><div class="bar"><i style="--v:.86"></i></div><span class="val">0.86 ± .04</span></div>
-                <div class="gauge"><span class="lbl">M4-DSP-B 自动威胁评估</span><div class="bar"><i style="--v:.74"></i></div><span class="val">0.74 ± .07</span></div>
-                <div class="rulecard fx-reveal" style="--d:4">
-                  <div class="ring" style="--v:.78">
-                    <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="24" pathLength="100"/><circle class="fg" cx="28" cy="28" r="24" pathLength="100"/></svg>
-                    <b>0.78<small>±.08</small></b>
-                  </div>
-                  <div>
-                    <span class="tag">M2-STR-R · 规则</span>
-                    <p class="rule">加班才能证明自己</p>
-                  </div>
-                  <span class="derived">派生读数：规则主导度</span>
+              <div class="pf-side">
+                <div class="pf-card pf-boot">
+                  <div class="pf-tag">PMFS // L0 ONTOLOGY — 无运行时</div>
+                  <div class="pf-line" style="--d:0">坐标系 6 模块 × 7 维度 = 42 <b>✓</b></div>
+                  <div class="pf-line" style="--d:1">词汇库 PSL-L <b>✓</b> · 结构约束 <b>✓</b></div>
+                  <div class="pf-line pf-dim" style="--d:2">“入睡困难” → M1 资源 · M4 唤醒；不新造概念</div>
+                </div>
+                <div class="pf-id pf-reveal" style="--d:3">
+                  <span class="pf-tag">SUBJECT · 模拟</span>
+                  <strong>林晓 · 28 · 产品经理</strong>
+                  <p>近三个月入睡困难、白天耗竭、对未来反复担忧</p>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 04 · L3 动力学 -->
-        <section class="scene" data-scene="3">
-          <div class="scene-body lay-full">
-            <div class="vizwrap">
-              <span class="viznote">八周推演 · 轨迹族与风险时点</span>
-              <canvas class="viz" data-viz="3" aria-label="八周轨迹族与风险时点动画"></canvas>
+          <!-- 02 · L1 观测 -->
+          <section class="scene" data-scene="1">
+            <div class="pf-body pf-lstack">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">三路感知 → 42 维观测向量 y_t + σ_t</span>
+                <canvas class="viz" data-viz="1" aria-label="三路感知合成观测向量动画"></canvas>
+              </div>
+              <div class="pf-row3">
+                <div class="pf-card pf-port pf-reveal" style="--d:0">
+                  <span class="pf-tag">UPLP · 语义</span>
+                  <p class="pf-quote">最近总睡不好，白天撑不住，脑子停不下来。</p>
+                  <p class="pf-foot">编译 → M1 · M4 分量，附置信度</p>
+                </div>
+                <div class="pf-card pf-port pf-reveal" style="--d:1">
+                  <span class="pf-tag">UBMP · 行为</span>
+                  <div class="pf-tm"><span>入睡潜伏期</span><b>95 min</b></div>
+                  <div class="pf-tm"><span>PHQ-9</span><b>12</b></div>
+                  <div class="pf-tm"><span>日均步数</span><b>−28%</b></div>
+                </div>
+                <div class="pf-card pf-port pf-reveal" style="--d:2">
+                  <span class="pf-tag">UNIP · 神经 <em>未上线</em></span>
+                  <p class="pf-foot">HRV 偏低（示例读数）· 半幅无信息</p>
+                  <p class="pf-foot">缺失位记 0.5 ± 0.2887，不编读数</p>
+                </div>
+              </div>
             </div>
-            <div class="chips">
-              <span>未来状态分布</span><span>级联路径</span><span>风险时点</span><span>哪一段最值得改</span>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 05 · L4 规划 -->
-        <section class="scene" data-scene="4">
-          <div class="scene-body lay-2b">
-            <div class="vizwrap">
-              <span class="viznote">约束下搜索 · 三条候选路线</span>
-              <canvas class="viz" data-viz="4" aria-label="候选路线比较动画"></canvas>
+          <!-- 03 · L2 状态估计 -->
+          <section class="scene" data-scene="2">
+            <div class="pf-body pf-l2b">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">粒子滤波 · 先验 → 后验</span>
+                <canvas class="viz" data-viz="2" aria-label="后验分布收敛动画"></canvas>
+              </div>
+              <div class="pf-side">
+                <div class="pf-gauges">
+                  <div class="pf-gauge"><span class="lbl">M1-RES-D 调度资源</span><div class="pf-bar"><i style="--v:.28"></i></div><span class="val">0.28 ± .06</span></div>
+                  <div class="pf-gauge"><span class="lbl">M1-RES-B 基底资源</span><div class="pf-bar"><i style="--v:.42"></i></div><span class="val">0.42 ± .07</span></div>
+                  <div class="pf-gauge"><span class="lbl">M3-DSP-F 前台调度</span><div class="pf-bar"><i style="--v:.22"></i></div><span class="val">0.22 ± .05</span></div>
+                  <div class="pf-gauge"><span class="lbl">M3-DSP-B 后台反刍</span><div class="pf-bar"><i style="--v:.86"></i></div><span class="val">0.86 ± .04</span></div>
+                  <div class="pf-gauge"><span class="lbl">M4-DSP-B 自动威胁评估</span><div class="pf-bar"><i style="--v:.74"></i></div><span class="val">0.74 ± .07</span></div>
+                  <div class="pf-rule pf-reveal" style="--d:4">
+                    <div class="pf-ring" style="--v:.78">
+                      <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="24" pathLength="100"/><circle class="fg" cx="28" cy="28" r="24" pathLength="100"/></svg>
+                      <b>0.78<small>±.08</small></b>
+                    </div>
+                    <div>
+                      <span class="pf-tag">M2-STR-R · 规则</span>
+                      <p class="rule">加班才能证明自己</p>
+                    </div>
+                    <span class="pf-derived">派生读数：规则主导度</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="side">
-              <div class="fx-card cand picked fx-reveal" style="--d:0">
-                <span class="tag">A · 先稳后补</span>
-                <p>GATE 抑制反刍 ＋ MODULATE 补资源</p>
-                <div class="stats"><b>62%</b><span>八周成功概率 · 低代价</span></div>
-                <div class="meter"><i style="--v:.62"></i></div>
-              </div>
-              <div class="fx-card cand fx-reveal" style="--d:1">
-                <span class="tag">B · 直接改信念</span>
-                <p>ALIGN 规则修正</p>
-                <div class="stats"><b>48%</b><span>中代价</span></div>
-                <div class="meter"><i style="--v:.48"></i></div>
-              </div>
-              <div class="fx-card cand fx-reveal" style="--d:2">
-                <span class="tag">C · 环境重联</span>
-                <p>RELINK ＋ 环境调整</p>
-                <div class="stats"><b>55%</b><span>高代价</span></div>
-                <div class="meter"><i style="--v:.55"></i></div>
-              </div>
-              <div class="constraints fx-mono fx-reveal" style="--d:3">约束：资源 0.28 / 1.00 · 八周窗口 · 伦理门控 —— 选最稳的，不选最炫的</div>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 06 · REVER -->
-        <section class="scene" data-scene="5">
-          <div class="scene-body lay-2b">
-            <div class="vizwrap">
-              <span class="viznote">六门控一回环 · 越界即弹回</span>
-              <canvas class="viz" data-viz="5" aria-label="伦理门控回环动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="gates">
-                <span style="--i:0">G0</span><span style="--i:1">G1</span><span style="--i:2">G2</span><span style="--i:3">G3</span><span style="--i:4">G4</span><span style="--i:5">G5</span><span style="--i:6">EC</span>
+          <!-- 04 · L3 动力学 -->
+          <section class="scene" data-scene="3">
+            <div class="pf-body pf-lfull">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">八周推演 · 轨迹族与风险时点</span>
+                <canvas class="viz" data-viz="3" aria-label="八周轨迹族与风险时点动画"></canvas>
               </div>
-              <div class="verdict">
-                <div class="reject fx-reveal" style="--d:3"><span class="fx-mono">拦截</span>计划稿“全天压制反刍”——违背自主性与可执行性</div>
-                <div class="accept fx-reveal" style="--d:5"><span class="fx-mono">放行</span>改为“每晚 20 分钟担忧窗口”后通过（模拟示例）</div>
+              <div class="pf-chips">
+                <span>未来状态分布</span><span>级联路径</span><span>风险时点</span><span>哪一段最值得改</span>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 07 · L5 执行 -->
-        <section class="scene" data-scene="6">
-          <div class="scene-body lay-2">
-            <div class="vizwrap">
-              <span class="viznote">八周执行 · 三条读数同步推进</span>
-              <canvas class="viz" data-viz="6" aria-label="执行期读数推进动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="ops">
-                <div class="op" style="--i:0"><b>GATE</b><span>第 1–2 周 · 担忧窗口，抑制反刍</span></div>
-                <div class="op" style="--i:1"><b>MODULATE</b><span>睡眠卫生 · 白天小憩，补资源</span></div>
-                <div class="op" style="--i:2"><b>ALIGN</b><span>第 3–4 周 · 首次会谈，修规则</span></div>
-                <div class="op" style="--i:3"><b>RELINK</b><span>与主管协商，减少连轴会议</span></div>
+          <!-- 05 · L4 规划 -->
+          <section class="scene" data-scene="4">
+            <div class="pf-body pf-l2b">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">约束下搜索 · 三条候选路线</span>
+                <canvas class="viz" data-viz="4" aria-label="候选路线比较动画"></canvas>
               </div>
-              <div class="log fx-mono fx-reveal" style="--d:4">
-                <div>W1–2 依从率 85% · 潜伏期 95 → 70 min</div>
-                <div>W3–4 资源 0.28 → 0.47 · ALIGN 会谈 ×1</div>
-                <div>记录：剂量 · 依从性 · 异常事件</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 08 · 闭环 -->
-        <section class="scene" data-scene="7">
-          <div class="scene-body lay-2">
-            <div class="vizwrap">
-              <span class="viznote">记录回传 · 下一轮从新观测开始</span>
-              <canvas class="viz" data-viz="7" aria-label="闭环回传动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="update fx-mono">
-                <div class="fx-reveal" style="--d:0">新观测：资源 <b>0.47 ± .05</b></div>
-                <div class="fx-reveal" style="--d:1">反刍 <b>0.86 → 0.61</b></div>
-                <div class="fx-reveal" style="--d:2">第 4–6 周风险区：<b>收窄</b></div>
-                <div class="fx-reveal" style="--d:3">屏幕自动刷新路线</div>
+              <div class="pf-side">
+                <div class="pf-card pf-cand is-picked pf-reveal" style="--d:0">
+                  <span class="pf-tag">A · 先稳后补</span>
+                  <p>GATE 抑制反刍 ＋ MODULATE 补资源</p>
+                  <div class="pf-stats"><b>62%</b><span>八周成功概率 · 低代价</span></div>
+                  <div class="pf-meter"><i style="--v:.62"></i></div>
+                </div>
+                <div class="pf-card pf-cand pf-reveal" style="--d:1">
+                  <span class="pf-tag">B · 直接改信念</span>
+                  <p>ALIGN 规则修正</p>
+                  <div class="pf-stats"><b>48%</b><span>中代价</span></div>
+                  <div class="pf-meter"><i style="--v:.48"></i></div>
+                </div>
+                <div class="pf-card pf-cand pf-reveal" style="--d:2">
+                  <span class="pf-tag">C · 环境重联</span>
+                  <p>RELINK ＋ 环境调整</p>
+                  <div class="pf-stats"><b>55%</b><span>高代价</span></div>
+                  <div class="pf-meter"><i style="--v:.55"></i></div>
+                </div>
+                <div class="pf-constraints pf-mono pf-reveal" style="--d:3">约束：资源 0.28 / 1.00 · 八周窗口 · 伦理门控 —— 选最稳的，不选最炫的</div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 09 · 异常支路 -->
-        <section class="scene" data-scene="8">
-          <div class="scene-body lay-2">
-            <div class="vizwrap">
-              <span class="viznote">第 4 周偏离 · 中止 → 回滚 → 重规划</span>
-              <canvas class="viz" data-viz="8" aria-label="异常偏离与回滚动画"></canvas>
-            </div>
-            <div class="side">
-              <div class="alert fx-reveal" style="--d:0"><i>ALERT</i>车道偏离 · 第 4 周突发加班周（模拟补写）</div>
-              <div class="seq fx-reveal" style="--d:1"><span>中止</span><em>→</em><span>回滚 L4</span><em>→</em><span>重规划</span></div>
-              <div class="log fx-mono fx-reveal" style="--d:2">
-                <div>依从率 85% → 60% · 反刍回升 · HRV 走低</div>
-                <div>新方案：只保“担忧窗口 ＋ 睡眠优先”，降剂量</div>
-                <div>恢复上行：不硬开，先活下来</div>
+          <!-- 06 · REVER -->
+          <section class="scene" data-scene="5">
+            <div class="pf-body pf-l2b">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">六门控一回环 · 越界即弹回</span>
+                <canvas class="viz" data-viz="5" aria-label="伦理门控回环动画"></canvas>
+              </div>
+              <div class="pf-side">
+                <div class="pf-gates">
+                  <span style="--i:0">G0</span><span style="--i:1">G1</span><span style="--i:2">G2</span><span style="--i:3">G3</span><span style="--i:4">G4</span><span style="--i:5">G5</span><span style="--i:6">EC</span>
+                </div>
+                <div class="pf-verdict">
+                  <div class="pf-reject pf-reveal" style="--d:3"><span class="pf-vtag pf-mono">拦截</span>计划稿“全天压制反刍”——违背自主性与可执行性</div>
+                  <div class="pf-accept pf-reveal" style="--d:5"><span class="pf-vtag pf-mono">放行</span>改为“每晚 20 分钟担忧窗口”后通过（模拟示例）</div>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 10 · 收尾 -->
-        <section class="scene" data-scene="9">
-          <div class="scene-body lay-full">
-            <div class="vizwrap">
-              <span class="viznote">第 8 周 · 维持期读数</span>
-              <canvas class="viz" data-viz="9" aria-label="维持期读数动画"></canvas>
+          <!-- 07 · L5 执行 -->
+          <section class="scene" data-scene="6">
+            <div class="pf-body pf-l2">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">八周执行 · 三条读数同步推进</span>
+                <canvas class="viz" data-viz="6" aria-label="执行期读数推进动画"></canvas>
+              </div>
+              <div class="pf-side">
+                <div class="pf-ops">
+                  <div class="pf-op" style="--i:0"><b>GATE</b><span>第 1–2 周 · 担忧窗口，抑制反刍</span></div>
+                  <div class="pf-op" style="--i:1"><b>MODULATE</b><span>睡眠卫生 · 白天小憩，补资源</span></div>
+                  <div class="pf-op" style="--i:2"><b>ALIGN</b><span>第 3–4 周 · 首次会谈，修规则</span></div>
+                  <div class="pf-op" style="--i:3"><b>RELINK</b><span>与主管协商，减少连轴会议</span></div>
+                </div>
+                <div class="pf-log pf-mono pf-reveal" style="--d:4">
+                  <div>W1–2 依从率 85% · 潜伏期 95 → 70 min</div>
+                  <div>W3–4 资源 0.28 → 0.47 · ALIGN 会谈 ×1</div>
+                  <div>记录：剂量 · 依从性 · 异常事件</div>
+                </div>
+              </div>
             </div>
-            <div class="final">
-              <div class="fx-mono">第 8 周 · 维持期</div>
-              <h2>潜伏期 40 分钟 · 反刍时长下降</h2>
-              <p class="slogan">不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。</p>
-              <p class="bound fx-mono">模拟数据 · 非临床结论 · 参数尚未临床校准</p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <div class="subtitle"><p id="subtitle">先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。</p></div>
-        <div class="scene-num fx-mono" id="sceneNum">01 / 10</div>
-        <div class="progress"><i id="progressBar"></i></div>
+          <!-- 08 · 闭环 -->
+          <section class="scene" data-scene="7">
+            <div class="pf-body pf-l2">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">记录回传 · 下一轮从新观测开始</span>
+                <canvas class="viz" data-viz="7" aria-label="闭环回传动画"></canvas>
+              </div>
+              <div class="pf-side">
+                <div class="pf-update pf-mono">
+                  <div class="pf-reveal" style="--d:0">新观测：资源 <b>0.47 ± .05</b></div>
+                  <div class="pf-reveal" style="--d:1">反刍 <b>0.86 → 0.61</b></div>
+                  <div class="pf-reveal" style="--d:2">第 4–6 周风险区：<b>收窄</b></div>
+                  <div class="pf-reveal" style="--d:3">屏幕自动刷新路线</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 09 · 异常支路 -->
+          <section class="scene" data-scene="8">
+            <div class="pf-body pf-l2">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">第 4 周偏离 · 中止 → 回滚 → 重规划</span>
+                <canvas class="viz" data-viz="8" aria-label="异常偏离与回滚动画"></canvas>
+              </div>
+              <div class="pf-side">
+                <div class="pf-alert pf-reveal" style="--d:0"><i>ALERT</i>车道偏离 · 第 4 周突发加班周（模拟补写）</div>
+                <div class="pf-seq pf-reveal" style="--d:1"><span>中止</span><em>→</em><span>回滚 L4</span><em>→</em><span>重规划</span></div>
+                <div class="pf-log pf-mono pf-reveal" style="--d:2">
+                  <div>依从率 85% → 60% · 反刍回升 · HRV 走低</div>
+                  <div>新方案：只保“担忧窗口 ＋ 睡眠优先”，降剂量</div>
+                  <div>恢复上行：不硬开，先活下来</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10 · 收尾 -->
+          <section class="scene" data-scene="9">
+            <div class="pf-body pf-lfull">
+              <div class="pf-vizwrap">
+                <span class="pf-viznote">第 8 周 · 维持期读数</span>
+                <canvas class="viz" data-viz="9" aria-label="维持期读数动画"></canvas>
+              </div>
+              <div class="pf-final">
+                <div class="pf-mono">第 8 周 · 维持期</div>
+                <h2>潜伏期 40 分钟 · 反刍时长下降</h2>
+                <p class="pf-slogan">不承诺诊断，只承诺把“现在在哪、会去哪、先动哪一步”说清楚。</p>
+                <p class="pf-bound pf-mono">模拟数据 · 非临床结论 · 参数尚未临床校准</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="pf-subtitle"><p id="subtitle">先有地图，才谈导航。L0 不发一条指令，只规定坐标与词汇。</p></div>
+        <div class="pf-progress"><i id="progressBar"></i></div>
       </div>
     </div>
+
+    <div class="pf-deck" role="group" aria-label="播放控制">
+      <button type="button" class="pf-btn" id="btnPrev" aria-label="上一幕">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>上一幕</span>
+      </button>
+      <button type="button" class="pf-btn pf-play is-playing" id="btnPlay" aria-label="播放或暂停">
+        <svg class="pf-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg class="pf-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        <span class="pf-play-label">暂停</span>
+      </button>
+      <button type="button" class="pf-btn" id="btnNext" aria-label="下一幕">
+        <span>下一幕</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="pf-btn" id="btnRestart" aria-label="重播">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 4.5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重播</span>
+      </button>
+      <div class="pf-timeline" id="ticks" role="group" aria-label="分幕时间轴"></div>
+      <span class="pf-kbd"><kbd>空格</kbd> 播放/暂停 <span class="pf-sep">·</span> <kbd>←</kbd> <kbd>→</kbd> 切换</span>
+    </div>
+
+    <section class="pf-brief" aria-label="读图说明">
+      <article class="pf-brief-item">
+        <span class="pf-brief-idx">01</span>
+        <h3>抽象层</h3>
+        <p id="capAbstract">车机预装高精地图：没有它，任何定位都无从谈起。</p>
+      </article>
+      <article class="pf-brief-item">
+        <span class="pf-brief-idx">02</span>
+        <h3>具体案例（模拟）</h3>
+        <p id="capCase">档案卡：林晓，28 岁，产品经理；近三个月入睡困难、白天耗竭、反复担忧。</p>
+      </article>
+      <article class="pf-brief-item">
+        <span class="pf-brief-idx">03</span>
+        <h3>读图约定</h3>
+        <p>蓝＝规划主线；琥珀＝风险与伦理护栏；灰＝无信息。数据口径 0–1（资源表另注 0–100 显示）。结构层读数为派生投影，规则原句另挂卡片。</p>
+      </article>
+    </section>
+
+    <details class="pf-story">
+      <summary>完整分镜表（10 幕）</summary>
+      <div class="pf-story-scroll">
+        <table>
+          <thead><tr><th>幕</th><th>画面 · 导航类比</th><th>PSCE 环节</th><th>具体案例（模拟）</th><th>关键字幕</th></tr></thead>
+          <tbody>
+            <tr><td>1 启动</td><td>高精地图加载，42 维坐标格点亮</td><td>L0 本体，无运行时</td><td>档案卡：林晓，28 岁，产品经理；入睡困难、白天耗竭、反复担忧</td><td>先有地图，才谈导航</td></tr>
+            <tr><td>2 感知</td><td>摄像头＋遥测＋雷达三路感知，雷达半幅无信息</td><td>L1 观测：UPLP／UBMP／UNIP → y_t + σ_t</td><td>原话一句；潜伏期 95 min、PHQ-9 = 12、步数 −28%；HRV 偏低（示例）</td><td>三路证据，不是三个结论</td></tr>
+            <tr><td>3 定位</td><td>定位环收缩，出现后验椭圆与仪表</td><td>L2 贝叶斯融合 → 42 维后验</td><td>资源 0.28、反刍 0.86；规则卡“加班才能证明自己”0.78（派生读数）</td><td>只回答在哪、多确定</td></tr>
+            <tr><td>4 预判</td><td>前方道路透视：红线冲风险区，蓝线分流</td><td>L3 推演轨迹、级联、风险时点</td><td>八周模拟；风险时点第 4–6 周</td><td>先看清，再动手</td></tr>
+            <tr><td>5 选路</td><td>三岔路口三候选，高亮 A</td><td>L4 约束下搜索操作序列</td><td>A 先稳后补 62%；B 改信念 48%；C 环境重联 55%；资源 0.28/1.00</td><td>选最稳的，不选最炫的</td></tr>
+            <tr><td>6 交规</td><td>琥珀护栏逐层亮起，越界路线被弹回</td><td>REVER 六门控一回环</td><td>“全天压制反刍”被拦，改“每晚 20 分钟担忧窗口”（模拟示例）</td><td>伦理不是终点检查，是全程护栏</td></tr>
+            <tr><td>7 驾驶</td><td>方向盘与油门执行四类算子，日志滚动</td><td>L5 执行 G-M-A-R 序列</td><td>W1–2 依从 85%、潜伏期 95→70；W3–4 资源 0.28→0.47、ALIGN ×1；RELINK 协商减会</td><td>四个动作＝方向盘、油门、校准、改道</td></tr>
+            <tr><td>8 闭环</td><td>重新采样，椭圆收小，路线刷新</td><td>L5 记录回 L1 → L2 → L3</td><td>资源 0.47、反刍 0.86→0.61，风险区收窄</td><td>每一次记录，都是下一轮的观测</td></tr>
+            <tr><td>9 异常支路</td><td>车道偏离警报，中止并回滚路口</td><td>L5 中止 → 回滚 L4 重规划</td><td>第 4 周加班：依从 85→60%，改“担忧窗口＋睡眠优先”最小方案</td><td>开不下去就不硬开</td></tr>
+            <tr><td>10 收尾</td><td>雨停出隧道，车机淡出地图</td><td>全局：模拟与边界声明</td><td>第 8 周：潜伏期 40 分钟、反刍下降、进入维持期</td><td>不承诺诊断，只承诺说清楚三件事</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <footer class="pf-footer">
+      <p>本页为演示动画：数字取自站内模拟走查（林晓的八周），第 9 幕异常情节为演示补写；不构成临床诊断或疗效结论，参数尚未临床校准。</p>
+      <p><a href="./">返回 PSCE 总览</a> · <a href="../rever/">REVER</a> · <a href="../textbook/ch12.html">教材第 12 章</a> · <a href="../">INTRE 首页</a> · CC0 1.0</p>
+    </footer>
   </div>
-
-  <div class="controls">
-    <button id="btnPrev" aria-label="上一幕">◀ 上一幕</button>
-    <button id="btnPlay" class="primary" aria-label="播放或暂停">暂停</button>
-    <button id="btnNext" aria-label="下一幕">下一幕 ▶</button>
-    <button id="btnRestart" aria-label="重播">重播</button>
-    <span class="kbd">空格 播放/暂停 · ← → 切换</span>
-    <div class="ticks" id="ticks"></div>
-  </div>
-
-  <div class="cards3">
-    <div class="card"><h3>抽象层</h3><p id="capAbstract">车机预装高精地图：没有它，任何定位都无从谈起。</p></div>
-    <div class="card"><h3>具体案例（模拟）</h3><p id="capCase">档案卡：林晓，28 岁，产品经理；近三个月入睡困难、白天耗竭、反复担忧。</p></div>
-    <div class="card"><h3>读图约定</h3><p>蓝＝规划主线；琥珀＝风险与伦理护栏；灰＝无信息。数据口径 0–1（资源表另注 0–100 显示）。结构层读数为派生投影，规则原句另挂卡片。</p></div>
-  </div>
-
-  <details class="story">
-    <summary>完整分镜表（10 幕）</summary>
-    <table>
-      <thead><tr><th>幕</th><th>画面 · 导航类比</th><th>PSCE 环节</th><th>具体案例（模拟）</th><th>关键字幕</th></tr></thead>
-      <tbody>
-        <tr><td>1 启动</td><td>高精地图加载，42 维坐标格点亮</td><td>L0 本体，无运行时</td><td>档案卡：林晓，28 岁，产品经理；入睡困难、白天耗竭、反复担忧</td><td>先有地图，才谈导航</td></tr>
-        <tr><td>2 感知</td><td>摄像头＋遥测＋雷达三路感知，雷达半幅无信息</td><td>L1 观测：UPLP／UBMP／UNIP → y_t + σ_t</td><td>原话一句；潜伏期 95 min、PHQ-9 = 12、步数 −28%；HRV 偏低（示例）</td><td>三路证据，不是三个结论</td></tr>
-        <tr><td>3 定位</td><td>定位环收缩，出现后验椭圆与仪表</td><td>L2 贝叶斯融合 → 42 维后验</td><td>资源 0.28、反刍 0.86；规则卡“加班才能证明自己”0.78（派生读数）</td><td>只回答在哪、多确定</td></tr>
-        <tr><td>4 预判</td><td>前方道路透视：红线冲风险区，蓝线分流</td><td>L3 推演轨迹、级联、风险时点</td><td>八周模拟；风险时点第 4–6 周</td><td>先看清，再动手</td></tr>
-        <tr><td>5 选路</td><td>三岔路口三候选，高亮 A</td><td>L4 约束下搜索操作序列</td><td>A 先稳后补 62%；B 改信念 48%；C 环境重联 55%；资源 0.28/1.00</td><td>选最稳的，不选最炫的</td></tr>
-        <tr><td>6 交规</td><td>琥珀护栏逐层亮起，越界路线被弹回</td><td>REVER 六门控一回环</td><td>“全天压制反刍”被拦，改“每晚 20 分钟担忧窗口”（模拟示例）</td><td>伦理不是终点检查，是全程护栏</td></tr>
-        <tr><td>7 驾驶</td><td>方向盘与油门执行四类算子，日志滚动</td><td>L5 执行 G-M-A-R 序列</td><td>W1–2 依从 85%、潜伏期 95→70；W3–4 资源 0.28→0.47、ALIGN ×1；RELINK 协商减会</td><td>四个动作＝方向盘、油门、校准、改道</td></tr>
-        <tr><td>8 闭环</td><td>重新采样，椭圆收小，路线刷新</td><td>L5 记录回 L1 → L2 → L3</td><td>资源 0.47、反刍 0.86→0.61，风险区收窄</td><td>每一次记录，都是下一轮的观测</td></tr>
-        <tr><td>9 异常支路</td><td>车道偏离警报，中止并回滚路口</td><td>L5 中止 → 回滚 L4 重规划</td><td>第 4 周加班：依从 85→60%，改“担忧窗口＋睡眠优先”最小方案</td><td>开不下去就不硬开</td></tr>
-        <tr><td>10 收尾</td><td>雨停出隧道，车机淡出地图</td><td>全局：模拟与边界声明</td><td>第 8 周：潜伏期 40 分钟、反刍下降、进入维持期</td><td>不承诺诊断，只承诺说清楚三件事</td></tr>
-      </tbody>
-    </table>
-  </details>
-
-  <footer class="site">
-    <p>本页为演示动画：数字取自站内模拟走查（林晓的八周），第 9 幕异常情节为演示补写；不构成临床诊断或疗效结论，参数尚未临床校准。</p>
-    <p><a href="./">返回 PSCE 总览</a> · <a href="../rever/">REVER</a> · <a href="../textbook/ch12.html">教材第 12 章</a> · <a href="../">INTRE 首页</a> · CC0 1.0</p>
-  </footer>
 </main>
 
 <script>
@@ -432,7 +516,9 @@
 
   SCENES.forEach(function(s,i){
     var b = document.createElement('button');
-    b.type='button'; b.textContent = pad(i+1); b.title = s.badge;
+    b.type='button'; b.className = 'pf-tick'; b.style.flexGrow = s.dur;
+    b.title = s.badge; b.setAttribute('aria-label', '第 ' + (i+1) + ' 幕：' + s.badge);
+    b.innerHTML = '<span class="pf-tick-n">' + pad(i+1) + '</span><i class="pf-tick-bar"><b></b></i>';
     b.addEventListener('click', function(){ goTo(i); });
     ticks.appendChild(b);
   });
@@ -450,13 +536,17 @@
     sceneNum.textContent = pad(cur+1) + ' / ' + pad(SCENES.length);
     weather.textContent = s.weather;
     rail.forEach(function(li,k){ li.classList.toggle('on', k===s.rail); li.classList.toggle('done', k<s.rail); li.classList.toggle('amber', k===5); });
-    tickBtns.forEach(function(b,k){ b.classList.toggle('on', k===cur); });
+    tickBtns.forEach(function(b,k){ b.classList.toggle('on', k===cur); b.style.setProperty('--p', '0'); });
     progressBar.style.width = '0%';
   }
 
+  var playLabel = btnPlay.querySelector('.pf-play-label');
   function setPlaying(v){
     if (v && still){ still = false; document.body.classList.remove('still'); sceneT = 0; elapsed = 0; }
-    playing = v; btnPlay.textContent = v ? '暂停' : '播放';
+    playing = v;
+    btnPlay.classList.toggle('is-playing', v);
+    btnPlay.setAttribute('aria-label', v ? '暂停' : '播放');
+    if (playLabel) playLabel.textContent = v ? '暂停' : '播放';
   }
   btnPlay.addEventListener('click', function(){ setPlaying(!playing); });
   btnPrev.addEventListener('click', function(){ goTo(cur-1); });
@@ -1225,6 +1315,7 @@
       if (elapsed >= dur) goTo(cur+1);
     }
     var p = still ? 1 : clamp(elapsed/SCENES[cur].dur, 0, 1);
+    if (tickBtns[cur]) tickBtns[cur].style.setProperty('--p', p.toFixed(4));
     if (still){
       var tg = SCENES[cur].road;
       RS.speed = tg.speed; RS.rain = tg.rain; RS.dawn = tg.dawn; RS.curve = tg.curve;

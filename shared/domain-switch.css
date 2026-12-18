@@ -310,16 +310,16 @@ html[data-theme="dark"] body[data-domain="silicon"] .code-block {
 /* 表容器／滚动提示：改「纸卡」，不再压成炭红井。
    根因：容器压深了，表内字仍吃纸面墨（--color-slate-600/700）⇒ 墨压深红 1.2:1，整张表读不出。
    与「白＝阅读面（正文页、卡、面板、表）」同口径，容器与纸同温，只留绛线分界。 */
-html[data-theme="dark"] body[data-domain="silicon"] .table-responsive,
-html[data-theme="dark"] body[data-domain="silicon"] .table-wrap,
-html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap {
+html[data-theme="light"] body[data-domain="silicon"] .table-responsive,
+html[data-theme="light"] body[data-domain="silicon"] .table-wrap,
+html[data-theme="light"] body[data-domain="silicon"] .vx-wrap {
   background-color: #FAF1EC;
   border-color: rgba(110, 40, 30, 0.22);
   color: var(--ink);
 }
-html[data-theme="dark"] body[data-domain="silicon"] .table-responsive::after,
-html[data-theme="dark"] body[data-domain="silicon"] .table-wrap::after,
-html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap::after {
+html[data-theme="light"] body[data-domain="silicon"] .table-responsive::after,
+html[data-theme="light"] body[data-domain="silicon"] .table-wrap::after,
+html[data-theme="light"] body[data-domain="silicon"] .vx-wrap::after {
   background: #FAF1EC;
   color: var(--ink-muted);
 }
@@ -327,10 +327,10 @@ html[data-theme="dark"] body[data-domain="silicon"] .vx-wrap::after {
 /* 表头原吃碳基的藏青渐变（--gradient-navy）：纸卡一换暖，这块蓝就成了补丁，
    在绛红域里尤其「串味」。改同族绛红，并把渐变从「逐格」提到 thead 整条——
    逐格渐变会让四列表头各有一段色阶，看着像四块贴片。 */
-html[data-theme="dark"] body[data-domain="silicon"] thead {
+html[data-theme="light"] body[data-domain="silicon"] thead {
   background: linear-gradient(135deg, #8B3226 0%, #4C1611 100%);
 }
-html[data-theme="dark"] body[data-domain="silicon"] thead th {
+html[data-theme="light"] body[data-domain="silicon"] thead th {
   background: transparent;
   color: #FBEDE8;
   border-bottom-color: rgba(255, 226, 216, 0.20);
@@ -339,20 +339,20 @@ html[data-theme="dark"] body[data-domain="silicon"] thead th {
 /* 表身还留着两处碳基冷调：行分隔线 rgba(15,23,42,.06)（藏青墨 6%）、
    隔行底吃 navy-50 26%。表头改成绛红后，这两处让表身仍偏冷，属同一处「串味」的下半截。
    统一换成绛红系的暖线、暖隔行。 */
-html[data-theme="dark"] body[data-domain="silicon"] table td,
-html[data-theme="dark"] body[data-domain="silicon"] .table td {
+html[data-theme="light"] body[data-domain="silicon"] table td,
+html[data-theme="light"] body[data-domain="silicon"] .table td {
   border-bottom-color: rgba(107, 33, 25, 0.16);
 }
-html[data-theme="dark"] body[data-domain="silicon"] table tbody tr,
-html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr {
+html[data-theme="light"] body[data-domain="silicon"] table tbody tr,
+html[data-theme="light"] body[data-domain="silicon"] .table tbody tr {
   background: rgba(255, 250, 246, 0.55);
 }
-html[data-theme="dark"] body[data-domain="silicon"] table tbody tr:nth-child(even),
-html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr:nth-child(even) {
+html[data-theme="light"] body[data-domain="silicon"] table tbody tr:nth-child(even),
+html[data-theme="light"] body[data-domain="silicon"] .table tbody tr:nth-child(even) {
   background: rgba(139, 50, 38, 0.06);
 }
-html[data-theme="dark"] body[data-domain="silicon"] table tbody tr:hover,
-html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr:hover {
+html[data-theme="light"] body[data-domain="silicon"] table tbody tr:hover,
+html[data-theme="light"] body[data-domain="silicon"] .table tbody tr:hover {
   background: rgba(139, 50, 38, 0.11);
 }
 
@@ -489,7 +489,7 @@ html[data-theme="dark"] body[data-domain="silicon"] .ig-btn:hover { background: 
    白不取 #FFF：夜里纯白刺眼，改「暖纸」#F1E3DC；字不取纯黑，取「绛墨」#2E110D，
    同族暖调，长文不烧眼。实测：墨/纸 12.6:1、次墨/纸 8.6:1、Crimson 600/纸 6.4:1。
    红块内部另行复述夜间亮档，不被纸面墨色污染。 */
-html[data-theme="dark"] body[data-domain="silicon"] main {
+html[data-theme="light"] body[data-domain="silicon"] main {
   --paper: #F1E3DC;
   --ink-strong: #2E110D;
   --ink: #43201A;
@@ -530,22 +530,22 @@ html[data-theme="dark"] body[data-domain="silicon"] main {
 }
 
 /* 纸上的内页不再套第二层纸：让阅读面连续 */
-html[data-theme="dark"] body[data-domain="silicon"] main .slide-inner {
+html[data-theme] body[data-domain="silicon"] main .slide-inner {
   background: transparent;
   border-color: transparent;
 }
 
 /* 红块：显式钉红底（否则会顺着 --bg-surface-2 变浅）＋复述夜间亮档 */
-html[data-theme="dark"] body[data-domain="silicon"] main .hero,
-html[data-theme="dark"] body[data-domain="silicon"] main .page-header,
-html[data-theme="dark"] body[data-domain="silicon"] main .console,
-html[data-theme="dark"] body[data-domain="silicon"] main .cover,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross,
-html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer,
-html[data-theme="dark"] body[data-domain="silicon"] main .cta-section,
-html[data-theme="dark"] body[data-domain="silicon"] main .identity-strip,
-html[data-theme="dark"] body[data-domain="silicon"] main .manifesto-quote,
-html[data-theme="dark"] body[data-domain="silicon"] main .mini-footer {
+html[data-theme] body[data-domain="silicon"] main .hero,
+html[data-theme] body[data-domain="silicon"] main .page-header,
+html[data-theme] body[data-domain="silicon"] main .console,
+html[data-theme] body[data-domain="silicon"] main .cover,
+html[data-theme] body[data-domain="silicon"] main .cross,
+html[data-theme] body[data-domain="silicon"] main .stack-layer,
+html[data-theme] body[data-domain="silicon"] main .cta-section,
+html[data-theme] body[data-domain="silicon"] main .identity-strip,
+html[data-theme] body[data-domain="silicon"] main .manifesto-quote,
+html[data-theme] body[data-domain="silicon"] main .mini-footer {
   background-color: #5A1E17;
   color: #F0DAD3;
   --text-strong: #FFF3EE;
@@ -571,88 +571,88 @@ html[data-theme="dark"] body[data-domain="silicon"] main .mini-footer {
 }
 
 /* 纸上的卡：比纸再亮半档（#FAF1EC），靠绛线分格；原暖绛面板在纸上会砸成黑块 */
-html[data-theme="dark"] body[data-domain="silicon"] main .lock-panel,
-html[data-theme="dark"] body[data-domain="silicon"] main .point-list li,
-html[data-theme="dark"] body[data-domain="silicon"] main .pass-node,
-html[data-theme="dark"] body[data-domain="silicon"] main .loop-node,
-html[data-theme="dark"] body[data-domain="silicon"] main .leg,
-html[data-theme="dark"] body[data-domain="silicon"] main .def-plate,
-html[data-theme="dark"] body[data-domain="silicon"] main .table-responsive,
-html[data-theme="dark"] body[data-domain="silicon"] main .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .branch-mark {
+html[data-theme="light"] body[data-domain="silicon"] main .lock-panel,
+html[data-theme="light"] body[data-domain="silicon"] main .point-list li,
+html[data-theme="light"] body[data-domain="silicon"] main .pass-node,
+html[data-theme="light"] body[data-domain="silicon"] main .loop-node,
+html[data-theme="light"] body[data-domain="silicon"] main .leg,
+html[data-theme="light"] body[data-domain="silicon"] main .def-plate,
+html[data-theme="light"] body[data-domain="silicon"] main .table-responsive,
+html[data-theme="light"] body[data-domain="silicon"] main .tech-label,
+html[data-theme="light"] body[data-domain="silicon"] main .branch-mark {
   background: #FAF1EC;
   background-color: #FAF1EC;
   border-color: rgba(110, 40, 30, 0.22);
   color: var(--ink);
 }
-html[data-theme="dark"] body[data-domain="silicon"] main .leg:hover,
-html[data-theme="dark"] body[data-domain="silicon"] main .pass-node:hover,
-html[data-theme="dark"] body[data-domain="silicon"] main .loop-node:hover {
+html[data-theme="light"] body[data-domain="silicon"] main .leg:hover,
+html[data-theme="light"] body[data-domain="silicon"] main .pass-node:hover,
+html[data-theme="light"] body[data-domain="silicon"] main .loop-node:hover {
   background-color: #F4E4DC;
   border-color: rgba(166, 58, 46, 0.55);
 }
-html[data-theme="dark"] body[data-domain="silicon"] main .tech-label {
+html[data-theme="light"] body[data-domain="silicon"] main .tech-label {
   background-color: #EAD9D1;
   border-color: rgba(110, 40, 30, 0.26);
   color: #5F332B;
 }
 
 /* 纸上的小标签：红字白纸签，保住「小亮块」的层级 */
-html[data-theme="dark"] body[data-domain="silicon"] main .pass-flag,
-html[data-theme="dark"] body[data-domain="silicon"] main .loop-flag {
+html[data-theme="light"] body[data-domain="silicon"] main .pass-flag,
+html[data-theme="light"] body[data-domain="silicon"] main .loop-flag {
   background: #FAF1EC;
   border-color: rgba(166, 58, 46, 0.35);
   color: var(--accent-ink);
 }
 
 /* 纸上的红字角色：Crimson 600 在纸上 6.4:1，不必再提亮 */
-html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-item a,
-html[data-theme="dark"] body[data-domain="silicon"] main .leg-list a,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross-item a,
-html[data-theme="dark"] body[data-domain="silicon"] main .step-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .spec-code,
-html[data-theme="dark"] body[data-domain="silicon"] main .pass-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .gate-letter,
-html[data-theme="dark"] body[data-domain="silicon"] main .lock-tag,
-html[data-theme="dark"] body[data-domain="silicon"] main .leg-code,
-html[data-theme="dark"] body[data-domain="silicon"] main .leg-home,
-html[data-theme="dark"] body[data-domain="silicon"] main .leg-name,
-html[data-theme="dark"] body[data-domain="silicon"] main .ao-cross-kicker,
-html[data-theme="dark"] body[data-domain="silicon"] main .point-list li b,
-html[data-theme="dark"] body[data-domain="silicon"] main .spec-note b,
-html[data-theme="dark"] body[data-domain="silicon"] main .pass-note b,
-html[data-theme="dark"] body[data-domain="silicon"] main .axis,
-html[data-theme="dark"] body[data-domain="silicon"] main .cmp-term,
-html[data-theme="dark"] body[data-domain="silicon"] main .chain-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .loop-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .branch-name,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross-kicker,
-html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-kicker,
-html[data-theme="dark"] body[data-domain="silicon"] main .supply-arrow,
-html[data-theme="dark"] body[data-domain="silicon"] main .patrol-object .tag,
-html[data-theme="dark"] body[data-domain="silicon"] main .en-cross-item a,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross-list a,
-html[data-theme="dark"] body[data-domain="silicon"] main .stack-llm .stack-tag {
+html[data-theme="light"] body[data-domain="silicon"] main .ao-cross-item a,
+html[data-theme="light"] body[data-domain="silicon"] main .leg-list a,
+html[data-theme="light"] body[data-domain="silicon"] main .cross-item a,
+html[data-theme="light"] body[data-domain="silicon"] main .step-no,
+html[data-theme="light"] body[data-domain="silicon"] main .spec-code,
+html[data-theme="light"] body[data-domain="silicon"] main .pass-no,
+html[data-theme="light"] body[data-domain="silicon"] main .gate-letter,
+html[data-theme="light"] body[data-domain="silicon"] main .lock-tag,
+html[data-theme="light"] body[data-domain="silicon"] main .leg-code,
+html[data-theme="light"] body[data-domain="silicon"] main .leg-home,
+html[data-theme="light"] body[data-domain="silicon"] main .leg-name,
+html[data-theme="light"] body[data-domain="silicon"] main .ao-cross-kicker,
+html[data-theme="light"] body[data-domain="silicon"] main .point-list li b,
+html[data-theme="light"] body[data-domain="silicon"] main .spec-note b,
+html[data-theme="light"] body[data-domain="silicon"] main .pass-note b,
+html[data-theme="light"] body[data-domain="silicon"] main .axis,
+html[data-theme="light"] body[data-domain="silicon"] main .cmp-term,
+html[data-theme="light"] body[data-domain="silicon"] main .chain-no,
+html[data-theme="light"] body[data-domain="silicon"] main .loop-no,
+html[data-theme="light"] body[data-domain="silicon"] main .branch-name,
+html[data-theme="light"] body[data-domain="silicon"] main .cross-kicker,
+html[data-theme="light"] body[data-domain="silicon"] main .en-cross-kicker,
+html[data-theme="light"] body[data-domain="silicon"] main .supply-arrow,
+html[data-theme="light"] body[data-domain="silicon"] main .patrol-object .tag,
+html[data-theme="light"] body[data-domain="silicon"] main .en-cross-item a,
+html[data-theme="light"] body[data-domain="silicon"] main .cross-list a,
+html[data-theme="light"] body[data-domain="silicon"] main .stack-llm .stack-tag {
   color: var(--accent-ink);
 }
 /* 红块里的同名角色仍取亮档（放在纸面规则之后，靠红块自身再点亮） */
-html[data-theme="dark"] body[data-domain="silicon"] main .hero .step-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .cover .step-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .page-header .step-no,
-html[data-theme="dark"] body[data-domain="silicon"] main .console .step-no { color: var(--accent-ink, #E88270); }
+html[data-theme="light"] body[data-domain="silicon"] main .hero .step-no,
+html[data-theme="light"] body[data-domain="silicon"] main .cover .step-no,
+html[data-theme="light"] body[data-domain="silicon"] main .page-header .step-no,
+html[data-theme="light"] body[data-domain="silicon"] main .console .step-no { color: var(--accent-ink, #E88270); }
 
 /* 纸上的搜索浮钮：暖绛底＋金镜，落在纸面仍有边界 */
-html[data-theme="dark"] body[data-domain="silicon"] .gx-tab {
+html[data-theme] body[data-domain="silicon"] .gx-tab {
   background: linear-gradient(158deg, #6A2A21 0%, #52201A 100%);
   border-color: rgba(110, 40, 30, 0.45);
 }
 
 /* 红块里的卡不再铺纸（否则白卡配亮字＝同色）：改透明＋亮线 */
-html[data-theme="dark"] body[data-domain="silicon"] main .hero .lock-panel,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross .lock-panel,
-html[data-theme="dark"] body[data-domain="silicon"] main .console .lock-panel,
-html[data-theme="dark"] body[data-domain="silicon"] main .cover .lock-panel,
-html[data-theme="dark"] body[data-domain="silicon"] main .cta-section .lock-panel {
+html[data-theme] body[data-domain="silicon"] main .hero .lock-panel,
+html[data-theme] body[data-domain="silicon"] main .cross .lock-panel,
+html[data-theme] body[data-domain="silicon"] main .console .lock-panel,
+html[data-theme] body[data-domain="silicon"] main .cover .lock-panel,
+html[data-theme] body[data-domain="silicon"] main .cta-section .lock-panel {
   background: transparent;
   background-color: transparent;
   border-color: rgba(255, 226, 216, 0.22);
@@ -660,13 +660,13 @@ html[data-theme="dark"] body[data-domain="silicon"] main .cta-section .lock-pane
 }
 
 /* 首页几处页面级夜间写死色（#fff／#E88270）在纸上改为墨与砖红 */
-html[data-theme="dark"] body[data-domain="silicon"] main .term,
-html[data-theme="dark"] body[data-domain="silicon"] main .layer-term,
-html[data-theme="dark"] body[data-domain="silicon"] main .read-step__title { color: var(--accent-ink); }
-html[data-theme="dark"] body[data-domain="silicon"] main .layer-name { color: var(--ink-strong); }
+html[data-theme] body[data-domain="silicon"] main .term,
+html[data-theme] body[data-domain="silicon"] main .layer-term,
+html[data-theme] body[data-domain="silicon"] main .read-step__title { color: var(--accent-ink); }
+html[data-theme] body[data-domain="silicon"] main .layer-name { color: var(--ink-strong); }
 
 /* 定义件里的 <i> 序号（原浅底白字）在纸上改砖红 */
-html[data-theme="dark"] body[data-domain="silicon"] main .def-meta i { color: var(--accent-ink); }
+html[data-theme] body[data-domain="silicon"] main .def-meta i { color: var(--accent-ink); }
 
 /* 顶栏：半透明红落在纸上会发灰，硅基侧改实底，红骨架立住 */
 html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
@@ -675,12 +675,12 @@ html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
 }
 
 /* 红块内部的纸签一律撤纸（控制台里的 LIMITS & STATUS 等） */
-html[data-theme="dark"] body[data-domain="silicon"] main .console .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .console .branch-mark,
-html[data-theme="dark"] body[data-domain="silicon"] main .cross .branch-mark,
-html[data-theme="dark"] body[data-domain="silicon"] main .console .pass-flag,
-html[data-theme="dark"] body[data-domain="silicon"] main .console .loop-flag {
+html[data-theme] body[data-domain="silicon"] main .console .tech-label,
+html[data-theme] body[data-domain="silicon"] main .cross .tech-label,
+html[data-theme] body[data-domain="silicon"] main .console .branch-mark,
+html[data-theme] body[data-domain="silicon"] main .cross .branch-mark,
+html[data-theme] body[data-domain="silicon"] main .console .pass-flag,
+html[data-theme] body[data-domain="silicon"] main .console .loop-flag {
   background: transparent;
   background-color: transparent;
   border-color: rgba(255, 226, 216, 0.26);
@@ -688,22 +688,22 @@ html[data-theme="dark"] body[data-domain="silicon"] main .console .loop-flag {
 }
 
 /* 纸上的卡：描边加深一档，白卡才立得住 */
-html[data-theme="dark"] body[data-domain="silicon"] main .leg,
-html[data-theme="dark"] body[data-domain="silicon"] main .def-plate,
-html[data-theme="dark"] body[data-domain="silicon"] main .lock-panel {
+html[data-theme="light"] body[data-domain="silicon"] main .leg,
+html[data-theme="light"] body[data-domain="silicon"] main .def-plate,
+html[data-theme="light"] body[data-domain="silicon"] main .lock-panel {
   border-color: rgba(110, 40, 30, 0.30);
   box-shadow: 0 10px 26px -18px rgba(70, 20, 12, 0.45);
 }
 
 /* 红块内的 mono 小签一律撤纸（首页 ROUTE 条、页眉带、页脚同办） */
-html[data-theme="dark"] body[data-domain="silicon"] main .hero .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .page-header .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .cover .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .manifesto-quote .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .cta-section .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .identity-strip .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .mini-footer .tech-label,
-html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer .tech-label {
+html[data-theme] body[data-domain="silicon"] main .hero .tech-label,
+html[data-theme] body[data-domain="silicon"] main .page-header .tech-label,
+html[data-theme] body[data-domain="silicon"] main .cover .tech-label,
+html[data-theme] body[data-domain="silicon"] main .manifesto-quote .tech-label,
+html[data-theme] body[data-domain="silicon"] main .cta-section .tech-label,
+html[data-theme] body[data-domain="silicon"] main .identity-strip .tech-label,
+html[data-theme] body[data-domain="silicon"] main .mini-footer .tech-label,
+html[data-theme] body[data-domain="silicon"] main .stack-layer .tech-label {
   background: transparent;
   background-color: transparent;
   border-color: rgba(255, 226, 216, 0.26);
@@ -711,7 +711,7 @@ html[data-theme="dark"] body[data-domain="silicon"] main .stack-layer .tech-labe
 }
 
 /* 顶栏：连渐层一起收掉，实心绛红（半透明白叠层会把纸骗成灰） */
-html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
+html[data-theme] body[data-domain="silicon"] .site-nav {
   background: #2F100C;
   background-image: none;
   /* 原件带 0 8px 32px rgba(10,30,61,.12) 的藏青投影，绛红顶栏下面会浮一圈冷蓝晕 */
@@ -942,8 +942,8 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 }
 
 @media screen {
-  html[data-theme="dark"] body[data-domain="silicon"] main {
-    --paper:#fbefe8; --bg-surface:#fff9f4; --accent-ink:#a12530;
+  html[data-theme="light"] body[data-domain="silicon"] main {
+    --paper:#faf2ef; --bg-surface:#fff9f4; --accent-ink:#a12530;
   }
   body[data-domain] {--book-ink:#163d70; --book-dusk:#102e56; --book-muted:#72502d}
   body[data-domain="silicon"] {--book-ink:#852034; --book-dusk:#511324; --book-muted:#7f4032}
@@ -1174,7 +1174,104 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme="dark"] body[data-domain="carbon"] .pf-kbd .pf-sep {opacity:.82}
   html[data-theme="dark"] body[data-domain] #main-content .classic-hero .hero-domain-kicker {opacity:.86}
   html[data-theme="dark"] body[data-domain] #main-content .classic-hero .stat-channels .ch i {opacity:.76}
-  html[data-theme="dark"] body[data-domain="silicon"] #main-content .hero:not(.classic-hero) .hero-sub .hero-en {
+  html[data-theme] body[data-domain="silicon"] #main-content .hero:not(.classic-hero) .hero-sub .hero-en {
     color:#ffd9d8; opacity:.88;
   }
+}
+
+/* Silicon reading modes. Red panels retain their own foreground and accent colors. */
+@media screen {
+  html[data-theme="light"]:has(body[data-domain="silicon"]) {background:#faf2ef; color-scheme:light}
+  html[data-theme="dark"]:has(body[data-domain="silicon"]) {background:#1d1016}
+  html[data-theme="light"] body[data-domain="silicon"] {
+    background:#faf2ef; --link:#982538; --link-hover:#771a30;
+    --book-dusk:#571626; --book-ink:#8c2537;
+  }
+  html[data-theme="light"] body[data-domain="silicon"] .intre-gate {
+    background:rgba(44,10,23,.64);
+    --bg-surface:#fffbf9; --bg-surface-2:#f9ede8; --text-strong:#461a20;
+    --text-body:#492f36; --text-muted:#72545a;
+    --border-faint:#ecdcd8; --border-subtle:#e0c6c2;
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] {
+    --paper:#1d1016; --ink:#f1dde0; --ink-strong:#fff3ee; --ink-muted:#d9b9bf;
+    --bg-page:var(--paper); --bg-surface:#2c1921; --bg-surface-2:#382029;
+    --text-body:var(--ink); --text-strong:var(--ink-strong); --text-muted:var(--ink-muted);
+    --link:#ffada9; --link-hover:#ffd3c9; --accent-ink:#ffa59d;
+    --book-dusk:#3a0e1b; --book-ink:#762034; --book-muted:#f2bf92;
+    --border-subtle:#56303b; --border-faint:#44262f;
+    --silicon-panel:var(--bg-surface); --silicon-panel-2:#43222d;
+    --silicon-sunken:#180d11; --silicon-paper:#482332; --silicon-paper-ink:#ffb3ad;
+    --color-slate-50:#2c1921; --color-slate-100:#382029; --color-slate-200:#56303b;
+    --color-slate-300:#70404c; --color-slate-400:#c6a6ad; --color-slate-500:#d2adb4;
+    --color-slate-600:#dcbfc3; --color-slate-700:#efd9dc; --color-slate-800:#f6e6e6;
+    --color-slate-900:#fff1ec; --color-navy-600-bg:#e8627218; --color-navy-600-border:#ff9fa438;
+    --glass-bg:#2c1921f2; --glass-solid:#2c1921; --glass-bg-strong:#361d26;
+    background:var(--paper); color:var(--ink); scrollbar-color:#77404d var(--paper);
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] main :is(.table-responsive,.table-wrap,.vx-wrap,.def-plate) {
+    background:var(--bg-surface); border-color:var(--border-subtle); color:var(--ink);
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] main thead,
+  html[data-theme="dark"] body[data-domain="silicon"] main table thead th {
+    background:#661d2f; color:#fff1ec;
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] main table tbody tr:nth-child(even) {background:#ffb8b509}
+  html[data-theme="dark"] body[data-domain="silicon"] main table tbody tr:hover {background:#ffb8b516}
+  html[data-theme="dark"] body[data-domain="silicon"] #main-content .section-label {color:#ffb2ab; border-color:var(--border-subtle)}
+  html[data-theme="dark"] body[data-domain="silicon"] .site-nav .domain-switch [aria-current=page] {
+    background:#85273c; color:#fff5ee; box-shadow:inset 0 0 0 1px #ffb5af55;
+  }
+  body[data-domain="silicon"] nav.site-nav .reading-mode[aria-checked=true] {
+    background:#ffc3b812; color:#ffe8e0; border-color:#ffb6b363;
+  }
+  body[data-domain="silicon"] nav.site-nav .reading-mode[aria-checked=true] svg {color:#ffd1bf}
+  html[data-theme] body[data-domain="silicon"] .site-nav :is(a,button):focus-visible {outline-color:#ffda9a}
+  html[data-theme] body[data-domain="silicon"] .site-nav .nav-links a {color:#ffedea}
+  html[data-theme] body[data-domain="silicon"] .site-nav .nav-links a:is(.active,:hover,:focus-visible) {color:#ffe4ad}
+  html[data-theme] body[data-domain="silicon"] #main-content .hero-domain-kicker {opacity:.88}
+  html[data-theme] body[data-domain="silicon"] #main-content .hero:not(.classic-hero) .hero-tagline {color:#ffe6dc; opacity:.88}
+  html[data-theme] body[data-domain="silicon"] #main-content .manifesto-quote strong {color:#ffc7a8}
+  html[data-theme] body[data-domain="silicon"] #main-content .layer-node--here {
+    --ink-strong:#fff5ee; --color-white-65:#f4d3d1; --accent-ink:#ffcfbd;
+    background:#671b2c; border-color:#994353;
+  }
+  html[data-theme] body[data-domain="silicon"] #main-content .layer-node--here :is(.layer-index,.layer-desc,.layer-name,.layer-term) {color:#ffe5dc}
+  html[data-theme] body[data-domain="silicon"] #main-content .def-main .dk,
+  html[data-theme] body[data-domain="silicon"] #main-content .def-ext b {color:var(--accent-ink); text-decoration-color:currentColor}
+  html[data-theme] body[data-domain="silicon"] #main-content .slide.current:not(.cover) .pageno {color:var(--accent-ink)}
+  html[data-theme] body[data-domain="silicon"] #main-content .slide .pageno {right:max(78px,5.5vw)}
+  html[data-theme] body[data-domain="silicon"] #main-content .slide {scroll-margin-top:61px}
+  html[data-theme] body[data-domain="silicon"] #main-content .cover {
+    min-height:calc(100svh - 61px);
+    background:radial-gradient(ellipse at 48% 28%,var(--book-ink),transparent 74%),var(--book-dusk);
+  }
+  html[data-theme] body[data-domain="silicon"] #main-content .cover .pageno {color:#ffe7d9}
+  html[data-theme] body[data-domain="silicon"] .site-footer .footer-credit,
+  html[data-theme] body[data-domain="silicon"] .site-footer .footer-credit a {color:#f1d1d4; opacity:1}
+  html[data-theme] body[data-domain="silicon"] .site-footer a:hover {color:#ffe1a0}
+  html[data-theme] body[data-domain="silicon"] .gx-dock {
+    --bg-surface:#2c1921; --bg-surface-2:#43222d; --text-strong:#fff3ee; --text-body:#f1dde0;
+    --text-muted:#d9b9bf; --border-subtle:#73424e; --link:#ffb7b2; --link-hover:#ffe6dc;
+  }
+  html[data-theme] body[data-domain="silicon"] .gx-dock .gx-tab {background:#63192b; color:#ffd28b}
+  html[data-theme] body[data-domain="silicon"] .gx-dock .gx-tab:hover {background:#86283a}
+  html[data-theme] body[data-domain="silicon"] .gx-dock .gx-more {color:var(--link)}
+  html[data-theme] body[data-domain="silicon"] .gx-dock .gx-more:hover {color:var(--link-hover)}
+  html[data-theme="light"] body[data-domain="silicon"] #main-content .code-block {
+    background:#3d1720; border-color:#702f39; color:#ffebe6;
+  }
+  html[data-theme="light"] body[data-domain="silicon"] #main-content .code-block code {color:inherit; background:none}
+  html[data-theme="light"] body[data-domain="silicon"] main :is(.card,.branch-cell,.leg,.def-plate) {
+    background:#fffcfb; border-color:#ecd7d4;
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] #main-content :is(.card,.branch-cell,.leg,.def-plate) {
+    background:#2e1921; border-color:#56303b;
+  }
+  html[data-theme="dark"] body[data-domain="silicon"] #main-content :is(.art,.art--card,.art--mast) {color:#ff9c95}
+  html[data-theme] body[data-domain="silicon"] #main-content :is(.leg,.card,.branch-cell):hover {border-color:var(--accent-ink)}
+}
+@media screen and (max-width:679px) {
+  html[data-theme] body[data-domain="silicon"] #main-content .slide {scroll-margin-top:101px}
+  html[data-theme] body[data-domain="silicon"] #main-content .cover {min-height:calc(100svh - 101px)}
 }

@@ -1,10 +1,14 @@
-// Carbon reading preference. Keep the original storage values across releases.
+// Shared reading preference. Keep the original storage values across releases.
 (() => {
     const root = document.documentElement;
-    if (document.body.dataset.domain !== 'carbon') {
+    const domain = document.body.dataset.domain;
+    if (domain !== 'carbon' && domain !== 'silicon') {
         root.dataset.theme = 'dark';
         return;
     }
+    const colors = domain === 'silicon'
+        ? { day: '#faf2ef', night: '#1d1016' }
+        : { day: '#f5f7fb', night: '#0d1725' };
     const key = 'intre-paper';
     const meta = document.querySelector('meta[name="theme-color"]');
     const toggle = document.createElement('button');
@@ -29,7 +33,7 @@
     function apply(value) {
         const night = value === 'dim';
         root.dataset.theme = night ? 'dark' : 'light';
-        if (meta) meta.content = night ? '#0d1725' : '#f5f7fb';
+        if (meta) meta.content = night ? colors.night : colors.day;
         toggle.setAttribute('aria-checked', String(night));
         return night ? 'dim' : 'day';
     }

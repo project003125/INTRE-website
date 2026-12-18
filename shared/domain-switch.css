@@ -358,8 +358,8 @@ html[data-theme="dark"] body[data-domain="silicon"] .table tbody tr:hover {
 
 /* 滚动条槽画在 <html> 上，站点默认深藏青：碳基米黄页、绛红页右侧会挂一条 15px 蓝边。
    按域把 <html> 底色钉成该域纸色。 */
-html[data-theme="light"]:has(body[data-domain="carbon"]) { background-color: #F4ECD8; }
-html[data-theme="light"].dim:has(body[data-domain="carbon"]) { background-color: #C9BCA3; }
+html[data-theme="light"]:has(body[data-domain="carbon"]) { background-color: #f5f7fb; }
+html[data-theme="dark"]:has(body[data-domain="carbon"]) { background-color:#0d1725; }
 html[data-theme="dark"]:has(body[data-domain="silicon"]) { background-color: #431410; }
 
 /* 未启用 JS 时的底部告知条：HTML 里是内联的藏青底 #1F4880（89 页共用）。
@@ -718,104 +718,13 @@ html[data-theme="dark"] body[data-domain="silicon"] .site-nav {
   box-shadow: 0 8px 32px rgba(38, 10, 6, 0.45);
 }
 
-/* ---------- 纸面：碳基域换米白（2026-12-01 主理令「碳基也换这个米白做背景，蓝做主色」） ----------
-   做法与硅基不同：碳基不重写夜间档，而是回到站内原有的日间调（那套本来就是米白底、藏青骨架、
-   深字蓝链，对比度按白底校过），只把「白」换成「米白」并把承载面同温：
-     骨架＝Navy（顶栏、hero、表头、页脚，品牌原色，未动）
-     阅读面＝暖纸 #F4ECD8、卡 #FBF6E4、芯片 #ECE3CE（A1 Kindle 米黄，2026-12-02 起）
-     字＝蓝墨 #16202B（纸 13.9:1）／次墨 #22303E／弱墨 #4E5C6B
-   夜间档的组件覆盖全部按 data-theme="dark" 写，碳基页改 light 后自然不生效。 */
+/* 日间阅读基础色，夜间使用 brand.css 和 components.css 暗色规则。 */
 html[data-theme="light"] body[data-domain="carbon"] {
-  /* 2026-12-02 主理令：纸色改 A1「Kindle 米黄」#F4ECD8（电纸书那档泛黄纸，公认耐看） */
-  --paper: #F4ECD8;
-  /* 纸面三档：底／卡／芯片。收成令牌后换纸色只动这一处 */
-  --paper-card: #FBF6E4;
-  --paper-chip: #ECE3CE;
-  /* 移动端去毛玻璃时用的实底（与 --glass-bg 0.86 盖在纸上的观感一致） */
-  --glass-solid: #FAF5E5;
-  --ink-strong: #16202B;
-  --ink: #22303E;
-  --ink-muted: #4E5C6B;
-
-  --bg-page:      var(--paper);
-  --bg-surface:   var(--paper-card);
-  --bg-surface-2: var(--paper-chip);
-
-  --text-strong:  var(--ink-strong);
-  --text-body:    var(--ink);
-  --text-muted:   var(--ink-muted);
-
-  --link:        #1B5590;
-  --link-hover:  #14406E;
-  --accent-text: #8F4406;   /* 琥珀强调在纸上压深一档（5.0:1），色相不动 */
-  --text-emphasis: #8F4406;
-
-  --border-subtle: rgba(18, 51, 92, 0.18);
-  --border-faint:  rgba(18, 51, 92, 0.10);
-
-  --glass-bg:        rgba(251, 246, 228, 0.86);
-  --glass-bg-strong: rgba(251, 246, 228, 0.94);
-
-  --gradient-page:
-    radial-gradient(900px 520px at 12% -8%, rgba(18, 51, 92, 0.05), transparent 60%),
-    radial-gradient(760px 460px at 100% 0%, rgba(31, 72, 128, 0.04), transparent 58%);
-
-  /* navy-200 在组件里是「淡蓝鬼影层」：章节计数器（.section-label::before）、
-     卡片 9px 角标、卡码悬停描边、hero 的一层淡光。纸一暖，这层淡蓝就成了纸上唯一发冷的东西
-     （#BDD0E8 落在纸上 1.35:1，几乎只剩一层蓝雾）。与夜间档同口径，换成比纸深一档的暖砂。 */
-  --color-navy-200: #E8DBBF;
-
-  background-color: var(--paper);
-}
-
-/* 夜间阅读档（2026-12-02 主理令：A1 白天 + B4 夜间）
-   不是暗色版式，只是同一套浅色结构把纸与墨整体调暗一档——
-   纸 #C9BCA3「褪光米黄」，墨压深到 #1A1712（9.5:1），在暗房里不炸眼、又不必为暗色重写组件。
-   开关位：<html class="dim">，由 nav-toggle 按系统外观挂上，可被 localStorage(intre-paper) 覆盖。 */
-html[data-theme="light"].dim body[data-domain="carbon"] {
-  --paper: #C9BCA3;
-  --paper-card: #D5C9B1;
-  --paper-chip: #BEB098;
-
-  --ink-strong: #1A1712;
-  --ink: #241F19;
-  --ink-muted: #4A3F31;
-
-  --link: #143F6B;
-  --link-hover: #0F3255;
-  --accent-text: #6A3104;
-  --text-emphasis: #6A3104;
-
-  --border-subtle: rgba(26, 23, 18, 0.22);
-  --border-faint:  rgba(26, 23, 18, 0.12);
-
-  --glass-bg:        rgba(213, 201, 177, 0.86);
-  --glass-bg-strong: rgba(213, 201, 177, 0.94);
-  --glass-solid:     #D3C6AE;
-
-  --gradient-page:
-    radial-gradient(900px 520px at 12% -8%, rgba(26, 23, 18, 0.06), transparent 60%),
-    radial-gradient(760px 460px at 100% 0%, rgba(31, 72, 128, 0.05), transparent 58%);
-
-  /* 组件里还有一批吃全局冷灰/品牌蓝的文字（正文次段、眉标、章节码），
-     在暗纸上会发蓝发虚，这里整阶换成本纸系暖灰；只动文字向的档位。 */
-  --color-slate-900: #1A140F;
-  --color-slate-800: #241C14;
-  --color-slate-700: #352C20;
-  --color-slate-600: #3F3527;
-  --color-slate-500: #4E4233;
-  --color-slate-400: #574A39;
-  --color-navy-500:  #163A63;
-  --color-navy-400:  #1B4272;
-  /* navy-50/200 在组件里当「淡蓝小底、淡蓝描边」用（目录选中项、标签、隔行），
-     暗纸上会浮一块冷蓝；换成纸系淡砂。 */
-  --color-navy-50:   #DED3BC;
-  --color-navy-200:  #C4B79E;
-  /* 琥珀在暗纸上要再压一档（verify 几页的强调字直接吃 700 档，原色只有 2.4:1） */
-  --color-amber-700: #6A3104;
-  --color-amber-600: #8A4A05;
-
-  background-color: var(--paper);
+  --paper:#f5f7fb; --paper-card:white; --paper-chip:#e8eef6;
+  --ink-strong:#102743; --ink:#24374c; --ink-muted:#50657c;
+  --bg-page:var(--paper); --bg-surface:var(--paper-card); --bg-surface-2:var(--paper-chip);
+  --text-strong:var(--ink-strong); --text-body:var(--ink); --text-muted:var(--ink-muted);
+  --accent-text:#8f4406; --text-emphasis:#8f4406;
 }
 
 /* 术语坞是纸上的深蓝浮层：坞内链接不能吃纸面那个深蓝 --link（会变成深压深），
@@ -938,29 +847,6 @@ html[data-theme="light"] body[data-domain="carbon"] blockquote {
   border-color: var(--border-subtle);
 }
 
-/* 中性阶整体偏暖：原 slate-50/100 是冷白灰，落在纸上发灰（声明块、卡片、隔层面都吃这三档）。
-   2026-12-02：跟着 A1 纸色重推——每一档与纸的明度差保持原样（+6/-2/-15/-34），只换相。
-   2026-12-02（巡检）：400–900 这半阶在原调里是「白底时代的冷蓝灰」，正文、表格单元、
-   章节码、眉标全吃它，落在米黄纸上整段发灰蓝（#334155 与纸相差 25° 色相），
-   是换纸后仍显冷的根因。按「蓝墨字」收到墨色家族，明度关系不动。 */
-html[data-theme="light"] body[data-domain="carbon"] {
-  --color-slate-50:  #FAF5E2;
-  --color-slate-100: #F2EAD5;
-  --color-slate-200: #E5D9C2;
-  --color-slate-300: #D2C5AE;
-  --color-slate-400: #63707C;
-  --color-slate-500: #4E5C6B;
-  --color-slate-600: #35434F;
-  --color-slate-700: #22303E;
-  --color-slate-800: #1B2733;
-  --color-slate-900: #16202B;
-}
-html[data-theme="light"].dim body[data-domain="carbon"] {
-  --color-slate-50:  #D5C9B1;
-  --color-slate-100: #CDC1A9;
-  --color-slate-200: #C2B69E;
-  --color-slate-300: #B2A68F;
-}
 html[data-theme="light"] body[data-domain="carbon"] .def-statement,
 html[data-theme="light"] body[data-domain="carbon"] .value-card,
 html[data-theme="light"] body[data-domain="carbon"] .callout,
@@ -1055,13 +941,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   color: var(--accent-text);
 }
 
-/* Classic reading surface. Keep warm paper, dark ink and amber navigation. */
 @media screen {
-  html[data-theme="light"]:not(.dim) body[data-domain="carbon"] {
-    --paper:#f8f2e4; --paper-card:#fffcf3; --paper-chip:#f1e8d6;
-    --glass-bg:rgb(255 252 243 / .96); --glass-bg-strong:#fffcf3;
-    background-color:var(--paper);
-  }
   html[data-theme="dark"] body[data-domain="silicon"] main {
     --paper:#fbefe8; --bg-surface:#fff9f4; --accent-ink:#a12530;
   }
@@ -1160,8 +1040,6 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links > a {padding:9px 5px; min-width:0}
   html[data-theme] body[data-domain] nav.site-nav .domain-switch {margin:0 auto 0 0}
-  body[data-domain] nav.site-nav .paper-toggle {margin-left:0}
-  body[data-domain] nav.site-nav .paper-toggle button {width:32px; height:28px; padding:0}
 }
 @media screen and (max-width:1080px) {
   body[data-domain] nav.site-nav .nav-links {max-height:calc(100dvh - 70px); overflow:auto; background:var(--book-dusk)}
@@ -1189,4 +1067,95 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain] nav.site-nav .domain-switch .ds-full {font-size:clamp(14px,4vw,16px)}
   body[data-domain] nav.site-nav .nav-links {max-height:calc(100dvh - 108px)}
   body[data-domain] .home-section {scroll-margin-top:114px}
+}
+
+/* Carbon reading surfaces. Keep the chart, navigation and footer on navy. */
+@media screen {
+  html[data-theme="light"] body[data-domain="carbon"] {
+    --paper:#f5f7fb; --paper-card:#fff; --paper-chip:#e8eef6;
+    --ink-strong:#102743; --ink:#24374c; --ink-muted:#50657c;
+    --link:#195590; --link-hover:#123e72;
+    --border-subtle:#cdd9e7; --border-faint:#e0e8f1;
+    --glass-bg:rgb(255 255 255 / .94); --glass-bg-strong:#fff; --glass-solid:#fff;
+    --color-navy-200:#bccfe6;
+    --color-slate-400:#5c7086; --color-slate-500:#53677d;
+    --muted:#50657c; --faint:#586c80;
+    --book-muted:#845723;
+    color-scheme:light;
+  }
+  html[data-theme="dark"] body[data-domain="carbon"] {
+    --paper:#0d1725; --paper-card:#152336; --paper-chip:#1d3048;
+    --ink-strong:#edf3fc; --ink:#d3dfed; --ink-muted:#a5b7cd;
+    --bg-page:var(--paper); --bg-surface:var(--paper-card); --bg-surface-2:var(--paper-chip);
+    --text-strong:var(--ink-strong); --text-body:var(--ink); --text-muted:var(--ink-muted);
+    --glass-bg:rgb(21 35 54 / .96); --glass-bg-strong:#152336; --glass-solid:#152336;
+    --color-slate-400:#94a9c1; --color-slate-50:#152336; --color-slate-100:#1d3048;
+    --link:#94c9ff; --link-hover:#badfff; --book-muted:#f0c687;
+    --book-dusk:#0b2039; --book-ink:#1e4877;
+    --accent-text:#efc38a; --text-emphasis:#efc38a;
+    --border-subtle:#30455e; --border-faint:#25384e;
+    --shadow-raise:none;
+  }
+  html[data-theme] body[data-domain="carbon"] {
+    background:var(--paper); color:var(--ink);
+  }
+  html[data-theme] body[data-domain="carbon"] #main-content :is(.card,.chapter-card,.entry-card,.info-box,.table-responsive,.intro-box,.toc-rail,.manifesto-quote,.method-card) {
+    border-color:var(--border-subtle); box-shadow:0 3px 12px #0b244108;
+  }
+  html[data-theme] body[data-domain="carbon"] #main-content .section-label {border-bottom-color:var(--border-subtle)}
+  html[data-theme="dark"] body[data-domain="carbon"] #main-content :is(.section-label,.mod-hero h1) {color:var(--ink-strong)}
+  html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix {background:var(--paper-card); border-color:var(--border-subtle)}
+  html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix .mx-cell {background:#213957; border-color:#34516f}
+  html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix .mx-cell.is-hub {background:#d6a368}
+  html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix .mx-cell:hover {background:#4777ac}
+  body[data-domain] nav.site-nav .reading-mode {
+    order:2; cursor:pointer; display:inline-flex; gap:6px; align-items:center; justify-content:center;
+    padding:0 11px; height:34px; flex:none; font:500 14px/1 var(--font-body);
+    letter-spacing:.035em; color:#fff3df; border-radius:20px;
+    border:1px solid #ffda9a55; background:#ffda9a0d;
+    transition:background .2s,border-color .2s;
+  }
+  body[data-domain] nav.site-nav .reading-mode[aria-checked=true] {background:#75b6ff1a; color:#dfedff; border-color:#98caff59}
+  body[data-domain] nav.site-nav .reading-mode:hover {background:#ffffff20; border-color:#ffffff88}
+  .reading-mode:focus-visible {outline:2px solid #ffdc99; outline-offset:3px}
+  .reading-mode svg {width:19px; height:19px; color:#ffd18b}
+  .reading-mode[aria-checked=true] svg {color:#b0d6ff}
+  .reading-mode g {transform-origin:center; transition:opacity .18s,transform .34s ease}
+  .reading-mode[aria-checked=false] .mode-moon,
+  .reading-mode[aria-checked=true] .mode-sun {opacity:0; transform:rotate(-40deg) scale(.55)}
+}
+@media screen and (max-width:1080px) {
+  body[data-domain] nav.site-nav .reading-mode {height:38px; padding-inline:10px; position:relative}
+  .reading-mode::after {content:""; position:absolute; inset:-3px 0}
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-domain] nav.site-nav .reading-mode,.reading-mode g {transition:none}
+}
+
+@media screen {
+  html[data-theme] body[data-domain="carbon"] .manifesto-quote > .tech-label {
+    background:none; color:var(--book-muted); border:none; padding:0; letter-spacing:.14em;
+  }
+  html[data-theme] body[data-domain="carbon"] .home-section .section-head .tech-label {
+    background:var(--paper-chip); color:var(--link); border-color:var(--border-subtle);
+  }
+  html[data-theme="light"] body[data-domain="carbon"] .def-hero .tech-label {color:var(--link)}
+  html[data-theme="light"] body[data-domain="carbon"] .n em {color:#904408}
+  html[data-theme="light"] body[data-domain="carbon"] .sketch-row {--gold:#87642d}
+  html[data-theme="dark"] body[data-domain="carbon"] .domain-switch [aria-current=page] {
+    background:#274b72; color:#f6fbff; box-shadow:inset 0 0 0 1px #95caff4a;
+  }
+  html[data-theme="dark"] body[data-domain="carbon"] .risk-flag {
+    color:#ffb9ac; border-color:#db786673; background:#c0422519;
+  }
+  html[data-theme="dark"] body[data-domain="carbon"] .preview-tag {
+    color:#b4d8ff; background:#1b3452; border-color:#47739a;
+  }
+  html[data-theme="dark"] body[data-domain="carbon"] .anat span:not(.k,.sep) {background:var(--paper-chip)}
+  html[data-theme="dark"] body[data-domain="carbon"] .module-more {color:var(--link)}
+  html[data-theme="dark"] body[data-domain="carbon"] #main-content a[href="format.html"] > span:last-child {--color-navy-600:var(--link)}
+  html[data-theme="dark"] body[data-domain="carbon"] .pf-btn.pf-play {color:#102743}
+}
+@media screen and (min-width:1081px) {
+  body[data-domain="carbon"] :is(.toc-sidebar,.textbook-sidebar) {top:61px; height:calc(100vh - 61px)}
 }

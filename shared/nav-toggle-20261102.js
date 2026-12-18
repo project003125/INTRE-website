@@ -1,101 +1,59 @@
-// ------------------------------------------------------------------
-// 夜间模式开关（2026-11-01）
-// 开关位：html[data-theme="light"|"dark"]；视觉规则在 components.css 末段。
-// 默认日间；用户点选后写入 localStorage（intre-theme）覆盖默认值。
-// ------------------------------------------------------------------
-// ------------------------------------------------------------------
-// 站点主题（2026-11-29 主理令）：只保留夜间模式；日夜切换开关整体取消。
-// 开关位 html[data-theme="dark"] 恒设，不再注入 .theme-toggle，也不再读 localStorage 旧值
-// （旧值若为 light 会把站点拉回浅色，故一律不读）。
-// ------------------------------------------------------------------
-(function() {
-    'use strict';
-    // 2026-12-01 主理令：碳基域改米白纸面（蓝骨架），硅基域仍锁夜间。
-    // 两域共用本脚本，故按 body[data-domain] 分派主题位；无标记的旧页仍落夜间。
-    var _d = document.body ? document.body.getAttribute('data-domain') : null;
-    var _html = document.documentElement;
-    _html.setAttribute('data-theme', _d === 'carbon' ? 'light' : 'dark');
-
-    // 2026-12-02 主理令：碳基域「A1 白天 + B4 夜间」双档。
-    // 夜间不是暗色版式，是把纸与墨整体调暗一档（html.dim，令牌在 domain-switch.css），
-    // 所以组件规则一条不改。默认 A1（白天）——不再跟随系统外观，避免手机夜间模式一进来就是 B4；
-    // 手动选择记在 localStorage(intre-paper)，导航条上的 A1/B4 胶囊由本文件注入（见 injectPaper）。
-    if (_d !== 'carbon') return;
-    var KEY = 'intre-paper';   // 'day' | 'dim'；默认 'day'
-    function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-    function current() { return read() === 'dim' ? 'dim' : 'day'; }
-    function syncButtons() {
-        var btns = document.querySelectorAll('.paper-toggle [data-paper]');
-        for (var i = 0; i < btns.length; i++) {
-            var on = btns[i].getAttribute('data-paper') === current();
-            btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-        }
+// Carbon reading preference. Keep the original storage values across releases.
+(() => {
+    const root = document.documentElement;
+    if (document.body.dataset.domain !== 'carbon') {
+        root.dataset.theme = 'dark';
+        return;
     }
-    function apply() {
-        _html.classList.toggle('dim', current() === 'dim');
-        syncButtons();
-        syncThemeColor();
+    const key = 'intre-paper';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'reading-mode';
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-label', '夜间模式');
+    toggle.innerHTML = `
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <g class="mode-sun">
+          <circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+        </g>
+        <g class="mode-moon" fill="currentColor" stroke="none">
+          <path d="M11 2.6a9.5 9.5 0 1 0 10.4 11A8.2 8.2 0 0 1 11 2.6Z"/>
+          <path d="M17 2l.95 3.05L21 6l-3.05.95L17 10l-.95-3.05L13 6l3.05-.95Z"/>
+        </g>
+      </svg><span aria-hidden="true"></span>`;
+    const label = toggle.querySelector('span');
+    function read() {
+        try { return localStorage.getItem(key); } catch { return null; }
     }
-    // 手机浏览器地址栏跟随纸色（日间 A1 / 夜间 B4），避免白条压着米黄纸
-    function syncThemeColor() {
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (!meta) return;
-        meta.setAttribute('content', current() === 'dim' ? '#C9BCA3' : '#F4ECD8');
+    function apply(value) {
+        const night = value === 'dim';
+        root.dataset.theme = night ? 'dark' : 'light';
+        if (meta) meta.content = night ? '#0d1725' : '#f5f7fb';
+        toggle.setAttribute('aria-checked', String(night));
+        label.textContent = night ? '夜间' : '日间';
+        toggle.title = night ? '切换至日间模式' : '切换至夜间模式';
+        return night ? 'dim' : 'day';
     }
-    function injectPaper() {
-        var nav = document.querySelector('.site-nav .nav-container');
-        if (!nav || nav.querySelector('.paper-toggle')) { syncButtons(); return; }
-        var wrap = document.createElement('div');
-        wrap.className = 'paper-toggle';
-        wrap.setAttribute('role', 'group');
-        wrap.setAttribute('aria-label', '纸色：日间 / 夜间');
-        // 只用图形：太阳＝日间，月牙＝夜间。文字留给 aria-label 与 tooltip（读屏照样读得到）。
-        // 14px 下细描边会糊成一团，故日心与月牙用实心、只给太阳光芒留描边。
-        var ICON_SUN = '<svg viewBox="0 0 24 24" class="pt-ico" aria-hidden="true" focusable="false">' +
-            '<circle cx="12" cy="12" r="3.6" fill="currentColor"/>' +
-            '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
-            '<path d="M12 3.1v1.9M12 19v1.9M3.1 12h1.9M19 12h1.9M5.7 5.7l1.35 1.35M16.95 16.95l1.35 1.35M18.3 5.7l-1.35 1.35M7.05 16.95L5.7 18.3"/></g></svg>';
-        var ICON_MOON = '<svg viewBox="0 0 24 24" class="pt-ico" aria-hidden="true" focusable="false">' +
-            '<path d="M20.4 15A8.6 8.6 0 0 1 9 3.6 8.4 8.4 0 1 0 20.4 15z" fill="currentColor"/></svg>';
-        wrap.innerHTML =
-            '<button type="button" data-paper="day" aria-label="日间" title="日间 · A1 Kindle 米黄 #F4ECD8">' + ICON_SUN + '</button>' +
-            '<button type="button" data-paper="dim" aria-label="夜间" title="夜间 · B4 褪光米黄 #C9BCA3">' + ICON_MOON + '</button>';
-        wrap.addEventListener('click', function (e) {
-            var b = e.target && e.target.closest ? e.target.closest('[data-paper]') : null;
-            if (!b) return;
-            window.INTRE.setPaper(b.getAttribute('data-paper'));
-        });
-        // 桌面：挂在导航条最右端（域名胶囊的 margin-right:auto 会把导航项推到右侧，
-        // 胶囊紧随其后 = 右上角工具位）；窄屏靠 CSS order 挪到汉堡左边。
-        var anchor = nav.querySelector('.nav-links') || nav.querySelector('.domain-switch') || nav.querySelector('.nav-logo');
-        if (anchor && anchor.parentNode === nav) {
-            nav.insertBefore(wrap, anchor.nextSibling);
-        } else {
-            nav.appendChild(wrap);
-        }
-        apply();
-    }
-    // 控制台可切换：INTRE.setPaper('day'|'dim')
     window.INTRE = window.INTRE || {};
-    window.INTRE.setPaper = function (v) {
-        try { localStorage.setItem(KEY, v === 'dim' ? 'dim' : 'day'); } catch (e) {}
-        apply();
-        return current();
+    window.INTRE.setPaper = value => {
+        const mode = apply(value);
+        try { localStorage.setItem(key, mode); } catch { /* session-only mode */ }
+        return mode;
     };
-    apply();
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectPaper);
-    } else {
-        injectPaper();
-    }
+    toggle.addEventListener('click', () => {
+        window.INTRE.setPaper(root.dataset.theme === 'dark' ? 'day' : 'dim');
+    });
+    apply(read());
+    document.querySelector('.site-nav .nav-links')?.after(toggle);
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) apply(read());
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) apply(read());
+    });
 })();
-// 多页之间保持同步：另一个标签页改了纸色，本页跟着变
-window.addEventListener('storage', function (e) {
-    if (e && e.key === 'intre-paper' && document.body &&
-        document.body.getAttribute('data-domain') === 'carbon') {
-        document.documentElement.classList.toggle('dim', e.newValue === 'dim');
-    }
-});
 
 // Shared navigation toggle script (M4)
 // Replaces inline onclick handlers with accessible JS

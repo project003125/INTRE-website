@@ -3,21 +3,21 @@
 <head>
     <meta name="robots" content="noindex">
   <title>OG Image Generator — SVG to PNG</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=efbea788">
 
   <style>
     body { font-family: system-ui; padding: 2rem; text-align: center; }
     canvas { border: 1px solid #ccc; max-width: 100%; }
     button { padding: 0.8rem 2rem; font-size: 16px; margin: 1rem; cursor: pointer; }
   </style>
-<link rel="stylesheet" href="../shared/fonts.css?v=9e207502">
+<link rel="stylesheet" href="../shared/fonts.css?v=65df7d82">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 <meta name="theme-color" content="#F4ECD8">
 </head>
 <body>
   <h1>OG Image Generator</h1>
-  <p>Renders og-image.png at 1280×640 and exports as PNG</p>
-  <canvas id="canvas" width="1280" height="640"></canvas>
+  <p>Renders og-image.png at 1200×630 and exports as PNG</p>
+  <canvas id="canvas" width="1200" height="630"></canvas>
   <br>
   <button onclick="download()">Download og-image.png</button>
   <script>
@@ -25,7 +25,7 @@
     const ctx = canvas.getContext('2d');
     const img = new Image();
     img.onload = function() {
-      ctx.drawImage(img, 0, 0, 1280, 640);
+      ctx.drawImage(img, 0, 0, 1200, 630);
       // Auto-download on load (optional)
       // download();
     };

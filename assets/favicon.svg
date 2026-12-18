@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="1.7" fill="#011C60"/>
-  <text x="16" y="21" text-anchor="middle"
-        font-family="'Josefin Sans','Century Gothic','Futura',sans-serif"
-        font-weight="600" font-size="5.6" letter-spacing="0.2" fill="#FEFEFE">INTRE</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>INTRE</title><rect width="128" height="128" fill="#08265B" rx="24"/><g fill="#fff">
+ <path d="M16 16H24V87L48 69C60 60 74 68 74 81C74 87 71 92 65 96L61 99L74 112H63L54 104L43 112H16ZM24 97V104H40L61 89C73 80 61 69 53 75Z"/>
+ <path d="M32 60V16H39L65 48V16H72V60H65L39 28V60Z"/>
+ <path d="M80 16H112V23H80ZM92.5 28H99.5V60H92.5Z"/>
+ <path d="M80 68H112V75H80ZM80 86.5H108V93.5H80ZM80 105H112V112H80Z"/>
+</g></svg>

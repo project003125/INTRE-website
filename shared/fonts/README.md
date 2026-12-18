@@ -4,12 +4,13 @@
 
 | 文件 | 字族 | 覆盖 | 体积 |
 |---|---|---|---|
+| `intre-signature.woff2` | INTRE Signature（字标专用） | I、N、T、R、E 五个字形 | 604 B |
 | `inter-var.woff2` | Inter（可变） | latin，wght 400–700 | 71 KB |
 | `jetbrains-mono-var.woff2` | JetBrains Mono（可变） | latin，wght 400–600 | 31 KB |
 | `josefin-sans-var.woff2` | Josefin Sans（可变） | latin，wght 400–600 | 28 KB |
 | `noto-serif-sc-subset.woff2` | Noto Serif SC（可变） | 中文，按 `03-a-07/read.html` 用字裁剪 1189 字，wght 200–900 | 339 KB |
 
-`../fonts.css` 只声明三条 `@font-face`，`font-display: swap`。Noto Serif SC 不进全局表，
+`../fonts.css` 声明四条 `@font-face`，`font-display: swap`。Noto Serif SC 不进全局表，
 只在 `03-a-07/read.html` 里就地声明，免得其他页白拉 339 KB。
 
 ## 为什么中文不打包（一个例外）
@@ -57,7 +58,9 @@ python tools/sync_shared.py
 
 ## 许可（重要）
 
-四个字族都是 SIL OFL 1.1。全文见仓库根目录 `licenses/` 下的
+`INTRE Signature` 的五个字形与 `assets/logo.svg` 使用同一组自绘轮廓，只用于 INTRE 字标。
+
+其余四个字族都是 SIL OFL 1.1。全文见仓库根目录 `licenses/` 下的
 `Inter.txt`、`JetBrainsMono.txt`、`JosefinSans.txt`、`NotoSerifSC.txt`。
 
 - **Inter、JetBrains Mono、Noto Serif SC**：版权声明里没有 Reserved Font Name，

@@ -56,11 +56,10 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
   .atlas-domain {align-items:center}
 }
 .atlas .atlas-copy h1 {
-  margin: .29em 0 0 -.06em;
-  font: 600 clamp(84px,9.35vw,158px)/1 var(--font-logo);
-  color: white; letter-spacing: .008em;
+  margin: .29em 0 0;
+  font: 600 clamp(84px,9.35vw,158px)/1 var(--wordmark);
+  color: white; letter-spacing: 0;
 }
-.atlas-copy h1 span { color: rgb(var(--beam)); }
 .atlas .atlas-name {
   display: inline-block; border: 0;
   font: 400 clamp(14px,1.16vw,20px)/1.55 var(--font-mono);

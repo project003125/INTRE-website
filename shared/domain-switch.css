@@ -948,8 +948,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   body[data-domain] {--book-ink:#163d70; --book-dusk:#102e56; --book-muted:#72502d}
   body[data-domain="silicon"] {--book-ink:#852034; --book-dusk:#511324; --book-muted:#7f4032}
   html[data-theme] body[data-domain] .site-nav {background:var(--book-dusk); box-shadow:none; border-bottom:1px solid #ffe3ae33}
-  html[data-theme] body[data-domain] .site-nav .nav-logo {letter-spacing:.045em}
-  html[data-theme] body[data-domain] .site-nav .nav-logo::after {content:""; display:inline-block; width:5px; height:5px; border-radius:50%; background:#ffce7d; margin-left:3px}
+  html[data-theme] body[data-domain] .site-nav .nav-logo {font-family:var(--wordmark);letter-spacing:0}
   html[data-theme] body[data-domain] .site-nav .nav-links a:is(.active,:hover,:focus-visible) {
     background:#ffffff12; color:#ffe4ad; box-shadow:inset 0 -2px #efd396;
   }
@@ -998,8 +997,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
     --nav-size: 16px;
     min-height: 60px;
   }
-  body[data-domain] nav.site-nav .nav-logo {font-size:22px; line-height:1; gap:1px; padding-block:4px 0; min-height:44px; white-space:nowrap}
-  body[data-domain] nav.site-nav .nav-logo::after {transform:translateY(4px)}
+  body[data-domain] nav.site-nav .nav-logo {font-size:22px; line-height:1; gap:0; padding-block:5px 0; min-height:44px; white-space:nowrap}
   html[data-theme] body[data-domain] nav.site-nav .nav-links > a,
   .research-menu summary {
     font:500 var(--nav-size)/1.5 var(--font-body);

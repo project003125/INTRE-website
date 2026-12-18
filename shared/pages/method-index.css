@@ -106,8 +106,7 @@
   }
 
   .brand{display:flex;align-items:baseline;gap:10px;flex:0 0 auto}
-  .brand-mark{font-family:var(--serif);font-size: var(--text-lg);font-weight:700;letter-spacing:-.03em}
-  .brand-mark::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:middle}
+  .brand-mark{font-family:var(--wordmark);font-size:var(--text-lg);font-weight:600;letter-spacing:0}
   .brand-sub{font-family:var(--mono);font-size: var(--text-2xs);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 
   /* Hero actions */

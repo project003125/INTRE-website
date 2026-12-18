@@ -45,10 +45,10 @@ nav.site-nav {
   gap: 0.5rem;
   text-decoration: none;
   color: var(--color-white);
-  font-family: var(--font-logo);
+  font-family: var(--wordmark);
   font-size: var(--text-lg);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .nav-logo img {
@@ -353,10 +353,10 @@ footer {
 }
 
 .footer-brand {
-  font-family: var(--font-logo);
+  font-family: var(--wordmark);
   font-size: var(--text-xl);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   margin-bottom: var(--space-2);
 }
 /* 页脚描述行：原站把它写在 index.html 的内联 style 里，硅基各页引了 DOM 却无规则

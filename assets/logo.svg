@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" width="280" height="60">
-  <title>INTRE Logo</title>
-  <desc>INTRE 字标 — Josefin Sans 几何无衬线，统一颜色</desc>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600');
-    text { font-family: 'Josefin Sans', sans-serif; }
-  </style>
-  <text font-size="50" font-weight="600" letter-spacing="-1" fill="#0f172a" x="0" y="46">INTRE</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="100" viewBox="0 0 430 100"><title>INTRE</title><g fill="#0f172a"><path transform="translate(0 0)" d="M0 0H15V100H0Z"/><path transform="translate(40 0)" d="M0 100V0H14L73 74V0H88V100H74L15 26V100Z"/><path transform="translate(146 0)" d="M0 0H82V14H0ZM33.5 22H48.5V100H33.5Z"/><path transform="translate(246 0)" d="M0 100V0H47C68 0 81 12 81 30C81 44 73 52 60 60L54 64L87 100H66L41 72L15 88V100ZM15 14V71L53 48C62 42 66 38 66 30C66 20 59 14 46 14Z"/><path transform="translate(351 0)" d="M0 0H79V14H0ZM0 43H67V57H0ZM0 86H79V100H0Z"/></g></svg>

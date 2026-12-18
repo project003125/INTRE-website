@@ -1,0 +1,218 @@
+/* R1–R3 are three readings of one system. Keep their labels fixed between views. */
+.strata {
+  --accent: #ff8290;
+  margin: 0;
+  width: 100%;
+  max-width: 720px;
+  color: #ffeef1;
+  container-type: inline-size;
+}
+.strata-stage {
+  position: relative;
+  aspect-ratio: 650 / 500;
+}
+.strata-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  stroke: #ff8499;
+  stroke-width: 1;
+  fill: none;
+  opacity: .34;
+  transition: opacity .35s;
+}
+.strata-light {
+  stroke: #fff2ed;
+  stroke-dasharray: 9 100 2 84;
+  stroke-width: 1.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strata-light { animation: strata-light 5s linear infinite; }
+  @keyframes strata-light { to { stroke-dashoffset: 195; } }
+}
+.strata button {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  border-radius: 0;
+}
+.strata .plane {
+  position: absolute;
+  top: calc(35% + var(--position) * 30%);
+  left: 0;
+  width: 100%;
+  height: 30%;
+  pointer-events: none;
+}
+.plane[data-layer="3"] { --position: -1; --accent: #ff9eae; }
+.plane[data-layer="2"] { --position: 0; }
+.plane[data-layer="1"] { --position: 1; --accent: #ffb68a; }
+.strata .plane-art {
+  position: absolute;
+  top: 50%;
+  left: 34.15%;
+  transform: translate(-50%, -50%);
+  width: 68.3%;
+  height: auto;
+  max-width: none;
+  pointer-events: auto;
+  mix-blend-mode: screen;
+  clip-path: polygon(0 50%,50% 4%,100% 50%,100% 60%,50% 100%,0 60%);
+  transition: top .5s, width .35s, filter .3s, opacity .3s;
+  filter: brightness(.87);
+}
+.strata .plane-name {
+  position: absolute;
+  left: 74%;
+  width: 26%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: .42em;
+  pointer-events: auto;
+  padding: .7em 0;
+  line-height: 1.3;
+  font-size: clamp(12px,2.16cqw,15px);
+  color: var(--mist);
+}
+.plane-name strong {
+  color: #fff4f2;
+  font-size: clamp(16px,3.1cqw,22px);
+  letter-spacing: .06em;
+  font-weight: 600;
+}
+.plane-name [lang] {
+  font: 500 clamp(10px,1.77cqw,12px)/1.3 var(--instrument);
+  color: var(--accent);
+  letter-spacing: .045em;
+}
+.plane-name i { opacity: .55; font-style: normal; }
+.plane-name::before,.plane-name::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  background: var(--accent);
+}
+.plane-name::before { height: 1px; width: 27%; right: 108%; opacity: .65; }
+.plane-name::after {
+  border-radius: 50%; width: 6px; height: 6px;
+  right: 108%; transform: translate(50%,-40%);
+  box-shadow: 0 0 0 3px #361320;
+}
+.plane:is([aria-pressed=true],:hover,:focus-visible) .plane-art { filter: brightness(1.06); }
+.plane:is([aria-pressed=true],:hover,:focus-visible) .plane-name::after {
+  background: white;
+  box-shadow: 0 0 0 4px #551025,0 0 0 5px var(--accent),0 0 16px var(--accent);
+}
+.plane[aria-pressed=true] strong { color: var(--accent); }
+.strata .plane:disabled { opacity: 1; cursor: default; }
+.strata .plane:focus-visible { outline: none; }
+.strata .plane:focus-visible .plane-name { outline: 2px solid white; outline-offset: 4px; }
+.strata:not([data-view="spread"]) .strata-lines { opacity: 0; }
+.strata[data-view="stack"] .plane-art {
+  top: calc(50% - var(--position) * 60%);
+  opacity: .58;
+}
+.strata[data-view="stack"] .plane[aria-pressed=true] .plane-art {
+  opacity: 1; z-index: 1;
+}
+.strata[data-view="stack"] .plane-name::before {
+  width: 58%;
+  transform-origin: right;
+  transform: rotate(calc(var(--position) * 57deg));
+}
+.strata[data-view="plan"] .plane-art { opacity: 0; pointer-events: none; }
+.strata .plan-art {
+  position: absolute;
+  width: 68.3%;
+  height: auto;
+  top: 50%;
+  left: 34.15%;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.strata[data-view="plan"] .plane-name::before { opacity: 0; }
+.strata[data-view="plan"] .plane[aria-pressed=true] .plane-name::before { opacity: 1; width: 32%; }
+.strata figcaption {
+  text-align: center;
+  font: 400 14px/1.6 var(--font-body);
+  color: var(--mist);
+  margin: 1.2em 0 0;
+}
+.strata-bar, .strata-views:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.strata-bar { gap: 18px; }
+.plane-hint {
+  font-size: 13px;
+  color: var(--mist);
+  padding-right: 18px;
+  border-right: 1px solid var(--wire);
+}
+@container (max-width: 440px) {
+  .plane-hint { display: none; }
+}
+.atlas .strata-bar a {
+  color: var(--mist);
+  text-decoration: none;
+  font-size: 14px;
+}
+.strata-bar a span { color: var(--spark); }
+.atlas .strata-bar a:hover { color: #fff; }
+.strata-views button {
+  padding: 7px 13px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.strata-views button:is([aria-pressed=true],:hover) {
+  border-color: var(--wire);
+  color: #ffc3c7;
+  background: rgb(var(--beam) / .15);
+}
+.atlas #layer-reading {
+  color: #efd5dc;
+  line-height: 1.7;
+  font-size: clamp(13px,2.25cqw,16px);
+  margin: .85em 0 0;
+  text-wrap: balance;
+}
+#layer-reading b {
+  font: 500 .94em var(--instrument);
+  margin-right: .35em;
+  color: var(--spark);
+}
+@media (max-width:800px) {
+  .strata { max-width: 540px; }
+}
+@container (max-width: 480px) {
+  .strata .plane-name { left: 73%; width: 27%; gap: .3em; font-size: 12px; }
+  .plane-name::after { right: 111%; }
+  .plane-name [lang] { font-size: 10px; letter-spacing: 0; }
+  .plane-name strong { font-size: 15px; }
+  .strata .plane-art, .strata .plan-art { left: 32%; width: 64%; }
+  .strata-lines { width: 94%; }
+  .strata figcaption { margin-top: 12px; }
+  .strata-bar { gap: 12px; }
+  .strata-views button { padding: 11px 9px; }
+}
+@container (max-width: 370px) {
+  .strata .plane-name { font-size: 11px; padding-block: .3em; }
+  .plane-name strong { font-size: 14px; letter-spacing: .02em; }
+  .plane-name [lang] { font-size: 0; }
+  .plane-name [lang]::before { content: attr(data-code); font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strata .plane-art,.strata-lines { transition: none; }
+}

@@ -74,7 +74,9 @@
 
     <link rel="stylesheet" href="../shared/classic.css?v=2112865f">
     <link rel="stylesheet" href="../shared/observatory.css?v=1218">
-    <script defer src="../shared/observatory.js?v=a034ce3d"></script>
+    <link rel="stylesheet" href="layers.css?v=9d564ec9">
+    <script defer src="../shared/observatory.js?v=6c0230d4"></script>
+    <script defer src="layers.js?v=92d2bc62"></script>
 </head>
 
 <body class="observatory" data-domain="silicon">
@@ -106,18 +108,46 @@
           <div class="atlas-domain"><i></i>硅基（人工智能域）<span>/</span><small lang="en">ARTIFICIAL INTELLIGENCE</small></div>
           <h1>INTRE<span>.</span></h1>
           <a class="atlas-name" href="../about/" aria-label="了解慧执 Internal Regulation Engine">Internal Regulation Engine</a>
-          <h2>硅基智能的功能状态建模</h2>
-          <p>用同一套状态语法，<br>研究人工智能系统的调度与行为。</p>
+          <h2 id="architecture">硅基智能的三层架构</h2>
+          <p>从芯片运算到系统调度，<br>再到屏幕上的一句会议摘要。</p>
           <div class="atlas-actions">
             <a href="#projects">探索研究工程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <a href="core/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>核心理论</a>
           </div>
         </div>
-        <figure class="atlas-figure">
-          <img width="1440" height="1440" src="../assets/matrix-0.webp" alt="计算架构示意 · 分层" fetchpriority="high">
+        <figure class="strata" data-view="spread" aria-label="硅基三层架构示意">
+          <div class="strata-stage" role="group" aria-label="选择一个观察层次">
+            <svg class="strata-lines" viewBox="0 0 650 500" aria-hidden="true">
+              <defs>
+                <path id="strata-links" d="M73 137V432 M99 148V443 M159 169V463 M285 169V463 M345 148V443 M371 137V432"/>
+              </defs>
+              <use href="#strata-links"/>
+              <use href="#strata-links" class="strata-light"/>
+            </svg>
+            <button class="plane" type="button" data-layer="3" aria-pressed="false" aria-controls="layer-reading" disabled>
+              <img class="plane-art" alt="" width="1140" height="600" src="../assets/silicon-r3.webp">
+              <span class="plane-name"><span lang="en" data-code="R3">R3 <i>/</i> PHENOMENON</span><strong>现象呈现层</strong><span>可观察的输出</span></span>
+            </button>
+            <button class="plane" type="button" data-layer="2" aria-pressed="true" aria-controls="layer-reading" disabled>
+              <img class="plane-art" alt="" width="1140" height="600" src="../assets/silicon-r2.webp" fetchpriority="high">
+              <span class="plane-name"><span lang="en" data-code="R2">R2 <i>/</i> SYSTEM</span><strong>功能系统层</strong><span>资源与调度</span></span>
+            </button>
+            <button class="plane" type="button" data-layer="1" aria-pressed="false" aria-controls="layer-reading" disabled>
+              <img class="plane-art" alt="" width="1140" height="600" src="../assets/silicon-r1.webp">
+              <span class="plane-name"><span lang="en" data-code="R1">R1 <i>/</i> SUBSTRATE</span><strong>基质实现层</strong><span>芯片与运算</span></span>
+            </button>
+          </div>
           <figcaption>
-            <span>计算架构示意</span>
-            <div role="group" aria-label="切换视图"><button type="button" aria-pressed="true">分层</button><button type="button" aria-pressed="false">堆叠</button><button type="button" aria-pressed="false">俯视</button></div>
+            <div class="strata-bar">
+              <span class="plane-hint" hidden>点选图层</span>
+              <a href="#layers">三层对照 <span aria-hidden="true">↓</span></a>
+              <div class="strata-views" role="group" aria-label="切换视图" hidden>
+                <button type="button" data-mode="spread" aria-pressed="true">分层</button>
+                <button type="button" data-mode="stack" aria-pressed="false">堆叠</button>
+                <button type="button" data-mode="plan" aria-pressed="false">俯视</button>
+              </div>
+            </div>
+            <p id="layer-reading" aria-live="polite" aria-atomic="true"><b>R2</b> 摘要只能写一句，系统如何取舍信息？</p>
           </figcaption>
         </figure>
       </div>
@@ -135,7 +165,7 @@
         <span class="atlas-label"><span class="u">门控</span> · <span class="u">调制</span> · <span class="u">校准</span> · <span class="u">重联</span></span>
       </a>
       <a class="atlas-card" href="isce/#chain" aria-label="5 层：存在公理到算子集的五层递进；点开看推导链">
-        <svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-15 14v-9M-5 14V-2M5 14V-9M15 14v-30" stroke-width="4"/></svg><span class="atlas-num">5<span class="atlas-unit">层</span></span>
+        <svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-15 14v-9M-5 14V-2M5 14V-9M15 14v-30" stroke-width="4"/></svg><span class="atlas-num">5<span class="atlas-unit">层推导</span></span>
         <span class="atlas-label"><span class="u">存在公理</span> → <span class="u">算子集</span></span>
       </a>
     </div>
@@ -273,17 +303,17 @@
 </section>
 
 <!-- ==================== 两域读法 ==================== -->
-<section class="home-section reveal" id="layers" aria-label="两域读法">
+<section class="home-section reveal" id="layers" aria-label="三层架构示例与两域对照">
   <div class="section-head">
-    <span class="tech-label">One Text · Two Readings</span>
-    <h2>同一份文本，两域读法</h2>
-    <p class="section-sub">切域只换用词与品牌色，行序与内容不动。</p>
+    <span class="tech-label">One Answer · Three Layers</span>
+    <h2 id="layer-example">同一次回答，三个观察层次</h2>
+    <p class="section-sub">假设会议决定由小林在周五前提交方案。智能体把这条记录概括成了「周五前提交方案」。</p>
     <div class="head-rule" aria-hidden="true">
       <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
     </div>
   </div>
 
-  <!-- 图形化三层带：下方表格仍是权威对照，本带只画次序与两域用词 -->
+  <!-- 图形化三层带：用一句摘要说明各层的研究对象，下表对照两域术语 -->
   <div class="layer-band reveal" aria-label="三层坐标图示">
     <div class="layer-stack">
 
@@ -291,7 +321,7 @@
         <span class="layer-index">R1 / SUBSTRATE</span>
         <div class="layer-body">
           <span class="layer-name">基质实现层</span>
-          <p class="layer-desc">语句得以落实的基质一侧。</p>
+          <p class="layer-desc">芯片执行矩阵运算，存储器读写数据。这一层追问计算如何在硬件上实现。</p>
           <div class="layer-terms">
             <span class="layer-term">碳基 · 神经层</span>
             <span class="layer-term layer-term--si">硅基 · 基质实现层</span>
@@ -310,7 +340,7 @@
         <span class="layer-index">R2 / SYSTEM</span>
         <div class="layer-body">
           <span class="layer-name">功能系统层</span>
-          <p class="layer-desc">语法在此层成立，两域在此层互译。</p>
+          <p class="layer-desc">系统如何给信息排优先级？可以从资源、调度、结构三个角度研究它在字数限制下的取舍。</p>
           <div class="layer-terms">
             <span class="layer-term">碳基 · 功能层</span>
             <span class="layer-term layer-term--si">硅基 · 功能系统层</span>
@@ -328,7 +358,7 @@
         <span class="layer-index">R3 / PHENOMENON</span>
         <div class="layer-body">
           <span class="layer-name">现象呈现层</span>
-          <p class="layer-desc">可被报告、可被读出的一侧。</p>
+          <p class="layer-desc">对照原文就能看出，摘要保留了任务和期限，却漏掉了负责人小林。</p>
           <div class="layer-terms">
             <span class="layer-term">碳基 · 现象层</span>
             <span class="layer-term layer-term--si">硅基 · 现象呈现层</span>
@@ -353,7 +383,7 @@
   </table>
   </div>
 
-  <p class="state-note">两域互译的定名统一归口；常用词条收在<a href="../glossary/index.html">术语表</a>，切域不换词条。</p>
+  <p class="state-note">三层描述同一次回答的不同侧面。单看一句摘要，无法断定系统如何调度资源，也无法确定它运行在哪种芯片上。两域用词见<a href="../glossary/index.html">术语表</a>。</p>
 </section>
 
 <!-- ==================== 读法指引 · 六页的入口序列 ==================== -->
@@ -508,7 +538,7 @@
 <script src="../shared/gate.js?v=07914efb" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="../shared/glossary-data.js?v=3389ec6d" defer></script>
-    <script src="../shared/glossary-dock.js?v=398feb73" defer></script>
+    <script src="../shared/glossary-data.js?v=16f1ce8a" defer></script>
+    <script src="../shared/glossary-dock.js?v=2e848414" defer></script>
 </body>
 </html>

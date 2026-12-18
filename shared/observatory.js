@@ -1,5 +1,9 @@
 (() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  drawSky(document.querySelector('.atlas'));
+
   const figure = document.querySelector('.atlas-figure');
+  if (!figure) return;
   const img = figure.querySelector('img');
   const mesh = figure.querySelector('.triangles');
   const range = figure.querySelector('input[type=range]');
@@ -7,7 +11,6 @@
   const caption = figure.querySelector('figcaption span');
   const original = caption.textContent;
   const label = img.alt.split(' · ')[0];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const layers = mesh ? [img, mesh] : [img];
   const sources = layers.map(layer => layer.src);
   let request = 0;
@@ -61,8 +64,6 @@
       if (request === current) figure.removeAttribute('aria-busy');
     }
   }));
-
-  drawSky(document.querySelector('.atlas'));
 
   // A quiet background behind the plate. Positions are decorative, not data.
   function drawSky(host) {

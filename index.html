@@ -61,8 +61,8 @@
     }
     </script>
     <link rel="stylesheet" href="shared/classic.css?v=2112865f">
-    <link rel="stylesheet" href="shared/observatory.css?v=1218">
-    <script defer src="shared/observatory.js?v=a034ce3d"></script>
+    <link rel="stylesheet" href="shared/observatory.css?v=5ec0d4b3">
+    <script defer src="shared/observatory.js?v=39968ef8"></script>
 </head>
 <body class="observatory" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -99,38 +99,53 @@
           <div class="atlas-domain"><i></i>碳基（心理科学域）<span>/</span><small lang="en">PSYCHOLOGICAL SCIENCE</small></div>
           <h1>INTRE<span>.</span></h1>
           <a class="atlas-name" href="about/" aria-label="了解慧执 Internal Regulation Engine">Internal Regulation Engine</a>
-          <h2>连接现象与神经的形式化建模</h2>
-          <p>以 42 维状态向量描述心理活动，<br>探索心理状态的计算、仿真与干预。</p>
+          <h2 id="observation">连接现象与神经的形式化建模</h2>
+          <p>汇集语义、行为与神经三路观测，<br>估计 42 维心理状态向量 Ψ(t)。</p>
           <div class="atlas-actions">
             <a href="#overview">探索研究框架<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <a href="textbook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>阅读导论</a>
           </div>
         </div>
-        <figure class="atlas-figure anatomy" data-view="0" aria-label="脑解剖参考模型">
-          <div class="specimen">
-            <img class="surface" width="1440" height="1440" src="assets/cortex-0.webp?v=3" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
-            <img class="triangles" width="1440" height="1440" src="assets/mesh-0.webp" alt="" decoding="async">
-            <svg class="leaders" viewBox="0 0 1000 1000" aria-hidden="true">
-              <g data-angle="0">
-                <path d="M-30 114H110L265 275 M-30 863H350L526 834 M1030 906H880L734 807"/>
-                <circle cx="265" cy="275" r="6"/><circle cx="526" cy="834" r="6"/><circle cx="734" cy="807" r="6"/>
-              </g>
-              <g data-angle="1">
-                <path d="M-30 114H110L276 305"/>
-                <circle cx="276" cy="305" r="6"/>
-              </g>
-              <g data-angle="2">
-                <path d="M-30 114H120L303 266 M-30 863H174L477 734 M1030 906H868L686 800"/>
-                <circle cx="303" cy="266" r="6"/><circle cx="477" cy="734" r="6"/><circle cx="686" cy="800" r="6"/>
-              </g>
+        <figure class="atlas-figure anatomy" data-view="0" aria-label="三种观测接口汇入状态估计，脑模型仅作解剖参考">
+          <div class="port-scene">
+            <div class="specimen">
+              <img class="surface" width="1440" height="1440" src="assets/cortex-0.webp?v=3" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
+              <img class="triangles" width="1440" height="1440" src="assets/mesh-0.webp" alt="" decoding="async">
+              <input type="range" aria-label="左右拖动对照脑表面与模型网格" min="0" max="100" value="62" hidden>
+              <span class="cut" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>
+              </span>
+            </div>
+            <svg class="port-graph port-wide" viewBox="0 0 1000 700" aria-hidden="true">
+              <circle class="orbit" cx="240" cy="350" r="333"/>
+              <circle class="ticks" cx="240" cy="350" r="341"/>
+              <path class="to-ring" d="M573 350H660"/>
+              <g class="semantic"><path id="semantic-in" d="M770 140H740C670 140 713 350 660 350"/><use href="#semantic-in"/></g>
+              <g class="behavior"><path id="behavior-in" d="M770 350H660"/><use href="#behavior-in"/></g>
+              <g class="neural"><path id="neural-in" d="M770 560H740C670 560 713 350 660 350"/><use href="#neural-in"/></g>
             </svg>
-            <span class="anatomy-tag cortex">大脑皮层<small>Cerebral cortex</small></span>
-            <span class="anatomy-tag stem">脑干<small>Brainstem</small></span>
-            <span class="anatomy-tag cerebellum">小脑<small>Cerebellum</small></span>
-            <input type="range" aria-label="左右拖动对照脑表面与模型网格" min="0" max="100" value="62" hidden>
-            <span class="cut" aria-hidden="true">
-              <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>
-            </span>
+            <svg class="port-graph port-narrow" viewBox="0 0 1000 1320" aria-hidden="true">
+              <circle class="orbit" cx="500" cy="465" r="445"/>
+              <circle class="ticks" cx="500" cy="465" r="457"/>
+              <g class="semantic"><path id="semantic-up" d="M167 1100V1060C167 944 500 1048 500 910"/><use href="#semantic-up"/></g>
+              <g class="behavior"><path id="behavior-up" d="M500 1100V910"/><use href="#behavior-up"/></g>
+              <g class="neural"><path id="neural-up" d="M833 1100V1060C833 944 500 1048 500 910"/><use href="#neural-up"/></g>
+            </svg>
+            <div class="port-list" role="group" aria-label="三种观测接口">
+              <a class="input-port semantic" href="uplp/">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-4 3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7ZM7 9h10M7 13h6"/></svg>
+                <span><b>UPLP</b><strong>语义接口</strong><span>自然语言</span></span>
+              </a>
+              <a class="input-port behavior" href="ubmp/">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8 13 5-5.2 2.2L13 21 8 8ZM5 5 3 3M9 4V1.5M4 9H1.5M13 5l2-2M5 13l-2 2"/></svg>
+                <span><b>UBMP</b><strong>行为接口</strong><span>任务表现</span></span>
+              </a>
+              <a class="input-port neural" href="unip/">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12h4l2-5 3.5 13 3.5-17 2.5 12 2-3h3.5"/></svg>
+                <span><b>UNIP</b><strong>神经接口</strong><span>脑电等信号</span></span>
+              </a>
+            </div>
+            <a class="port-hub" href="#fusion" aria-label="查看三通道如何融合，估计心理状态向量 Ψ(t)" title="三通道融合 · 估计心理状态">Ψ(t)</a>
           </div>
           <figcaption>
             <a class="model-credit" href="3d-hero/assets/brain-anatomy.LICENSE.txt" title="Allen Human Reference Atlas 3D (2020) · HuBMAP · CC BY 4.0">Allen Atlas · 2020</a>
@@ -457,8 +472,8 @@
         <section class="home-section fusion-section reveal" id="fusion" aria-label="三层架构与三通道融合">
             <div class="section-head">
                 <span class="tech-label">Architecture</span>
-                <h2>三层架构 · 三通道融合</h2>
-                <p class="section-sub">本体论层级：现象层 → 功能层 → 神经层。三条观测管线汇聚于功能层，经贝叶斯融合估计状态向量。</p>
+                <h2 id="channel-fusion">三层架构 · 三通道融合</h2>
+                <p class="section-sub">语义、行为与神经接口区分的是观测来源，与具体脑区没有一一对应关系。三路观测汇聚于功能层，通过贝叶斯融合估计心理状态。</p>
                 <div class="head-rule" aria-hidden="true">
                     <span class="rule-line"></span>
                     <span class="rule-tri"></span>
@@ -774,7 +789,7 @@
 <script src="shared/gate.js?v=07914efb" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="shared/glossary-data.js?v=e3bfb539" defer></script>
-    <script src="shared/glossary-dock.js?v=db54562c" defer></script>
+    <script src="shared/glossary-data.js?v=16f1ce8a" defer></script>
+    <script src="shared/glossary-dock.js?v=e86daad6" defer></script>
 </body>
 </html>

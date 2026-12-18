@@ -190,42 +190,20 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
 .anatomy { --split: 62%; }
 .specimen {
   position: absolute;
-  width: 87%;
+  width: 65%;
   aspect-ratio: 1;
-  top: 45%; left: 50%;
+  top: 50%; left: 24%;
   transform: translate(-50%,-50%);
   user-select: none;
   -webkit-user-select: none;
 }
-.atlas .anatomy img, .anatomy .leaders {
+.atlas .anatomy img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   transform: none; mix-blend-mode: normal; pointer-events: none;
 }
-.anatomy .triangles, .anatomy .cut, .anatomy [data-angle] { display: none; }
+.anatomy .triangles, .anatomy .cut { display: none; }
 .anatomy.ready .triangles { display: block; clip-path: inset(0 0 0 var(--split)); }
 .anatomy.ready .surface { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-.anatomy[data-view="0"] [data-angle="0"],
-.anatomy[data-view="1"] [data-angle="1"],
-.anatomy[data-view="2"] [data-angle="2"] { display: inline; }
-.anatomy[data-view="1"] :is(.stem,.cerebellum) { display: none; }
-.anatomy .leaders { overflow: visible; }
-.leaders path {
-  stroke: #afcbe4; fill: none; stroke-width: 1px;
-  vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1px #0009);
-}
-.leaders circle { fill: white; stroke: #163660; stroke-width: 2.5; }
-.anatomy-tag {
-  position: absolute; left: -3%; color: #d4e7f9; pointer-events: none;
-  font-size: clamp(12px,1vw,15px); line-height: 1.4; letter-spacing: .06em;
-  transform: translateY(-100%);
-}
-.anatomy-tag small {
-  display: block; font: 400 clamp(10px,.8vw,12px)/1.5 var(--instrument);
-  color: #91afd0; letter-spacing: .02em;
-}
-.anatomy-tag.cortex { top: 10%; }
-.anatomy-tag.stem { top: 85%; }
-.anatomy-tag.cerebellum { top: 89%; left: auto; right: -3%; text-align: right; }
 .anatomy .specimen input {
   position: absolute; inset: 3% 0; margin: 0; width: 100%; height: 94%; z-index: 2;
   padding: 0; border: 0; border-radius: 0; opacity: 0; cursor: ew-resize;
@@ -248,7 +226,7 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
   background: var(--electric); outline: 2px solid white; outline-offset: 3px;
 }
 .atlas .anatomy figcaption {
-  bottom: -3%; justify-content: space-between; gap: 8px;
+  position: static; justify-content: center; gap: clamp(12px,2vw,32px); margin-top: 18px;
   font-size: clamp(11px,.86vw,13px); letter-spacing: .02em;
 }
 .anatomy figcaption .model-credit {
@@ -258,9 +236,7 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
 .anatomy figcaption .model-credit:hover { color: white; }
 .anatomy .compare-hint { color: #afc6df; font-family: var(--font-body); }
 @media(max-width:1130px) {
-  .atlas .anatomy figcaption { bottom: -8%; }
   .anatomy figcaption button { padding-inline: 9px; }
-  .anatomy-tag small { display: none; }
 }
 @media (min-width:801px) and (max-width:920px), (max-width:490px) {
   .anatomy .compare-hint { display: none; }
@@ -268,10 +244,7 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
   .atlas .anatomy figcaption { justify-content: center; gap: 15px; }
 }
 @media (max-width:800px) {
-  .atlas .anatomy figcaption { bottom: -1%; }
-  .specimen { width: 91%; top: 44%; }
   .specimen .cut svg { width: 28px; height: 28px; }
-  .anatomy-tag { font-size: 12px; }
   .atlas .anatomy figcaption button { min-height: 40px; }
 }
 @media (max-width:380px) {
@@ -315,3 +288,156 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
 }
 .atlas-figure[aria-busy=true] button { cursor: progress; }
 .atlas :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+/* The three signals converge outside the brain, independently of its viewing angle. */
+@media (min-width: 1081px) {
+  .observatory[data-domain="carbon"] .atlas-main { grid-template-columns: 45% 55%; }
+  .atlas .anatomy { width: 105%; }
+}
+.atlas .anatomy {
+  aspect-ratio: auto;
+  container-type: inline-size;
+}
+.port-scene {
+  position: relative;
+  aspect-ratio: 1000 / 700;
+}
+.port-graph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.port-narrow { display: none; }
+.port-graph .orbit { stroke: #88c6ff40; stroke-width: 1.3; }
+.port-graph .ticks { stroke: #94cfff66; stroke-dasharray: 1 13; stroke-width: 5; }
+.port-scene .semantic { --signal: #6ee8e1; --row: 20%; --column: 16.7%; }
+.port-scene .behavior { --signal: #8cc6ff; --row: 50%; --column: 50%; }
+.port-scene .neural { --signal: #c0a6ff; --row: 80%; --column: 83.3%; }
+.port-graph g { stroke: var(--signal); stroke-width: 1.6; }
+.port-graph path { opacity: .64; }
+.port-graph use {
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 7 91;
+  filter: drop-shadow(0 0 5px var(--signal));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .port-graph use { animation: port-pulse 2.6s linear infinite; }
+  .port-graph .behavior use { animation-delay: -1.4s; }
+  .port-graph .neural use { animation-delay: -.75s; }
+  @keyframes port-pulse { to { stroke-dashoffset: -98; } }
+}
+.atlas .port-hub, .atlas .input-port {
+  position: absolute;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #eff7ff;
+  line-height: 1.4;
+}
+.atlas .port-hub {
+  z-index: 3;
+  left: 66%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  justify-content: center;
+  font: 500 clamp(13px,2.2cqw,18px)/1 var(--instrument);
+  width: max(7.8cqw,44px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 30%,#1a5390,#092048 75%);
+  border: 1px solid #aadfff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #061832, 0 0 0 5px #509ffb90,0 0 26px #367ffd9c;
+}
+.atlas .port-hub:is(:hover,:focus-visible) { background: #1a61bd; }
+.atlas .input-port {
+  top: var(--row);
+  left: 73.8%;
+  width: 26.2%;
+  transform: translateY(-50%);
+  gap: 1.9cqw;
+  min-height: 44px;
+  border-radius: 6px;
+}
+.input-port svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 6.4cqw;
+  height: 6.4cqw;
+  padding: 1.48cqw;
+  color: var(--signal);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: #081a32;
+  box-shadow: 0 0 15px color-mix(in srgb, currentColor 25%, transparent);
+}
+.input-port > span { display: grid; gap: .3em; }
+.input-port b {
+  font: 500 clamp(11px,1.9cqw,14px)/1.2 var(--instrument);
+  color: var(--signal);
+  letter-spacing: .12em;
+}
+.input-port strong {
+  font-size: clamp(15px,2.9cqw,22px);
+  letter-spacing: .05em;
+  font-weight: 600;
+}
+.input-port span span {
+  font-size: clamp(12px,2cqw,15px);
+  color: #adc7e3;
+}
+.input-port:is(:hover,:focus-visible) strong { color: var(--signal); }
+.input-port:is(:hover,:focus-visible) svg {
+  box-shadow: 0 0 18px color-mix(in srgb, currentColor 60%, transparent);
+  background-color: #113459;
+}
+.port-scene:has(a.semantic:is(:hover,:focus-visible)) g.semantic,
+.port-scene:has(a.behavior:is(:hover,:focus-visible)) g.behavior,
+.port-scene:has(a.neural:is(:hover,:focus-visible)) g.neural {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px var(--signal));
+}
+@container (max-width: 500px) {
+  .atlas .input-port { gap: 1.25cqw; }
+  .specimen .cut svg { width: 25px; height: 25px; }
+  .input-port svg { padding: 1.1cqw; }
+  .input-port > span { gap: 2px; }
+}
+@media (min-width: 801px) {
+  .port-wide .to-ring { stroke: #8cc6ff; stroke-width: 1.5; }
+}
+@media (min-width: 801px) and (max-width: 920px) {
+  .anatomy .specimen { width: 61%; }
+}
+@media (max-width: 800px) {
+  .port-scene { aspect-ratio: 1000 / 1320; }
+  .port-narrow { display: block; }
+  .port-wide { display: none; }
+  .anatomy .specimen { left: 50%; top: 35.227%; width: 88%; }
+  .atlas .port-hub { left: 50%; top: 68.94%; width: max(44px,11cqw); }
+  .atlas .input-port {
+    top: calc(83.333% - 5.4cqw);
+    left: var(--column);
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 2cqw;
+    width: 33.333%;
+    text-align: center;
+  }
+  .input-port svg { width: 10.8cqw; height: 10.8cqw; padding: 2.35cqw; }
+  .atlas .anatomy figcaption { margin-top: 26px; }
+}
+@container (max-width: 340px) {
+  .atlas .anatomy figcaption { margin-top: 38px; }
+}

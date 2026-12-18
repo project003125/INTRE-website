@@ -7,8 +7,8 @@
   const img = figure.querySelector('img');
   const mesh = figure.querySelector('.triangles');
   const range = figure.querySelector('input[type=range]');
-  const controls = figure.querySelectorAll('button');
-  const caption = figure.querySelector('figcaption span');
+  const controls = figure.querySelectorAll('figcaption button');
+  const caption = figure.querySelector('.compare-hint');
   const original = caption.textContent;
   const label = img.alt.split(' · ')[0];
   const layers = mesh ? [img, mesh] : [img];
@@ -36,8 +36,7 @@
     }).catch(() => { if (!request) showError(); });
   }
 
-  // Decode both projections before swapping so the anatomical labels and
-  // the divider always belong to the same view, even after rapid clicks.
+  // Swap only when both projections for the requested view have decoded.
   controls.forEach((button, index) => button.addEventListener('click', async () => {
     const current = ++request;
     figure.setAttribute('aria-busy', 'true');

@@ -10,7 +10,7 @@
   if (/\/glossary\//.test(location.pathname)) return;
 
   var CSS_V = '20261207b';
-  var INDEX_V = '20261212g';                            // 与 tools/build-search-index.py 的输出同期
+  var INDEX_V = '20261218e';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
   var index = null, indexLoading = false, indexWaiters = [];
@@ -87,6 +87,7 @@
   }
   var ENTRIES = [
     { t: 'PMFS · 元语言', u: 'pmfs/index.html' },
+    { t: 'ETFS · 转译语言', u: 'etfs/index.html' },
     { t: '教材全文', u: 'textbook/index.html' },
     { t: '对比与学习', u: 'compare/index.html' },
     { t: '完整术语表', u: 'glossary/' }

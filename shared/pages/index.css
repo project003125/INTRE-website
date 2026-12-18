@@ -121,6 +121,13 @@
             grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
             gap: 1.4rem;
         }
+        /* 理论语言并列，三端口一行，计算与伦理一行。 */
+        @media (min-width: 960px) {
+            #modules .card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            #modules .card-wrap { grid-column: span 2; }
+            #modules .card-wrap:nth-child(-n+2),
+            #modules .card-wrap:nth-last-child(-n+2) { grid-column: span 3; }
+        }
         .card {
             position: relative;
             display: flex;

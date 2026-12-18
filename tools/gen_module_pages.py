@@ -157,6 +157,7 @@ def build(key, mod, prev_mod, next_mod):
         <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
         <div class="nav-links" id="nav-menu">
             <a href="../">PMFS</a>
+            <a href="../../etfs/">ETFS</a>
             <a href="../../pse/">PSCE</a>
             <a href="../../uplp/">UPLP</a>
             <a href="../../unip/">UNIP</a>

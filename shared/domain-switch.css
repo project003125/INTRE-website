@@ -1275,3 +1275,21 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain="silicon"] #main-content .slide {scroll-margin-top:101px}
   html[data-theme] body[data-domain="silicon"] #main-content .cover {min-height:calc(100svh - 101px)}
 }
+
+/* 碳基域的两种理论语言并列，给域切换与日夜按钮保留空间。 */
+@media screen and (min-width:1081px) {
+  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-container {
+    --nav-size:clamp(14px,1.17vw,16px);
+    gap:clamp(10px,calc(4vw - 33px),22px);
+    padding-inline:clamp(16px,calc(6vw - 48px),32px);
+  }
+  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-links {
+    gap:clamp(5px,calc(3.2vw - 30px),16px);
+  }
+  html[data-theme] body[data-domain="carbon"] nav.site-nav .domain-switch a {
+    font-size:var(--nav-size); padding-inline:clamp(7px,calc(2vw - 15px),14px);
+  }
+}
+@media screen and (min-width:1081px) and (max-width:1180px) {
+  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-links > a { padding-inline: 3px; }
+}

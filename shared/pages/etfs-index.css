@@ -1,0 +1,46 @@
+#main-content.etfs {
+    max-width: 1136px;
+    margin: auto;
+    padding: 0 clamp(1.2rem,4vw,3.3rem) 3rem;
+    color: var(--text-body);
+}
+.etfs-lead, .etfs-part { display: grid; gap: clamp(1.6rem,4vw,4rem); }
+.etfs-lead { grid-template-columns: 1.1fr 1fr; align-items: center; padding-block: 2.6rem 2rem; }
+#main-content.etfs .mod-hero { margin: 0; padding: 0; border: 0; }
+#main-content.etfs .mod-name em { line-height: 1.6; }
+#main-content.etfs .mod-line { color: var(--text-body); font-size: 1.05rem; line-height: 1.9; margin-top: 1.1rem; }
+.etfs .river { margin: 0; color: var(--text-strong); }
+.river svg { width: 100%; display: block; background: color-mix(in srgb, currentColor 4%, transparent); }
+.river .boat, .etfs small, .etfs dt, .etfs #sailing { color: var(--accent-text); }
+.river[data-case="missed"] .boat { transform: translate(86px,-48px); }
+.river figcaption { margin-top: .6rem; font-size: .85rem; color: var(--text-muted); }
+.etfs a { color: var(--text-strong); text-decoration: underline; text-underline-offset: .25em; }
+.etfs a:hover, .etfs a:focus-visible { color: var(--accent-text); }
+.etfs-contents { display:grid; grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--border-subtle); }
+.etfs-contents a { font-size: .95rem; text-decoration: none; padding: .95rem 0; font-weight: 600; }
+.etfs-part { grid-template-columns: minmax(0,1fr) minmax(0,2.35fr); padding: 2.6rem 0; scroll-margin-top: 7rem; }
+.etfs-part + .etfs-part { border-top: 1px solid var(--border-subtle); }
+.etfs-part h2 { font-size: clamp(1.25rem,2vw,1.55rem); line-height: 1.5; margin: 0; color: var(--text-strong); }
+.etfs-part small { display: block; font: 600 .8rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; margin-bottom: .5rem; }
+.etfs-part p, .etfs-part dl { font-size: 1rem; line-height: 1.9; margin: 0 0 1em; }
+.etfs-part p:last-child { margin-bottom: 0; }
+.etfs-part dl { display: grid; grid-template-columns: max-content 1fr; gap: .65rem 1.4rem; }
+.etfs-part dd { margin: 0; }
+.etfs-part dt { font-weight: 650; }
+.etfs-part blockquote { font-size: 1.2rem; margin: 1.4rem 0; border-inline-start: 3px solid var(--accent-text); padding-inline-start: 1em; color: var(--text-strong); }
+.etfs .comparison { background: color-mix(in srgb, var(--text-strong) 5%, transparent); padding: 1.3rem; margin-block: 1.25rem; }
+.comparison h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.comparison fieldset { padding: 0; min-width: 0; margin: 0 0 1rem; border: none; }
+.comparison legend { padding: 0; font-size: .88rem; color: var(--text-muted); }
+.comparison label { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .8rem .5rem 0; cursor: pointer; }
+.comparison input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent-text); }
+.comparison label:has(:checked) { color: var(--accent-text); font-weight: 650; }
+.comparison dl { margin: 0; }
+@media (max-width: 800px) {
+    .etfs-lead, .etfs-part { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.7rem; }
+    .etfs .river { width: min(100%, 460px); margin-inline: auto; }
+    .etfs-contents { grid-template-columns: repeat(2,1fr); }
+    .etfs-contents a { padding-block: .65rem; }
+    .etfs-part dl { column-gap: .85rem; }
+    .etfs .comparison { padding: 1rem; }
+}

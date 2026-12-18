@@ -2,7 +2,7 @@
    silicon/shared.css — 硅基子树页面级版式（与原站首页同源的公共类）。
    由 silicon/index.html 内联 style 抽出，供 silicon/ 下各子页共用，不另立标准。
    域色不在此处：品牌色覆盖一律走 ../shared/domain-switch.css。
-   文末「网页版 PPT 外壳」段是 core／icre 两页共引的分屏样式唯一出处，
+   文末「网页版 PPT 外壳」段是 core／icce 两页共引的分屏样式唯一出处，
    两页不再各自内联；翻页脚本同理只在 deck.js 一处。
    再往下的「页内重复件的唯一出处」段是本轮单源化收口：凡两页以上逐字同值的
    页级组件（导流带／工位带／母题／卡列／进度轨）一律在此一处，各页只留确有分歧
@@ -148,9 +148,9 @@
    ========================================================================== */
 
 /* ============================================================================
-   网页版 PPT 外壳 —— core（九屏）与 icre（十三屏）两页共引的唯一出处。
-   原先两页各存一份且已分叉（core 停在 icre 上一轮的旧版），现一律以 icre
-   现行版为准上收；两页本地同名规则已删。取值冲突处逐条注明「以 icre 为准」。
+   网页版 PPT 外壳 —— core（九屏）与 icce（十三屏）两页共引的唯一出处。
+   原先两页各存一份且已分叉（core 停在 icce 上一轮的旧版），现一律以 icce
+   现行版为准上收；两页本地同名规则已删。取值冲突处逐条注明「以 icce 为准」。
    翻页与页码高亮的脚本同理由 deck.js 唯一提供，页内不再内联。
    ============================================================================ */
 
@@ -165,16 +165,16 @@ html { scroll-snap-type: y proximity; }
 .slide { min-height:58vh; scroll-snap-align:start; scroll-margin-top:3.2rem; display:flex; align-items:center; padding:3rem 1.5rem 2.4rem; position:relative; }
 .slide-inner { max-width:56rem; margin:0 auto; width:100%; }
 /* mono 微标签全站同制：字距统一走 --tracking-tech（同 .tech-label／.card-code）；
-   core 此处原为字面 .12em，以 icre 为准 */
+   core 此处原为字面 .12em，以 icce 为准 */
 .pageno { position:absolute; right:1.6rem; bottom:1.3rem; font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech); color:var(--color-slate-600); }
 .slide.current .pageno { color:var(--color-navy-600); font-weight:600; }
 /* 封面为深底：当前页高亮的特异度（三类名）会压过 .cover .pageno，须同特异度后置覆写回白字 */
 .cover.current .pageno { color:var(--color-white); }
 
-/* core 原为字面 .16em，以 icre 的 --tracking-tech 为准 */
+/* core 原为字面 .16em，以 icce 的 --tracking-tech 为准 */
 .kicker { display:block; font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech); text-transform:uppercase; color:var(--color-slate-600); margin-bottom:.55rem; }
 .step-no { display:block; font-family:var(--font-mono); font-weight:600; font-size:var(--text-3xl); line-height:1; color:var(--color-navy-600); margin-bottom:.55rem; }
-/* core 原为 letter-spacing:-0.01em 且无 text-wrap，以 icre 为准（CJK 长标题不再腰斩） */
+/* core 原为 letter-spacing:-0.01em 且无 text-wrap，以 icce 为准（CJK 长标题不再腰斩） */
 .slide-title { margin:0 0 .85rem; font-size:var(--text-2xl); font-weight:600; color:var(--color-slate-900); letter-spacing:0; text-wrap:balance; }
 .slide-lines { margin:0; max-width:var(--measure-deck); font-size:var(--text-md); line-height:1.72; color:var(--color-slate-700); text-wrap:pretty; }
 .slide-lines + .slide-lines { margin-top:.45rem; }
@@ -189,11 +189,11 @@ html { scroll-snap-type: y proximity; }
 .deco { margin-top:1.1rem; }
 
 /* 封面 */
-/* 封面整块居中：core／icre 两页同一件（原 core 页内一条 ＋ icre 一处 inline style，
+/* 封面整块居中：core／icce 两页同一件（原 core 页内一条 ＋ icce 一处 inline style，
    同值同法 ⇒ 上收一处，两页只留 class 属性上的类名，DOM 结构与文字零变动）。 */
 .cover .cover-inner { text-align:center; }
 /* 封面占满首屏：导航条在流内占 3.2rem，故封面按「视口减导航」取高，页码与提示不再落到折外。
-   core 原为裸 min-height:100vh（页码被推到折外），以 icre 为准。 */
+   core 原为裸 min-height:100vh（页码被推到折外），以 icce 为准。 */
 .cover { background:var(--color-navy-800); min-height:calc(100vh - 3.2rem); }
 @supports (min-height: 100svh) { .cover { min-height:calc(100svh - 3.2rem); } }  /* 移动端动态工具条不再吃掉页码与波纹下缘 */
 .cover .kicker, .cover .pageno { color:var(--color-white); }
@@ -202,7 +202,7 @@ html { scroll-snap-type: y proximity; }
    ② 补左右 auto 边距——此前只有 max-width 而 margin:0，块贴在 .slide-inner 左缘，
    居中文字随之左偏（实测 1440 下左留白 0／右留白 192px，中轴偏 96px）。 */
 .cover .slide-lines { color:var(--color-white); max-width:var(--measure-read); margin-left:auto; margin-right:auto; }
-/* core 原为字面 .18em，以 icre 为准 */
+/* core 原为字面 .18em，以 icce 为准 */
 .cover .claim-en { display:block; margin-top:1rem; font-family:var(--font-mono); font-size:var(--text-xs); letter-spacing:var(--tracking-tech); text-transform:uppercase; color:var(--color-white); }
 /* 键盘翻页提示：与页码同处一角、同一档 mono 微标签，深底次文字走 white-65 */
 .cover-hint { position:absolute; left:1.6rem; bottom:1.3rem; font-family:var(--font-mono); font-size:var(--text-2xs); letter-spacing:var(--tracking-tech); color:var(--color-white-65); }
@@ -320,7 +320,7 @@ html { scroll-snap-type: y proximity; }
   border-radius:var(--radius-xs); padding:.28rem .62rem; }
 /* 窄端转竖排：只有「改向」这一步两页同值，连线落点两页各按自己节点内距调，留页内 */
 @media (max-width:768px) { .pass-flow, .loop-flow { flex-direction:column; } }
-/* —— 末页导流屏「下一站」卡列（core 九屏／icre 十三屏同一件）：两页逐字同值，整件上收。
+/* —— 末页导流屏「下一站」卡列（core 九屏／icce 十三屏同一件）：两页逐字同值，整件上收。
        观感不新造第三族：微标签走 .card-code／.lock-tag 的 mono 一档，细线走 --stroke-hairline
        ＋--color-slate-200，hover 只换描边与底色为品牌色淡档、不位移。
        字色在册且实测过线：navy-600 于白底 6.43、slate-900 于白底 17.4、
@@ -348,10 +348,10 @@ html { scroll-snap-type: y proximity; }
 /* 动效降级：brand.css 已全局把 transition-duration 压到 0.01ms，此处再显式归零一次，
    使导流件不依赖公共件兜底；母题与进度轨本无动画，故无需另写。 */@media (max-width:480px) { .leg-list { grid-template-columns:1fr; } }
 
-/* —— 屏内推演链进度轨（core 六格 00~05／icre 七格 01~07，同族同值）：极细一道 224×20，
+/* —— 屏内推演链进度轨（core 六格 00~05／icce 七格 01~07，同族同值）：极细一道 224×20，
        当前格实心，与屏内 .step-no 同字不同级。只挂步序屏——结论／边界屏无步序号，
        挂上去会谎报次序；序标对读屏是噪声 ⇒ DOM 上 aria-hidden。
-       icre 另有一条「窄端退到 12rem 且保 7 格」的本地量，core 六格不需要，留 icre 页内。 —— */
+       icce 另有一条「窄端退到 12rem 且保 7 格」的本地量，core 六格不需要，留 icce 页内。 —— */
 .chain { display:flex; gap:1px; max-width:14rem; margin:0 0 var(--space-4);
   border:var(--stroke-hairline) solid var(--color-slate-300); }
 /* 序标字距归档：原为字面 .06em（实测 0.6912px/11.52px），是全站 mono 微标签里唯一不合档的一处
@@ -361,7 +361,7 @@ html { scroll-snap-type: y proximity; }
   letter-spacing:var(--tracking-tech); color:var(--color-slate-600); }
 .chain .on { background:var(--color-navy-600); color:var(--color-white); font-weight:600; }
 
-/* —— 步内母题（core／icre 每屏一枚 24px 单线，纯装饰 aria-hidden）：与 .step-no 同列成读 —— */
+/* —— 步内母题（core／icce 每屏一枚 24px 单线，纯装饰 aria-hidden）：与 .step-no 同列成读 —— */
 .step-mark { display:block; width:24px; height:24px; margin:-.3rem 0 .55rem;
   color:var(--color-navy-400); }
 @media (max-width:480px) { .step-mark { width:20px; height:20px; } }

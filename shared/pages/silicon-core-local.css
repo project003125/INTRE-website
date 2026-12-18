@@ -7,7 +7,7 @@
 
 /* 网页版 PPT 外壳（分屏／页码／封面／装饰／极简页脚）已上收至 ../shared.css，
    翻页脚本走 ../deck.js —— 本页原先那份带旧 bug 的本地副本随之删除，
-   与 icre 同源：吸附上边让开 3.2rem 粘性导航、封面按 100svh 减导航取高、
+   与 icce 同源：吸附上边让开 3.2rem 粘性导航、封面按 100svh 减导航取高、
    mono 字距统一走 --tracking-tech。
    本轮封面重构的样式仍留本页本地：那几件（kicker 胶囊／cover-title／母题放大档）
    只有这一页在用，无第二家可并，上收只成公共件里的孤儿规则。 */
@@ -17,7 +17,7 @@
         → 母题图形（共用横梁＋左右两列四格＋中缝虚线）。
    原右上角那枚 64px 角标（.art--corner--tr）缩成一坨、与主张无结构关系，已撤；
    同一支母题按 172px 放大画成封面的视觉主体，压在英文小标下方收住下半屏重心。
-   整块居中那一条（.cover .cover-inner）与 icre 同值，已上收 ../shared.css。 */
+   整块居中那一条（.cover .cover-inner）与 icce 同值，已上收 ../shared.css。 */
 /* 通栏细标改胶囊：与 .glance span 同法（深底 0.5px 白边＋rgba(255,255,255,.06) 底）；
    字色不在此处声明，沿用 shared.css 的 .cover .kicker{color:white}——
    实测白字压在胶囊淡底上 8.47，而改走 white-65 会掉到 4.49（不过线）。 */
@@ -31,7 +31,7 @@
    （896−704)/2＝96px。补 auto 边距把封面下半截真正配回中轴。 */
 .cover .slide-lines { margin:0 auto var(--space-4); }
 .cover .claim-en { margin-top:0; }
-/* 母题＝纯装饰（aria-hidden），深底描边一律 rgba(255,255,255,.x) 档，与 icre 封面波纹同法；
+/* 母题＝纯装饰（aria-hidden），深底描边一律 rgba(255,255,255,.x) 档，与 icce 封面波纹同法；
    无 transition／animation ⇒ 天然满足 prefers-reduced-motion */
 .cover-motif { display:block; width:172px; height:146px; margin:var(--space-6) auto 0;
   color:rgba(255,255,255,.30); }
@@ -45,7 +45,7 @@
 }
 
 /* —— 六步屏的推演链进度轨（.chain／.chain span／.chain .on）与屏内母题（.step-mark）
-   两条窄端档与 icre 七步屏逐字同值，已一并上收 ../shared.css；本页无本地分歧值。
+   两条窄端档与 icce 七步屏逐字同值，已一并上收 ../shared.css；本页无本地分歧值。
    六格＝00~05，与屏内 .step-no 同字不同级；只挂六步屏：结论／边界屏无步序号，
    挂上去会谎报次序。序标对读屏是噪声 ⇒ DOM 上 aria-hidden。
    六枚母题语义逐屏对位：
@@ -61,7 +61,7 @@
 .tail .state-note { margin-top:var(--space-5); }   /* 只补上间距，下 1.4rem 沿用 shared.css 逐字值 */
 
 /* —— 末页导流屏「下一站」：.leg-list／.leg／.leg-code／.leg-name／.leg-desc／.leg-home
-   连同 480 单列档与降级档，与 icre 那份逐字同值，已整件上收 ../shared.css。 —— */
+   连同 480 单列档与降级档，与 icce 那份逐字同值，已整件上收 ../shared.css。 —— */
 
 /* —— 焦点环：本页正文区的可聚焦元素显式落一遍，不靠公共件兜底。
    环粗与净空走 brand.css 全局 :focus-visible 那一档（3px ＋ outline-offset 2px），只把色按底另选：

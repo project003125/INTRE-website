@@ -23,7 +23,7 @@ OUT = ROOT / 'shared' / 'search-index.js'
 
 SKIP_DIRS = ('_redesign-demo', '_font-lab', 'intre-site-audit', 'rct4-lab',
              'rct4-visual-diagnosis', 'assets', '3d-hero/archive', '3d-hero/test')
-SKIP_FILES = {'03-a-07/animation.html'}   # 演示页（动画/语音载荷），不进检索
+SKIP_FILES = {'silicon/icre/index.html', '03-a-07/animation.html'}   # 演示页（动画/语音载荷），不进检索
 BLOCK_TAGS = {'p', 'li', 'td', 'th', 'dd', 'dt', 'blockquote', 'figcaption',
               'h1', 'h2', 'h3', 'h4', 'div', 'section', 'article'}
 SKIP_TAGS = {'script', 'style', 'nav', 'footer', 'svg', 'noscript', 'template'}

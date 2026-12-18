@@ -73,10 +73,11 @@
 </script>
 
     <link rel="stylesheet" href="../shared/classic.css?v=2112865f">
-    <script defer src="../shared/classic-sky.js?v=4a0a42f8"></script>
+    <link rel="stylesheet" href="../shared/observatory.css?v=1218">
+    <script defer src="../shared/observatory.js?v=1218"></script>
 </head>
 
-<body data-domain="silicon">
+<body class="observatory" data-domain="silicon">
 <a href="#main-content" class="skip-nav">跳转到主要内容</a>
 
 <nav class="site-nav">
@@ -98,65 +99,47 @@
 <main id="main-content">
 
 <!-- ==================== HERO ==================== -->
-<section class="hero classic-hero">
-  <!-- 调度图景粒子画布（与碳基首页 stateSpaceCanvas 同一视觉语言，色取自域 token） -->
-  <canvas class="hero-canvas" id="dispatchCanvas" aria-hidden="true"></canvas>
-  <!-- 几何语汇：三角 = 三层架构（内联 SVG，与碳基首页同源；公共件对 .geo-triangle 只给定位与透明度，几何须自带） -->
-  <svg class="geo geo-triangle" viewBox="0 0 200 180" aria-hidden="true" focusable="false">
-    <polygon points="100,12 188,168 12,168" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-    <polygon points="100,58 156,152 44,152" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <circle cx="100" cy="120" r="3" fill="rgba(245,158,11,0.7)"/>
-  </svg>
-  <!-- 几何语汇：圆 = 状态向量 -->
-  <div class="geo geo-circle" aria-hidden="true"></div>
-  <div class="hero-content">
-    <span class="hero-domain">
-      <span class="hero-domain-seal" aria-hidden="true">S</span>
-      <span class="hero-domain-text">
-        <span class="hero-domain-zh">智能科学 · 硅基侧</span>
-        <span class="hero-domain-kicker">Artificial Intelligence</span>
-      </span>
-    </span>
-    <h1 class="hero-title">INTRE<span class="accent-dot" aria-hidden="true"></span></h1>
-    <a class="hero-name" href="../about/">
-      <span class="hero-name-en-wrap">
-        <span class="hero-name-en">Internal Regulation Engine</span>
-        <span class="hero-name-sep" aria-hidden="true">｜</span>
-      </span>
-      <span class="hero-name-zh">中文品牌名「慧执」</span>
-    </a>
-    <div class="hero-sub">
-      <span class="hero-zh">同一套功能层语法，在硅基实例上读</span>
-      <span class="hero-divider" aria-hidden="true"></span>
-      <span class="hero-en">Same Grammar · Silicon Substrate</span>
-    </div>
-    <p class="hero-tagline">在行的几项智能科学工程，共用一套语法，守住同一条边界。</p>
-    <div class="glance" role="list" aria-label="工程速览">
-      <span role="listitem"><a href="core/">01 / 核心理论</a></span><span role="listitem"><a href="aose/">19 / AOSE</a></span><span role="listitem"><a href="icce/">20 / ICCE</a></span>
-      <span role="listitem"><a href="isce/">22 / ISCE</a></span><span role="listitem"><a href="sipe/">26 / SIPE</a></span><span role="listitem"><a href="engram/">14 / ENGRAM 分支</a></span>
-    </div>
-    <!-- 结构计数卡＝碳基 .hero-stats 同名件。四格一律是坐标结构数（两域／三轴／四算子／五层），
-         不碰任何测量值；工程数不在这里重复（上面速览条已逐一列名）。
-         四格各自成链：域名进三域说明，三轴／算子进 PMFS 对应节，五层进推导链。 -->
-    <div class="hero-stats">
-      <a class="stat-card" href="isce/#domains" aria-label="2 域：心理科学域与人工智能域；点开看总域与两个子域的分工">
-        <span class="stat-num">2<span class="stat-unit">域</span></span>
-        <span class="stat-label"><span class="u">心理科学域</span> · <span class="u">人工智能域</span></span>
+<section class="atlas" aria-label="INTRE 研究入口">
+    <div class="atlas-frame">
+      <div class="atlas-main">
+        <div class="atlas-copy">
+          <div class="atlas-domain"><i></i>硅基（人工智能域）<span>/</span><small lang="en">ARTIFICIAL INTELLIGENCE</small></div>
+          <h1>INTRE<span>.</span></h1>
+          <a class="atlas-name" href="../about/" aria-label="了解慧执 Internal Regulation Engine">Internal Regulation Engine</a>
+          <h2>硅基智能的功能状态建模</h2>
+          <p>用同一套状态语法，<br>研究人工智能系统的调度与行为。</p>
+          <div class="atlas-actions">
+            <a href="#projects">探索研究工程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a href="core/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>核心理论</a>
+          </div>
+        </div>
+        <figure class="atlas-figure">
+          <img width="1440" height="1440" src="../assets/matrix-0.webp" alt="计算架构示意 · 分层" fetchpriority="high">
+          <figcaption>
+            <span>计算架构示意</span>
+            <div role="group" aria-label="切换视图"><button type="button" aria-pressed="true">分层</button><button type="button" aria-pressed="false">堆叠</button><button type="button" aria-pressed="false">俯视</button></div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="atlas-stats">
+      <a class="atlas-card" href="isce/#domains" aria-label="2 域：心理科学域与人工智能域；点开看总域与两个子域的分工">
+        <svg aria-hidden="true" viewBox="-22 -22 44 44"><ellipse rx="19" ry="8"/><ellipse rx="19" ry="8" transform="rotate(60)"/><ellipse rx="19" ry="8" transform="rotate(-60)"/><circle r="2" fill="currentColor"/></svg><span class="atlas-num">2<span class="atlas-unit">域</span></span>
+        <span class="atlas-label"><span class="u">心理科学域</span> · <span class="u">人工智能域</span></span>
       </a>
-      <a class="stat-card" href="../pmfs/#mrds" aria-label="3 轴：资源、调度、结构；点开看状态坐标系">
-        <span class="stat-num">3<span class="stat-unit">轴</span></span>
-        <span class="stat-label"><span class="u">资源 R</span> · <span class="u">调度 D</span> · <span class="u">结构 S</span></span>
+      <a class="atlas-card" href="../pmfs/#mrds" aria-label="3 轴：资源、调度、结构；点开看状态坐标系">
+        <svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-20 0h6l4-9 5 21 6-30 5 33 5-22 4 7h5"/></svg><span class="atlas-num">3<span class="atlas-unit">轴</span></span>
+        <span class="atlas-label"><span class="u">资源 R</span> · <span class="u">调度 D</span> · <span class="u">结构 S</span></span>
       </a>
-      <a class="stat-card" href="../pmfs/#gmar" aria-label="4 算子：门控、调制、校准、重联；点开看操作架构">
-        <span class="stat-num">4<span class="stat-unit">算子</span></span>
-        <span class="stat-label"><span class="u">门控</span> · <span class="u">调制</span> · <span class="u">校准</span> · <span class="u">重联</span></span>
+      <a class="atlas-card" href="../pmfs/#gmar" aria-label="4 算子：门控、调制、校准、重联；点开看操作架构">
+        <svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-19 -8 0 -18 19 -8 0 2Z M-19 0 0 10 19 0 M-19 8 0 18 19 8"/></svg><span class="atlas-num">4<span class="atlas-unit">算子</span></span>
+        <span class="atlas-label"><span class="u">门控</span> · <span class="u">调制</span> · <span class="u">校准</span> · <span class="u">重联</span></span>
       </a>
-      <a class="stat-card" href="isce/#chain" aria-label="5 层：存在公理到算子集的五层递进；点开看推导链">
-        <span class="stat-num">5<span class="stat-unit">层</span></span>
-        <span class="stat-label"><span class="u">存在公理</span> → <span class="u">算子集</span></span>
+      <a class="atlas-card" href="isce/#chain" aria-label="5 层：存在公理到算子集的五层递进；点开看推导链">
+        <svg aria-hidden="true" viewBox="-22 -22 44 44"><path d="M-15 14v-9M-5 14V-2M5 14V-9M15 14v-30" stroke-width="4"/></svg><span class="atlas-num">5<span class="atlas-unit">层</span></span>
+        <span class="atlas-label"><span class="u">存在公理</span> → <span class="u">算子集</span></span>
       </a>
     </div>
-  </div>
+    </div>
 </section>
 
 <!-- ==================== 结构计数带 · 本页骨架的可数项 ==================== -->

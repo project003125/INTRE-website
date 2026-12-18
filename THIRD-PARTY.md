@@ -13,7 +13,7 @@
 | Font Awesome Free（Solid 子集） | `shared/vendor/fa-solid-subset.woff2`、`shared/vendor/fa.css` | 6.5.1 | 图标 CC BY 4.0 / 字体 SIL OFL 1.1 / 代码 MIT | © Fonticons, Inc.，**保留名称 "Font Awesome"** | 按站内 64 个码位裁剪（Modified Version），**已改名字族为 "INTRE Icons"**；字形码位来自官方 Free 版 |
 | KaTeX | `shared/vendor/katex/` | 0.16.11 | 代码 MIT；字体 SIL OFL 1.1 | © 2013-2020 Khan Academy and other contributors；字体 © Design Science, Inc. / Khan Academy | 未改动；仅去掉 woff/ttf 非 woff2 字体以减少体积 |
 | three.js（含 addons） | `3d-hero/lib/three.module.js`、`3d-hero/lib/addons/` | r160 系列 | MIT | © 2010-2024 three.js authors | 未改动；仅被 `rct4-lab/` 实验页引用 |
-| 脑解剖网格 | `3d-hero/assets/brain-anatomy.bin`、`brain-fallback.png` | Allen_F_Brain.glb → HuBMAP CCF 3D Reference Object Library v1.2 | **CC BY 4.0** | Allen Human Reference Atlas 3D (2020)；GLB 转换 Jim Gee；解剖映射 Amy Bernard | 取皮层/小脑/脑干网格，简化几何、归一化坐标、打包为四个二进制批次；`brain-fallback.png` 为其渲染衍生物。原始出处与改动说明见 `3d-hero/assets/brain-anatomy.LICENSE.txt` |
+| 脑解剖网格 | `3d-hero/assets/brain-anatomy.bin`、`brain-fallback.png`、`assets/cortex-{0,1,2}.webp`、`assets/mesh-{0,1,2}.webp` | Allen_F_Brain.glb → HuBMAP CCF 3D Reference Object Library v1.2 | **CC BY 4.0** | Allen Human Reference Atlas 3D (2020)；GLB 转换 Jim Gee；解剖映射 Amy Bernard | 取皮层/小脑/脑干网格，简化几何、归一化坐标、打包为四个二进制批次；`brain-fallback.png` 为其渲染衍生物。碳基首页的侧视、俯视与正视图来自同一解剖模型。几何平滑后，分别渲染为蓝色带纹表面与三角网格。细纹用于表现曲面起伏。网格线只表示几何面片的边界。原始出处与改动说明见 `3d-hero/assets/brain-anatomy.LICENSE.txt` |
 | Lucide | 仅 `3d-hero/archive/` 演示页从 unpkg 运行时加载 | 1.8.0 | ISC | © Lucide contributors | 未随仓库分发 |
 
 ## 合规要点

@@ -1,0 +1,317 @@
+/* INTRE · twin research portals */
+  .observatory[data-domain] .atlas {
+    --space: #040c1c;
+    --deep: #0a1b34;
+    --beam: 56 142 255;
+    --electric: #2166ed;
+    --spark: #79c2ff;
+    --mist: #b0c4de;
+    --wire: rgb(var(--beam) / .26);
+    --instrument: "JetBrains Mono", monospace;
+  }
+  .observatory[data-domain="silicon"] .atlas {
+    --space: #14070f;
+    --deep: #2a101c;
+    --beam: 255 64 83;
+    --electric: #d62042;
+    --spark: #ff969a;
+    --mist: #e3bdc7;
+  }
+.atlas {
+  isolation: isolate; overflow: hidden; position: relative;
+  color: #fff;
+  background: radial-gradient(ellipse 49% 65% at 73% 42%, rgb(var(--beam) / .21),transparent),
+    radial-gradient(ellipse 46% 58% at 3% 98%,rgb(var(--beam) / .09),transparent),var(--space);
+}
+.atlas::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(var(--wire) 1px,transparent 1px),linear-gradient(90deg,var(--wire) 1px,transparent 1px);
+  background-size: 68px 68px;
+  mask-image: linear-gradient(100deg,#0003,#0001 27%,black 88%);
+  opacity: .09;
+}
+.atlas-frame { margin: auto; width: min(86%,1340px); }
+.atlas-main {
+  display: grid; grid-template-columns: 46% 54%; align-items: center;
+  min-height: clamp(565px,calc(100svh - 238px),820px);
+  padding: 38px 0 42px;
+}
+.atlas-copy { position: relative; z-index: 2; }
+.atlas-domain {
+  display: flex; align-items: center; gap: 9px;
+  color: var(--spark); font: 500 clamp(14px,1.03vw,17px)/1.55 var(--font-body);
+  letter-spacing: .03em;
+}
+.atlas-domain i { height: 2px; width: 38px; background: currentColor; }
+.atlas-domain span { opacity: .48; }
+html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domain small {
+  font: 500 clamp(11px,.83vw,14px)/1.55 var(--font-mono); letter-spacing: .085em;
+  color: var(--spark); opacity: 1;
+}
+@media(max-width:1030px) {
+  .atlas-domain {flex-direction:column; align-items:flex-start; gap:2px}
+  .atlas-domain :is(i,span) {display:none}
+}
+@media(max-width:800px) {
+  .atlas-domain {align-items:center}
+}
+.atlas .atlas-copy h1 {
+  margin: .29em 0 0 -.06em;
+  font: 600 clamp(84px,9.35vw,158px)/1 var(--font-logo);
+  color: white; letter-spacing: .008em;
+}
+.atlas-copy h1 span { color: rgb(var(--beam)); }
+.atlas .atlas-name {
+  display: inline-block; border: 0;
+  font: 400 clamp(14px,1.16vw,20px)/1.55 var(--font-mono);
+  letter-spacing: .055em; color: var(--mist); text-decoration: none;
+}
+.atlas .atlas-name:hover { color: white; }
+.atlas .atlas-copy h2 {
+  font-size: clamp(22px,2.03vw,34px); font-weight: 600;
+  color: white; line-height: 1.5; letter-spacing: .03em;
+  margin: clamp(28px,3.1vw,54px) 0 12px;
+}
+.atlas .atlas-copy p {
+  margin: 0; color: var(--mist); line-height: 1.86; font-size: clamp(16px,1.2vw,20px);
+  max-width: 25em; text-wrap: pretty;
+}
+.atlas-actions { display: flex; gap: 16px; margin-top: 36px; }
+.atlas .atlas-actions a {
+  display: inline-flex; justify-content: center; align-items: center; gap: 14px;
+  padding: 0 24px; min-height: 50px; color: white; border-radius: 7px;
+  background: rgb(255 255 255 / .036); border: 1px solid rgb(255 255 255 / .25);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.atlas .atlas-actions a:first-child {
+  background: var(--electric); border-color: rgb(255 255 255 / .18);
+  box-shadow: 0 5px 28px rgb(var(--beam) / .22);
+}
+.atlas .atlas-actions a:hover { transform: translateY(-2px); background: var(--electric); filter: brightness(1.12); }
+.atlas-actions svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; }
+.atlas-figure {
+  position: relative; margin: 0; width: 100%; aspect-ratio: 1.16;
+  align-self: center; color: var(--spark);
+}
+.atlas .atlas-figure img {
+  width: 98%; max-width: none; height: auto; position: absolute; top: 46%; left: 50%;
+  transform: translate(-50%,-50%); mix-blend-mode: screen; pointer-events: none;
+}
+.atlas .atlas-figure figcaption {
+  position: absolute; bottom: -4%; width: 100%; display: flex;
+  justify-content: center; align-items: center; gap: 24px;
+  margin: 0; padding: 0; color: var(--mist); font: 12px var(--instrument); letter-spacing: .065em;
+}
+.atlas-figure figcaption div { display: flex; gap: 2px; }
+.atlas-figure button {
+  background: transparent; border: 1px solid transparent; color: var(--mist);
+  border-radius: 5px; font-size: 13px; padding: 6px 12px; cursor: pointer;
+}
+.atlas-figure button[aria-pressed="true"],.atlas-figure button:hover {
+  background: rgb(var(--beam) / .14); color: var(--spark); border-color: var(--wire);
+}
+.atlas-stats {
+  position: relative; display: grid; grid-template-columns: repeat(4,1fr);
+  border-block: 1px solid rgb(206 228 255 / .19); padding: 28px 0; margin-bottom: 44px;
+}
+.atlas .atlas-card {
+  display: grid; column-gap: clamp(12px,1.6vw,28px);
+  align-items: center; grid-template-columns: auto auto; justify-content: center;
+  color: white; text-decoration: none;
+  border: 0; border-right: 1px solid rgb(206 228 255 / .18);
+}
+.atlas .atlas-card:last-child { border: 0; }
+.atlas-card svg {
+  width: clamp(32px,3.3vw,54px); grid-row: span 2;
+  fill: none; stroke: var(--spark); stroke-width: 1.35; stroke-linejoin: round;
+}
+.atlas-num { font: 500 clamp(30px,2.6vw,44px)/1.18 var(--font-mono); letter-spacing: -.04em; }
+.atlas-unit { font: 500 15px var(--font-body); margin-left: 8px; }
+.atlas .atlas-label,.atlas .atlas-label a {
+  color: var(--mist); font-size: 14px; text-decoration: none; margin-top: 6px;
+}
+.atlas-label i { font-style: normal; margin-inline: .48em; }
+.atlas a.atlas-card:hover .atlas-label,.atlas .atlas-label a:hover { color: var(--spark); text-decoration: underline; }
+.atlas :focus-visible,.atlas-menu :focus-visible { outline: 2px solid var(--spark); outline-offset: 4px; }
+@media (max-width:1080px) {
+  .atlas-main { grid-template-columns: 48% 52%; }
+  .atlas-frame { width: 91%; }
+  .atlas .atlas-actions a { padding-inline: 16px; gap: 9px; }
+  .atlas .atlas-label,.atlas .atlas-label a { font-size: 12px; }
+  .atlas .atlas-figure figcaption { bottom: -12%; gap: 10px; }
+  .atlas .atlas-copy p { max-width: 21em; }
+}
+@media (max-width:800px) {
+  .atlas-main { display: flex; flex-direction: column; gap: 24px; padding: 50px 0 34px; }
+  .atlas-copy { text-align: center; }
+  .atlas-domain,.atlas-actions { justify-content: center; }
+  .atlas-domain i { display: none; }
+  .atlas .atlas-copy h1 { margin: .28em 0 0; font-size: clamp(70px,19vw,108px); }
+  .atlas .atlas-name { font-size: 14px; }
+  .atlas .atlas-copy h2 { margin: 23px 0 8px; font-size: clamp(19px,5.2vw,26px); }
+  .atlas .atlas-copy p { font-size: 15px; margin: auto; text-wrap: balance; }
+  .atlas-actions { gap: 10px; margin-top: 23px; }
+  .atlas .atlas-actions a { font-size: 14px; min-height: 46px; }
+  .atlas-figure { width: min(98%,490px); aspect-ratio: 1; }
+  .atlas .atlas-figure figcaption { bottom: -3%; font-size: 10px; }
+  .atlas-figure button { padding: 8px; }
+}
+@media (max-width:960px) {
+  .atlas-stats { grid-template-columns: repeat(2,1fr); row-gap: 28px; margin-bottom: 28px; }
+  .atlas .atlas-card { padding-left: 9%; justify-content: start; }
+  .atlas .atlas-card:nth-child(2) { border: 0; }
+}
+@media (max-width:460px) {
+  .atlas .atlas-card { column-gap: 8px; padding-left: 5%; }
+  .atlas-card svg { width: 25px; }
+  .atlas .atlas-label,.atlas .atlas-label a { font-size: 11px; }
+  .atlas-unit { font-size: 13px; }
+  .atlas-domain { letter-spacing: .06em; gap: 8px; }
+}
+@media (max-width:375px) {
+  .atlas-card svg { display:none; }
+  .atlas .atlas-card { grid-template-columns: 1fr; padding-left: 12%; }
+  .atlas .atlas-actions a { padding-inline: 10px; }
+  .atlas-figure button { padding-inline: 5px; }
+}
+@media print {
+  .atlas-figure,.atlas-actions { display:none; }
+  .atlas-main { display: block; min-height: auto; }
+  .atlas-frame { width: 100%; }
+  .atlas * { color: black !important; }
+}
+/* Anatomical plate. Both layers share the same orthographic projection. */
+.observatory[data-domain="carbon"] .atlas {
+  background: radial-gradient(ellipse 49% 64% at 73% 42%,#112944,transparent),
+    linear-gradient(128deg,#060f20,#050d1b 61%,#091528);
+}
+.observatory[data-domain="carbon"] .atlas::before { opacity: .06; }
+.anatomy { --split: 62%; }
+.specimen {
+  position: absolute;
+  width: 87%;
+  aspect-ratio: 1;
+  top: 45%; left: 50%;
+  transform: translate(-50%,-50%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.atlas .anatomy img, .anatomy .leaders {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform: none; mix-blend-mode: normal; pointer-events: none;
+}
+.anatomy .triangles, .anatomy .cut, .anatomy [data-angle] { display: none; }
+.anatomy.ready .triangles { display: block; clip-path: inset(0 0 0 var(--split)); }
+.anatomy.ready .surface { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.anatomy[data-view="0"] [data-angle="0"],
+.anatomy[data-view="1"] [data-angle="1"],
+.anatomy[data-view="2"] [data-angle="2"] { display: inline; }
+.anatomy[data-view="1"] :is(.stem,.cerebellum) { display: none; }
+.anatomy .leaders { overflow: visible; }
+.leaders path {
+  stroke: #afcbe4; fill: none; stroke-width: 1px;
+  vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1px #0009);
+}
+.leaders circle { fill: white; stroke: #163660; stroke-width: 2.5; }
+.anatomy-tag {
+  position: absolute; left: -3%; color: #d4e7f9; pointer-events: none;
+  font-size: clamp(12px,1vw,15px); line-height: 1.4; letter-spacing: .06em;
+  transform: translateY(-100%);
+}
+.anatomy-tag small {
+  display: block; font: 400 clamp(10px,.8vw,12px)/1.5 var(--instrument);
+  color: #91afd0; letter-spacing: .02em;
+}
+.anatomy-tag.cortex { top: 10%; }
+.anatomy-tag.stem { top: 85%; }
+.anatomy-tag.cerebellum { top: 89%; left: auto; right: -3%; text-align: right; }
+.anatomy .specimen input {
+  position: absolute; inset: 3% 0; margin: 0; width: 100%; height: 94%; z-index: 2;
+  padding: 0; border: 0; border-radius: 0; opacity: 0; cursor: ew-resize;
+  touch-action: pan-y; appearance: none;
+}
+.specimen input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.specimen input::-moz-range-thumb { width: 1px; height: 100%; border: none; }
+.anatomy.ready .cut {
+  position: absolute; display: grid; place-items: center; width: 1px; left: var(--split);
+  top: 3%; bottom: 3%; pointer-events: none;
+  background: linear-gradient(transparent,#e9f4ff 11% 89%,transparent);
+  filter: drop-shadow(0 1px 4px #030c1e70);
+}
+.specimen .cut svg {
+  position: absolute; width: 33px; height: 33px; max-width: none;
+  background: #081932ee; border-radius: 50%; border: 1px solid #dbeeff;
+  fill: none; stroke: white; stroke-width: 1.6; stroke-linejoin: round;
+}
+.specimen input:is(:active,:focus-visible) + .cut svg {
+  background: var(--electric); outline: 2px solid white; outline-offset: 3px;
+}
+.atlas .anatomy figcaption {
+  bottom: -3%; justify-content: space-between; gap: 8px;
+  font-size: clamp(11px,.86vw,13px); letter-spacing: .02em;
+}
+.anatomy figcaption .model-credit {
+  color: #a8bed8; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: #456180;
+}
+.anatomy figcaption .model-credit:hover { color: white; }
+.anatomy .compare-hint { color: #afc6df; font-family: var(--font-body); }
+@media(max-width:1130px) {
+  .atlas .anatomy figcaption { bottom: -8%; }
+  .anatomy figcaption button { padding-inline: 9px; }
+  .anatomy-tag small { display: none; }
+}
+@media (min-width:801px) and (max-width:920px), (max-width:490px) {
+  .anatomy .compare-hint { display: none; }
+  .anatomy .compare-hint.error { position: absolute; display:block; bottom: -17px; }
+  .atlas .anatomy figcaption { justify-content: center; gap: 15px; }
+}
+@media (max-width:800px) {
+  .atlas .anatomy figcaption { bottom: -1%; }
+  .specimen { width: 91%; top: 44%; }
+  .specimen .cut svg { width: 28px; height: 28px; }
+  .anatomy-tag { font-size: 12px; }
+  .atlas .anatomy figcaption button { min-height: 40px; }
+}
+@media (max-width:380px) {
+  .atlas .anatomy figcaption { gap: 8px; font-size: 10px; }
+  .anatomy figcaption button { padding-inline: 6px; }
+}
+
+/* The animated sky is behind the opaque illustration and the reading controls. */
+.atlas-sky {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 98%);
+}
+.observatory[data-domain] .atlas-stats {
+  border-color: rgb(194 220 255 / .19);
+  border-bottom: 0; margin-bottom: 0; padding-block: 34px 42px;
+}
+.observatory[data-domain] .atlas-card svg { stroke-width: 1.25; }
+.observatory[data-domain] .atlas-actions a { box-shadow: none; }
+.observatory[data-domain="silicon"] .atlas .atlas-figure img {
+  width: 88%; top: 45%; filter: brightness(.82) saturate(.86);
+}
+.observatory[data-domain="silicon"] .atlas .atlas-figure figcaption {
+  bottom: -3%; color: var(--mist); font-family: var(--font-body);
+}
+@media(max-width:800px) {
+  .observatory[data-domain] .atlas-stats { padding-block: 25px 32px; }
+  .observatory[data-domain="silicon"] .atlas .atlas-figure figcaption { bottom: 0; }
+}
+@media print { .atlas-sky { display:none; } }
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.observatory) { scroll-behavior: auto; }
+  .atlas .atlas-actions a { transition: none; }
+}
+@media (min-width:801px) and (max-width:960px) {
+  .atlas-main { min-height: 510px; }
+  .atlas .atlas-card { padding-left: 18%; }
+}
+@media (min-width:961px) and (max-width:1180px) {
+  .atlas-stats { padding-inline-end: 42px; }
+}
+.atlas-figure[aria-busy=true] button { cursor: progress; }
+.atlas :focus-visible { outline: 2px solid white; outline-offset: 3px; }

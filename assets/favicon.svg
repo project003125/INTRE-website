@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>INTRE</title><rect width="128" height="128" fill="#08265B" rx="24"/><g fill="#fff">
- <path d="M16 16H24V87L48 69C60 60 74 68 74 81C74 87 71 92 65 96L61 99L74 112H63L54 104L43 112H16ZM24 97V104H40L61 89C73 80 61 69 53 75Z"/>
- <path d="M32 60V16H39L65 48V16H72V60H65L39 28V60Z"/>
- <path d="M80 16H112V23H80ZM92.5 28H99.5V60H92.5Z"/>
- <path d="M80 68H112V75H80ZM80 86.5H108V93.5H80ZM80 105H112V112H80Z"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><title>INTRE</title><rect x="0" y="0" width="100" height="100" rx="20" fill="#071f64"/><g transform="translate(14 14) scale(0.72)"><path fill="#ffffff" fill-rule="evenodd" d="M0 0H7.35V74.3L35.75 53.0A13.75 13.75 0 0 1 52.25 75.0L40.14 84.083L56.057 100H45.662L34.2 88.537L18.917 100H0ZM7.35 83.487L40.16 58.88A6.4 6.4 0 0 1 47.84 69.12L16.467 92.65H7.35Z"/><path fill="#ffffff" fill-rule="evenodd" d="M16 43V0H23.81L47.9 30.269V0H55V43H47.19L23.1 12.731V43Z"/><path fill="#ffffff" fill-rule="evenodd" d="M63 0H100V7H63Z M77.95 12.5h7.1V43H77.95Z"/><path fill="#ffffff" fill-rule="evenodd" d="M63 55.0h37v7H63ZM63 74.0h31.968v7H63ZM63 93.0h37v7H63Z"/></g></svg>

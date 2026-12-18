@@ -463,7 +463,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="article">
     <meta property="og:url" content="{og_url}">
-    <meta property="og:image" content="{base_url}/assets/og-image.svg">
+    <meta property="og:image" content="{base_url}/assets/og-image.png?v=9ccb8f82">
     <link rel="canonical" href="{canonical_url}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{og_title}">
@@ -476,8 +476,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <link rel="stylesheet" href="../shared/components.css?{shared_version}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-    <link rel="icon" href="../assets/favicon.png" type="image/png">
-    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="icon" href="../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f3dc1d39">
 </head>
 <body lang="zh">
 

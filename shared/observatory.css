@@ -57,7 +57,7 @@ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domai
 }
 .atlas .atlas-copy h1 {
   margin: .29em 0 0;
-  font: 600 clamp(84px,9.35vw,158px)/1 var(--wordmark);
+  font: 600 clamp(84px,9.35vw,158px)/1 var(--wordmark-display);
   color: white; letter-spacing: 0;
 }
 .atlas .atlas-name {

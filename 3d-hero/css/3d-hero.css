@@ -66,7 +66,7 @@ body[data-active="2"] .firmament {background:radial-gradient(ellipse at 72% 55%,
 .hero-copy,.section-copy,.neural-copy,.function-heading,.function-workspace,.node-detail,.function-caption,.tools,.scroll-cue,.experience-footer,.noscript-note {position:relative; z-index:2}
 .eyebrow {display:flex; align-items:center; gap:14px; font-size:clamp(11px,.9vw,14px); letter-spacing:.14em; margin-bottom:24px}
 .eyebrow::before {content:""; height:2px; width:38px; background:var(--ice)}
-h1 {font-family:var(--wordmark); font-size:clamp(86px,9.7vw,168px); font-weight:600; letter-spacing:0; line-height:.98; margin-left:0}
+h1 {font-family:var(--wordmark-display); font-size:clamp(86px,9.7vw,168px); font-weight:600; letter-spacing:0; line-height:.98; margin-left:0}
 .hero-statement {margin:clamp(30px,5.2vh,72px) 0 30px; font-size:clamp(24px,2.4vw,40px); line-height:1.5; font-weight:550; letter-spacing:.02em}
 .hero-meta {gap:14px 24px; flex-wrap:wrap}
 .formula-chip {gap:15px; border:1px solid #34659b; background:#12326370; padding:8px 16px; border-radius:6px; font:500 15px/1.45 var(--mono)}

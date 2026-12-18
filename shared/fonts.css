@@ -27,11 +27,21 @@
 }
 
 @font-face {
-  font-family: 'INTRE Signature';
+  font-family: 'INTRE Signature Display';
   font-weight: 600;
   font-display: swap;
-  src: url(fonts/intre-signature.woff2) format('woff2');
+  src: url('fonts/intre-display.woff2') format('woff2');
+  unicode-range: U+0045,U+0049,U+004E,U+0052,U+0054;
+}
+@font-face {
+  font-family: 'INTRE Signature Text';
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/intre-signature.woff2?v=7fe5abd0') format('woff2');
   unicode-range: U+0045,U+0049,U+004E,U+0052,U+0054;
 }
 
-:root { --wordmark: 'INTRE Signature', 'INTRE Josefin', sans-serif; }
+:root {
+  --wordmark: 'INTRE Signature Text', 'INTRE Josefin', sans-serif;
+  --wordmark-display: 'INTRE Signature Display', 'INTRE Josefin', sans-serif;
+}

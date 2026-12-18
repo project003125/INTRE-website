@@ -75,6 +75,16 @@
     const red = document.body.dataset.domain === 'silicon';
     const tint = red ? '#ff9fa7' : '#84bcff';
     const pearl = red ? '#ffe9e7' : '#ddecff';
+    // Reuse one soft halo across the brighter stars.
+    const halo = document.createElement('canvas');
+    halo.width = halo.height = 32;
+    const glow = halo.getContext('2d');
+    const gradient = glow.createRadialGradient(16,16,0,16,16,16);
+    gradient.addColorStop(0, pearl);
+    gradient.addColorStop(.25, tint + '80');
+    gradient.addColorStop(1, tint + '00');
+    glow.fillStyle = gradient;
+    glow.fillRect(0,0,32,32);
     let stars, width, height, visible = true, frame = 0, last = 0, elapsed = 0;
 
     function size() {
@@ -86,14 +96,14 @@
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       let seed = 4206;
       const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-      const count = Math.min(510, Math.max(95, Math.round(width * height / 3560)));
+      const count = Math.min(780, Math.max(145, Math.round(width * height / 2300)));
       stars = Array.from({length:count}, (_,i) => {
         const u = random(), v = random();
         const clear = width <= 800 ? v < .45 : u < .44 && v > .1 && v < .7;
         return {
           x: u * width, y: v * height, phase: 6.28 * random(),
-          period: .28 + random() * .52, bright: i % 15 === 0,
-          r: .42 + random() ** 3 * .85, strength: clear ? .48 : 1
+          period: .44 + random() * .8, bright: i % 13 === 0,
+          r: .48 + random() ** 3 * .86, strength: clear ? .36 : 1
         };
       });
       paint();
@@ -104,15 +114,13 @@
       for (const star of stars) {
         const {x, y, phase, period, r, bright, strength} = star;
         const a = phase + elapsed * period;
-        star.u = x + 14 * Math.sin(.17 * a);
-        star.v = y + 10 * Math.cos(.26 * a);
-        const alpha = (.39 + .25 * Math.sin(a)) * strength;
+        star.u = x + (12 + 5 * r) * Math.sin(.19 * a);
+        star.v = y + (8 + 4 * r) * Math.cos(.29 * a);
+        const alpha = (.46 + .29 * Math.sin(a)) * strength;
         if (bright) {
-          ctx.fillStyle = tint;
-          ctx.globalAlpha = alpha * .13;
-          ctx.beginPath();
-          ctx.arc(star.u,star.v,3.6,0,Math.PI*2);
-          ctx.fill();
+          const radius = 4 + r * 2 + 2 * alpha;
+          ctx.globalAlpha = alpha * .65;
+          ctx.drawImage(halo, star.u-radius, star.v-radius, 2*radius, 2*radius);
         }
         ctx.fillStyle = bright || r > .9 ? pearl : tint;
         ctx.globalAlpha = alpha;
@@ -123,12 +131,12 @@
       // Sparse, very faint links echo the earlier constellation without crossing the model.
       ctx.strokeStyle = tint;
       ctx.lineWidth = .7;
-      for (let i=0; i<stars.length; i+=4) {
-        for (let j=0; j<i; j+=4) {
+      for (let i=0; i<stars.length; i+=5) {
+        for (let j=0; j<i; j+=5) {
           const a = stars[i], b = stars[j];
           const d = (a.u-b.u)**2 + (a.v-b.v)**2;
           if (d>135**2) continue;
-          ctx.globalAlpha = .15*(1-d/135**2)*a.strength*b.strength;
+          ctx.globalAlpha = .18*(1-d/135**2)*a.strength*b.strength;
           ctx.beginPath();
           ctx.moveTo(a.u,a.v);
           ctx.lineTo(b.u,b.v);
@@ -137,7 +145,7 @@
       }
     }
     function animate(now) {
-      if (now - last >= 50) {
+      if (now - last >= 32) {
         elapsed += Math.min(100, now-last) / 1000;
         last = now;
         paint();

@@ -1,4 +1,3 @@
-const root = document.documentElement;
 const body = document.body;
 const acts = [...document.querySelectorAll('.act')];
 const railLinks = [...document.querySelectorAll('.act-rail a')];
@@ -30,19 +29,14 @@ function setActiveAct(number, updateHash = true) {
   if (updateHash && location.hash !== `#act-${number}`) {
     history.replaceState(null, '', `#act-${number}`);
   }
-  sceneController?.setAct(number);
+  updateModeLink();
 }
 
 function readProgress() {
   const max = document.documentElement.scrollHeight - innerHeight;
   progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
   if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
-  // Map each chapter to its camera keyframe even when the text wraps.
-  const index = Math.max(0, acts.findLastIndex(act => act.getBoundingClientRect().top <= 1));
-  const start = acts[index].getBoundingClientRect().top;
-  const end = acts[index+1]?.getBoundingClientRect().top || innerHeight;
-  const fraction = Math.max(0, Math.min(1, -start / Math.max(1, end-start)));
-  sceneController?.setProgress((index + fraction) / 3);
+
 }
 
 function syncActiveFromScroll() {
@@ -118,29 +112,32 @@ function renderDetail(data, index) {
   detailContent.hidden = false;
 }
 
-function showDetail(link, pin = false, fromScene = false) {
+function showDetail(link, pin = false) {
   const index = Number(link.dataset.node);
   const data = window.INTRE_NODES?.[index];
   if (!data) return;
   if (pin) pinnedNode = link;
-  nodes.forEach(node => node.classList.toggle('is-active', node === link));
-  // 面板侧悬停点亮场景里同一节点；场景侧悬停不反向锁住拾取
-  if (!fromScene) sceneController?.setHover(index);
+  nodes.forEach(node => {
+    const n = Number(node.dataset.node);
+    node.classList.toggle('is-active', n === index);
+    node.classList.toggle('axis', n % 7 === index % 7 || Math.floor(n/7) === Math.floor(index/7));
+  });
+  sceneController?.setHover(index);
   renderDetail(data, index);
 }
 
 function showDetailByIndex(index, pin = false) {
   const link = nodeByIndex.get(index);
   if (!link) return;
-  showDetail(link, pin, true);
-  if (pin && matchMedia('(max-width: 760px)').matches) {
+  showDetail(link, pin);
+  if (pin && matchMedia('(max-width: 840px)').matches) {
     document.querySelector('#node-detail').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
   }
 }
 
 function clearDetail() {
   pinnedNode = null;
-  nodes.forEach(node => node.classList.remove('is-active'));
+  nodes.forEach(node => node.classList.remove('is-active','axis'));
   sceneController?.setHover(-1);
   detailContent.hidden = true;
   detailEmpty.hidden = false;
@@ -154,7 +151,7 @@ nodes.forEach(link => {
     if (!window.INTRE_NODES) return;
     event.preventDefault();
     showDetail(link, true);
-    if (matchMedia('(max-width: 760px)').matches) {
+    if (matchMedia('(max-width: 840px)').matches) {
       document.querySelector('#node-detail').scrollIntoView({
         behavior: reducedMotion ? 'auto' : 'smooth',
         block: 'nearest'
@@ -164,31 +161,34 @@ nodes.forEach(link => {
 });
 document.querySelector('#detail-close').addEventListener('click', clearDetail);
 
-function setTextMode(label) {
+function updateModeLink() {
+  const toggle = document.querySelector('#text-mode');
+  toggle.href = (params.has('no3d') ? location.pathname : '?no3d') + '#act-' + activeAct;
+}
+
+function setTextMode() {
+  document.querySelector('#scene').hidden = true;
   body.classList.add('no-webgl');
-  document.querySelector('#render-status').textContent = label;
+  document.querySelector('#render-status').textContent = 'TEXT';
+  document.querySelectorAll('.plate').forEach(plate => {
+    plate.classList.remove('live');
+    plate.querySelector('.visual').removeAttribute('tabindex');
+  });
 }
 
 async function initScene() {
   if (params.has('no3d')) {
+    setTextMode();
     body.classList.add('force-text');
-    document.querySelector('#render-status').textContent = 'TEXT';
-    const toggle = document.querySelector('#text-mode');
-    if (toggle) {
-      toggle.textContent = '3D 模式';
-      toggle.href = location.pathname + location.hash;
-    }
+    document.querySelector('#text-mode').textContent = '3D 模式';
     return;
   }
   try {
-    const testCanvas = document.createElement('canvas');
-    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
-    if (!gl) throw new Error('WebGL unavailable');
-    const { createHeroScene } = await import('./brain-scene.js?v=af6df6d4');
+    const { createHeroScene } = await import('./brain-scene.js?v=03fac5fa');
     sceneController = createHeroScene(document.querySelector('#scene'), {
       lite: params.has('lite'),
       reducedMotion,
-      onContextLost: () => setTextMode('TEXT'),
+      onContextLost: setTextMode,
       onNodeHover: index => {
         if (pinnedNode) return;
         if (index === null) clearDetail();
@@ -196,12 +196,10 @@ async function initScene() {
       },
       onNodePick: index => showDetailByIndex(index, true)
     });
-    sceneController.setAct(activeAct);
-    readProgress();
     document.querySelector('#render-status').textContent = params.has('lite') ? 'LITE' : '3D';
   } catch (error) {
-    console.warn('3D 场景不可用，已切换文字模式。');
-    setTextMode('TEXT');
+    console.warn('3D 场景不可用，已切换文字模式。', error);
+    setTextMode();
   }
 }
 

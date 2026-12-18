@@ -6,7 +6,7 @@
   --bg-3: #0b2340;
   --ink: #eef6ff;
   --muted: #91abc4;
-  --faint: #6b869f;
+  --faint: #9eb7d1;
   --line: rgba(126, 172, 219, 0.16);
   --line-strong: rgba(140, 190, 240, 0.34);
   --beam: #7ab8f2;
@@ -422,7 +422,7 @@ body[data-active="1"] .hero-copy > *:nth-child(4) { animation-delay: 0.38s; }
   gap: 14px;
   font-size: 0.68rem;
   letter-spacing: 0.16em;
-  color: #6f8daa;
+  color: #9eb7d1;
   min-height: 44px;
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
@@ -474,7 +474,7 @@ body[data-active="4"] .scroll-cue { opacity: 0; visibility: hidden; pointer-even
 .channel-links a:hover { background: rgba(96, 152, 205, 0.1); padding-left: 8px; }
 .channel-links strong { font-family: var(--display); font-size: 0.92rem; letter-spacing: 0.12em; }
 .channel-links small { font-size: 0.74rem; color: var(--muted); }
-.channel-links i { font-style: normal; color: #6f8daa; }
+.channel-links i { font-style: normal; color: #9eb7d1; }
 .channel-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 12px currentColor; }
 .channel-dot.uplp { background: var(--uplp); color: var(--uplp); }
 .channel-dot.ubmp { background: var(--ubmp); color: var(--ubmp); }
@@ -541,7 +541,7 @@ body[data-active="4"] .scroll-cue { opacity: 0; visibility: hidden; pointer-even
 .module-labels > span:nth-child(4) { color: var(--m4); }
 .module-labels > span:nth-child(5) { color: var(--m5); }
 .module-labels > span:nth-child(6) { color: var(--m6); }
-.module-labels small { display: block; font-family: var(--body); font-size: 0.63rem; color: #708ca6; margin-top: 2px; }
+.module-labels small { display: block; font-family: var(--body); font-size: 0.63rem; color: #a2bbd3; margin-top: 2px; }
 .lattice-body { display: flex; gap: 12px; }
 .subdim-labels {
   width: 50px;
@@ -573,7 +573,7 @@ body[data-active="4"] .scroll-cue { opacity: 0; visibility: hidden; pointer-even
   background:
     radial-gradient(circle at 78% 22%, rgba(120, 185, 245, 0.22), transparent 56%),
     rgba(28, 66, 110, 0.24);
-  color: #8faec8;
+  color: #bdd6ef;
   font-family: var(--mono);
   font-size: 0.56rem;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
@@ -677,7 +677,7 @@ body[data-active="4"] .scroll-cue { opacity: 0; visibility: hidden; pointer-even
   font-size: 0.66rem;
   color: #7a97b2;
 }
-.function-caption span { color: #6b869f; }
+.function-caption span { color: #9eb7d1; }
 
 /* ---------- 第四幕 ---------- */
 .neural-layout { align-items: center; }

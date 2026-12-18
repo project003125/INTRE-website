@@ -1109,24 +1109,24 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix .mx-cell.is-hub {background:#d6a368}
   html[data-theme="dark"] body[data-domain="carbon"] .hero-matrix .mx-cell:hover {background:#4777ac}
   body[data-domain] nav.site-nav .reading-mode {
-    order:2; cursor:pointer; display:inline-flex; gap:6px; align-items:center; justify-content:center;
-    padding:0 11px; height:34px; flex:none; font:500 14px/1 var(--font-body);
-    letter-spacing:.035em; color:#fff3df; border-radius:20px;
+    order:2; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+    padding:0; width:36px; height:36px; flex:none; position:relative;
+    color:#fff3df; border-radius:50%;
     border:1px solid #ffda9a55; background:#ffda9a0d;
     transition:background .2s,border-color .2s;
   }
   body[data-domain] nav.site-nav .reading-mode[aria-checked=true] {background:#75b6ff1a; color:#dfedff; border-color:#98caff59}
   body[data-domain] nav.site-nav .reading-mode:hover {background:#ffffff20; border-color:#ffffff88}
   .reading-mode:focus-visible {outline:2px solid #ffdc99; outline-offset:3px}
-  .reading-mode svg {width:19px; height:19px; color:#ffd18b}
+  .reading-mode::after {content:""; position:absolute; inset:-4px; border-radius:50%}
+  .reading-mode svg {width:20px; height:20px; color:#ffd18b}
   .reading-mode[aria-checked=true] svg {color:#b0d6ff}
   .reading-mode g {transform-origin:center; transition:opacity .18s,transform .34s ease}
   .reading-mode[aria-checked=false] .mode-moon,
   .reading-mode[aria-checked=true] .mode-sun {opacity:0; transform:rotate(-40deg) scale(.55)}
 }
 @media screen and (max-width:1080px) {
-  body[data-domain] nav.site-nav .reading-mode {height:38px; padding-inline:10px; position:relative}
-  .reading-mode::after {content:""; position:absolute; inset:-3px 0}
+  body[data-domain] nav.site-nav .reading-mode {width:38px; height:38px}
 }
 @media (prefers-reduced-motion:reduce) {
   body[data-domain] nav.site-nav .reading-mode,.reading-mode g {transition:none}
@@ -1158,4 +1158,23 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 }
 @media screen and (min-width:1081px) {
   body[data-domain="carbon"] :is(.toc-sidebar,.textbook-sidebar) {top:61px; height:calc(100vh - 61px)}
+}
+
+/* Night reading: keep fine print legible against the lighter end of the navy gradients. */
+@media screen {
+  html[data-theme="dark"] body[data-domain="carbon"] .site-footer :is(.footer-desc,.footer-watermark,.footer-meta,.brand-sub,.footer-links a,.fs-col h4) {
+    color:#c4d5e9; opacity:1;
+  }
+  html[data-theme="dark"] body[data-domain="carbon"] .site-footer :is(.footer-meta a,.footer-links a:hover) {color:#eef6ff}
+  html[data-theme="dark"] body[data-domain="carbon"] .glossary-search input::placeholder {color:#a8bdd4; opacity:1}
+  html[data-theme="dark"] body[data-domain="carbon"] .demo-nav button:disabled {opacity:.7}
+  html[data-theme="dark"] body[data-domain="carbon"] .mm-runtime {color:#e2d8cc}
+  html[data-theme="dark"] body[data-domain="carbon"] .pf-rail li:not(.on):not(.done) em {color:#aac4e3}
+  html[data-theme="dark"] body[data-domain="carbon"] .pf-viznote {color:#b6cde8}
+  html[data-theme="dark"] body[data-domain="carbon"] .pf-kbd .pf-sep {opacity:.82}
+  html[data-theme="dark"] body[data-domain] #main-content .classic-hero .hero-domain-kicker {opacity:.86}
+  html[data-theme="dark"] body[data-domain] #main-content .classic-hero .stat-channels .ch i {opacity:.76}
+  html[data-theme="dark"] body[data-domain="silicon"] #main-content .hero:not(.classic-hero) .hero-sub .hero-en {
+    color:#ffd9d8; opacity:.88;
+  }
 }

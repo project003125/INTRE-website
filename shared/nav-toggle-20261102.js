@@ -22,8 +22,7 @@
           <path d="M11 2.6a9.5 9.5 0 1 0 10.4 11A8.2 8.2 0 0 1 11 2.6Z"/>
           <path d="M17 2l.95 3.05L21 6l-3.05.95L17 10l-.95-3.05L13 6l3.05-.95Z"/>
         </g>
-      </svg><span aria-hidden="true"></span>`;
-    const label = toggle.querySelector('span');
+      </svg>`;
     function read() {
         try { return localStorage.getItem(key); } catch { return null; }
     }
@@ -32,8 +31,6 @@
         root.dataset.theme = night ? 'dark' : 'light';
         if (meta) meta.content = night ? '#0d1725' : '#f5f7fb';
         toggle.setAttribute('aria-checked', String(night));
-        label.textContent = night ? '夜间' : '日间';
-        toggle.title = night ? '切换至日间模式' : '切换至夜间模式';
         return night ? 'dim' : 'day';
     }
     window.INTRE = window.INTRE || {};

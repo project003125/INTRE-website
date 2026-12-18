@@ -36,7 +36,7 @@ revision_notes: |
 3. 因果节点为什么坐不上去：Pearl 标尺下的四层对照
 4. INTRE 核心纲要：描述层级定位与六级管线
 5. BASE 论证与模块详解：公理基座的推导
-6. PMFS 心理功能系统元语言：L0 的静态定义
+6. PMFS 心理元语言：L0 的静态定义
 7. PSCE 心理系统计算引擎：五级分工与 L3 动力学
 8. INTRE 架构论证概要：生成链、判据与边界
 9. 跨学派概念与操作映射：六流派与 G-M-A-R
@@ -492,9 +492,9 @@ M1-RES-D 跌破临界阈值（约 30-40%）时，其对全模块的供给级联�
 
 可证伪条件同 §4.9：模块完备性、R-D-S 充分性、G-M-A-R 覆盖充分性、操作序列优先性四条，加 N-S-R 一条。
 
-## 6. PMFS 心理功能系统元语言：L0 的静态定义
+## 6. PMFS 心理元语言：L0 的静态定义
 
-PMFS（Psychological Meta-Language for Functional Systems，心理功能系统元语言）是六级管线的 L0 主体文档，定义坐标系、词汇、语法与结构约束。它不是系统：不需要运行时，不需要 API，不含运行时流程，只含静态定义——不给参数数值，不含动力学方程。
+PMFS（Psychological Meta-Language for Functional Systems，面向功能系统的心理元语言）是六级管线的 L0 主体文档，定义坐标系、词汇、语法与结构约束。它不是系统：不需要运行时，不需要 API，不含运行时流程，只含静态定义——不给参数数值，不含动力学方程。
 
 ### 6.1 L0 的位置与范围
 
@@ -1121,7 +1121,7 @@ Stage 4 的映射：门控作用于调度与协议/资源结构，控制过程�
 | G-M-A-R | Gate-Modulate-Align-Relink | 操作语法：门控、调制、校准、重联四类算子 |
 | S-P | Source-Pattern | 环境参照系，S＝Source，非 N-S-R 之 S |
 | Ψ | 42 维状态向量 | 6 模块 × 7 维；INTRE 的基本描述单位 |
-| PMFS | Psychological Meta-Language for Functional Systems | L0 心理功能系统元语言，静态定义、无运行时 |
+| PMFS | Psychological Meta-Language for Functional Systems | L0 面向功能系统的心理元语言（简称“心理元语言”），静态定义、无运行时 |
 | PSCE | Psychological System Computational Engine | L1-L5 计算引擎；对外边界＝PMFS＋PSCE |
 | UPLP／UBMP／UNIP | 语义／行为／神经端口 | PSCE 感知层 L1 的三通道，输出三类似然 |
 | REVER | 伦理护栏 | 六门控一回环 G0-G5＋EC，覆盖 L0-L5 |

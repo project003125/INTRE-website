@@ -44,3 +44,8 @@
 .queries small{grid-column:1/-1}
 .infinite{margin:1.8rem 0}
 }
+
+#preface .rail{max-height:calc(100vh - 7rem);overflow:auto}
+#preface .guide-link{display:block;border-top:1px solid var(--border-subtle);margin-top:.5rem;padding:.8rem .8rem .6rem;font-size:.9rem;color:var(--link)}
+#preface .guide-link:hover{text-decoration:underline}
+#preface .guide-link + .to-top{border:0;margin:0;padding-top:.6rem}

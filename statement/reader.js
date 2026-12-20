@@ -8,7 +8,7 @@ function openNote(n){
  $('#writing').textContent=item.writing||base.writing;
  $('#extra').textContent=[item.edit,item.history].filter(Boolean).join(' ');
  $('#decision').textContent='归属　'+(item.verify||base.verify)+'\n立场　'+(item.stance||base.stance)+'\n本版文字　'+(item.wording||base.wording);
- const ref=$('#act-note .ref');ref.replaceChildren();if(item.url){let a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='查阅《资本论》原文 ↗';ref.appendChild(a)}
+ const ref=$('#act-note .ref');ref.replaceChildren();if(item.url){let a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.linkLabel?item.linkLabel+' ↗':'查阅《资本论》原文 ↗';ref.appendChild(a)}
  modal.showModal();modal.scrollTop=0
 }
 document.querySelectorAll('[data-entry]').forEach(e=>e.addEventListener('click',()=>openNote(+e.dataset.entry)));

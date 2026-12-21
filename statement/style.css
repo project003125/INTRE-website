@@ -17,7 +17,7 @@
 .hand-caption{text-align:center;font-size:var(--text-lg);font-weight:600;margin:.65rem 0 1.6rem}
 .hand-caption small,.index small,.pair small{display:block;color:var(--text-muted);font-size:var(--text-xs);font-weight:400;line-height:1.7}
 button.cite{color:var(--accent-text);vertical-align:super;font: .75rem/1 var(--font-mono);margin-left:.18rem;position:relative}
-.cite:after{content:"";position:absolute;inset:-5px}
+.cite:after{content:"";position:absolute;inset:-3px -1px}
 .hide .cite{display:none}
 .index a{border-bottom:1px solid var(--border-faint);padding:1rem 0;color:var(--text-strong)}
 .index small{margin-top:.25rem;font-size:var(--text-sm)}
@@ -98,3 +98,37 @@ article h2:before{content:"";position:absolute;left:0;top:.16em;width:4px;height
  .vista:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b203e calc(50% - 780px),transparent calc(50% - 500px),transparent calc(50% + 490px),#0b203e calc(50% + 774px))}
 }
 @media(min-width:961px) and (max-height:620px){.rail{max-height:calc(100vh - 7rem);overflow:auto}}
+
+/* ACT 1.2.3 */
+button.cite {
+  box-sizing:border-box;
+  display:inline-grid;
+  place-items:center;
+  min-width:1.55em;
+  aspect-ratio:1;
+  margin-inline:.2em;
+  padding:0 .13em;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-family:Arial,sans-serif;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+article a.lit {
+  display:inline-block;
+  margin-inline:.15em;
+  font:.75rem/1.5 var(--font-mono);
+  vertical-align:super;
+  color:var(--link);
+  white-space:nowrap;
+  text-decoration:none;
+}
+button.cite:hover,button.cite:focus-visible,article a.lit:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.lit-list {margin-top:2.4rem;border-block-start:1px solid var(--border-subtle);font-size:.94rem;line-height:1.85}
+.lit-list ol {list-style:none;padding:0}
+.lit-list li {margin:.85rem 0;overflow-wrap:anywhere}
+.lit-list li:target {border-inline-start:3px solid var(--accent-text);padding-inline-start:.75rem}
+.lit-list li,.lit,.cite {scroll-margin-top:8rem}
+.hide button.cite,.hide a.lit {display:none}
+@media print {button.cite {display:none}}

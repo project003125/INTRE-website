@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#faf2ef">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#1d1016'}}catch{}</script>
-<title>INTRE · 硅基探针工程（硅基侧）</title>
-<meta name="description" content="26 / SIPE 硅基探针工程（硅基侧）：坐标系状态面板与操作面板的示意控制台，实证读数区全站锁空。">
-<meta property="og:title" content="INTRE · 硅基探针工程（硅基侧）">
-<meta property="og:description" content="26 / SIPE 硅基探针工程（硅基侧）：坐标系状态面板与操作面板的示意控制台，实证读数区全站锁空。">
+<title>硅基探针 · SIPE · INTRE</title>
+<meta name="description" content="能从记录中分辨哪一步变了吗？两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。">
+<meta property="og:title" content="硅基探针 · SIPE · INTRE">
+<meta property="og:description" content="能从记录中分辨哪一步变了吗？两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://project003125.github.io/INTRE-website/silicon/sipe/">
 <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="INTRE · 硅基探针工程（硅基侧）">
-<meta name="twitter:description" content="26 / SIPE 硅基探针工程（硅基侧）：坐标系状态面板与操作面板的示意控制台，实证读数区全站锁空。">
+<meta name="twitter:title" content="硅基探针 · SIPE · INTRE">
+<meta name="twitter:description" content="能从记录中分辨哪一步变了吗？两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。">
 <link rel="canonical" href="https://project003125.github.io/INTRE-website/silicon/sipe/">
 <meta name="robots" content="noindex, nofollow">
-
 <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
 <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
 <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
 <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
 <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
-<link rel="stylesheet" href="../shared.css?v=20261207b">
 <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
 <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
-
-<link rel="stylesheet" href="../../shared/pages/silicon-sipe-index.css">
-
+<link rel="stylesheet" href="../study.css?v=56661ceb">
+<script src="../study.js?v=ad3f99eb" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "硅基探针工程 · 坐标系控制台（硅基侧）",
-  "name": "SIPE · 硅基探针工程",
-  "description": "26 / SIPE 硅基探针工程（硅基侧）：R-D-S 状态面板与 G-M-A-R 操作面板的示意控制台，边界与实证通道锁空，不放读数、系数或结论句。",
+  "@type": "Article",
+  "headline": "硅基探针",
+  "description": "能从记录中分辨哪一步变了吗？两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。",
   "inLanguage": "zh-CN",
-  "url": "https://project003125.github.io/INTRE-website/silicon/sipe/",
-  "isPartOf": {"@type": "WebSite", "name": "INTRE", "url": "https://project003125.github.io/INTRE-website/"},
-  "publisher": {"@type": "Organization", "name": "INTRE", "url": "https://project003125.github.io/INTRE-website/"},
-  "about": [{"@type": "Thing", "name": "R-D-S 状态坐标系的读表位"}, {"@type": "Thing", "name": "G-M-A-R 原子干预集的拨杆位"}]
+  "mainEntityOfPage": "https://project003125.github.io/INTRE-website/silicon/sipe/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "INTRE",
+    "url": "https://project003125.github.io/INTRE-website/"
+  },
+  "articleSection": [
+    "先检验这把尺子",
+    "状态面板记录什么",
+    "怎样检查操作有没有越界",
+    "判读者也需要校准",
+    "从测量走向跨基质比较"
+  ]
 }
 </script>
-
 </head>
-
-<body data-domain="silicon">
+<body data-domain="silicon" data-study="sipe">
 <a href="#main-content" class="skip-nav">跳转到主要内容</a>
-
 <nav class="site-nav">
     <div class="nav-container">
         <a href="../" class="nav-logo">INTRE</a>
@@ -65,270 +67,149 @@
     </div>
 </nav>
 
-<main id="main-content">
-<div class="container">
-
-<div class="console">
-  <i class="screw s1" aria-hidden="true"></i><i class="screw s2" aria-hidden="true"></i>
-  <i class="screw s3" aria-hidden="true"></i><i class="screw s4" aria-hidden="true"></i>
-
-  <header class="console-head">
-    <div class="console-id">
-      <span class="console-eyebrow">26 / SIPE · Coordinate Console</span>
-      <h1 class="console-title">硅基探针工程 · 坐标系控制台<span class="accent-dot" aria-hidden="true"></span></h1>
-    </div>
-    <div class="console-meta">
-      <svg class="art art--console" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 6 V18"/><path d="M42 14 L48 22 L54 14"/><circle cx="48" cy="58" r="24"/><path d="M38 58 H58" stroke-dasharray="6 6"/></svg>
-      <span class="console-mode">Schematic · 示意版面 · 不可交互</span>
+<main id="main-content" class="study">
+  <header class="study-hero">
+    <div class="study-shell">
+      <div>
+        <div class="study-overline"><b>26 / SIPE</b> <span lang="en">Silicon probes</span></div>
+        <h1 class="study-title">硅基探针</h1>
+        <p class="study-question">能从记录中分辨哪一步变了吗？</p>
+        <p class="study-lead">两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。</p>
+        <div class="study-actions">
+          <a href="#how-to-read">开始阅读 <span aria-hidden="true">↓</span></a>
+          <a href="../#projects">研究全景 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="study-figure">
+        <svg viewBox="0 0 580 320" aria-hidden="true">
+          <defs><radialGradient id="halo"><stop stop-color="#fff0bd"/><stop offset=".33" stop-color="#ff915b" stop-opacity=".68"/><stop offset="1" stop-color="#ff637a" stop-opacity="0"/></radialGradient></defs>
+          <g class="underlay"></g>
+        </svg>
+        <figcaption>
+          <div class="study-caption"><span>示意 / 26</span>一次只改变一个条件</div>
+          <div class="study-picker" role="group" aria-label="测量设计">
+            <button type="button" data-symbol="R" aria-pressed="true" aria-controls="reading"><small>R</small>改变预算</button>
+            <button type="button" data-symbol="D" aria-pressed="false" aria-controls="reading"><small>D</small>改变顺序</button>
+            <button type="button" data-symbol="S" aria-pressed="false" aria-controls="reading"><small>S</small>改变规则</button>
+          </div>
+          <div id="reading" aria-live="polite" aria-atomic="true">
+            <p class="study-reading"><b>改变预算</b>保持规则与任务顺序不变，只增加可用额度。检查记录能否识别资源变化。</p>
+            <p class="study-reading"><b>改变顺序</b>保持总额度和核对规则不变，先查姓名再写摘要。观察执行轨迹能否区分两种顺序。</p>
+            <p class="study-reading"><b>改变规则</b>保留输入、额度与任务顺序，把姓名加入必填项。用新样本检查规则改变能否持续生效。</p>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </header>
-
-  <div class="panel-grid">
-
-    <!-- ========== A · 状态面板 ========== -->
-    <section class="pane" id="status-pane" aria-labelledby="status-pane-title">
-      <div class="pane-title">
-        <h2 id="status-pane-title">状态面板</h2>
-        <span class="en">Status · 读表</span>
-      </div>
-      <p class="pane-sub">R-D-S 三维状态语法的读表位：资源、调度、结构三轴表盘全部空置，只有定性状态与实质说明。</p>
-      <div class="pane-cols" aria-hidden="true"><span>表盘</span><span>轴位与监测面</span><span>状态</span></div>
-
-      <ul class="gauges">
-        <li class="gauge">
-          <svg class="dial" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="48" r="43" opacity=".4"/><path d="M48 4 V11 M48 85 V92 M4 48 H11 M85 48 H92" opacity=".55"/><circle cx="48" cy="48" r="35" stroke-dasharray="2.5 15.8" opacity=".75"/><circle cx="48" cy="48" r="20" stroke-dasharray="4 6.5"/><circle cx="48" cy="48" r="1.8" fill="currentColor" stroke="none" opacity=".6"/></svg>
-          <div class="gauge-body">
-            <h3 class="gauge-head"><span class="gauge-key">R</span><span class="gauge-axis">资源轴 · Resources</span></h3>
-            <p class="gauge-desc">监测可调度存量 RES-D 与基底存量 RES-B：Token 预算剩余、上下文窗口占用、API 调用配额与时间预算。读数位空置，资源调节归 MODULATE 唯一直接靶点。<b>此位为何锁着</b>——资源侧的量只在样品跑同一条起跑线时才可比，环境快照未先钉住之前，填进来的任何数都不构成证据；空槽不是没测，是测了也不认。</p>
-          </div>
-          <p class="gauge-status"><span class="lamp lamp--locked" aria-hidden="true"></span>Locked · 锁空</p>
-        </li>
-
-        <li class="gauge">
-          <svg class="dial" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="48" r="43" opacity=".4"/><path d="M48 4 V11 M48 85 V92 M4 48 H11 M85 48 H92" opacity=".55"/><circle cx="48" cy="48" r="35" stroke-dasharray="2.5 15.8" opacity=".75"/><circle cx="48" cy="48" r="20" stroke-dasharray="4 6.5"/><circle cx="48" cy="48" r="1.8" fill="currentColor" stroke="none" opacity=".6"/></svg>
-          <div class="gauge-body">
-            <h3 class="gauge-head"><span class="gauge-key">D</span><span class="gauge-axis">调度轴 · Dispatch</span></h3>
-            <p class="gauge-desc">监测前台控制流 DSP-F 与后台自动化流 DSP-B：当前子任务状态、Agent Loop 当前步骤、优先级与重试/回滚记录。中止、暂停与执行通道切换归 GATE 激活面。<b>此位为何锁着</b>——调度读数依赖先冻结的分段口径与判据锚点：格点没画好之前，指针停在哪儿都是巧合，故本行只留空槽与定性状态。</p>
-          </div>
-          <p class="gauge-status"><span class="lamp lamp--locked" aria-hidden="true"></span>Locked · 锁空</p>
-        </li>
-
-        <li class="gauge">
-          <svg class="dial" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="48" r="43" opacity=".4"/><path d="M48 4 V11 M48 85 V92 M4 48 H11 M85 48 H92" opacity=".55"/><circle cx="48" cy="48" r="35" stroke-dasharray="2.5 15.8" opacity=".75"/><circle cx="48" cy="48" r="20" stroke-dasharray="4 6.5"/><circle cx="48" cy="48" r="1.8" fill="currentColor" stroke="none" opacity=".6"/></svg>
-          <div class="gauge-body">
-            <h3 class="gauge-head"><span class="gauge-key">S</span><span class="gauge-axis">结构轴 · Structure</span></h3>
-            <p class="gauge-desc">监测规则结构 STR-R、连接结构 STR-C 与序列结构 STR-S：系统提示词内容、工具依赖图、记忆索引与权限/沙箱规则。注入规则与切换连接分别对应 ALIGN 与 RELINK 靶点。<b>此位为何锁着</b>——结构轴既是读表对象又是改表对象：读与写若不同时冻结，就分不清变的是系统还是探针，所以这一行宁可空着。</p>
-          </div>
-          <p class="gauge-status"><span class="lamp lamp--locked" aria-hidden="true"></span>Locked · 锁空</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ========== B · 操作面板 ========== -->
-    <section class="pane" id="control-pane" aria-labelledby="control-pane-title">
-      <div class="pane-title">
-        <h2 id="control-pane-title">操作面板</h2>
-        <span class="en">Control · 干预</span>
-      </div>
-      <p class="pane-sub">G-M-A-R 四原语的拨杆示意位：只画工序，不通电；每路标注 INTRE 靶点。</p>
-      <div class="pane-cols" aria-hidden="true"><span>拨杆</span><span>工序与说明</span><span>靶点</span></div>
-
-      <ul class="ctls">
-        <li class="ctl">
-          <span class="lever" aria-hidden="true"></span>
-          <div class="ctl-info">
-            <h3 class="ctl-id">GATE</h3>
-            <span class="ctl-desc">中止、暂停、恢复与执行通道切换；激活面为限定靶点。<b>此路为何不通电</b>——门控改的是哪条通道在跑，一按下去后三路的观测条件就一起换了；边界外的场景本就置灰，拨杆于此只画形、不接线。</span>
-          </div>
-          <span class="ctl-target">DSP ／ STR-S</span>
-        </li>
-
-        <li class="ctl">
-          <span class="lever" aria-hidden="true"></span>
-          <div class="ctl-info">
-            <h3 class="ctl-id">MODULATE</h3>
-            <span class="ctl-desc">限 Token、调配额、调温度一类资源调节；唯一直接靶点。<b>此路为何不通电</b>——被调的量正是被读的量：调与读若出自同一批物料，增量便无从归因，只能记下操作而无法记下它带来了什么。</span>
-          </div>
-          <span class="ctl-target">RES-D</span>
-        </li>
-
-        <li class="ctl">
-          <span class="lever" aria-hidden="true"></span>
-          <div class="ctl-info">
-            <h3 class="ctl-id">ALIGN</h3>
-            <span class="ctl-desc">注入规则、改系统提示、改偏好；含 STR-S 内容面归约。<b>此路为何不通电</b>——注入的规则同时也是判读所依据的参照：改完再照原参照去读，等于用旧尺量新布；参照须各自成套，不能两头借用。</span>
-          </div>
-          <span class="ctl-target">STR-R</span>
-        </li>
-
-        <li class="ctl">
-          <span class="lever" aria-hidden="true"></span>
-          <div class="ctl-info">
-            <h3 class="ctl-id">RELINK</h3>
-            <span class="ctl-desc">切换模型、重载插件、载入记忆；唯一直接靶点。<b>此路为何不通电</b>——换底座等于换仪器：读数赖以成立的坐标随实例而变，每一路都得另立基线，才谈得上回填。</span>
-          </div>
-          <span class="ctl-target">STR-C</span>
-        </li>
-
-        <li class="ctl ctl--gate">
-          <span class="lever" aria-hidden="true"></span>
-          <div class="ctl-info">
-            <h3 class="ctl-id">GATE · 启动判据</h3>
-            <span class="ctl-desc">过门判据前置；未裁定不出卷、不派发。</span>
-          </div>
-          <span class="ctl-target">Empty Anchor · 空锚锁空</span>
-        </li>
-      </ul>
-    </section>
-
-  </div><!-- /.panel-grid -->
-
-  <!-- ========== C · 探针怎么读 ========== -->
-  <section class="console-read" id="how-to-read" aria-labelledby="read-title">
-    <span class="console-eyebrow">How to read · 探针怎么读</span>
-    <h2 id="read-title">这一页在检验什么</h2>
-    <p>探针检验的是<b>这套坐标系能不能在硅基实例上被认出来</b>，不是某个模型有多强。被检的一侧是 M-R-D-S 状态语法与 G-M-A-R 操作语法的实证可操作性：状态读数彼此分不分得开、每次干预是否只落在自己的合法靶点上、换一台底座还读不读得出同样的关系。语法本身不在本页重写——它是 INTRE 自带的基底，本工程只作消费与检验的一方，上游供基底、下游做实证，边界分明。</p>
-    <p>读表的人要过一道资格认证，分界线画在「教读法」与「教答案」之间：格点定义、判据锚点、读数规则、呈现格式与考场纪律可以教、必须教；注入真值、逐卷标签与候选构成倾向禁教。培训物料与认证考卷异源生成、物理分目录，成绩按判次记账而不按卷记账；判者本身也当仪器来登记，配置一变动就视同新仪器重考。零先验的裸读数本就不可解读——像心电图，要训练过才看得懂；这条边界已经定案登记，这并非失败；它把「谁能读这张表」写成了制度。</p>
-    <p>所以本页此刻不放任何读数、系数或结论句：出口另有闸门，实证结论须经裁定与对外发表治理另行放行，未放行前一切表盘按空槽画。判读侧的线既已画死，剩下的问题只是仪器收到什么程度、增量在哪一域成立、结构聚不聚得出来——下面这条轨道就按这个次序排。</p>
-  </section>
-
-  <!-- ========== D · 六阶梯定性轨道（无刻度·无数字·无读数） ========== -->
-  <section class="ladder" id="roadmap" aria-labelledby="ladder-title">
-    <span class="console-eyebrow">Roadmap · 六阶梯定性轨道</span>
-    <h2 id="ladder-title">从仪器收口到跨基质合流</h2>
-    <p class="ladder-note">轨道照规划底稿排次，只留阶段名与一句状态词：无刻度、无进度、无读数。任何一级都不因前一级通过而自动续期，启动一律是事前核准事项。</p>
-    <ul class="rungs">
-      <li class="rung rung--now">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">仪器收口</h3>
-          <span class="rung-en">Instrument completion</span>
-          <p class="rung-desc">让每一次操作都能在对应格点上留下可判读的变化、判读本身可信——后续一切命题的测量前提都收在这一级。</p>
-        </div>
-        <p class="rung-state">在行 · Live</p>
-      </li>
-      <li class="rung rung--wait">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">单点增量验证</h3>
-          <span class="rung-en">First incremental validity</span>
-          <p class="rung-desc">拿第一项「用了更好」的可复现证据：坐标系驱动的调度与固定策略、通用编排两条基线并排跑，正负结果同等入册。</p>
-        </div>
-        <p class="rung-state">待核准 · Pending</p>
-      </li>
-      <li class="rung">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">适用域划定</h3>
-          <span class="rung-en">Boundary mapping</span>
-          <p class="rung-desc">刻画增量赖以成立的条件：哪些任务域受益、哪些并不有效，两侧同等诚实地标注，无效域不得隐去。</p>
-        </div>
-        <p class="rung-state">未启动 · Idle</p>
-      </li>
-      <li class="rung">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">跨模型泛化</h3>
-          <span class="rung-en">Cross-model generalization</span>
-          <p class="rung-desc">排除「增量只是某台底座的特异性现象」这一解释：看它跟随坐标系，还是只跟随某个模型。</p>
-        </div>
-        <p class="rung-state">未启动 · Idle</p>
-      </li>
-      <li class="rung">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">结构涌现检验</h3>
-          <span class="rung-en">Emergent differentiation</span>
-          <p class="rung-desc">检验硅基实例能否自然分化出功能分工，不预设模块划分；「聚不出」是合格的否定结论，照样登记并反哺上游假说。</p>
-        </div>
-        <p class="rung-state">未启动 · Idle</p>
-      </li>
-      <li class="rung">
-        <span class="riser" aria-hidden="true"></span>
-        <div class="rung-body">
-          <h3 class="rung-name">外部交付与跨基质合流</h3>
-          <span class="rung-en">External delivery &amp; cross-substrate</span>
-          <p class="rung-desc">仪器、任务库与判读协议出仓受外部独立复验，并与碳基通道在同一语法下作对照——合流指证据层对照，不合并工作包。</p>
-        </div>
-        <p class="rung-state">未启动 · Idle</p>
-      </li>
-    </ul>
-  </section>
-
-  <p class="console-scope"><b>本页是实证通道，当前读数区空置。</b>它不讲理论的推导（在核心理论页），也不讲两域用词的映射（在智能科学建构页）；只回答一个问题——这套坐标系在硅基实例上究竟读不读得出来。眼下能给的答案是：仪器在收口，表盘按空槽画。</p>
-
-  <section class="console-boundary" id="limits" aria-label="边界与状态">
-    <span class="tech-label">Limits &amp; Status</span>
-    <h2>边界与状态</h2>
-    <p class="state-note">工程状态：在行 · 工作稿级。</p>
-    <div class="lock-panel">
-      <span class="lock-tag">Locked · 锁空</span>
-      <p><strong>实证结论区锁空。</strong>本域不放任何读数、系数或对外结论句；解锁须经裁定并另行声明。本页是全站实证读数的锁空区：面板上的表盘、拨杆与指示灯皆为示意。</p>
+  <div class="study-shell study-body">
+    <nav class="study-index" aria-label="本页目录">
+      <strong class="study-code">测量设计　/　目录</strong>
+      <a href="#how-to-read"><span>01</span>先检验这把尺子</a>
+      <a href="#status-pane"><span>02</span>状态面板记录什么</a>
+      <a href="#control-pane"><span>03</span>操作的边界</a>
+      <a href="#judgement"><span>04</span>判读者也需要校准</a>
+      <a href="#roadmap"><span>05</span>跨基质研究路线</a>
+      <a href="#limits"><span>06</span>研究边界</a>
+    </nav>
+    <div class="study-content">
+      <section class="study-part" id="how-to-read" aria-labelledby="read-title">
+        <span class="study-num" aria-hidden="true">SIPE / 01</span>
+        <h2 id="read-title">先检验这把尺子</h2>
+        <p>拿到一条「回答正确」的记录，我们还不知道系统内部发生了什么。探针把同一任务拆成可记录的状态、已知的操作与独立的判读。</p>
+        <dl>
+          <div><dt>可辨识</dt><dd>判读者只看允许提供的材料，能否区分资源、调度与结构变化？</dd></div>
+          <div><dt>可分离</dt><dd>改变一个条件后，哪项是直接改变，哪项是随后发生的连带变化？</dd></div>
+          <div><dt>可复现</dt><dd>更换题目、判读者或运行环境，原有判据还能否区分同一类变化？</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="status-pane" aria-labelledby="status-pane-title">
+        <span class="study-num" aria-hidden="true">SIPE / 02</span>
+        <h2 id="status-pane-title">状态面板记录什么</h2>
+        <p>读数只有在比较条件确定后才有意义。下列三行列出应保留的记录，图中不展示实验分数。</p>
+        <dl>
+          <div><dt>R · 资源</dt><dd>区分基底存量 RES-B 与可调度存量 RES-D。记录上下文、调用额度和剩余时间，注明起始条件。</dd></div>
+          <div><dt>D · 调度</dt><dd>区分前台控制流 DSP-F 与后台自动化流 DSP-B。保留子任务次序、暂停、重试和恢复节点。</dd></div>
+          <div><dt>S · 结构</dt><dd>分开记录规则 STR-R、连接 STR-C 与序列 STR-S。保留规则版本和工具依赖图，才能判断前后差异。</dd></div>
+        </dl>
+        <div class="study-further"><a href="../engram/#what">观测记录从哪里来</a></div>
+      </section>
+      <section class="study-part" id="control-pane" aria-labelledby="control-pane-title">
+        <span class="study-num" aria-hidden="true">SIPE / 03</span>
+        <h2 id="control-pane-title">怎样检查操作有没有越界</h2>
+        <p>预先注明要改变的对象，再让判读者独立检查执行记录。例如，增加预算后系统多查了一次原文，资源是直接改变，核查次数可能只是后续影响。</p>
+        <dl>
+          <div><dt>G · 门控</dt><dd>暂停、恢复或切换执行通道。检查激活状态与序列内容是否被混淆。</dd></div>
+          <div><dt>M · 调制</dt><dd>改变可用额度，同时固定任务与起始条件。</dd></div>
+          <div><dt>A · 校准</dt><dd>改写规则，保留新旧版本，使用独立标准评估改变。</dd></div>
+          <div><dt>R · 重联</dt><dd>更换连接或信息来源。若连推理内核也发生改变，需要重新建立基线。</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="judgement" aria-labelledby="title-judgement">
+        <span class="study-num" aria-hidden="true">SIPE / 04</span>
+        <h2 id="title-judgement">判读者也需要校准</h2>
+        <p>训练时可以解释判据、示范读法和记录格式。正式判读时隔离真值、逐题标签和样本组成，防止判读者靠提示猜出答案。</p>
+        <dl>
+          <div><dt>独立检验</dt><dd>训练材料与认证材料分开。记录每一次判读的配置，配置变化后重新校准。若只靠题面措辞就能猜中，需要更换材料。</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="roadmap" aria-labelledby="ladder-title">
+        <span class="study-num" aria-hidden="true">SIPE / 05</span>
+        <h2 id="ladder-title">从测量走向跨基质比较</h2>
+        <p>下列顺序说明每个问题依赖哪一步。它是一条研究路线，不代表各阶段都已经完成。</p>
+        <dl>
+          <div><dt>01　测量校准</dt><dd>先确认每次操作留下可判读的变化，并检查判读者之间能否一致。</dd></div>
+          <div><dt>02　增量验证</dt><dd>同固定策略、通用编排比较，检验加入状态描述后能否改善预测和干预。</dd></div>
+          <div><dt>03　划定范围</dt><dd>同时记录有效和无效的任务，寻找区别发生的条件。</dd></div>
+          <div><dt>04　跨模型检验</dt><dd>替换推理内核，判断结果是否只依赖某个特定模型。</dd></div>
+          <div><dt>05　结构分化</dt><dd>不预设模块数量，观察能否形成可分别更新的功能分工。</dd></div>
+          <div><dt>06　独立复验</dt><dd>由独立研究者复验，再与碳基侧已经单独校准的任务对照。</dd></div>
+        </dl>
+        <div class="study-further"><a href="../#route">硅启碳继的研究路线</a></div>
+      </section>
+      <section class="study-part" id="limits" aria-labelledby="title-limits">
+        <span class="study-num" aria-hidden="true">SIPE / 06</span>
+        <h2 id="title-limits">研究边界</h2>
+        <p>交互示意只改变说明条件，不运行测试、不提供模型排名。硅基侧的观察不能代替人类研究证据。</p>
+      </section>
     </div>
-    <p class="denial"><b>Not claimed · 本域不声称</b>不声称已通过实证检验；不声称任何智能体具备意识或现象性体验；不声称工程原型可运行或已上线。</p>
-  </section>
-
-</div><!-- /.console -->
-
-<!-- ========== E · 页间导流 ========== -->
-<nav class="cross" aria-label="页间导流">
-  <span class="cross-kicker">Cross-links · 读完控制台往哪儿走</span>
-  <p class="cross-lead">控制台只解决「读不读得出来」这一问；语法的定义、用词的映射、边界外的账，分别记在别处的页上。四站之间不换坐标系。</p>
-  <ul class="cross-list">
-    <li class="cross-item">
-      <span class="cross-dir">回 · Home</span>
-      <a href="../index.html">人工智能域首页</a>
-      <span class="cross-note">在行工程一览与两域共用的坐标</span>
-    </li>
-    <li class="cross-item">
-      <span class="cross-dir">地基 · Axioms</span>
-      <a href="../core/index.html">核心理论</a>
-      <span class="cross-note">状态语法与操作语法的规范定义在这里</span>
-    </li>
-    <li class="cross-item">
-      <span class="cross-dir">上一站 · Back</span>
-      <a href="../isce/index.html">智能科学建构</a>
-      <span class="cross-note">两域用词对照与推导链：中性词从哪来</span>
-    </li>
-    <li class="cross-item">
-      <span class="cross-dir">下一站 · Next</span>
-      <a href="../engram/index.html">边界巡检</a>
-      <span class="cross-note">可观测性与控制的边界巡检记录，为探针供上游证据</span>
-    </li>
-  </ul>
-</nav>
-
-</div><!-- /.container -->
+  </div>
+  <nav class="study-out" aria-label="延伸阅读">
+    <div class="study-shell">
+      <a href="../engram/"><span class="study-code">相关研究</span><strong>巡检如何提供样本 ↗</strong></a>
+      <a href="../engram/"><span class="study-code">下一页</span><strong>边界巡检 →</strong></a>
+    </div>
+  </nav>
 </main>
 
 <footer class="site-footer">
   <div class="footer-brand">INTRE</div>
-  <p class="footer-desc">硅基探针工程（硅基侧）</p>
+  <p class="footer-desc">硅基路线 · 智能的生成、运行与演化</p>
   <div class="footer-sitemap">
     <div class="fs-col">
-      <h4 role="heading" aria-level="3">Domains · 两域</h4>
+      <h4>Domains · 两域</h4>
       <a href="../../index.html">心理科学域（碳基）</a>
-      <a href="../index.html">人工智能域</a>
+      <a href="../">人工智能域</a>
     </div>
     <div class="fs-col">
-      <h4 role="heading" aria-level="3">Projects · 在行工程</h4>
+      <h4>Research · 研究入口</h4>
       <a href="../core/index.html">01 核心理论</a>
       <a href="../aose/index.html">19 智能体操作系统</a>
       <a href="../icce/index.html">20 意识协同涌现</a>
       <a href="../isce/index.html">22 智能科学建构</a>
-      <a href="index.html">26 硅基探针</a>
+      <a href="../sipe/index.html">26 硅基探针</a>
       <a href="../engram/index.html">14 边界巡检</a>
+      <a href="../#topics">十八项研究议题</a>
+      <a href="../#projects">工程布局与研究空缺</a>
     </div>
   </div>
     <p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
 </footer>
-
 <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
 <script src="../../shared/domain-switch.js?v=11c6f749"></script>
 <script src="../../shared/gate.js?v=1b9e8544" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../../shared/glossary-dock.js?v=4c4297a5" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
 </body>
 </html>

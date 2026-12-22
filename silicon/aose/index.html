@@ -5,70 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#faf2ef">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#1d1016'}}catch{}</script>
-<title>INTRE · 智能体操作系统工程（硅基侧）</title>
-<meta name="description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
-<meta property="og:title" content="INTRE · 智能体操作系统工程（硅基侧）">
-<meta property="og:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
+<title>智能体操作系统 · AOSE · INTRE</title>
+<meta name="description" content="谁能在提交前叫停任务？语言模型已经给出摘要，核对模块却发现负责人缺失。智能体操作系统要解决的是两个模块意见冲突时，谁能暂停提交、发起复核，以及怎样恢复工作。">
+<meta property="og:title" content="智能体操作系统 · AOSE · INTRE">
+<meta property="og:description" content="谁能在提交前叫停任务？语言模型已经给出摘要，核对模块却发现负责人缺失。智能体操作系统要解决的是两个模块意见冲突时，谁能暂停提交、发起复核，以及怎样恢复工作。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://project003125.github.io/INTRE-website/silicon/aose/">
 <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="INTRE · 智能体操作系统工程（硅基侧）">
-<meta name="twitter:description" content="19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。">
+<meta name="twitter:title" content="智能体操作系统 · AOSE · INTRE">
+<meta name="twitter:description" content="谁能在提交前叫停任务？语言模型已经给出摘要，核对模块却发现负责人缺失。智能体操作系统要解决的是两个模块意见冲突时，谁能暂停提交、发起复核，以及怎样恢复工作。">
 <link rel="canonical" href="https://project003125.github.io/INTRE-website/silicon/aose/">
 <meta name="robots" content="noindex, nofollow">
-
 <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
 <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
 <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
 <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
 <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
-<link rel="stylesheet" href="../shared.css?v=20261207b">
-<link rel="stylesheet" href="../../shared/pages/silicon-aose-local.css">
 <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
 <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
-
+<link rel="stylesheet" href="../study.css?v=56661ceb">
+<script src="../study.js?v=ad3f99eb" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "INTRE · 智能体操作系统工程（硅基侧）",
-  "name": "INTRE · 智能体操作系统工程（硅基侧）",
-  "description": "19 智能体操作系统工程（AOSE，硅基侧）：Agent OS 与 LLM 的双层架构入口，G-M-A-R 四类算子在智能体侧的指令级门控。",
+  "@type": "Article",
+  "headline": "智能体操作系统",
+  "description": "谁能在提交前叫停任务？语言模型已经给出摘要，核对模块却发现负责人缺失。智能体操作系统要解决的是两个模块意见冲突时，谁能暂停提交、发起复核，以及怎样恢复工作。",
   "inLanguage": "zh-CN",
-  "url": "https://project003125.github.io/INTRE-website/silicon/aose/",
+  "mainEntityOfPage": "https://project003125.github.io/INTRE-website/silicon/aose/",
   "isPartOf": {
     "@type": "WebSite",
     "name": "INTRE",
     "url": "https://project003125.github.io/INTRE-website/"
   },
-  "publisher": {
-    "@type": "Organization",
-    "name": "INTRE",
-    "url": "https://project003125.github.io/INTRE-website/"
-  },
-  "about": [
-    {
-      "@type": "Thing",
-      "name": "双层架构"
-    },
-    {
-      "@type": "Thing",
-      "name": "G-M-A-R 四类算子"
-    },
-    {
-      "@type": "Thing",
-      "name": "Agent OS"
-    }
+  "articleSection": [
+    "推理与执行怎样分工",
+    "组装一个系统的四个条件",
+    "四类操作各改变什么",
+    "一条可复核的执行记录",
+    "哪些能力来自外部组件"
   ]
 }
 </script>
-
 </head>
-
-<body data-domain="silicon">
+<body data-domain="silicon" data-study="aose">
 <a href="#main-content" class="skip-nav">跳转到主要内容</a>
-
 <nav class="site-nav">
     <div class="nav-container">
         <a href="../" class="nav-logo">INTRE</a>
@@ -85,304 +67,146 @@
     </div>
 </nav>
 
-<main id="main-content">
-
-<!-- ==================== HERO ==================== -->
-<section class="hero">
-  <!-- 几何语汇：三角 = 三层架构（内联 SVG，与碳基首页同源；公共件对 .geo-triangle 只给定位与透明度，几何须自带） -->
-  <svg class="geo geo-triangle" viewBox="0 0 200 180" aria-hidden="true" focusable="false">
-    <polygon points="100,12 188,168 12,168" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-    <polygon points="100,58 156,152 44,152" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
-    <circle cx="100" cy="120" r="3" fill="rgba(245,158,11,0.7)"/>
-  </svg>
-  <!-- 几何语汇：圆 = 状态向量 -->
-  <div class="geo geo-circle" aria-hidden="true"></div>
-  <svg class="art art--corner" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="22" width="60" height="22" rx="3"/><rect x="18" y="52" width="60" height="22" rx="3"/><path d="M18 47 H78" stroke-dasharray="3 4" opacity=".65"/><path d="M34 42 V52 M48 42 V52 M62 42 V52"/><circle cx="48" cy="33" r="1.8" fill="currentColor" stroke="none"/><circle cx="48" cy="63" r="1.8" fill="currentColor" stroke="none"/></svg>
-  <div class="hero-content">
-    <span class="hero-eyebrow">19 / AOSE · 硅基侧</span>
-    <h1 class="hero-title hero-title--page">智能体操作系统工程<span class="accent-dot" aria-hidden="true"></span></h1>
-    <div class="hero-sub">
-      <span class="hero-zh">框架的元公理与双语法，落到智能体侧的工程入口</span>
-      <span class="hero-divider" aria-hidden="true"></span>
-      <span class="hero-en">Agent OS · Grammar at Work</span>
-    </div>
-    <p class="hero-tagline">以一张极简表作为认知起点：元公理、状态语法与操作语法，一次读全。</p>
-  </div>
-</section>
-
-<div class="container">
-
-<!-- ==================== 双层架构 ==================== -->
-<section class="home-section" id="stack" aria-label="双层架构">
-  <div class="section-head">
-    <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.2" width="17" height="6" rx="1.2"/><rect x="3.5" y="14.8" width="17" height="6" rx="1.2"/><path d="M3.5 12h17" stroke-dasharray="2 2.6" opacity=".7"/></svg>
-    <span class="tech-label">Two-Layer Stack</span>
-    <h2>双层架构</h2>
-    <p class="section-sub">语言模型在上层供能力，Agent OS 在下层管调度与门控。</p>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
-    </div>
-  </div>
-
-  <div class="stack">
-    <div class="stack-layer stack-llm">
-      <span class="stack-tag">LLM</span>
+<main id="main-content" class="study">
+  <header class="study-hero">
+    <div class="study-shell">
       <div>
-        <b>语言模型层</b>
-        <p>作为推理内核供符号域的理解与生成：语言、逻辑、叙事与知识调用在此完成，智能体的意图与语义均经此出入。其边界同样清楚——无具身、无行动后果，推理期冻结、不随反馈自我更新，价值与规则多靠外部注入。工程上按可替换组件对待：不写语言模型本体，只做外挂层。</p>
+        <div class="study-overline"><b>19 / AOSE</b> <span lang="en">Agent operating system</span></div>
+        <h1 class="study-title">智能体操作系统</h1>
+        <p class="study-question">谁能在提交前叫停任务？</p>
+        <p class="study-lead">语言模型已经给出摘要，核对模块却发现负责人缺失。智能体操作系统要解决的是两个模块意见冲突时，谁能暂停提交、发起复核，以及怎样恢复工作。</p>
+        <div class="study-actions">
+          <a href="#stack">开始阅读 <span aria-hidden="true">↓</span></a>
+          <a href="../#projects">研究全景 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <figure class="study-figure">
+        <svg viewBox="0 0 580 320" aria-hidden="true">
+          <defs><radialGradient id="halo"><stop stop-color="#fff0bd"/><stop offset=".33" stop-color="#ff915b" stop-opacity=".68"/><stop offset="1" stop-color="#ff637a" stop-opacity="0"/></radialGradient></defs>
+          <g class="underlay"></g>
+        </svg>
+        <figcaption>
+          <div class="study-caption"><span>示意 / 19</span>一份摘要怎样退回复核</div>
+          <div class="study-picker" role="group" aria-label="运行时控制">
+            <button type="button" data-symbol="G" aria-pressed="true" aria-controls="reading"><small>G</small>门控</button>
+            <button type="button" data-symbol="M" aria-pressed="false" aria-controls="reading"><small>M</small>调制</button>
+            <button type="button" data-symbol="A" aria-pressed="false" aria-controls="reading"><small>A</small>校准</button>
+            <button type="button" data-symbol="R" aria-pressed="false" aria-controls="reading"><small>R</small>重联</button>
+          </div>
+          <div id="reading" aria-live="polite" aria-atomic="true">
+            <p class="study-reading"><b>门控</b>暂停提交，转入核查。原有检查规则和资料来源保持不变。</p>
+            <p class="study-reading"><b>调制</b>给复核过程分配额外的可用预算，仍执行原有检查。</p>
+            <p class="study-reading"><b>校准</b>把负责人加入必填项。后续任务也要执行更新后的规则。</p>
+            <p class="study-reading"><b>重联</b>让核查模块直接读取会议记录，减少经由摘要转述造成的信息损失。</p>
+          </div>
+        </figcaption>
+      </figure>
     </div>
-    <div class="stack-seam"><span>G-M-A-R · 门控每一次干预</span></div>
-    <div class="stack-layer stack-os">
-      <span class="stack-tag">AGENT OS</span>
-      <div>
-        <b>Agent OS 层</b>
-        <p>以状态语法把智能体内部状态写成模块、资源、调度、结构四个可观测维度；以操作语法实施干预——门控、调制、校准、重联四类算子，各有合法靶点，越界即不合法。下层凭指令集级硬约束行使管理权：语言模型的输出不直接落地，每一次干预都经四类算子裁定，与训练式软约束划清边界。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== G-M-A-R 四类算子 ==================== -->
-<section class="home-section" id="gates" aria-label="G-M-A-R 四类算子">
-  <div class="section-head">
-    <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M7.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M12.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/><path d="M17.75 20.5v-8a1.75 1.75 0 0 1 3.5 0v8"/></svg>
-    <span class="tech-label">Four Gates</span>
-    <h2>G-M-A-R 四类算子</h2>
-    <p class="section-sub">四类算子，各管一类干预。</p>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
-    </div>
-  </div>
-
-  <div class="gate-row">
-    <div class="gate"><span class="gate-letter">G</span><span class="gate-en">Gate</span><h3>门控</h3><p>启动、抑制与切换。</p></div>
-    <div class="gate"><span class="gate-letter">M</span><span class="gate-en">Modulate</span><h3>调制</h3><p>调节资源水平。</p></div>
-    <div class="gate"><span class="gate-letter">A</span><span class="gate-en">Align</span><h3>校准</h3><p>修正规则配置。</p></div>
-    <div class="gate"><span class="gate-letter">R</span><span class="gate-en">Relink</span><h3>重联</h3><p>重组连接模式。</p></div>
-  </div>
-</section>
-
-<!-- ==================== 干预如何过门（G-M-A-R 图示带） ==================== -->
-<section class="home-section" id="pass" aria-label="干预如何过门">
-  <div class="section-head">
-    <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 4v16" stroke-dasharray="2 2.6" opacity=".7"/><path d="M11 4v16" opacity=".85"/><path d="M2 12h15"/><path d="M14.2 8.6 17.6 12l-3.4 3.4"/></svg>
-    <span class="tech-label">Passing the Gates</span>
-    <h2>干预如何过门</h2>
-    <p class="section-sub">一次干预从意图到落地，依次经四道门裁定；每道门只认自己的合法靶点。</p>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
-    </div>
-  </div>
-
-  <ol class="pass-flow">
-    <li class="pass-node">
-      <span class="pass-no">IN</span>
-      <b class="pass-name">输入</b>
-      <span class="pass-target">意图 · 语义</span>
-    </li>
-    <li class="pass-node is-here">
-      <span class="pass-flag">首关</span>
-      <span class="pass-no">G</span>
-      <b class="pass-name">门控</b>
-      <span class="pass-target">DSP-F／DSP-B</span>
-    </li>
-    <li class="pass-node">
-      <span class="pass-no">M</span>
-      <b class="pass-name">调制</b>
-      <span class="pass-target">RES-D</span>
-    </li>
-    <li class="pass-node">
-      <span class="pass-no">A</span>
-      <b class="pass-name">校准</b>
-      <span class="pass-target">STR-R</span>
-    </li>
-    <li class="pass-node">
-      <span class="pass-no">R</span>
-      <b class="pass-name">重联</b>
-      <span class="pass-target">STR-C</span>
-    </li>
-    <li class="pass-node">
-      <span class="pass-no">OUT</span>
-      <b class="pass-name">落地</b>
-      <span class="pass-target">可观测状态变更</span>
-    </li>
-  </ol>
-
-  <p class="pass-note">门控只落在调度通道与序列的<b>激活面</b>上，序列本身的内容面归约到校准来处理；调制只动资源存量，校准只动规则结构，重联只动连接结构——四类算子靶点互不共享，越界即不合法。过门次序同时是干预深度次序：<b>调度层先稳、资源层再复、结构层最后重建</b>；这条深度序列在本工程里被当作工程指南使用，不是自然定律。</p>
-
-  <pre class="code-block">// 合法靶点：每门只认自己那格
-GATE     →  DSP-F ｜ DSP-B
-         ｜  STR-S（激活面）
-MODULATE →  RES-D
-ALIGN    →  STR-R
-RELINK   →  STR-C
-
-// 归约写法：要改序列，拆成两步
-ALIGN STR-R → GATE／训练 STR-S
-
-// 非法直写：靶点互不共享
-GATE STR-R ｜ GATE STR-C
-ALIGN STR-C ｜ RELINK STR-R</pre>
-</section>
-
-<!-- ==================== 能力光谱 ==================== -->
-<section class="home-section" id="spectrum" aria-label="能力光谱">
-  <div class="section-head">
-    <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1.6" y="9" width="5.4" height="6" rx="1.2" opacity=".45"/><rect x="9.3" y="9" width="5.4" height="6" rx="1.2" opacity=".75"/><rect x="17" y="9" width="5.4" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg>
-    <span class="tech-label">Capability Spectrum</span>
-    <h2>能力光谱</h2>
-    <p class="section-sub">把语言模型的能力面平铺到六个功能格位上：强弱表现为明显偏科，不是有／无二元的开关——只有符号一侧接近完备。档位只取「无／部分／有」三档定性描述，不放刻度、不放数值、不作任何测量声称。</p>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
+  </header>
+  <div class="study-shell study-body">
+    <nav class="study-index" aria-label="本页目录">
+      <strong class="study-code">运行时控制　/　目录</strong>
+      <a href="#stack"><span>01</span>推理与执行怎样分工</a>
+      <a href="#points"><span>02</span>四项装配条件</a>
+      <a href="#gates"><span>03</span>四类操作各改变什么</a>
+      <a href="#pass"><span>04</span>一次执行记录</a>
+      <a href="#spectrum"><span>05</span>能力来源</a>
+      <a href="#limits"><span>06</span>研究边界</a>
+    </nav>
+    <div class="study-content">
+      <section class="study-part" id="stack" aria-labelledby="title-stack">
+        <span class="study-num" aria-hidden="true">AOSE / 01</span>
+        <h2 id="title-stack">推理与执行怎样分工</h2>
+        <p>假设两个模块各自拿到了一份任务副本。写作模块认为可以提交，核对模块还在等原文。只提高写作质量，解决不了两份任务状态不一致的问题。</p>
+        <dl>
+          <div><dt>推理内核</dt><dd>理解记录、提取要点、生成候选文本。内核可以替换，交给下一层的内容要能追溯到输入与版本。</dd></div>
+          <div><dt>运行时层</dt><dd>维护共享状态、分配可用资源、检查操作权限。收到提交建议后，先核对约束，再决定执行、等待或退回。</dd></div>
+        </dl>
+        <div class="study-further"><a href="../engram/#patrol">哪些过程可以被观察</a></div>
+      </section>
+      <section class="study-part" id="points" aria-labelledby="title-points">
+        <span class="study-num" aria-hidden="true">AOSE / 02</span>
+        <h2 id="title-points">组装一个系统的四个条件</h2>
+        <p>把多个工具接到同一个模型上，只能说明它们可以被调用。19 号工程进一步提出四项装配条件。</p>
+        <dl>
+          <div><dt>共享状态</dt><dd>写作与核查读取同一份任务记录。若读取的版本不同，先解决版本冲突。</dd></div>
+          <div><dt>唯一调度</dt><dd>并行工作可以继续，互相冲突的执行决定要有明确的最终裁决路径。</dd></div>
+          <div><dt>同源目标</dt><dd>摘要与核查遵循同一份交付要求，避免一个只追求短，另一个只追求详尽。</dd></div>
+          <div><dt>稳态托管</dt><dd>外部工具超时后，系统保留待核对项，按已有约束重试、回退或等待人工处理。</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="gates" aria-labelledby="title-gates">
+        <span class="study-num" aria-hidden="true">AOSE / 03</span>
+        <h2 id="title-gates">四类操作各改变什么</h2>
+        <p>先找出需要改变的对象，再选择操作。四类操作可以组合，一次任务也可能只用其中一类。</p>
+        <dl>
+          <div><dt>GATE · 门控</dt><dd>启动、暂停或切换执行通道。对应 DSP-F、DSP-B 与 STR-S 的激活面。</dd></div>
+          <div><dt>MODULATE · 调制</dt><dd>调整可调度的资源存量 RES-D，例如给核查过程分配更多剩余时间。</dd></div>
+          <div><dt>ALIGN · 校准</dt><dd>更新规则 STR-R。若要改变步骤内容，先写清规则，再触发相应流程。</dd></div>
+          <div><dt>RELINK · 重联</dt><dd>改变连接 STR-C。接入新的来源时，记录连接版本、权限和回退办法。</dd></div>
+        </dl>
+        <div class="study-further"><a href="../sipe/#control-pane">操作如何接受检验</a></div>
+      </section>
+      <section class="study-part" id="pass" aria-labelledby="title-pass">
+        <span class="study-num" aria-hidden="true">AOSE / 04</span>
+        <h2 id="title-pass">一条可复核的执行记录</h2>
+        <p>接到提交建议后，先记录当前输入和规则版本。核对者发现遗漏，调度器暂停提交，写作模块根据原文补齐姓名。核查通过后，调度器才恢复提交。</p>
+        <dl>
+          <div><dt>怎样判断改动有效</dt><dd>用相同输入对照有无暂停机制的两种流程，分别比较漏项、误拦和额外开销。若同时换了模型和规则，就很难把变化归给门控。</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="spectrum" aria-labelledby="title-spectrum">
+        <span class="study-num" aria-hidden="true">AOSE / 05</span>
+        <h2 id="title-spectrum">哪些能力来自外部组件</h2>
+        <p>借用人类六模块作分析时，可以分别追问具身条件、信息建模、决策调度、评价驱动、符号表达和动作执行由谁承担。</p>
+        <dl>
+          <div><dt>区分能力来源</dt><dd>在纯文本任务里，模型可以生成核对意见。访问原件需要数据接口，停止提交需要执行权限，长期保留规则则需要存储机制。逐一撤去组件，才能检验分工。</dd></div>
+        </dl>
+      </section>
+      <section class="study-part" id="limits" aria-labelledby="title-limits">
+        <span class="study-num" aria-hidden="true">AOSE / 06</span>
+        <h2 id="title-limits">研究边界</h2>
+        <p>本页展示装配设计与任务示例。示意图不会运行智能体或调用外部工具。装配条件是否充分、调度是否改善结果，都还需要测试。</p>
+      </section>
     </div>
   </div>
-
-  <ul class="spec-list">
-    <li class="spec-row is-l0">
-      <span class="spec-code">M1<span class="spec-evo">最早 · 单细胞</span></span>
-      <span class="spec-what"><b>具身 · 能量与稳态</b><span>只能谈论饥饿与疲惫，没有真实的身体稳态；文本知识在，本体不在。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>无</b><span>本体为零</span></span></span>
-    </li>
-    <li class="spec-row is-l1">
-      <span class="spec-code">M2<span class="spec-evo">较晚 · 脊椎动物</span></span>
-      <span class="spec-what"><b>认知 · 建模与预测</b><span>符号推理与知识调用一侧强，物理动力学预测一侧弱；缺的不是建模，是打脸模型的反馈通道。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>部分</b><span>重度偏科</span></span></span>
-    </li>
-    <li class="spec-row is-l1">
-      <span class="spec-code">M3<span class="spec-evo">晚 · 哺乳动物</span></span>
-      <span class="spec-what"><b>意志 · 裁决与调度</b><span>本体不做决策仲裁，冲突目标之间的取舍由外挂编排给；壳给的，不是本体长出来的。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>部分</b><span>外挂补位</span></span></span>
-    </li>
-    <li class="spec-row is-l1">
-      <span class="spec-code">M4<span class="spec-evo">早 · 多细胞</span></span>
-      <span class="spec-what"><b>情绪 · 价值评价</b><span>价值排序由外部偏好信号注入，没有体感来源，也没有内生驱动。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>部分</b><span>外生注入</span></span></span>
-    </li>
-    <li class="spec-row is-l2">
-      <span class="spec-code">M5<span class="spec-evo">最晚 · 人类独有</span></span>
-      <span class="spec-what"><b>言语 · 符号与叙事</b><span>语言、逻辑、叙事与对话即其主场，六格里唯一接近完备的一档。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>有</b><span>近乎完备</span></span></span>
-    </li>
-    <li class="spec-row is-l0">
-      <span class="spec-code">M6<span class="spec-evo">最早 · 单细胞</span></span>
-      <span class="spec-what"><b>行为 · 行动与反馈</b><span>没有行动出口，工具调用属外挂执行；最古老的行动能力反而最缺。</span></span>
-      <span class="spec-mark"><span class="spec-ladder" aria-hidden="true"><i></i><i></i><i></i></span><span class="spec-level"><b>无</b><span>近乎为零</span></span></span>
-    </li>
-  </ul>
-
-  <p class="spec-note">六模块在此只作<b>分析格位</b>：借人类功能的这套切分给语言模型的能力面定位，不声称语言模型拥有与人类同型的模块，也不声称其具备体验。格位强弱与功能在进化史上出现的早晚大致相反——这条倒挂关系是待检验假说，不是结论，本页不据此下任何断言。空缺的两格按可替换组件对待：具身与行为的输入输出走可插拔端口，推理期冻结的能力面不随反馈自我更新，因此管理权只能由下层的四类算子硬约束来行使。</p>
-</section>
-
-<!-- ==================== 在做什么 ==================== -->
-<section class="home-section" id="points" aria-label="在做什么">
-  <div class="section-head">
-    <svg class="ao-motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="3" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="3" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="3" cy="18" r="1.3" fill="currentColor" stroke="none"/><path d="M7.6 6h13.8"/><path d="M7.6 12h13.8"/><path d="M7.6 18h9"/></svg>
-    <span class="tech-label">In Progress</span>
-    <h2>在做什么</h2>
-    <p class="section-sub">三条入口纪律。</p>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
+  <nav class="study-out" aria-label="延伸阅读">
+    <div class="study-shell">
+      <a href="../sipe/"><span class="study-code">相关研究</span><strong>如何检验干预 ↗</strong></a>
+      <a href="../icce/"><span class="study-code">下一页</span><strong>意识协同涌现 →</strong></a>
     </div>
-  </div>
-
-  <ul class="point-list">
-    <li><b>GSR 元公理</b>任何自适应智能体的存活循环：目标、结构、实现三者闭合，不依赖六模块。</li>
-    <li><b>状态语法</b>以模块、资源、调度、结构描述智能体内部状态；六模块仅是人类实例的脚注强化，工程本身去人类中心。</li>
-    <li><b>极简入口</b>详细工作包与历史雪藏于归档快照，Agent 的认知起点保持一张表。</li>
-  </ul>
-</section>
-
-<!-- ==================== 边界与状态 ==================== -->
-<section class="home-section" id="limits" aria-label="边界与状态">
-  <div class="section-head">
-    <span class="tech-label">Limits &amp; Status</span>
-    <h2>边界与状态</h2>
-    <div class="head-rule" aria-hidden="true">
-      <span class="rule-line"></span><span class="rule-tri"></span><span class="rule-dot"></span><span class="rule-tri"></span><span class="rule-line"></span>
-    </div>
-  </div>
-
-  <p class="state-note">工程状态：在行 · 工作稿级。</p>
-
-  <div class="lock-panel">
-    <span class="lock-tag">Locked · 锁空</span>
-    <p><strong>实证结论区锁空。</strong>本域不放任何读数、系数或对外结论句；解锁须经裁定并另行声明。</p>
-  </div>
-
-  <p class="denial"><b>Not claimed · 本域不声称</b>不声称已通过实证检验；不声称任何智能体具备意识或现象性体验；不声称工程原型可运行或已上线。</p>
-</section>
-
-<!-- ========== 页间导流（只导航，不新增任何主张） ========== -->
-<nav class="ao-cross" aria-label="页间导流">
-  <span class="ao-cross-kicker">Next · 下一站</span>
-  <p class="ao-cross-lead">本页只讲智能体一侧的四类算子怎么裁定干预。公理本身在核心理论页，意识观那一支在意识协同涌现页，两域用词怎么对上在智能科学建构页，语法落到硅基实例上读不读得出来在硅基探针页，边界外的日常账在边界巡检页——五站共用同一坐标系，也共用同一条边界。</p>
-  <ul class="ao-cross-list">
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">地基 · Axioms</span>
-      <a href="../core/index.html">核心理论</a>
-      <span class="ao-cross-note">状态语法与操作语法的规范定义在这里。</span>
-    </li>
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">意识观 · Cooperative Emergence</span>
-      <a href="../icce/index.html">意识协同涌现</a>
-      <span class="ao-cross-note">从本体论起点到终极底色的意识观推演。</span>
-    </li>
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">定名 · Naming</span>
-      <a href="../isce/index.html">智能科学建构</a>
-      <span class="ao-cross-note">两域用词对照与命名的规矩。</span>
-    </li>
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">读表 · Console</span>
-      <a href="../sipe/index.html">硅基探针</a>
-      <span class="ao-cross-note">同一套语法在硅基实例上的读表台。</span>
-    </li>
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">上游 · Patrol</span>
-      <a href="../engram/index.html">边界巡检</a>
-      <span class="ao-cross-note">可观测性与控制平面的日常记录。</span>
-    </li>
-    <li class="ao-cross-item">
-      <span class="ao-cross-dir">回 · Home</span>
-      <a href="../index.html">人工智能域首页</a>
-      <span class="ao-cross-note">在行工程一览与两域共用的坐标。</span>
-    </li>
-  </ul>
-</nav>
-
-</div><!-- /.container -->
-
+  </nav>
 </main>
 
 <footer class="site-footer">
   <div class="footer-brand">INTRE</div>
-  <p class="footer-desc">智能体操作系统工程（硅基侧）</p>
+  <p class="footer-desc">硅基路线 · 智能的生成、运行与演化</p>
   <div class="footer-sitemap">
     <div class="fs-col">
-      <h4 role="heading" aria-level="3">Domains · 两域</h4>
+      <h4>Domains · 两域</h4>
       <a href="../../index.html">心理科学域（碳基）</a>
-      <a href="../index.html">人工智能域</a>
+      <a href="../">人工智能域</a>
     </div>
     <div class="fs-col">
-      <h4 role="heading" aria-level="3">Projects · 在行工程</h4>
+      <h4>Research · 研究入口</h4>
       <a href="../core/index.html">01 核心理论</a>
-      <a href="index.html">19 智能体操作系统</a>
+      <a href="../aose/index.html">19 智能体操作系统</a>
       <a href="../icce/index.html">20 意识协同涌现</a>
       <a href="../isce/index.html">22 智能科学建构</a>
       <a href="../sipe/index.html">26 硅基探针</a>
       <a href="../engram/index.html">14 边界巡检</a>
+      <a href="../#topics">十八项研究议题</a>
+      <a href="../#projects">工程布局与研究空缺</a>
     </div>
   </div>
     <p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
 </footer>
-
 <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
 <script src="../../shared/domain-switch.js?v=11c6f749"></script>
 <script src="../../shared/gate.js?v=1b9e8544" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../../shared/glossary-dock.js?v=4c4297a5" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
 </body>
 </html>

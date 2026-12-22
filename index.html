@@ -63,7 +63,14 @@
     </script>
     <link rel="stylesheet" href="shared/classic.css?v=6c20779b">
     <link rel="stylesheet" href="shared/observatory.css?v=6e484cb7">
-    <script defer src="shared/observatory.js?v=7f0b5b9a"></script>
+    <link rel="preload" as="image" fetchpriority="high" href="assets/cortex-0-384.webp">
+    <link rel="preload" as="image" fetchpriority="high" href="assets/mesh-0-384.webp">
+    <!-- Each angle is a matched pair. Warm both alternates before the first touch. -->
+    <link rel="preload" as="image" href="assets/cortex-1-384.webp">
+    <link rel="preload" as="image" href="assets/mesh-1-384.webp">
+    <link rel="preload" as="image" href="assets/cortex-2-384.webp">
+    <link rel="preload" as="image" href="assets/mesh-2-384.webp">
+    <script defer src="shared/observatory.js?v=f02e6f09"></script>
 </head>
 <body class="observatory" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -110,8 +117,8 @@
         <figure class="atlas-figure anatomy" data-view="0" aria-label="三种观测接口汇入状态估计，脑模型仅作解剖参考">
           <div class="port-scene">
             <div class="specimen">
-              <img class="surface" width="1440" height="1440" src="assets/cortex-0.webp?v=3" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
-              <img class="triangles" width="1440" height="1440" src="assets/mesh-0.webp" alt="" decoding="async">
+              <img class="surface" width="1440" height="1440" src="assets/cortex-0-384.webp" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
+              <img class="triangles" width="1440" height="1440" src="assets/mesh-0-384.webp" alt="" fetchpriority="high" decoding="async">
               <input type="range" aria-label="左右拖动对照脑表面与模型网格" min="0" max="100" value="62" hidden>
               <span class="cut" aria-hidden="true">
                 <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>
@@ -795,6 +802,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="shared/glossary-dock.js?v=4c4297a5" defer></script>
+    <script src="shared/glossary-dock.js?v=986e5cb1" defer></script>
 </body>
 </html>

@@ -55,3 +55,5 @@ html { scroll-behavior: smooth; }
         }
         .toc-item.active .title-text { color:var(--color-navy-600); font-weight:600; }
         .about-note { margin:2.2rem 0 0; padding:1rem 1.2rem; border:1px dashed var(--border-subtle); border-radius:12px; font-size: var(--text-xs); color:var(--color-slate-500); }
+
+.refs li { overflow-wrap:anywhere; }

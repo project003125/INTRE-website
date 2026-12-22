@@ -70,7 +70,10 @@
     function setMenuState(menu, button, isOpen) {
         menu.classList.toggle('open', isOpen);
         if (!isOpen) menu.querySelectorAll('details[open]').forEach(item => item.open = false);
-        button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
+        if (!button.childElementCount) button.textContent = isOpen ? '×' : '☰';
+        if (isOpen) menu.scrollTop = 0;
         // 仅移动端管理 aria-hidden；桌面端导航恒可见，不设此属性
         if (isMobile()) {
             menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
@@ -110,12 +113,14 @@
             // 不再设 role="menu" / role="menuitem"：
             // 导航链接使用原生 <nav> + <a> 语义即可，menu 角色要求方向键焦点协议
 
+            menu.querySelector('a.active')?.setAttribute('aria-current', 'page');
             // 初始化 aria-hidden：仅移动端
             setMenuState(menu, button, menu.classList.contains('open'));
 
             button.addEventListener('click', function(event) {
                 event.stopPropagation();
                 var opening = !menu.classList.contains('open');
+                if (opening) document.querySelector('.gx-dock[data-open=true] .gx-close')?.click();
                 setMenuState(menu, button, opening);
                 if (opening && isMobile()) {
                     var items = getMenuItems(menu);
@@ -146,19 +151,11 @@
             });
         });
 
-        // 视口切换时清理：从移动端切到桌面端，移除 aria-hidden
         window.matchMedia(MOBILE_MQ).addEventListener('change', function() {
-            if (!isMobile()) {
-                toggles.forEach(function(button) {
-                    var menuId = button.getAttribute('aria-controls') || 'nav-menu';
-                    var menu = document.getElementById(menuId);
-                    if (menu) {
-                        menu.removeAttribute('aria-hidden');
-                        menu.classList.remove('open');
-                        button.setAttribute('aria-expanded', 'false');
-                    }
-                });
-            }
+            toggles.forEach(function(button) {
+                var menu = document.getElementById(button.getAttribute('aria-controls') || 'nav-menu');
+                if (menu) setMenuState(menu, button, false);
+            });
         });
     });
 })();
@@ -218,24 +215,14 @@
     window.addEventListener('orientationchange', scan);
 })();
 
-// Group the six carbon research links while preserving their original URLs.
+// Keep every link directly accessible. Expand acronyms only inside the mobile menu.
 (() => {
- const nav=document.querySelector('.site-nav .nav-links');
- if(!nav)return;
- const links=Array.from(nav.querySelectorAll(':scope > a')).slice(0,6);
- if(links.map(a=>a.textContent.trim()).join(' ')!=='PMFS PSCE UPLP UNIP UBMP REVER')return;
-   const menu=document.createElement('details');
-   menu.className='research-menu';
-   menu.innerHTML='<summary>研究模块</summary><div></div>';
-   const names=['状态语法','仿真引擎','语义端口','神经端口','行为端口','伦理护栏'];
-   links.forEach((a,i)=>{
-     const desc=document.createElement('span');desc.textContent=names[i];a.append(desc);menu.lastChild.append(a);
-   });
-   if(menu.querySelector('a.active'))menu.firstChild.className='active';
-   nav.prepend(menu);
-   document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
-   document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
-   document.addEventListener('keydown',e=>{
-     if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstChild.focus();e.stopImmediatePropagation()}
-   },true);
- })();
+    const labels = {
+        PMFS: '心理元语言', ETFS: '环境转译', PSCE: '计算引擎',
+        UPLP: '语义接口', UNIP: '神经接口', UBMP: '行为接口', REVER: '伦理引擎'
+    };
+    document.querySelectorAll('body[data-domain="carbon"] .site-nav .nav-links > a').forEach(link => {
+        const name = labels[link.textContent.trim()];
+        if (name) link.dataset.module = name;
+    });
+})();

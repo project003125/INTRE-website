@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#F4ECD8">
 <title>双范式对比学习台 · 合集</title>
 <meta name="description" content="INTRE 双范式对比学习模块合集：变量范式与状态范式的系统对照，含总览、四个系列与自测。">
-<link rel="stylesheet" href="../shared/pages/compare-learn.css">
-<link rel="stylesheet" href="../shared/fonts.css?v=4ddc95af">
+<link rel="stylesheet" href="../shared/pages/compare-learn.css?v=ec260c83">
+<link rel="stylesheet" href="../shared/fonts.css?v=5a80545d">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 <link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
 <link rel="icon" href="../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
@@ -4747,6 +4747,7 @@
 
   function pageForChapter(id) {
     if (!id) return null;
+    if (id.endsWith("-quiz") && PAGES[id.slice(0, -5)]) return id.slice(0, -5);
     if (id.startsWith("page-") && PAGES[id.slice(5)]) return id.slice(5);
     for (const pid of Object.keys(PAGES)) {
       const list = PAGES[pid].chapters || [];
@@ -4812,7 +4813,8 @@
   function showChapter(id, anchor, updateHash = true) {
     if (isIndex) return;
     const quizEl = document.getElementById("ch-" + PAGE.id + "-quiz");
-    const isQuiz = id === "quiz" && quizEl;
+    const isQuiz = (id === "quiz" || id === PAGE.id + "-quiz") && quizEl;
+    if (isQuiz) id = "quiz";
     let el = isQuiz ? quizEl : document.getElementById("ch-" + id);
     let targetId = id;
     if (!el && chapters.length) {
@@ -4834,7 +4836,7 @@
     currentChapterId = targetId;
 
     if (updateHash) {
-      const next = "#ch-" + targetId + (anchor ? "/" + anchor : "");
+      const next = "#ch-" + (isQuiz ? PAGE.id + "-quiz" : targetId) + (anchor ? "/" + anchor : "");
       try {
         history.replaceState(null, "", next);
       } catch (err) {
@@ -4852,12 +4854,15 @@
     if (anchor) {
       window.setTimeout(() => {
         const anchorEl = document.getElementById(anchor);
-        if (anchorEl) anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (anchorEl && el.classList.contains("active") && el.contains(anchorEl)) anchorEl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       }, 160);
     }
   }
 
   function initChapterRouting() {
+    document.querySelectorAll('.page-wrap a[href="#ch-quiz"]').forEach(link => {
+      link.hash = 'ch-' + link.closest('.page-wrap').dataset.page + '-quiz';
+    });
     document.addEventListener("click", (ev) => {
       const pageLink = ev.target.closest("[data-goto-page]");
       if (pageLink) {
@@ -4889,7 +4894,7 @@
       const anchor = parsed[1] || null;
       if (chap && chap !== currentChapterId) showChapter(chap, anchor);
       else if (anchor) {
-        document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById(anchor)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
         try { history.replaceState(null, "", "#ch-" + currentChapterId + "/" + anchor); } catch (err) {}
       }
     });
@@ -5255,7 +5260,7 @@
       return;
     }
     if (isIndex) {
-      if (r.anchor) document.getElementById(r.anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (r.anchor) document.getElementById(r.anchor)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       return;
     }
     if (r.chapter) showChapter(r.chapter, r.anchor);
@@ -5486,6 +5491,7 @@
 
   function initKeyboard() {
     document.addEventListener("keydown", (ev) => {
+      if (ev.isComposing || document.querySelector('.intre-gate, .gx-dock[data-open=true]')) return;
       const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "");
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
         ev.preventDefault();
@@ -5544,7 +5550,7 @@
         const target = document.getElementById(id);
         if (!target) return;
         ev.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
         try { history.replaceState(null, "", "#" + id); } catch (err) {}
         closeSidebar();
       });
@@ -5636,10 +5642,10 @@
 <script defer src="../shared/vendor/katex/katex.min.js"></script>
 <script defer src="../shared/vendor/katex/auto-render.min.js"></script>
 <script defer src="../shared/katex-init.js?v=9e17ed0d"></script>
-<script src="../shared/gate.js?v=07914efb" defer></script>
+<script src="../shared/gate.js?v=1b9e8544" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=c2e89bdb" defer></script>
+    <script src="../shared/glossary-dock.js?v=4c4297a5" defer></script>
 </body>
 </html>

@@ -374,7 +374,7 @@
         .toc-kicker { display: block; font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-tech); text-transform: uppercase; color: var(--color-slate-500); }
         .toc-current { display: block; margin-top: 0.2rem; font-size: var(--text-sm); color: var(--color-navy-600); letter-spacing: -0.01em; }
         .toc-progress { height: 2px; margin: 0.75rem 0.3rem 0.55rem; background: var(--color-slate-100); overflow: hidden; }
-        .toc-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--color-navy-500), var(--color-amber-500)); }
+        .toc-progress i { display: block; height: 100%; width: 100%; transform:scaleX(0); transform-origin:left; background: linear-gradient(90deg, var(--color-navy-500), var(--color-amber-500)); }
         .toc-nav { display: flex; flex-direction: column; gap: 0.1rem; }
         .toc-nav a { position: relative; display: grid; grid-template-columns: 1.55rem minmax(0, 1fr); align-items: center; gap: 0.45rem; padding: 0.5rem 0.35rem 0.5rem 0.55rem; color: var(--color-slate-500); text-decoration: none; transition: background .18s ease, color .18s ease, transform .18s ease; }
         .toc-nav a span { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.08em; }
@@ -454,10 +454,25 @@
             .overview-cta:hover i:last-child{transform:translateX(4px);}
             
 /* 首页目录抽屉打开时收起检索球，避免两层浮窗叠在右下角 */
-body.toc-open .gx-dock { opacity: 0; pointer-events: none; }
+@media (min-width:761px) { body.toc-open .gx-dock[data-open=false] { visibility:hidden; } }
 
 /* 窄屏首屏收起目录胶囊，滚过首屏由脚本加上 .toc-fab-show 再出现 */
 @media (max-width: 600px) {
   .toc-fab { opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
   body.toc-fab-show .toc-fab { opacity: 1; pointer-events: auto; transform: none; }
+}
+
+@media (min-width:1240px) {
+  .toc-rail {max-height:calc(100dvh - 6.25rem);overflow:auto;scrollbar-width:thin}
+}
+@media (max-width:1239px) {
+  body:not(.toc-fab-show):not(.toc-open) .toc-fab:not(:focus) {visibility:hidden}
+  body.toc-open .toc-fab {visibility:visible;opacity:1;pointer-events:auto}
+  body.toc-open .toc-rail {bottom:var(--fab-2,76px);max-height:min(70dvh,calc(100dvh - 186px));overscroll-behavior:contain}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .toc-open .toc-rail {animation:toc-in .18s ease-out}
+  @keyframes toc-in {from {opacity:0;transform:translateY(6px)}}
+  .home-flow .reveal-visible:is(.method-card,.section-head,.manifesto-quote) {animation:section-in .38s ease-out}
+  @keyframes section-in {from {opacity:.5;translate:0 8px}}
 }

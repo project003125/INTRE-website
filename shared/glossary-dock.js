@@ -7,13 +7,12 @@
   if (!self) return;
   var base = self.src.replace(/[^/]*$/, '');          // …/shared/
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
-  if (/\/glossary\//.test(location.pathname)) return;
 
-  var CSS_V = '20261207b';
-  var INDEX_V = '20261221a';                            // 与 tools/build-search-index.py 的输出同期
+  var CSS_V = '6b4c6826';
+  var INDEX_V = 'cc86451a';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
-  var index = null, indexLoading = false, indexWaiters = [];
+  var index = null, indexLoading = false, indexFailed = false;
 
   // ---- 样式 ----
   if (!document.getElementById('gxStyle')) {
@@ -25,20 +24,23 @@
   }
 
   // ---- 索引 ----
-  function loadIndex(cb) {
-    if (index) { if (cb) cb(); return; }
-    if (cb) indexWaiters.push(cb);
-    if (indexLoading) return;
+  function loadIndex() {
+    if (index || indexLoading) return;
     indexLoading = true;
+    indexFailed = false;
     var s = document.createElement('script');
     s.src = base + 'search-index.js?v=' + INDEX_V;
-    s.onload = function () {
-      index = window.INTRE_SEARCH || { pages: [], secs: [] };
+    s.onload = s.onerror = function () {
+      index = window.INTRE_SEARCH;
       indexLoading = false;
-      var q = indexWaiters; indexWaiters = [];
-      q.forEach(function (fn) { try { fn(); } catch (e) {} });
+      indexFailed = !index;
+      s.remove();
+      if (dock.dataset.open === 'true' && norm(search.value)) {
+        clearTimeout(timer);
+        timer = null;
+        run();
+      }
     };
-    s.onerror = function () { indexLoading = false; index = { pages: [], secs: [] }; };
     document.head.appendChild(s);
   }
 
@@ -134,7 +136,13 @@
   var TOUCH = !!(window.matchMedia && (matchMedia('(hover:none)').matches || matchMedia('(max-width:560px)').matches));
   var HINT_IDLE = TOUCH ? '点按结果打开 · 拖动标题条可移位' : '↑↓ 选择 · ↵ 打开 · Esc 关闭';
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && typeof saved === 'object') return saved;
+    } catch (e) { /* Storage may be unavailable. */ }
+    return {};
+  }
   function save(p) { var s = load(); for (var k in p) s[k] = p[k]; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
   // ---- 检索 ----
@@ -206,20 +214,25 @@
     var go = function () {
       if (started) return;
       started = true;
-      var hs = document.querySelectorAll('main h1, main h2, main h3, main h4');
+      var hs = document.querySelectorAll('h1, h2, h3, h4');
+      function titleOf(h) { return norm(h.textContent).replace(/\s/g, ''); }
+      want = want.replace(/\s/g, '');
       var hit = null, i;
-      for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent) === want) { hit = hs[i]; break; } }
-      if (!hit) for (i = 0; i < hs.length; i++) { if (norm(hs[i].textContent).indexOf(want) >= 0) { hit = hs[i]; break; } }
+      for (i = 0; i < hs.length; i++) { if (titleOf(hs[i]) === want) { hit = hs[i]; break; } }
+      if (!hit) for (i = 0; i < hs.length; i++) { if (titleOf(hs[i]).indexOf(want) >= 0) { hit = hs[i]; break; } }
       if (!hit) return;
       // 页面 CSS 若为 scroll-behavior:smooth，scrollIntoView 会进入平滑动画，
       // 紧随其后的 replaceState 会掐断动画弹回页首（实测 y 恒为 0）——
       // 滚动期间临时改回 auto，保证一步到位
+      for (var node = hit.parentElement; node; node = node.parentElement) {
+        if (node.tagName === 'DETAILS') node.open = true;
+      }
+      hit.classList.add('gx-hit');
       var html = document.documentElement;
       var prevBehavior = html.style.scrollBehavior;
       html.style.scrollBehavior = 'auto';
       try { hit.scrollIntoView({ block: 'start' }); } catch (err) { hit.scrollIntoView(); }
       html.style.scrollBehavior = prevBehavior;
-      hit.classList.add('gx-hit');
       setTimeout(function () { hit.classList.remove('gx-hit'); }, 2400);
       try {
         var u = new URL(location.href);
@@ -264,7 +277,10 @@
   }
 
   function renderEmpty() {
-    results.innerHTML = '';
+    results.replaceChildren();
+    results.scrollTop = 0;
+    search.removeAttribute('aria-activedescendant');
+    active = -1;
     flat = [];
 
     var g2 = groupEl('快捷入口', ENTRIES.length);
@@ -280,7 +296,7 @@
     results.appendChild(g2);
 
     var list = pageTerms();
-    if (list.length < 4) list = list.concat(fallbackTerms());
+    if (list.length < 4) list = Array.from(new Set(list.concat(fallbackTerms())));
     list = list.slice(0, 6);
     var g = groupEl('本页常用术语', list.length);
     var ul = document.createElement('ul'); ul.className = 'gx-list';
@@ -300,7 +316,10 @@
 
   function renderSearch(q) {
     var r = searchAll(q);
-    results.innerHTML = '';
+    results.replaceChildren();
+    results.scrollTop = 0;
+    search.removeAttribute('aria-activedescendant');
+    active = -1;
     flat = [];
     var total = r.terms.length + r.pages.length + r.secs.length;
 
@@ -356,7 +375,7 @@
 
   var active = -1;
   function paintActive() {
-    flat.forEach(function (a, i) { a.classList.toggle('is-active', i === active); });
+    flat.forEach(function (a, i) { a.classList.toggle('is-active', i === active); a.setAttribute('aria-selected', String(i === active)); });
     if (active >= 0 && flat[active]) {
       search.setAttribute('aria-activedescendant', 'gx-opt-' + active);
       flat[active].id = 'gx-opt-' + active;
@@ -367,28 +386,57 @@
   }
   function moveActive(d) {
     if (!flat.length) return;
-    active = (active + d + flat.length) % flat.length;
+    active = active < 0 && d < 0 ? flat.length - 1 : (active + d + flat.length) % flat.length;
     paintActive();
   }
 
-  var timer;
+  var timer, composing = false, pendingEnter = false;
   function run() {
     var q = norm(search.value);
-    if (!q) { renderEmpty(); return; }
-    if (!index) { loadIndex(function () { if (norm(search.value) === q) renderSearch(q); }); }
+    if (!q) { renderEmpty(); fit(); return; }
     renderSearch(q);
+    if (indexLoading) hint.textContent = '正在加载页面和章节…';
+    if (indexFailed) {
+      hint.textContent = '仅可搜索术语 · ';
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'gx-retry';
+      retry.textContent = '重试加载';
+      retry.onclick = function () { loadIndex(); run(); search.focus(); };
+      hint.appendChild(retry);
+    }
+    if (pendingEnter && !indexLoading) {
+      pendingEnter = false;
+      if (flat.length && !indexFailed) flat[0].click();
+    }
+    fit();
   }
-  search.addEventListener('input', function () {
+  search.addEventListener('compositionstart', function () { composing = true; });
+  search.addEventListener('compositionend', function () { composing = false; scheduleSearch(); });
+  function scheduleSearch() {
+    pendingEnter = false;
     clearTimeout(timer);
-    timer = setTimeout(run, 70);
-  });
+    timer = setTimeout(function () { timer = null; run(); }, 70);
+  }
+  search.addEventListener('input', scheduleSearch);
   search.addEventListener('keydown', function (e) {
+    if (composing || e.isComposing || e.keyCode === 229) return;
+    if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+    if (timer) { clearTimeout(timer); timer = null; run(); }
+    if (e.key === 'Enter' && indexLoading && norm(search.value) && !flat.length) {
+      e.preventDefault();
+      pendingEnter = true;
+      return;
+    }
     if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
     else if (e.key === 'Enter') {
       var a = active >= 0 ? flat[active] : flat[0];
       if (a) { e.preventDefault(); a.click(); }
     }
+  });
+  dock.addEventListener('click', function (e) {
+    if (e.target.closest('a') && !e.metaKey && !e.ctrlKey && !e.shiftKey) setOpen(false, false);
   });
   results.addEventListener('mousemove', function (e) {
     var a = e.target.closest('.gx-row');
@@ -399,6 +447,10 @@
 
   // ---- 开合 ----
   function setOpen(on, focus) {
+    if (on) {
+      document.querySelector('.site-nav .nav-toggle[aria-expanded=true]')?.click();
+      document.querySelector('#toc-fab[aria-expanded=true]')?.click();
+    }
     var wasClosed = dock.getAttribute('data-open') !== 'true';
     var tr = (on && wasClosed) ? dock.getBoundingClientRect() : null;
     dock.setAttribute('data-open', on ? 'true' : 'false');
@@ -407,18 +459,33 @@
     if (on) dock.classList.remove('gx-away');
     if (on) {
       // 拖过位置的浮标：让面板向左侧展开，右缘贴住图标，避免从图标往右顶出屏幕
-      if (tr && dock.style.left) {
+      if (tr && dock.style.left && window.innerWidth > 760) {
         var w = Math.min(440, window.innerWidth * 0.94);
         place(tr.right - w, tr.top);
       }
-      fit();
-      loadIndex(function () { if (dock.getAttribute('data-open') === 'true') run(); });
-      if (!search.value) renderEmpty();
+      loadIndex();
+      run();
+    } else {
+      pendingEnter = false;
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (!on && window.innerWidth <= 760 && document.querySelector('.site-nav')) {
+      ['left','right','top','bottom'].forEach(function (key) { dock.style[key] = ''; });
     }
     if (on && focus) search.focus({ preventScroll: true });
     save({ open: on });
   }
+  var viewport = window.visualViewport;
+  function syncViewport() {
+    if (!viewport || window.innerWidth > 760 || viewport.scale !== 1) return;
+    dock.style.setProperty('--gx-visible', Math.max(160, viewport.height - 20) + 'px');
+    dock.style.setProperty('--gx-bottom', Math.max(10, window.innerHeight - viewport.offsetTop - viewport.height + 10) + 'px');
+  }
+  viewport?.addEventListener('resize', syncViewport);
+  viewport?.addEventListener('scroll', syncViewport);
   function fit() {
+    syncViewport();
     if (!dock.offsetWidth || !dock.offsetHeight) return;   // 样式未生效时量尺是垃圾，不动作，等 load 后的 applySaved 兜底
     dock.style.transform = '';
     var r = dock.getBoundingClientRect();
@@ -441,7 +508,7 @@
 
   var s = load();
   function applySaved() {
-    if (typeof s.left !== 'number' || typeof s.top !== 'number') return;
+    if (window.innerWidth <= 760 || typeof s.left !== 'number' || typeof s.top !== 'number') return;
     place(s.left, s.top);
     if (dock.getAttribute('data-open') === 'true') fit();
   }
@@ -466,26 +533,31 @@
   whenCssReady(function () {
     applySaved();
     setOpen(s.open === true, false);
-    if (!s.open) renderEmpty();
+
   });
   window.addEventListener('load', applySaved);
 
-  tab.title = '全站检索（⌘K）· 可拖动';
+  var shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+  dock.querySelector('.gx-kbd').textContent = shortcut;
+  tab.title = document.querySelector('#searchOverlay') ? '全站检索' : '全站检索（' + shortcut + '）';
 
   var lastDragEnd = 0;
   tab.addEventListener('click', function (e) {
-    if (Date.now() - lastDragEnd < 320) { e.preventDefault(); return; }
+    if (e.detail && Date.now() - lastDragEnd < 320) { e.preventDefault(); return; }
     setOpen(dock.getAttribute('data-open') !== 'true', true);
   });
   closeBtn.addEventListener('click', function () { setOpen(false, false); tab.focus(); });
 
   // ---- 全局快捷键 ----
   document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.isComposing || composing || document.querySelector('.intre-gate, dialog[open]')) return;
     var open = dock.getAttribute('data-open') === 'true';
     if (e.key === 'Escape' && open) { setOpen(false, false); tab.focus(); return; }
+    // The comparison reader has its own full-text index and shortcut.
+    if (!open && document.querySelector('#searchOverlay')) return;
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
       e.preventDefault();
-      setOpen(!open, true);
+      if (open) { search.focus(); search.select(); } else setOpen(true, true);
       return;
     }
     if (e.key === '/' && !open) {
@@ -501,13 +573,14 @@
   function draggableFrom(target, pointerType) {
     var open = dock.getAttribute('data-open') === 'true';
     if (!open) return tab.contains(target) || target === tab;
-    if (pointerType === 'touch') return !!target.closest('.gx-head');
+    if (pointerType === 'touch') return !!target.closest('.gx-head') && !target.closest('button');
     if (target.closest('a, input, button, .gx-results')) return false;
     return true;
   }
   dock.addEventListener('pointerdown', function (e) {
     if (e.button != null && e.button !== 0) return;
     if (!draggableFrom(e.target, e.pointerType)) return;
+    if (window.innerWidth <= 760 && document.querySelector('.site-nav') && dock.dataset.open === 'false') return;
     var isOpen = dock.getAttribute('data-open') === 'true';
     if (dock.style.transform) {
       var r0 = dock.getBoundingClientRect();
@@ -540,7 +613,7 @@
     if (moved) {
       lastDragEnd = Date.now();
       if (wasOpen) fit();
-    } else if (fromTab && !wasOpen) {
+    } else if (fromTab && !wasOpen && e.type !== 'pointercancel') {
       // 指针捕获后 click 的目标会变成 dock，标签的 click 收不到，这里按“轻点”处理
       lastDragEnd = Date.now();
       setOpen(true, true);
@@ -548,15 +621,6 @@
   }
   dock.addEventListener('pointerup', endDrag);
   dock.addEventListener('pointercancel', endDrag);
-
-  // 轻点/拖动结束后紧跟着的合成 click 会落到刚展开的面板里（底栏“术语表”正好在标签下方），
-  // 这里在捕获阶段吃掉这类误触。
-  document.addEventListener('click', function (e) {
-    if (Date.now() - lastDragEnd < 300 && dock.contains(e.target)) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
 
   // 双击标题条 → 回到默认右下角
   dock.querySelector('.gx-head').addEventListener('dblclick', function (e) {
@@ -570,7 +634,7 @@
   tab.addEventListener('keydown', function (e) {
     var map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     var d = map[e.key];
-    if (!d || dock.getAttribute('data-open') === 'true') return;
+    if (!d || (window.innerWidth <= 760 && document.querySelector('.site-nav')) || dock.getAttribute('data-open') === 'true') return;
     var step = e.shiftKey ? 48 : 12;
     var r = dock.getBoundingClientRect();
     place(r.left + d[0] * step, r.top + d[1] * step);
@@ -582,7 +646,12 @@
   window.addEventListener('resize', function () {
     clearTimeout(rsT);
     rsT = setTimeout(function () {
+      if (window.innerWidth <= 760 && document.querySelector('.site-nav')) {
+        ['left','right','top','bottom','transform'].forEach(function (key) { dock.style[key] = ''; });
+        return;
+      }
       if (dock.getAttribute('data-open') === 'true') { fit(); return; }
+      if (window.innerWidth > 760) dock.classList.remove('gx-away');
       if (!dock.style.left) return;
       var r = dock.getBoundingClientRect();
       place(r.left, r.top);
@@ -593,7 +662,7 @@
   var lastY = window.pageYOffset || 0;
   var narrow = window.matchMedia ? matchMedia('(max-width:760px)') : { matches: false };
   window.addEventListener('scroll', function () {
-    if (!narrow.matches || dock.getAttribute('data-open') === 'true' || dock.classList.contains('gx-dragging')) return;
+    if (!narrow.matches || document.querySelector('.site-nav') || dock.getAttribute('data-open') === 'true' || dock.classList.contains('gx-dragging')) return;
     var y = window.pageYOffset || 0, dy = y - lastY;
     lastY = y;
     var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 8;
@@ -612,7 +681,7 @@
     var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null), node, nodes = [];
     while ((node = walker.nextNode())) {
       var p = node.parentNode;
-      if (p && /^(SCRIPT|STYLE|CODE|PRE|KBD|TEXTAREA|svg)$/i.test(p.nodeName)) continue;
+      if (p && (p.closest('svg,button,dialog,.nw') || /^(SCRIPT|STYLE|CODE|PRE|KBD|TEXTAREA|svg)$/i.test(p.nodeName))) continue;
       if (reTest.test(node.nodeValue)) nodes.push(node);
     }
     nodes.forEach(function (n) {
@@ -631,11 +700,8 @@
       n.parentNode.replaceChild(frag, n);
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { keepHyphenTokens(document.body); });
-  } else {
-    keepHyphenTokens(document.body);
-  }
+  // Only touch article text, never injected controls, dialogs or archived markup.
+  keepHyphenTokens(document.querySelector('main'));
 
   jumpToHeading();
 })();

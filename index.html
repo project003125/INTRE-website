@@ -22,12 +22,12 @@
     <link rel="icon" href="assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
     <link rel="icon" href="assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=f3dc1d39">
-<link rel="stylesheet" href="shared/fonts.css?v=4ddc95af">
+<link rel="stylesheet" href="shared/fonts.css?v=5a80545d">
 <link rel="stylesheet" href="shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="shared/brand.css?v=9f32a19a">
     <link rel="stylesheet" href="shared/components.css?v=bcbff96c">
-  <link rel="stylesheet" href="./shared/domain-switch.css?v=500a07d7">
-    <link rel="stylesheet" href="shared/pages/index.css?v=5910494f">
+  <link rel="stylesheet" href="./shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="shared/pages/index.css?v=67051706">
     <!-- 无 JS 兜底：滚动渐显元素默认可见，避免内容永久隐藏 -->
     <noscript><link rel="stylesheet" href="./shared/pages/home-local.css">
 </noscript>
@@ -62,8 +62,8 @@
     }
     </script>
     <link rel="stylesheet" href="shared/classic.css?v=6c20779b">
-    <link rel="stylesheet" href="shared/observatory.css?v=e4da95e0">
-    <script defer src="shared/observatory.js?v=39968ef8"></script>
+    <link rel="stylesheet" href="shared/observatory.css?v=6e484cb7">
+    <script defer src="shared/observatory.js?v=7f0b5b9a"></script>
 </head>
 <body class="observatory" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -622,11 +622,12 @@
                 <a href="#fusion"><span>08</span><b>三层融合</b></a>
                 <a href="#impact"><span>09</span><b>学科接口</b></a>
                 <a href="#textbook"><span>10</span><b>导论教材</b></a>
+                <a href="#downloads"><span>11</span><b>资料下载</b></a>
             </nav>
         </aside>
         </div><!-- /home-layout -->
     </div>
-    <button class="toc-fab" id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-rail">目录 <span id="toc-fab-label">01 / 10</span></button>
+    <button class="toc-fab" id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-rail">目录 <span id="toc-fab-label">01 / 11</span></button>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
@@ -680,7 +681,7 @@
         </div>
     </footer>
 
-    <script src="shared/nav-toggle-20261102.js?v=ce7a3a98"></script>
+    <script src="shared/nav-toggle-20261102.js?v=ed1d095e"></script>
     <script>
     /* ============================================================
        主页交互（v2.4）
@@ -705,7 +706,7 @@
                         io.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
             revealEls.forEach(function (el) { io.observe(el); });
         }
 
@@ -720,34 +721,35 @@
         var tocFabLabel = document.getElementById('toc-fab-label');
         var tocTick = false;
 
-        // 窄屏首屏不摆目录胶囊：让位给首屏统计卡与底部公式条，滚过首屏再出现
-        function syncFabVisibility() {
-            document.body.classList.toggle('toc-fab-show', window.pageYOffset > 320);
-        }
-        window.addEventListener('scroll', syncFabVisibility, { passive: true });
-        syncFabVisibility();
-
+        var previousSection;
         function syncToc() {
             if (!tocSections.length) return;
-            var probe = window.scrollY + window.innerHeight * 0.34;
+            var probe = window.innerHeight * 0.34;
+            var max = document.documentElement.scrollHeight - window.innerHeight;
             var current = tocSections[0];
             tocSections.forEach(function (sec) {
-                if (sec.offsetTop <= probe) current = sec;
+                if (sec.getBoundingClientRect().top <= probe) current = sec;
             });
-            var activeLabel = '';
-            tocLinks.forEach(function (a, i) {
-                var on = a.getAttribute('href') === '#' + current.id;
-                if (on) {
-                    a.setAttribute('aria-current', 'true');
-                    activeLabel = a.querySelector('b').textContent;
-                    if (tocFabLabel) tocFabLabel.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + tocLinks.length).slice(-2);
-                } else {
-                    a.removeAttribute('aria-current');
-                }
-            });
-            if (tocCurrent && activeLabel) tocCurrent.textContent = activeLabel;
-            var max = document.documentElement.scrollHeight - window.innerHeight;
-            if (tocFill) tocFill.style.width = (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) * 100 : 0) + '%';
+            if (window.scrollY >= max - 2) current = tocSections[tocSections.length - 1];
+            document.body.classList.toggle('toc-fab-show', window.scrollY > 320);
+            if ((window.innerWidth >= 1240 || window.scrollY <= 320) && document.body.classList.contains('toc-open')) {
+                document.body.classList.remove('toc-open');
+                tocFab.setAttribute('aria-expanded', 'false');
+            }
+            if (previousSection !== current) {
+                previousSection = current;
+                tocLinks.forEach(function (a, i) {
+                    if (a.hash === '#' + current.id) {
+                        a.setAttribute('aria-current', 'true');
+                        tocCurrent.textContent = a.querySelector('b').textContent;
+                        tocFabLabel.textContent = String(i + 1).padStart(2, '0') + ' / ' + tocLinks.length;
+                    } else {
+                        a.removeAttribute('aria-current');
+                    }
+                });
+            }
+            var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            tocFill.style.transform = 'scaleX(' + progress + ')';
         }
 
         window.addEventListener('scroll', function () {
@@ -762,7 +764,8 @@
         if (tocFab) {
             tocFab.addEventListener('click', function () {
                 var open = document.body.classList.toggle('toc-open');
-                tocFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+                tocFab.setAttribute('aria-expanded', String(open));
+                if (open) document.querySelector('.toc-nav [aria-current]')?.focus({ preventScroll: true });
             });
             tocLinks.forEach(function (a) {
                 a.addEventListener('click', function () {
@@ -771,7 +774,8 @@
                 });
             });
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
+                if (e.key === 'Escape' && document.body.classList.contains('toc-open')) {
+                    tocFab.focus({ preventScroll: true });
                     document.body.classList.remove('toc-open');
                     tocFab.setAttribute('aria-expanded', 'false');
                 }
@@ -787,10 +791,10 @@
         })();
     </script>
   <script src="./shared/domain-switch.js?v=11c6f749"></script>
-<script src="shared/gate.js?v=07914efb" defer></script>
+<script src="shared/gate.js?v=1b9e8544" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="shared/glossary-dock.js?v=c2e89bdb" defer></script>
+    <script src="shared/glossary-dock.js?v=4c4297a5" defer></script>
 </body>
 </html>

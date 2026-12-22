@@ -14,9 +14,37 @@
   const layers = mesh ? [img, mesh] : [img];
   const sources = layers.map(layer => layer.src);
   let request = 0;
+  const cache = new Map();
+  const splitLabel = document.createElement('span');
+  splitLabel.className = 'split-label';
+  splitLabel.setAttribute('aria-hidden', 'true');
+  figure.querySelector('.specimen')?.append(splitLabel);
+
+  // Decode on intent, never download every angle on first paint.
+  function projection(index) {
+    if (!cache.has(index)) {
+      const pair = Promise.all(sources.map(async source => {
+        const image = new Image();
+        image.src = source.replace('0.webp', index + '.webp');
+        await image.decode();
+        return image;
+      }));
+      cache.set(index, pair);
+      pair.catch(() => cache.delete(index));
+    }
+    return cache.get(index);
+  }
+  controls.forEach((button, index) => {
+    const prepare = () => {
+      if (button.getAttribute('aria-pressed') !== 'true' && !navigator.connection?.saveData) projection(index);
+    };
+    button.addEventListener('pointerenter', prepare);
+    button.addEventListener('focus', prepare);
+  });
 
   function compare() {
     figure.style.setProperty('--split', range.value + '%');
+    splitLabel.textContent = '表面 ' + range.value + '%  ·  网格 ' + (100 - range.value) + '%';
     range.setAttribute('aria-valuetext', '表面 ' + range.value + '%，网格 ' + (100 - range.value) + '%');
   }
   function enableComparison() {
@@ -38,15 +66,12 @@
 
   // Swap only when both projections for the requested view have decoded.
   controls.forEach((button, index) => button.addEventListener('click', async () => {
+    if (!figure.hasAttribute('aria-busy') && figure.classList.contains('ready') &&
+        !caption.classList.contains('error') && button.getAttribute('aria-pressed') === 'true') return;
     const current = ++request;
     figure.setAttribute('aria-busy', 'true');
     try {
-      const next = await Promise.all(sources.map(async source => {
-        const image = new Image();
-        image.src = source.replace('0.webp', index + '.webp');
-        await image.decode();
-        return image;
-      }));
+      const next = await projection(index);
       if (request !== current) return;
       caption.textContent = original;
       caption.classList.remove('error');
@@ -56,7 +81,10 @@
       enableComparison();
       controls.forEach(item => item.setAttribute('aria-pressed', item === button));
       const panel = figure.querySelector('.specimen') || img;
-      if (!reduced.matches && panel.animate) panel.animate([{opacity:.6},{opacity:1}], {duration:240});
+      if (!reduced.matches && panel.animate) {
+        panel.getAnimations().forEach(animation => animation.cancel());
+        panel.animate([{opacity:.68,scale:'.98'},{opacity:1,scale:'1'}], {duration:260,easing:'ease-out'});
+      }
     } catch {
       if (request === current) showError();
     } finally {
@@ -85,7 +113,7 @@
     gradient.addColorStop(1, tint + '00');
     glow.fillStyle = gradient;
     glow.fillRect(0,0,32,32);
-    let stars, width, height, visible = true, frame = 0, last = 0, elapsed = 0;
+    let stars, pairs, width, height, visible = true, frame = 0, last = 0, elapsed = 0;
 
     function size() {
       width = host.clientWidth;
@@ -106,6 +134,14 @@
           r: .48 + random() ** 3 * .86, strength: clear ? .36 : 1
         };
       });
+      // Max displacement is bounded. Only test nearby pairs on each frame.
+      pairs = [];
+      for (let i = 0; i < stars.length; i += 5) {
+        for (let j = 0; j < i; j += 5) {
+          const a = stars[i], b = stars[j];
+          if ((a.x-b.x)**2 + (a.y-b.y)**2 < 185**2) pairs.push([a,b]);
+        }
+      }
       paint();
     }
 
@@ -131,17 +167,14 @@
       // Sparse, very faint links echo the earlier constellation without crossing the model.
       ctx.strokeStyle = tint;
       ctx.lineWidth = .7;
-      for (let i=0; i<stars.length; i+=5) {
-        for (let j=0; j<i; j+=5) {
-          const a = stars[i], b = stars[j];
-          const d = (a.u-b.u)**2 + (a.v-b.v)**2;
-          if (d>135**2) continue;
-          ctx.globalAlpha = .18*(1-d/135**2)*a.strength*b.strength;
-          ctx.beginPath();
-          ctx.moveTo(a.u,a.v);
-          ctx.lineTo(b.u,b.v);
-          ctx.stroke();
-        }
+      for (const [a,b] of pairs) {
+        const d = (a.u-b.u)**2 + (a.v-b.v)**2;
+        if (d>135**2) continue;
+        ctx.globalAlpha = .18*(1-d/135**2)*a.strength*b.strength;
+        ctx.beginPath();
+        ctx.moveTo(a.u,a.v);
+        ctx.lineTo(b.u,b.v);
+        ctx.stroke();
       }
     }
     function animate(now) {
@@ -154,6 +187,7 @@
     }
     function sync() {
       cancelAnimationFrame(frame);
+      host.classList.toggle('sky-paused', !visible || document.hidden);
       if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(animate);
     }
     size();

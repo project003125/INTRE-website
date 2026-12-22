@@ -11,7 +11,7 @@
 | `josefin-sans-var.woff2` | Josefin Sans（可变） | latin，wght 400–600 | 28 KB |
 | `noto-serif-sc-subset.woff2` | Noto Serif SC（可变） | 中文，按 `03-a-07/read.html` 用字裁剪 1189 字，wght 200–900 | 339 KB |
 
-`../fonts.css` 声明五条 `@font-face`，`font-display: swap`。Noto Serif SC 不进全局表，
+`../fonts.css` 声明五条 @font-face。正文使用 swap，字标使用 block。两个字标的 WOFF2 原件以 Base64 内嵌在 fonts.css，更新字标时需同步替换。Noto Serif SC 不进全局表，
 只在 `03-a-07/read.html` 里就地声明，免得其他页白拉 339 KB。
 
 ## 为什么中文不打包（一个例外）

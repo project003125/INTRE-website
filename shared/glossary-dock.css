@@ -71,7 +71,7 @@ html[data-theme="light"] .gx-dock{--bg-surface:#101D31;--bg-surface-2:#16263D;--
 .gx-entry{font-size: var(--text-xs);color:var(--text-body,#DCE6F2);}
 .gx-arrow{color:var(--color-amber-500,#F59E0B);}
 .gx-empty{margin:18px 10px;font-size: var(--text-xs);line-height:1.7;color:var(--text-muted,#A9B9CD);}
-mark{background:rgba(245,158,11,.2);color:var(--text-strong,#F1F6FB);border-radius:2px;padding:0 1px;}
+.gx-dock mark{background:rgba(245,158,11,.2);color:var(--text-strong,#F1F6FB);border-radius:2px;padding:0 1px;}
 /* 检索跳转落点：短暂描边，帮读者确认“就是这一段” */
 .gx-hit{scroll-margin-top:96px;outline:2px solid rgba(245,158,11,.6);outline-offset:6px;border-radius:4px;}
 
@@ -98,3 +98,35 @@ mark{background:rgba(245,158,11,.2);color:var(--text-strong,#F1F6FB);border-radi
 @media (hover:none){
   .gx-kbd{display:none;}
 }
+
+/* Search stays usable with an on-screen keyboard and short landscape viewports. */
+.gx-dock .gx-panel {max-height:min(620px,72dvh);border-radius:16px}
+.gx-dock .gx-results {min-height:0;scrollbar-width:thin}
+.gx-dock .gx-field {border-radius:9px;padding:10px 12px}
+.gx-dock .gx-search {font-size:16px}
+.gx-dock .gx-close {width:36px;height:36px;font-size:22px}
+.gx-dock .gx-row {padding:10px;border-radius:8px;overflow-wrap:anywhere}
+.gx-dock .gx-row :is(.gx-term,.gx-entry,.gx-page-t,.gx-sec-h) {font-size:15px}
+.gx-dock .gx-row :is(.gx-def,.gx-page-s,.gx-sec-x) {font-size:13px}
+.gx-dock .gx-retry {background:none;color:var(--gx-amber-1);font:inherit;border:0;cursor:pointer;text-decoration:underline}
+.gx-dock .gx-head {padding-block:6px}
+.gx-dock .gx-foot {padding:10px 16px}
+main .gx-hit {scroll-margin-top:120px}
+@media (max-width:760px) {
+  .gx-dock[data-open=true] {right:3vw;bottom:12px}
+}
+@media (max-height:500px) {
+  .gx-dock[data-open=true] {bottom:8px}
+  .gx-dock .gx-panel {max-height:calc(100dvh - 16px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gx-dock[data-open=true] .gx-panel {animation:gx-in .19s ease-out}
+  @keyframes gx-in {from {opacity:0;transform:translateY(6px)}}
+}
+@media (prefers-reduced-motion:reduce) {.gx-dock {transition:none}}
+
+@media (max-width:760px) {
+  .gx-dock[data-open=true] .gx-panel {max-height:min(72dvh,var(--gx-visible,620px))}
+  .gx-dock[data-open=true] {bottom:var(--gx-bottom,12px)}
+}
+@media print {.gx-dock {display:none}}

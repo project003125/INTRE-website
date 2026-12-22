@@ -30,3 +30,6 @@ html { scroll-behavior: smooth; }
 
 .info-box ul{margin:.6rem 0 0;padding-left:1.2rem;}
 .info-box li{margin:.35rem 0;line-height:1.7;}
+
+/* Long pipeline names must wrap within their columns. */
+main p { overflow-wrap:anywhere; }

@@ -269,7 +269,7 @@ img { max-width: 100%; }
 .side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .side-item {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 10px;
+  grid-template-columns: 5.35em minmax(0, 1fr) 10px;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -1408,3 +1408,9 @@ button.meta-pill:hover { border-color: var(--accent); color: var(--accent); }
 .toc-fab a.act{color:var(--accent);background:var(--accent-soft);}
 @media (max-width:1279px){.toc-fab{display:none!important;}}
 
+
+.main :is(h1,h2,h3,h4)[id] {scroll-margin-top:calc(var(--topbar) + 20px)}
+.main :is(p,li) {overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce) {
+  .chapter.active {animation:none}
+}

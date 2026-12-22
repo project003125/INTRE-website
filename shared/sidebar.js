@@ -259,7 +259,7 @@
       // Scroll active link into view
       var activeLink = drawer.querySelector('.textbook-sidebar-drawer-link.active');
       if (activeLink) {
-        activeLink.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        activeLink.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
     }
 
@@ -395,7 +395,7 @@
       link.textContent = h.textContent;
       link.onclick = function (e) {
         e.preventDefault();
-        document.getElementById(h.id).scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(h.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         if (!isDesktop()) closeToc();
       };
       list.appendChild(link);
@@ -412,7 +412,7 @@
       // Scroll active link into view
       var activeLink = sidebar.querySelector('.toc-item.active');
       if (activeLink) {
-        setTimeout(function() { activeLink.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 100);
+        setTimeout(function() { activeLink.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }, 100);
       }
     }
 

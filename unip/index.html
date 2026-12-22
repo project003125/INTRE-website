@@ -37,6 +37,8 @@
 }
 </script>
     <link rel="stylesheet" href="../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -63,12 +65,27 @@
     </div>
 </nav>
     <main id="main-content" class="container">
-        <header class="mod-hero">
+        <header class="port-lead">
+            <div class="mod-hero">
             <span class="mod-eyebrow">L1-N · Neural Port</span>
             <h1>UNIP</h1>
             <p class="mod-name"><strong>统一神经接口端口</strong><span class="channel-badge unip">神经通道</span><em>Unified Neural Interface Port</em></p>
             <p class="mod-line">PSCE 感知层 L1-N 神经模态输入端口 · 六层递进 N1–N6 · 输出神经似然 p(y<sub>n</sub>|Ψ)</p>
+            </div>
+            <a class="port-chart" href="#pipeline" aria-label="查看神经信号到神经似然的详细说明">
+              <svg viewBox="0 0 432 174" aria-hidden="true"><defs><pattern id="dot-paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".85" fill="currentColor" stroke="none"/></pattern></defs><rect width="432" height="174" fill="url(#dot-paper)" opacity=".2" stroke="none"/><path class="guide" d="M0 10V0H10M422 0H432V10M0 164V174H10M422 174H432V164"/><text x="70" y="151" >神经信号</text><text x="222" y="151" class="mono">N1 – N6</text><text x="363" y="151" >神经似然</text><path class="trace" d="M15 43l8 -2 5 7 7 -14 6 19 8 -8 4 3 6 -9 4 10 3 -6 8 2 6 -5 6 8 6 -13 4 18 5 -13 5 6 8 -3"/><path class="gold" d="M15 75l9 3 6 -5 6 2 5 11 6 -28 4 12 7 4 4 -3 5 9 4 -10 8 5 8 -6 5 6 5 -3 8 4 9 -1"/><path class="trace" d="M15 107l9 -6 7 9 4 -8 7 3 7 -3 4 7 6 -5 6 4 6 -12 6 23 7 -14 4 2 4 -6 5 9 6 -2 10 -1"/><path class="guide" d="M125 75H310m-7 -5 7 5-7 5"/><path class="guide" d="M164 36v78"/><circle class="hub" cx="164" cy="75" r="6"/><path class="guide" d="M186 36v78"/><circle class="hub" cx="186" cy="75" r="6"/><path class="guide" d="M208 36v78"/><circle class="hub" cx="208" cy="75" r="6"/><path class="guide" d="M230 36v78"/><circle class="hub" cx="230" cy="75" r="6"/><path class="guide" d="M252 36v78"/><circle class="hub" cx="252" cy="75" r="6"/><path class="guide" d="M275 36v78"/><circle class="signal" cx="275" cy="75" r="6"/><path class="guide" d="M313 115h103"/><path class="curve" d="M313 114C335 114 333 88 349 85S365 33 378 33S395 114 416 114"/></svg>
+              <span>原理示意　·　神经信号到神经似然 <b aria-hidden="true">↘</b></span>
+            </a>
         </header>
+        <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#pipeline"><span aria-hidden="true">01</span>六层架构</a>
+                <a href="#rte"><span aria-hidden="true">02</span>实时推理</a>
+                <a href="#nfi"><span aria-hidden="true">03</span>神经特征</a>
+                <a href="#counterexamples"><span aria-hidden="true">04</span>强反例</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
 
         <div class="info-box">
             <p><i class="fas fa-quote-left" aria-hidden="true"></i> UNIP 是 INTRE 新管线体系的 <strong>L1-N 神经模态输入端口</strong>（PMFS 端口之一，归属 PSCE 感知层 L1）。</p>
@@ -78,7 +95,7 @@
         </div>
 
         <!-- 一、六层架构 -->
-        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 六层架构</h2>
+        <h2 class="section-label" id="pipeline"><i class="fas fa-layer-group" aria-hidden="true"></i> 六层架构</h2>
         <p class="section-intro">UNIP 的六个层次从原始信号到功能似然逐级递进，每个层次对应一个不可还原的独立问题。</p>
 
         <div class="grid-6">
@@ -125,7 +142,7 @@
         </div>
 
         <!-- 二、L6 RTE 双模块 -->
-        <h2 class="section-label"><i class="fas fa-bolt" aria-hidden="true"></i> L6 RTE：实时推理与校准</h2>
+        <h2 class="section-label" id="rte"><i class="fas fa-bolt" aria-hidden="true"></i> L6 RTE：实时推理与校准</h2>
 
         <div class="grid-2">
             <div class="card">
@@ -155,7 +172,7 @@
         </div>
 
         <!-- 三、NFI 神经特征标识 -->
-        <h2 class="section-label"><i class="fas fa-fingerprint" aria-hidden="true"></i> NFI 神经特征标识符</h2>
+        <h2 class="section-label" id="nfi"><i class="fas fa-fingerprint" aria-hidden="true"></i> NFI 神经特征标识符</h2>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>NFI</th><th>功能维度</th><th>设备</th><th>优先级</th></tr></thead>
@@ -169,7 +186,7 @@
         </div>
 
         <!-- 四、强反例协议 -->
-        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 强反例协议</h2>
+        <h2 class="section-label" id="counterexamples"><i class="fas fa-shield-alt" aria-hidden="true"></i> 强反例协议</h2>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>ID</th><th>主张</th><th>证伪条件</th></tr></thead>

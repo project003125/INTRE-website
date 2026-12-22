@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
         <link rel="stylesheet" href="../../shared/pages/pmfs-module-local.css">
+    <link rel="stylesheet" href="../../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -50,6 +52,7 @@
 
     <main id="main-content">
         <div class="mod-hero">
+            <a class="to-matrix" href="../#matrix">← PMFS 状态矩阵</a>
             <p class="mod-eyebrow">M6 · BEH ｜ 模块 06 / 06</p>
             <h1>行为</h1>
             <p class="mod-lead">M1–M6 六模块中的第 6 个：一句话定义、完整四分句、七格状态层与边界调控。</p>
@@ -57,13 +60,24 @@
         </div>
 
         <div class="mod-body">
-            <h2>定义</h2>
+            <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#definition"><span aria-hidden="true">01</span>定义</a>
+                <a href="#detail"><span aria-hidden="true">02</span>完整解释</a>
+                <a href="#state"><span aria-hidden="true">03</span>状态层</a>
+                <a href="#criteria"><span aria-hidden="true">04</span>七格判定</a>
+                <a href="#boundary"><span aria-hidden="true">05</span>边界</a>
+                <a href="#regulation"><span aria-hidden="true">06</span>调控</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
+            <h2 id="definition">定义</h2>
             <p class="mod-quote">将意图转化为行动序列并经反馈修正，直接改变外部环境。</p>
 
-            <h2>完整解释（定状边调四分句）</h2>
+            <h2 id="detail">完整解释（定状边调四分句）</h2>
             <p class="kv">将意图转化为行动序列并经反馈修正、直接改变外部环境的行为输出模块；状态层于资源维度表现为行动资源与行为技能资本，于调度维度表现为刻意行动控制与习惯执行，于结构维度表现为行为标准与行为-后果规则、情境-行为联结及行动程序惯例；边界在于仅执行而不裁决（归M3）、不向内调节（归M1）；调控层以应用示例呈现：GATE+如行为激活，GATE–如抑制自动化行为，MODULATE如以渐进训练促进恢复，ALIGN如以行为契约重排行为后果，RELINK如以刺激控制改组情境-行为绑定。</p>
 
-            <h2>状态层 · 七格</h2>
+            <h2 id="state">状态层 · 七格</h2>
             <p class="kv">七格提示：R 行为技能 · D 习惯执行 · S 刺激控制惯例</p>
             <div class="table-responsive">
                 <table class="table">
@@ -76,27 +90,27 @@
                 </table>
             </div>
 
-            <h2>七格判定问句</h2>
+            <h2 id="criteria">七格判定问句</h2>
             <div class="table-responsive">
                 <table class="table">
                     <thead><tr><th>格</th><th>判定特征</th></tr></thead>
                     <tbody>
-                    <tr><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：直接服务外部动作的当下资源（体能输出、动作灵巧度）——与 M1-RES-D 判别：彼格服务生理运行。</td></tr>
-                    <tr><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的行为技能资本（技能熟练度、习惯资产、行为库广度）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的行动控制（新技能练习、复杂动作序列、克制自动化反应）；已执行端动作（motor planning 之一路）归此（DR-001 D7-5）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：刺激触发的习惯执行（技能自动化、惯常动作）——固化习得端归本格，形成中的决策性承诺归 M3（DR-001 D7-3）。<strong>反射弧判据（v0.10.0，J4）</strong>：不随意简单反射（瞬目、伸张、惊跳、唾液分泌类）系生理运行环节归 M1-DSP-B；经学习可塑且输出为骨骼肌行动序列者归本格。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：指导行为选择的行为-后果规则与行为标准（含自我设限规则——归属列入判别测试裁定词条）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-C</strong></td><td>判定特征：情境线索与行动的条件化绑定（"沙发=刷手机"），即刺激控制的操作对象；绑定输出的奖赏赋值面按 DR-001 D7-1 归 M4。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-S</strong><span class="risk-flag">高险</span></td><td>判定特征：行动程序与日常惯例序列（技能程序、日常惯例）；01-M-01 旧目"实践循环序列"（行动→反馈→调整闭环）自工作假设表 v0.3.0 起未保留为格内容，反馈闭环语义由 PSE L5→L1 闭环承载——判别测试重点验证。<strong>「经反馈修正」承载口径</strong>（v0.5.1 落地 v0.5.0 已声称之补句）：反馈修正是<strong>分布承载</strong>——技能学得有没有反馈测 RES-B〔指标族「动作学习曲线」〕、行为要不要微调在线调整走 M6-DSP-F〔控制加工〕，不单列独立格。</td></tr>
+                    <tr id="res-d"><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：直接服务外部动作的当下资源（体能输出、动作灵巧度）——与 M1-RES-D 判别：彼格服务生理运行。</td></tr>
+                    <tr id="res-b"><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的行为技能资本（技能熟练度、习惯资产、行为库广度）。</td></tr>
+                    <tr id="dsp-f"><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的行动控制（新技能练习、复杂动作序列、克制自动化反应）；已执行端动作（motor planning 之一路）归此（DR-001 D7-5）。</td></tr>
+                    <tr id="dsp-b"><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：刺激触发的习惯执行（技能自动化、惯常动作）——固化习得端归本格，形成中的决策性承诺归 M3（DR-001 D7-3）。<strong>反射弧判据（v0.10.0，J4）</strong>：不随意简单反射（瞬目、伸张、惊跳、唾液分泌类）系生理运行环节归 M1-DSP-B；经学习可塑且输出为骨骼肌行动序列者归本格。</td></tr>
+                    <tr id="str-r"><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：指导行为选择的行为-后果规则与行为标准（含自我设限规则——归属列入判别测试裁定词条）。</td></tr>
+                    <tr id="str-c"><td class="nowrap"><strong>STR-C</strong></td><td>判定特征：情境线索与行动的条件化绑定（"沙发=刷手机"），即刺激控制的操作对象；绑定输出的奖赏赋值面按 DR-001 D7-1 归 M4。</td></tr>
+                    <tr id="str-s"><td class="nowrap"><strong>STR-S</strong><span class="risk-flag">高险</span></td><td>判定特征：行动程序与日常惯例序列（技能程序、日常惯例）；01-M-01 旧目"实践循环序列"（行动→反馈→调整闭环）自工作假设表 v0.3.0 起未保留为格内容，反馈闭环语义由 PSE L5→L1 闭环承载——判别测试重点验证。<strong>「经反馈修正」承载口径</strong>（v0.5.1 落地 v0.5.0 已声称之补句）：反馈修正是<strong>分布承载</strong>——技能学得有没有反馈测 RES-B〔指标族「动作学习曲线」〕、行为要不要微调在线调整走 M6-DSP-F〔控制加工〕，不单列独立格。</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h2>边界</h2>
+            <h2 id="boundary">边界</h2>
             <p class="kv">只执行不裁决（M3 裁决）· 不向内调节（M1 向内）；习惯「固化习得端」（刺激-反应连结）→本模块、「形成中的决策性承诺」（目标重赋值）→M3——已采纳（DR-001 D7-3）；已执行端动作（motor planning 之一路）→本模块（DR-001 D7-5 已采纳，见 M3 边界层）；非言语联合行动（如协作搬运的语用外行为）→本模块 vs M5 语用（外审 §四.1 口径）</p>
             <p class="kv" style="color:var(--color-slate-500);font-size:.9rem;">简记：只执行不裁决（M3 裁决）；向内调节属 M1；习惯形成分界已裁（DR-001）</p>
 
-            <h2>调控（四类算子）</h2>
+            <h2 id="regulation">调控（四类算子）</h2>
             <p class="kv">GATE+ 启动行为（行为激活） / GATE– 抑制自动化行为 · MODULATE 渐进训练与恢复补充能量、行为过载消耗能量 · ALIGN 以行为契约重排行为后果 · RELINK 以刺激控制改组情境-行为绑定（「沙发=刷手机」类线索）、习惯替换</p>
 
             <div class="mod-note">

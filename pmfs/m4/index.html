@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
         <link rel="stylesheet" href="../../shared/pages/pmfs-module-local.css">
+    <link rel="stylesheet" href="../../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -50,6 +52,7 @@
 
     <main id="main-content">
         <div class="mod-hero">
+            <a class="to-matrix" href="../#matrix">← PMFS 状态矩阵</a>
             <p class="mod-eyebrow">M4 · EMO ｜ 模块 04 / 06</p>
             <h1>情绪</h1>
             <p class="mod-lead">M1–M6 六模块中的第 4 个：一句话定义、完整四分句、七格状态层与边界调控。</p>
@@ -57,13 +60,24 @@
         </div>
 
         <div class="mod-body">
-            <h2>定义</h2>
+            <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#definition"><span aria-hidden="true">01</span>定义</a>
+                <a href="#detail"><span aria-hidden="true">02</span>完整解释</a>
+                <a href="#state"><span aria-hidden="true">03</span>状态层</a>
+                <a href="#criteria"><span aria-hidden="true">04</span>七格判定</a>
+                <a href="#boundary"><span aria-hidden="true">05</span>边界</a>
+                <a href="#regulation"><span aria-hidden="true">06</span>调控</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
+            <h2 id="definition">定义</h2>
             <p class="mod-quote">对内外部刺激进行价值评价并产生效价信号，标示动机意义。</p>
 
-            <h2>完整解释（定状边调四分句）</h2>
+            <h2 id="detail">完整解释（定状边调四分句）</h2>
             <p class="kv">对内外部刺激进行价值评价并产生效价信号、以标示刺激动机意义的评价模块；状态层于资源维度表现为情绪唤醒与调节技能，于调度维度表现为刻意情绪调节与自动化情绪反应，于结构维度表现为认知评价标准、刺激-情绪联结及情绪反应脚本；边界在于仅作评价而不裁决（归M3）、不表征事实（归M2）、不直接行动（归M6）；调控层以应用示例呈现：GATE–如阻断反刍进程，MODULATE如以安抚与社会支持补充能量，ALIGN如以认知重评修正评价标准，RELINK如以暴露建立创伤记忆的抑制性联结。</p>
 
-            <h2>状态层 · 七格</h2>
+            <h2 id="state">状态层 · 七格</h2>
             <p class="kv">七格提示：R 调节技能 · D 重评/自动反应 · S 评价依恋</p>
             <div class="table-responsive">
                 <table class="table">
@@ -76,27 +90,27 @@
                 </table>
             </div>
 
-            <h2>七格判定问句</h2>
+            <h2 id="criteria">七格判定问句</h2>
             <div class="table-responsive">
                 <table class="table">
                     <thead><tr><th>格</th><th>判定特征</th></tr></thead>
                     <tbody>
-                    <tr><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：当下情绪能量与反应可动员强度（唤醒水平、可动员度）——服务情绪反应而非生理运行（与 M1-RES-D 判别）。</td></tr>
-                    <tr><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的情绪调节技能与安全感基底（技能储备、气质基础）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的情绪调节操作（认知重评、表达抑制、情绪命名/粒度）——操作对象是情绪过程本身。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：无需意识参与（双任务干扰不显著、难以报告）的快速评价-唤醒（条件性恐惧、评价性条件化、自动化效价反应）。<strong>排他（v0.10.0，J4）</strong>：conditioning/respondent 型词条的条件化联结面按输出端归 M4-STR-C（情绪反应）或 M6-STR-C（行动），唤醒能量面归本格——单词条按定义主陈述面只计一次，不得双计。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：评价标准的内容规则（"什么构成威胁/冒犯"、应得规则，Lazarus 式评价）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-C</strong><span class="risk-flag">高险</span></td><td>判定特征：刺激与情绪反应的条件化联结（创伤绑定、恐惧条件化、依恋内部工作模型）；与 M1-STR-C 判别依 DR-001 D7-4：情感性内感受联结归本格、纯稳态联结归 M1；与 M6-STR-C 判别：本格联结输出情绪反应、彼格输出行动。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：情绪触发后的固定反应脚本（升级序列、表达程序）——顺序固定、可观察的情绪-行为链。</td></tr>
+                    <tr id="res-d"><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：当下情绪能量与反应可动员强度（唤醒水平、可动员度）——服务情绪反应而非生理运行（与 M1-RES-D 判别）。</td></tr>
+                    <tr id="res-b"><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的情绪调节技能与安全感基底（技能储备、气质基础）。</td></tr>
+                    <tr id="dsp-f"><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的情绪调节操作（认知重评、表达抑制、情绪命名/粒度）——操作对象是情绪过程本身。</td></tr>
+                    <tr id="dsp-b"><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：无需意识参与（双任务干扰不显著、难以报告）的快速评价-唤醒（条件性恐惧、评价性条件化、自动化效价反应）。<strong>排他（v0.10.0，J4）</strong>：conditioning/respondent 型词条的条件化联结面按输出端归 M4-STR-C（情绪反应）或 M6-STR-C（行动），唤醒能量面归本格——单词条按定义主陈述面只计一次，不得双计。</td></tr>
+                    <tr id="str-r"><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：评价标准的内容规则（"什么构成威胁/冒犯"、应得规则，Lazarus 式评价）。</td></tr>
+                    <tr id="str-c"><td class="nowrap"><strong>STR-C</strong><span class="risk-flag">高险</span></td><td>判定特征：刺激与情绪反应的条件化联结（创伤绑定、恐惧条件化、依恋内部工作模型）；与 M1-STR-C 判别依 DR-001 D7-4：情感性内感受联结归本格、纯稳态联结归 M1；与 M6-STR-C 判别：本格联结输出情绪反应、彼格输出行动。</td></tr>
+                    <tr id="str-s"><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：情绪触发后的固定反应脚本（升级序列、表达程序）——顺序固定、可观察的情绪-行为链。</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h2>边界</h2>
+            <h2 id="boundary">边界</h2>
             <p class="kv">只评估不裁决（裁决由 M3 施）· 不表征事实（M2 表征）· 不行动（M6）；情绪性内感受（恐惧心悸）→本模块、非情感稳态感知→M1（DR-001 D7-4 已采纳，双轨进测）；「值多少」（liking/价值赋值侧）归本模块、「拿它做选择」（wanting/动机驱动侧）归 M3（DR-001 D7-1 已采纳锚点）；符号化情感沟通（如哭着倾诉的言语面）→M5（DR-001 D7-2a 已采纳）</p>
             <p class="kv" style="color:var(--color-slate-500);font-size:.9rem;">简记：不表征事实（M2 表征）· 不执行（M6）；「值多少」归本模块、「拿它做选择」归 M3（DR-001 锚点）</p>
 
-            <h2>调控（四类算子）</h2>
+            <h2 id="regulation">调控（四类算子）</h2>
             <p class="kv">GATE– 阻断反刍进程 / 暴露中抑制自动回避 · MODULATE 安抚与社会支持补充能量、慢性应激消耗能量 · ALIGN 以认知重评修正「必须完美」类标准 · RELINK 以暴露建立创伤记忆的抑制性联结、重建安全感联结</p>
 
             <div class="mod-note">

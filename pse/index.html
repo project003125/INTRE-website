@@ -37,6 +37,8 @@
 }
 </script>
     <link rel="stylesheet" href="../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -79,46 +81,46 @@
                 <span class="pill warn">规范设计阶段 · 参数未临床校准</span>
             </div>
 
-            <div class="roadmap" role="img" aria-label="PSCE 六级管线技术路线图：L0 本体到 L5 执行">
+            <div class="roadmap" role="group" aria-label="选择管线阶段，查看模拟走查">
                 <div class="node">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L0</span>
-                    <h3 role="heading" aria-level="2">本体</h3>
+                    <h3><a href="#demo" class="stage-link">本体</a></h3>
                     <p>定义坐标系、词汇与结构约束</p>
                     <span class="out">不运行 · 只定义</span>
                 </div>
                 <div class="node">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L1</span>
-                    <h3>观测</h3>
+                    <h3><a href="#demo" class="stage-link">观测</a></h3>
                     <p>语义、行为、神经三端口接入</p>
                     <span class="out">y<sub>t</sub> + 不确定度</span>
                 </div>
                 <div class="node core">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L2</span>
-                    <h3>状态估计</h3>
+                    <h3><a href="#demo" class="stage-link">状态估计</a></h3>
                     <p>贝叶斯融合，得到当前状态后验</p>
                     <span class="out">Ψ<sub>t</sub> · 42 维</span>
                 </div>
                 <div class="node core">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L3</span>
-                    <h3>动力学</h3>
+                    <h3><a href="#demo" class="stage-link">动力学</a></h3>
                     <p>推演未来轨迹、级联与风险时点</p>
                     <span class="out">未来状态分布</span>
                 </div>
                 <div class="node">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L4</span>
-                    <h3>规划</h3>
+                    <h3><a href="#demo" class="stage-link">规划</a></h3>
                     <p>在资源与伦理约束下搜索操作序列</p>
                     <span class="out">序列 + 成功概率</span>
                 </div>
                 <div class="node">
                     <div class="dot" aria-hidden="true"></div>
                     <span class="lvl">L5</span>
-                    <h3>执行</h3>
+                    <h3><a href="#demo" class="stage-link">执行</a></h3>
                     <p>执行方案，采集依从性与反馈</p>
                     <span class="out">记录 → 回 L1</span>
                 </div>
@@ -133,10 +135,20 @@
                 <a class="btn-link ghost" href="../textbook/ch12.html">读教材第 12 章 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </section>
+        <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#walkthrough"><span aria-hidden="true">01</span>模拟走查</a>
+                <a href="#layers"><span aria-hidden="true">02</span>六层问答</a>
+                <a href="#ports"><span aria-hidden="true">03</span>输入端口</a>
+                <a href="#scope"><span aria-hidden="true">04</span>能力边界</a>
+                <a href="#further"><span aria-hidden="true">05</span>继续读</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
 
-        <h2 class="section-label"><i class="fas fa-play" aria-hidden="true"></i> 模拟走查：林晓的八周</h2>
+        <h2 class="section-label" id="walkthrough"><i class="fas fa-play" aria-hidden="true"></i> 模拟走查：林晓的八周</h2>
 
-        <div class="demo-shell" id="demo">
+        <div class="demo-shell" id="demo" tabindex="-1">
             <div class="demo-head">
                 <h3>从主诉到下一轮观测</h3>
                 <span class="sim-badge">模拟数据 · 非临床结论</span>
@@ -253,7 +265,7 @@
             </div>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 六层各自回答什么</h2>
+        <h2 class="section-label" id="layers"><i class="fas fa-layer-group" aria-hidden="true"></i> 六层各自回答什么</h2>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>层</th><th>它回答的问题</th><th>交付物</th><th>做不下去时</th></tr></thead>
@@ -268,7 +280,7 @@
             </table>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-plug" aria-hidden="true"></i> 三个输入端口</h2>
+        <h2 class="section-label" id="ports"><i class="fas fa-plug" aria-hidden="true"></i> 三个输入端口</h2>
         <div class="grid-3">
             <div class="card">
                 <h3>UPLP · 语义</h3>
@@ -287,7 +299,7 @@
             </div>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-compass" aria-hidden="true"></i> 能看到什么，不能看到什么</h2>
+        <h2 class="section-label" id="scope"><i class="fas fa-compass" aria-hidden="true"></i> 能看到什么，不能看到什么</h2>
         <div class="two-col">
             <div class="boundary">
                 <h3>这套管线能给出</h3>
@@ -309,7 +321,7 @@
             </div>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-arrow-right" aria-hidden="true"></i> 继续读</h2>
+        <h2 class="section-label" id="further"><i class="fas fa-arrow-right" aria-hidden="true"></i> 继续读</h2>
         <div class="readnext">
             <a href="../textbook/ch12.html">教材第 12 章 · PSCE 总览</a>
             <a href="../textbook/ch16.html">第 16 章 · L2 状态估计</a>
@@ -349,6 +361,7 @@
                 buttons.forEach(function (b, k) {
                     b.classList.toggle('active', k === current);
                     b.setAttribute('aria-selected', k === current ? 'true' : 'false');
+                    b.tabIndex = k === current ? 0 : -1;
                 });
                 panels.forEach(function (p, k) {
                     p.classList.toggle('active', k === current);
@@ -358,10 +371,31 @@
             }
 
             buttons.forEach(function (b, k) {
+                b.id = 'stage-' + k;
+                panels[k].id = 'example-' + k;
+                panels[k].setAttribute('aria-labelledby', b.id);
+                b.setAttribute('aria-controls', panels[k].id);
                 b.addEventListener('click', function () { show(k); });
+                b.addEventListener('keydown', function (e) {
+                    var count = buttons.length;
+                    var dest = {ArrowRight:(k+1)%count, ArrowLeft:(k+count-1)%count, Home:0, End:count-1};
+                    if (!Object.hasOwn(dest, e.key)) return;
+                    e.preventDefault();
+                    show(dest[e.key]);
+                    buttons[current].focus();
+                });
             });
-            if (prev) prev.addEventListener('click', function () { show(current - 1); });
-            if (next) next.addEventListener('click', function () { show(current + 1); });
+            show(0);
+            document.querySelectorAll('.stage-link').forEach(function (link, k) {
+                link.addEventListener('click', function () { show(k); });
+            });
+            function changeStep(delta) {
+                show(current + delta);
+                buttons[current].focus({preventScroll:true});
+                document.getElementById('demo').scrollIntoView({block:'start'});
+            }
+            if (prev) prev.addEventListener('click', function () { changeStep(-1); });
+            if (next) next.addEventListener('click', function () { changeStep(1); });
         })();
     </script>
 

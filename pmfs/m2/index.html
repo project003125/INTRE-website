@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
         <link rel="stylesheet" href="../../shared/pages/pmfs-module-local.css">
+    <link rel="stylesheet" href="../../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -50,6 +52,7 @@
 
     <main id="main-content">
         <div class="mod-hero">
+            <a class="to-matrix" href="../#matrix">← PMFS 状态矩阵</a>
             <p class="mod-eyebrow">M2 · COG ｜ 模块 02 / 06</p>
             <h1>认知</h1>
             <p class="mod-lead">M1–M6 六模块中的第 2 个：一句话定义、完整四分句、七格状态层与边界调控。</p>
@@ -57,13 +60,24 @@
         </div>
 
         <div class="mod-body">
-            <h2>定义</h2>
+            <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#definition"><span aria-hidden="true">01</span>定义</a>
+                <a href="#detail"><span aria-hidden="true">02</span>完整解释</a>
+                <a href="#state"><span aria-hidden="true">03</span>状态层</a>
+                <a href="#criteria"><span aria-hidden="true">04</span>七格判定</a>
+                <a href="#boundary"><span aria-hidden="true">05</span>边界</a>
+                <a href="#regulation"><span aria-hidden="true">06</span>调控</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
+            <h2 id="definition">定义</h2>
             <p class="mod-quote">建模世界、自我与未来，推断事实与后果，为裁决供给选项。</p>
 
-            <h2>完整解释（定状边调四分句）</h2>
+            <h2 id="detail">完整解释（定状边调四分句）</h2>
             <p class="kv">对世界、自我与未来进行建模、完成事实判定与后果预测的推理并为裁决供给选项的表征模块；状态层于资源维度表现为工作记忆容量与晶体智力，于调度维度表现为控制加工与自动加工，于结构维度表现为核心信念与因果推断规则、图式-语义网络及思维定势；边界在于可作非符号化运作，情绪评价归M4、目标裁决归M3；调控层以应用示例呈现：GATE+如聚焦注意，GATE–如中断反刍，MODULATE如经休息恢复加工容量，ALIGN如以认知重构修正核心信念，RELINK如建立类比迁移并松动错误概念联结。</p>
 
-            <h2>状态层 · 七格</h2>
+            <h2 id="state">状态层 · 七格</h2>
             <p class="kv">七格提示：R 工作记忆 · D 控制/自动加工 · S 信念图式</p>
             <div class="table-responsive">
                 <table class="table">
@@ -76,27 +90,27 @@
                 </table>
             </div>
 
-            <h2>七格判定问句</h2>
+            <h2 id="criteria">七格判定问句</h2>
             <div class="table-responsive">
                 <table class="table">
                     <thead><tr><th>格</th><th>判定特征</th></tr></thead>
                     <tbody>
-                    <tr><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：当下认知加工容量（工作记忆容量、注意分配），分钟-小时尺度，可被双任务消耗。判别（v0.10.0，J2）：以语言单位为内容的实验材料词，容量面归本格、材料本体面归 M5-RES-D——取定义主谓（"被记住的材料"还是"材料自身属性"）。</td></tr>
-                    <tr><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的知识体系与认知能力储备（晶体智力、领域专长、认知储备）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：需意识参与的控制加工（推理、规划、刻意学习），双任务干扰量显著大于零；motor planning 的认知性动作表征（如运动想象）的内容表征面归此（DR-001 D7-5）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：无需意识参与的自动加工（直觉、内隐学习、自动化阅读）——不占工作记忆容量、无意志感。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：可言语化并评价真伪的规则性信念（核心信念、世界观假设、"如果X则Y"）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-C</strong></td><td>判定特征：概念间联结网络（图式、语义网络、联结强度）——变化形式是联结的建立/增强/减弱，而非规则改写。排他（v0.10.0，J1）：语言哲学/常识概念系统类词条（nominal realism、conjunction 型词-物关系观念）系概念联结内容归本格；M5-STR-C 只收符号<strong>绑定经验</strong>（污名标签、词-情感、创伤词）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：遇同类问题自动套用的固化思维步骤序列（思维定势、解题程序）。</td></tr>
+                    <tr id="res-d"><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：当下认知加工容量（工作记忆容量、注意分配），分钟-小时尺度，可被双任务消耗。判别（v0.10.0，J2）：以语言单位为内容的实验材料词，容量面归本格、材料本体面归 M5-RES-D——取定义主谓（"被记住的材料"还是"材料自身属性"）。</td></tr>
+                    <tr id="res-b"><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的知识体系与认知能力储备（晶体智力、领域专长、认知储备）。</td></tr>
+                    <tr id="dsp-f"><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：需意识参与的控制加工（推理、规划、刻意学习），双任务干扰量显著大于零；motor planning 的认知性动作表征（如运动想象）的内容表征面归此（DR-001 D7-5）。</td></tr>
+                    <tr id="dsp-b"><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：无需意识参与的自动加工（直觉、内隐学习、自动化阅读）——不占工作记忆容量、无意志感。</td></tr>
+                    <tr id="str-r"><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：可言语化并评价真伪的规则性信念（核心信念、世界观假设、"如果X则Y"）。</td></tr>
+                    <tr id="str-c"><td class="nowrap"><strong>STR-C</strong></td><td>判定特征：概念间联结网络（图式、语义网络、联结强度）——变化形式是联结的建立/增强/减弱，而非规则改写。排他（v0.10.0，J1）：语言哲学/常识概念系统类词条（nominal realism、conjunction 型词-物关系观念）系概念联结内容归本格；M5-STR-C 只收符号<strong>绑定经验</strong>（污名标签、词-情感、创伤词）。</td></tr>
+                    <tr id="str-s"><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：遇同类问题自动套用的固化思维步骤序列（思维定势、解题程序）。</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h2>边界</h2>
+            <h2 id="boundary">边界</h2>
             <p class="kv">可非符号（去语言仍在）；不评价（M4 承担）· 不裁决（M3 承担）；知觉/注意类词条（警觉、定向、面孔识别）暂无承载口径——外审 §七.2 M2 定义含"知觉、注意"而本表定义层未展开，列为判别测试词条（HY4 P2-3）；认知性动作表征（motor planning 之一路）→M2（DR-001 D7-5 已采纳，见 M3 边界层）</p>
             <p class="kv" style="color:var(--color-slate-500);font-size:.9rem;">简记：可非符号（去语言仍在）；评价属 M4、裁决属 M3；知觉类词条待登记</p>
 
-            <h2>调控（四类算子）</h2>
+            <h2 id="regulation">调控（四类算子）</h2>
             <p class="kv">GATE+ 聚焦注意 / GATE– 中断反刍 · MODULATE 经休息补充加工容量、多任务过载消耗加工容量 · ALIGN 以认知重构修正核心信念（CBT） · RELINK 建立类比迁移联结、松动错误概念联结（概念转变）</p>
 
             <div class="mod-note">

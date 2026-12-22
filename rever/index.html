@@ -42,6 +42,8 @@
     <link rel="stylesheet" href="../shared/pages/page-header.css">
 
 
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -69,12 +71,32 @@
 </nav>
 
     <main id="main-content" class="container">
-        <header class="mod-hero">
+        <header class="port-lead">
+            <div class="mod-hero">
             <span class="mod-eyebrow">Ethics · Independent Guardrail</span>
             <h1>REVER</h1>
             <p class="mod-name"><strong>关系伦理验证工程化响应</strong><span class="channel-badge rever">伦理约束</span><em>Relational Ethics via Verified Engineered Response</em></p>
             <p class="mod-line">独立伦理护栏（不属 PMFS / PSCE）· 六门控一回环 G0–G5＋EC · 覆盖 L0–L5 与反馈回环</p>
+            </div>
+            <a class="port-chart" href="#gates" aria-label="查看六道门控与 EC 伦理回环的详细说明">
+              <svg viewBox="0 0 432 174" aria-hidden="true"><defs><pattern id="dot-paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".85" fill="currentColor" stroke="none"/></pattern></defs><rect width="432" height="174" fill="url(#dot-paper)" opacity=".2" stroke="none"/><path class="guide" d="M0 10V0H10M422 0H432V10M0 164V174H10M422 174H432V164"/><path class="guide" d="M16 72H415M406 67l9 5-9 5"/><text x="41" y="29" class="mono">G0</text><text x="41" y="116" >定义</text><path class="trace" d="M30 92V49h22v43"/><circle class="hub" cx="41" cy="72" r="5"/><text x="111" y="29" class="mono">G1</text><text x="111" y="116" >观测</text><path class="trace" d="M100 92V49h22v43"/><circle class="hub" cx="111" cy="72" r="5"/><text x="181" y="29" class="mono">G2</text><text x="181" y="116" >估计</text><path class="trace" d="M170 92V49h22v43"/><circle class="hub" cx="181" cy="72" r="5"/><text x="251" y="29" class="mono">G3</text><text x="251" y="116" >动力学</text><path class="trace" d="M240 92V49h22v43"/><circle class="signal" cx="251" cy="72" r="5"/><text x="321" y="29" class="mono">G4</text><text x="321" y="116" >规划</text><path class="trace" d="M310 92V49h22v43"/><circle class="hub" cx="321" cy="72" r="5"/><text x="391" y="29" class="mono">G5</text><text x="391" y="116" >执行</text><path class="trace" d="M380 92V49h22v43"/><circle class="hub" cx="391" cy="72" r="5"/><path class="gold" d="M391 123v10q0 12-12 12h-46q-12 0-12-12v-10m-5 6 5-6 5 6"/><text x="246" y="150" class="gold">EC 回环</text><path class="guide" d="M41 143H201"/></svg>
+              <span>原理示意　·　六道门控与 EC 伦理回环 <b aria-hidden="true">↘</b></span>
+            </a>
         </header>
+        <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#basis"><span aria-hidden="true">01</span>哲学基础</a>
+                <a href="#gates"><span aria-hidden="true">02</span>六门控</a>
+                <a href="#layers"><span aria-hidden="true">03</span>四层架构</a>
+                <a href="#protocol"><span aria-hidden="true">04</span>四点协议</a>
+                <a href="#integration"><span aria-hidden="true">05</span>管线集成</a>
+                <a href="#radar"><span aria-hidden="true">06</span>依赖雷达</a>
+                <a href="#transparency"><span aria-hidden="true">07</span>透明度</a>
+                <a href="#case"><span aria-hidden="true">08</span>案例</a>
+                <a href="#limits"><span aria-hidden="true">09</span>局限</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
         
         <div class="love-definition">
             <i class="fas fa-heart icon-heart-rever" aria-hidden="true"></i>
@@ -95,7 +117,7 @@
         </div>
 
         <!-- 一、哲学基础：结构功能主义伦理 -->
-        <h2 class="section-label"><i class="fas fa-brain" aria-hidden="true"></i> 哲学基础：结构功能主义伦理</h2>
+        <h2 class="section-label" id="basis"><i class="fas fa-brain" aria-hidden="true"></i> 哲学基础：结构功能主义伦理</h2>
 
         <div class="grid-2">
             <div class="card">
@@ -137,7 +159,7 @@
         </div>
 
         <!-- 二、现行体系：六门控一回环 -->
-        <h2 class="section-label"><i class="fas fa-shield-halved" aria-hidden="true"></i> 现行体系 · 六门控一回环（G0-G5 ＋ EC）</h2>
+        <h2 class="section-label" id="gates"><i class="fas fa-shield-halved" aria-hidden="true"></i> 现行体系 · 六门控一回环（G0-G5 ＋ EC）</h2>
 
         <p>REVER 的嵌入蓝图：六道门控逐一嵌入 PSCE 六级管线（L0 本体 → L5 执行），另设 EC 反馈回环，形成全级覆盖的<strong>有效</strong>伦理制约：</p>
 
@@ -200,7 +222,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 三、四层架构 -->
-        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 四层架构 · REVER 的四大支柱</h2>
+        <h2 class="section-label" id="layers"><i class="fas fa-layer-group" aria-hidden="true"></i> 四层架构 · REVER 的四大支柱</h2>
 
         <div class="grid-2">
             <div class="card">
@@ -254,7 +276,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 四、四点式门控：协议层投影 -->
-        <h2 class="section-label"><i class="fas fa-door-closed" aria-hidden="true"></i> 四点式门控协议 · 协议层投影（Gate 1-4，论文口径）</h2>
+        <h2 class="section-label" id="protocol"><i class="fas fa-door-closed" aria-hidden="true"></i> 四点式门控协议 · 协议层投影（Gate 1-4，论文口径）</h2>
 
         <div class="grid-4">
             <div class="card">
@@ -284,7 +306,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 五、与PSCE六级管线的集成 -->
-        <h2 class="section-label"><i class="fas fa-link" aria-hidden="true"></i> 与 PSCE 六级管线的集成</h2>
+        <h2 class="section-label" id="integration"><i class="fas fa-link" aria-hidden="true"></i> 与 PSCE 六级管线的集成</h2>
 
         <div class="info-box">
             <p>REVER 是独立系统（结构伦理引擎/护栏）——以<strong>契约钩子</strong>嵌入 PSCE 六级管线（L0-L5），为任何基于INTRE功能层架构的AI系统提供<strong>强制性伦理约束</strong>。嵌入 ≠ 附属。</p>
@@ -299,7 +321,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 六、依赖雷达：量化依恋 -->
-        <h2 class="section-label"><i class="fas fa-chart-simple" aria-hidden="true"></i> 依赖雷达 · 量化与管理依恋（依赖等级 E0-E5）</h2>
+        <h2 class="section-label" id="radar"><i class="fas fa-chart-simple" aria-hidden="true"></i> 依赖雷达 · 量化与管理依恋（依赖等级 E0-E5）</h2>
 
         <h3>依赖分数 Dₛ 的五维度</h3>
         <div class="table-responsive">
@@ -330,7 +352,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 七、透明度机制 -->
-        <h2 class="section-label"><i class="fas fa-eye" aria-hidden="true"></i> 作为结构的透明度</h2>
+        <h2 class="section-label" id="transparency"><i class="fas fa-eye" aria-hidden="true"></i> 作为结构的透明度</h2>
 
         <div class="grid-2">
             <div class="card">
@@ -365,7 +387,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 八、案例：王梅运行示例 -->
-        <h2 class="section-label"><i class="fas fa-user-md" aria-hidden="true"></i> 案例：王梅 · REVER 在工作流中的运行示例</h2>
+        <h2 class="section-label" id="case"><i class="fas fa-user-md" aria-hidden="true"></i> 案例：王梅 · REVER 在工作流中的运行示例</h2>
 
         <div class="case-study card">
             <h3>基线 (第0周)</h3>
@@ -384,7 +406,7 @@ L5 执行 → G5 执行伦理（输出红线 ＋ 透明注入 ＋ 反馈伦理�
         </div>
 
         <!-- 九、局限性 -->
-        <h2 class="section-label"><i class="fas fa-flask" aria-hidden="true"></i> 局限性与实证状态</h2>
+        <h2 class="section-label" id="limits"><i class="fas fa-flask" aria-hidden="true"></i> 局限性与实证状态</h2>
 
         <div class="grid-2">
             <div class="card">

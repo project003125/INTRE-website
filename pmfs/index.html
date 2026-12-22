@@ -42,6 +42,8 @@
 
     <link rel="stylesheet" href="../shared/pages/page-header.css">
 
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -82,24 +84,34 @@
                     </div>
                 </div>
             </div>
-            <figure class="hero-matrix" aria-label="6 模块乘 7 维度共 42 维状态矩阵">
+            <figure id="matrix" class="hero-matrix" aria-label="6 模块乘 7 维度共 42 维状态矩阵">
                 <span class="mx-label"></span>
                 <span class="mx-label">R-D</span><span class="mx-label">R-B</span><span class="mx-label">D-F</span><span class="mx-label">D-B</span><span class="mx-label">S-R</span><span class="mx-label">S-C</span><span class="mx-label">S-S</span>
-                <span class="mx-label">M1</span><span class="mx-cell" title="M1-RES-D"></span><span class="mx-cell" title="M1-RES-B"></span><span class="mx-cell" title="M1-DSP-F"></span><span class="mx-cell" title="M1-DSP-B"></span><span class="mx-cell" title="M1-STR-R"></span><span class="mx-cell" title="M1-STR-C"></span><span class="mx-cell" title="M1-STR-S"></span>
-                <span class="mx-label">M2</span><span class="mx-cell" title="M2-RES-D"></span><span class="mx-cell" title="M2-RES-B"></span><span class="mx-cell" title="M2-DSP-F"></span><span class="mx-cell" title="M2-DSP-B"></span><span class="mx-cell" title="M2-STR-R"></span><span class="mx-cell" title="M2-STR-C"></span><span class="mx-cell" title="M2-STR-S"></span>
-                <span class="mx-label">M3</span><span class="mx-cell" title="M3-RES-D"></span><span class="mx-cell" title="M3-RES-B"></span><span class="mx-cell" title="M3-DSP-F"></span><span class="mx-cell" title="M3-DSP-B"></span><span class="mx-cell" title="M3-STR-R"></span><span class="mx-cell" title="M3-STR-C"></span><span class="mx-cell" title="M3-STR-S"></span>
-                <span class="mx-label">M4</span><span class="mx-cell" title="M4-RES-D"></span><span class="mx-cell" title="M4-RES-B"></span><span class="mx-cell" title="M4-DSP-F"></span><span class="mx-cell is-hub" title="M4-DSP-B"></span><span class="mx-cell" title="M4-STR-R"></span><span class="mx-cell" title="M4-STR-C"></span><span class="mx-cell" title="M4-STR-S"></span>
-                <span class="mx-label">M5</span><span class="mx-cell" title="M5-RES-D"></span><span class="mx-cell" title="M5-RES-B"></span><span class="mx-cell" title="M5-DSP-F"></span><span class="mx-cell" title="M5-DSP-B"></span><span class="mx-cell" title="M5-STR-R"></span><span class="mx-cell" title="M5-STR-C"></span><span class="mx-cell" title="M5-STR-S"></span>
-                <span class="mx-label">M6</span><span class="mx-cell" title="M6-RES-D"></span><span class="mx-cell" title="M6-RES-B"></span><span class="mx-cell" title="M6-DSP-F"></span><span class="mx-cell" title="M6-DSP-B"></span><span class="mx-cell" title="M6-STR-R"></span><span class="mx-cell" title="M6-STR-C"></span><span class="mx-cell" title="M6-STR-S"></span>
-                <figcaption>6 模块 × 7 维度 = 42 维；R=资源，D=调度，S=结构。深色格示意 M4-DSP-B。</figcaption>
+                <span class="mx-label">M1 具身</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-RES-D 具身 · 生理供能与唤醒" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-RES-B 具身 · 健康储备" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-DSP-F 具身 · 刻意调节生理活动" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-DSP-B 具身 · 自动生理运行" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-STR-R 具身 · 生理反馈规则" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-STR-C 具身 · 身体状态与情绪或认知的联结" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M1-STR-S 具身 · 生理节律程序" tabindex="-1"></button>
+                <span class="mx-label">M2 认知</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-RES-D 认知 · 认知加工容量" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-RES-B 认知 · 知识与能力储备" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-DSP-F 认知 · 有意识的控制加工" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-DSP-B 认知 · 自动认知加工" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-STR-R 认知 · 规则性信念" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-STR-C 认知 · 概念联结网络" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M2-STR-S 认知 · 固化思维步骤" tabindex="-1"></button>
+                <span class="mx-label">M3 意志</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-RES-D 意志 · 裁决与自控能量" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-RES-B 意志 · 意志资本" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-DSP-F 意志 · 有意识的裁决与控制" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-DSP-B 意志 · 习得计划的自动推进" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-STR-R 意志 · 目标层级与取舍规则" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-STR-C 意志 · 目标与手段的联结" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M3-STR-S 意志 · 执行意图与例行程序" tabindex="-1"></button>
+                <span class="mx-label">M4 情绪</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-RES-D 情绪 · 情绪唤醒与动员" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-RES-B 情绪 · 调节技能与安全感" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-DSP-F 情绪 · 刻意情绪调节" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="true" aria-label="M4-DSP-B 情绪 · 自动情绪反应" tabindex="0"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-STR-R 情绪 · 认知评价标准" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-STR-C 情绪 · 刺激与情绪反应的联结" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M4-STR-S 情绪 · 情绪反应脚本" tabindex="-1"></button>
+                <span class="mx-label">M5 言语</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-RES-D 言语 · 即时言语资源" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-RES-B 言语 · 语言与叙事能力" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-DSP-F 言语 · 有意识的组织表达" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-DSP-B 言语 · 自动符号流" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-STR-R 言语 · 叙事与语用规则" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-STR-C 言语 · 符号与经验的联结" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M5-STR-S 言语 · 叙事时间线与表达程序" tabindex="-1"></button>
+                <span class="mx-label">M6 行为</span><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-RES-D 行为 · 即时动作资源" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-RES-B 行为 · 行为技能储备" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-DSP-F 行为 · 有意识的行动控制" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-DSP-B 行为 · 习惯执行" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-STR-R 行为 · 行为标准与后果规则" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-STR-C 行为 · 情境线索与行动的联结" tabindex="-1"></button><button type="button" class="mx-cell" aria-pressed="false" aria-label="M6-STR-S 行为 · 行动程序与日常惯例" tabindex="-1"></button>
+                <figcaption>
+                    <span class="mx-key">选格查看　R 资源　D 调度　S 结构</span>
+                    <a href="m4/#dsp-b" aria-live="polite" aria-atomic="true"><strong>M4-DSP-B</strong> <span>情绪 · 自动情绪反应</span></a>
+                </figcaption>
             </figure>
         </header>
 
-        <div class="l0-strip">
-            <div><span class="strip-num">01</span><strong>42 维 M-R-D-S 状态坐标系</strong></div>
-            <div><span class="strip-num">02</span><strong>G-M-A-R 操作语法</strong></div>
-            <div><span class="strip-num">03</span><strong>PCUI / PSL 知识基础设施</strong></div>
-        </div>
+        <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#mrds"><span aria-hidden="true">01</span>状态坐标</a>
+                <a href="#gmar"><span aria-hidden="true">02</span>操作语法</a>
+                <a href="#constraints"><span aria-hidden="true">03</span>结构约束</a>
+                <a href="#knowledge"><span aria-hidden="true">04</span>知识基础</a>
+                <a href="#integration"><span aria-hidden="true">05</span>跨流派整合</a>
+                <a href="#reference"><span aria-hidden="true">06</span>环境参照</a>
+                <a href="#counterexamples"><span aria-hidden="true">07</span>强反例</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
 
         <p class="section-intro">与 PMFS 并列的 <a href="../etfs/">ETFS · 环境转译语言</a> 描述外部处境。以过河为例，游泳能力属于个体状态，能否获得渡船服务取决于外部条件。<a href="../etfs/#fit">查看处境与状态如何适配</a>。</p>
 
@@ -219,7 +231,7 @@
         </div>
 
         <!-- 三、结构约束 -->
-        <h2 class="section-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> 结构约束</h2>
+        <h2 class="section-label" id="constraints"><i class="fas fa-diagram-project" aria-hidden="true"></i> 结构约束</h2>
         <p class="section-intro">结构约束定义状态空间必须满足的形式化规则，回答"什么存在、什么和什么有关"，属<strong>结构规律</strong>（不可被数据修订）。</p>
 
         <h3>3.1 D 矩阵存在性</h3>
@@ -288,7 +300,7 @@
         </div>
 
         <!-- 四、知识基础设施 -->
-        <h2 class="section-label"><i class="fas fa-database" aria-hidden="true"></i> 知识基础设施</h2>
+        <h2 class="section-label" id="knowledge"><i class="fas fa-database" aria-hidden="true"></i> 知识基础设施</h2>
         <p class="section-intro">PMFS 的概念编码体系由两个核心库构成：<strong>PSL-L 词汇库</strong>（自然语言接口）与 <strong>PCUI-L 概念映射库</strong>（核心概念层）。两者协作完成异质化语言输入到 42 维坐标系的标准化。</p>
 
         <h3>4.1 PCUI-L · 心理概念统一映射库（核心概念层）</h3>
@@ -345,7 +357,7 @@
         </div>
 
         <!-- 五、跨流派整合 -->
-        <h2 class="section-label"><i class="fas fa-diagram-project" aria-hidden="true"></i> 跨流派整合</h2>
+        <h2 class="section-label" id="integration"><i class="fas fa-diagram-project" aria-hidden="true"></i> 跨流派整合</h2>
         <p class="section-intro">不同流派的心理学概念不再是不可通约的"语言游戏"，而是同一套形式化语法（M-R-D-S、G-M-A-R）的不同参数配置。下表给出主要流派到 PMFS 坐标系的典型映射：</p>
 
         <div class="table-responsive">
@@ -367,7 +379,7 @@
         </div>
 
         <!-- 六、S-P 环境参照系 -->
-        <h2 class="section-label"><i class="fas fa-globe" aria-hidden="true"></i> S-P 环境参照系（外感架构）</h2>
+        <h2 class="section-label" id="reference"><i class="fas fa-globe" aria-hidden="true"></i> S-P 环境参照系（外感架构）</h2>
         <p class="section-intro">S-P（Source-Pattern）是 INTRE 的<strong>外感架构</strong>，与 M-R-D-S 内感架构构成完整参照系。完整定义（含 S 层六系统、P 层命名规则、ELI 概念语义）见专项文档 <strong>01-M-09 L0-S-P 环境参照系</strong>。</p>
 
         <h3>6.1 内感 / 外感分类</h3>
@@ -405,7 +417,7 @@
         </div>
 
         <!-- 七、强反例协议 -->
-        <h2 class="section-label"><i class="fas fa-shield-alt" aria-hidden="true"></i> 强反例协议</h2>
+        <h2 class="section-label" id="counterexamples"><i class="fas fa-shield-alt" aria-hidden="true"></i> 强反例协议</h2>
         <p class="section-intro">PMFS 的核心主张是可证伪的。若出现满足 <strong>A-16 四条件</strong>（稳定性、不可归约性、增量预测力、非操作性不足导致）的强反例，相应主张应被修正或放弃：</p>
 
         <div class="table-responsive">

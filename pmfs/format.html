@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="../shared/domain-switch.css?v=4f89f614">
         <link rel="stylesheet" href="../shared/pages/pmfs-format-local.css">
   <link rel="stylesheet" href="../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -49,7 +51,19 @@
         <h1>PCUI 条目格式</h1>
         <p class="subhead">概念条目在库内的固定写法：主键、展示串、坐标映射、过闸记录四段，另加正文七节。<strong>v1.0</strong></p>
 
-        <h2 class="section-label"><i class="fas fa-layer-group" aria-hidden="true"></i> 一、四段结构</h2>
+        <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#structure"><span aria-hidden="true">01</span>四段结构</a>
+                <a href="#key"><span aria-hidden="true">02</span>主键</a>
+                <a href="#display"><span aria-hidden="true">03</span>展示串</a>
+                <a href="#syntax"><span aria-hidden="true">04</span>签名文法</a>
+                <a href="#entry"><span aria-hidden="true">05</span>正文</a>
+                <a href="#review"><span aria-hidden="true">06</span>过闸记录</a>
+                <a href="#template"><span aria-hidden="true">07</span>填写模板</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
+        <h2 class="section-label" id="structure"><i class="fas fa-layer-group" aria-hidden="true"></i> 一、四段结构</h2>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>段</th><th>干什么</th><th>写在哪</th><th>何时变</th></tr></thead>
@@ -62,7 +76,7 @@
             </table>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-fingerprint" aria-hidden="true"></i> 二、主键：<code>PCUI-26-0004-3</code></h2>
+        <h2 class="section-label" id="key"><i class="fas fa-fingerprint" aria-hidden="true"></i> 二、主键：<code>PCUI-26-0004-3</code></h2>
         <div class="anat">
             <span class="k">PCUI</span><span class="sep">-</span><span>26</span><span class="sep">-</span><span>0004</span><span class="sep">-</span><span class="k">3</span>
         </div>
@@ -82,7 +96,7 @@
             本例：S＝86，86 mod 11＝9，12−9＝3，校验位即 <code>3</code>，全码 <code>PCUI-26-0004-3</code>。与身份证校验位同用一张权重表，仅将位长截为六位。
         </div>
 
-        <h2 class="section-label"><i class="fas fa-code" aria-hidden="true"></i> 三、展示串：单行的结构表达</h2>
+        <h2 class="section-label" id="display"><i class="fas fa-code" aria-hidden="true"></i> 三、展示串：单行的结构表达</h2>
         <div class="code-block">CHRONIC_ANXIETY.PMFS.v0.1.000#M4-STR+M1-RES+M2-STR+M4-DSP+M6-DSP</div>
         <div class="anat">
             <span class="k">CHRONIC_ANXIETY</span><span class="sep">.</span><span>PMFS</span><span class="sep">.</span><span>v0.1</span><span class="sep">.</span><span>000</span><span class="sep">#</span><span class="s">M4-STR</span><span class="sep">+</span><span class="s">M1-RES</span><span class="sep">+</span><span class="s">M2-STR</span><span class="sep">+</span><span class="s">M4-DSP</span><span class="sep">+</span><span class="s">M6-DSP</span>
@@ -114,7 +128,7 @@
             </table>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-ruler-combined" aria-hidden="true"></i> 四、签名文法与四条规矩</h2>
+        <h2 class="section-label" id="syntax"><i class="fas fa-ruler-combined" aria-hidden="true"></i> 四、签名文法与四条规矩</h2>
         <div class="code-block">signature := site ("+" site)*
 site      := module "-" layer [op] [polarity]
 module    := M1 | M2 | M3 | M4 | M5 | M6
@@ -134,7 +148,7 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
             </table>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-list" aria-hidden="true"></i> 五、条目正文：六要素加一段过闸</h2>
+        <h2 class="section-label" id="entry"><i class="fas fa-list" aria-hidden="true"></i> 五、条目正文：六要素加一段过闸</h2>
         <p>条目由六项要素构成，再加一段过闸记录，共七节。六项要素缺一项，条目就不完整；过闸记录决定它能不能离开草案。</p>
         <div class="table-responsive">
             <table class="table">
@@ -151,7 +165,7 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
             </table>
         </div>
 
-        <h2 class="section-label"><i class="fas fa-door-open" aria-hidden="true"></i> 六、过闸记录：三段三态</h2>
+        <h2 class="section-label" id="review"><i class="fas fa-door-open" aria-hidden="true"></i> 六、过闸记录：三段三态</h2>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>段</th><th>判什么</th><th>记录里写</th></tr></thead>
@@ -164,7 +178,7 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
         </div>
         <div class="info-box">每段只落三种状态：<strong>已达标</strong>（条件具备且过阈）、<strong>未达标</strong>（条件具备但没过，必须给分母）、<strong>不可达</strong>（按构造不可能具备，必须写清是哪一项、为什么）。三段分开判，任一段不过就不进下一段。</div>
 
-        <h2 class="section-label"><i class="fas fa-file-signature" aria-hidden="true"></i> 七、条目骨架与填写模板</h2>
+        <h2 class="section-label" id="template"><i class="fas fa-file-signature" aria-hidden="true"></i> 七、条目骨架与填写模板</h2>
         <div class="code-block">---
 title: 10-&lt;FUNCTIONAL_CODE&gt;
 pcui: PCUI-&lt;YY&gt;-&lt;NNNN&gt;-&lt;K&gt;

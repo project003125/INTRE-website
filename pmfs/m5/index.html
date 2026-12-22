@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
         <link rel="stylesheet" href="../../shared/pages/pmfs-module-local.css">
+    <link rel="stylesheet" href="../../shared/carbon-reader.css?v=f15f0ba1">
+    <script src="../../shared/carbon-reader.js?v=fac46df9" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -50,6 +52,7 @@
 
     <main id="main-content">
         <div class="mod-hero">
+            <a class="to-matrix" href="../#matrix">← PMFS 状态矩阵</a>
             <p class="mod-eyebrow">M5 · LIN ｜ 模块 05 / 06</p>
             <h1>言语</h1>
             <p class="mod-lead">M1–M6 六模块中的第 5 个：一句话定义、完整四分句、七格状态层与边界调控。</p>
@@ -57,13 +60,24 @@
         </div>
 
         <div class="mod-body">
-            <h2>定义</h2>
+            <nav class="chapter-line" aria-label="本页章节">
+            <div class="chapter-track">
+                <a href="#definition"><span aria-hidden="true">01</span>定义</a>
+                <a href="#detail"><span aria-hidden="true">02</span>完整解释</a>
+                <a href="#state"><span aria-hidden="true">03</span>状态层</a>
+                <a href="#criteria"><span aria-hidden="true">04</span>七格判定</a>
+                <a href="#boundary"><span aria-hidden="true">05</span>边界</a>
+                <a href="#regulation"><span aria-hidden="true">06</span>调控</a>
+            </div>
+            <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
+        </nav>
+            <h2 id="definition">定义</h2>
             <p class="mod-quote">将心智状态压缩转译为符号与叙事，承担自我标记与社会沟通。</p>
 
-            <h2>完整解释（定状边调四分句）</h2>
+            <h2 id="detail">完整解释（定状边调四分句）</h2>
             <p class="kv">将心智状态压缩转译为符号与叙事、承担自我标记与社会沟通的符号模块；状态层于资源维度表现为言语加工资源与叙事能力储备，于调度维度表现为刻意言语过程与自动化内部言语，于结构维度表现为归因风格与会话规则、词-经验联结（含社会叙事联结）及自传体叙事结构；边界在于以符号化为必要条件，数学与逻辑运算及纯内部表象归M2；调控层以应用示例呈现：GATE+如开启内省书写，GATE–如抑制冲动性表达，MODULATE如以谈话与社会联结补充能量，ALIGN如以叙事重写修正归因风格，RELINK如松动污名标签联结。</p>
 
-            <h2>状态层 · 七格</h2>
+            <h2 id="state">状态层 · 七格</h2>
             <p class="kv">七格提示：R 言语流畅 · D 内部言语 · S 自传体叙事</p>
             <div class="table-responsive">
                 <table class="table">
@@ -76,27 +90,27 @@
                 </table>
             </div>
 
-            <h2>七格判定问句</h2>
+            <h2 id="criteria">七格判定问句</h2>
             <div class="table-responsive">
                 <table class="table">
                     <thead><tr><th>格</th><th>判定特征</th></tr></thead>
                     <tbody>
-                    <tr><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：支持即时符号组织的言语资源（词汇提取、语言工作记忆、言语流畅性）。<strong>语言单位与言语材料本体</strong>（音位类单位、非词、语法性、书面口语形式）作为符号系统成分被定义者归 M5 侧，不因其用于学习与记忆实验而改归 M2（v0.10.0，J2；括注系非判定性示例（E 级））。</td></tr>
-                    <tr><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的语言与叙事能力储备（词汇量、叙事连贯性、自我叙事连续感）；01-M-01 旧目"语言与叙事能力储备"的人际信任面已移出（见 §九）。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的符号组织与表达（组织表达、写作、内省式自我对话）。<strong>内容/形式判据（v0.10.0，J2/J1）</strong>：以语言为对象的评估与理解（论证质量、聆听理解、语义判断）定义主陈述为"怎么说"面者归本格；为"怎么想"（推理结构）面者归 M2-DSP-F。</td></tr>
-                    <tr><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：自动符号流（内部言语、闲聊、叙事自组织）——Vygotsky 式内部言语。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：组织经历的叙事与语用规则（归因风格、自我叙事因果模板、会话规则）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-C</strong><span class="risk-flag">高险</span></td><td>判定特征：符号与经验的联结（自我-事件绑定、污名标签联结、词-情感联结、<strong>共享观念联结〔社会叙事维度〕</strong>）；01-M-01 旧目"社会纽带"（人际信任网络）自工作假设表 v0.3.0 起不在七格体系内，以人际信任为核心的词条在判别测试中列为对照项，<strong>共享观念联结</strong>作为社会维度的叙事化形态回归本格（v0.5.0 配套 `15-RPT-39`）。</td></tr>
-                    <tr><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：自传体叙事的时间线结构与惯用表达程序——叙事的组织顺序。</td></tr>
+                    <tr id="res-d"><td class="nowrap"><strong>RES-D</strong></td><td>判定特征：支持即时符号组织的言语资源（词汇提取、语言工作记忆、言语流畅性）。<strong>语言单位与言语材料本体</strong>（音位类单位、非词、语法性、书面口语形式）作为符号系统成分被定义者归 M5 侧，不因其用于学习与记忆实验而改归 M2（v0.10.0，J2；括注系非判定性示例（E 级））。</td></tr>
+                    <tr id="res-b"><td class="nowrap"><strong>RES-B</strong></td><td>判定特征：年级尺度的语言与叙事能力储备（词汇量、叙事连贯性、自我叙事连续感）；01-M-01 旧目"语言与叙事能力储备"的人际信任面已移出（见 §九）。</td></tr>
+                    <tr id="dsp-f"><td class="nowrap"><strong>DSP-F</strong></td><td>判定特征：有意识参与的符号组织与表达（组织表达、写作、内省式自我对话）。<strong>内容/形式判据（v0.10.0，J2/J1）</strong>：以语言为对象的评估与理解（论证质量、聆听理解、语义判断）定义主陈述为"怎么说"面者归本格；为"怎么想"（推理结构）面者归 M2-DSP-F。</td></tr>
+                    <tr id="dsp-b"><td class="nowrap"><strong>DSP-B</strong></td><td>判定特征：自动符号流（内部言语、闲聊、叙事自组织）——Vygotsky 式内部言语。</td></tr>
+                    <tr id="str-r"><td class="nowrap"><strong>STR-R</strong></td><td>判定特征：组织经历的叙事与语用规则（归因风格、自我叙事因果模板、会话规则）。</td></tr>
+                    <tr id="str-c"><td class="nowrap"><strong>STR-C</strong><span class="risk-flag">高险</span></td><td>判定特征：符号与经验的联结（自我-事件绑定、污名标签联结、词-情感联结、<strong>共享观念联结〔社会叙事维度〕</strong>）；01-M-01 旧目"社会纽带"（人际信任网络）自工作假设表 v0.3.0 起不在七格体系内，以人际信任为核心的词条在判别测试中列为对照项，<strong>共享观念联结</strong>作为社会维度的叙事化形态回归本格（v0.5.0 配套 `15-RPT-39`）。</td></tr>
+                    <tr id="str-s"><td class="nowrap"><strong>STR-S</strong></td><td>判定特征：自传体叙事的时间线结构与惯用表达程序——叙事的组织顺序。</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h2>边界</h2>
+            <h2 id="boundary">边界</h2>
             <p class="kv">必须符号化（去语言即无，最强形式）；≠M2 可非符号；符号边界已采纳（DR-001 D7-2a）：约定俗成的人工符号系统（语言、文字、手语、图示）→M5，数学/逻辑运算、纯内部表象→M2；M5 命名口径（言语/语言-符号）经 DR-001 D7-2b 裁定<strong>挂起</strong>，随批量替代批再议；非言语联合行动→M6（外审 §四.1 口径）。<strong>社会维度去向</strong>：01-M-01 M5-STR-C"社会纽带"自 v0.3.0（工作假设表）起移出状态层，本表会话规则补回部分恢复语用承载，完整去向登记入 42 格差异底稿（见 §四）</p>
             <p class="kv" style="color:var(--color-slate-500);font-size:.9rem;">简记：必须符号化（去语言即无）；M2 可非符号；符号边界已裁</p>
 
-            <h2>调控（四类算子）</h2>
+            <h2 id="regulation">调控（四类算子）</h2>
             <p class="kv">GATE+ 开启内省书写 / GATE– 抑制冲动性表达 · MODULATE 表达性谈话与社会联结补充能量、长期表达压抑消耗能量 · ALIGN 叙事疗法重写问题故事、修正归因风格 · RELINK 松动污名标签联结、为新经历建立命名</p>
 
             <div class="mod-note">

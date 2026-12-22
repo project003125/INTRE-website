@@ -187,6 +187,48 @@
     max-width: var(--measure-deck);
 }
 
+/* 三大研究问题与共同检验 */
+.research-questions, .research-test {
+    max-width: 820px;
+    margin: 0 auto;
+}
+.research-questions {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 0 0 1.6rem;
+}
+.research-questions strong, .research-test strong {
+    display: block;
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+.research-questions strong span {
+    margin-right: .8rem;
+    font: 500 var(--text-xs) var(--font-mono);
+    letter-spacing: .08em;
+    color: var(--text-muted);
+}
+.research-questions p, .research-test p {
+    margin: .5rem 0 0;
+    line-height: 1.85;
+    text-wrap: balance;
+}
+.research-term { white-space: nowrap; }
+.research-test {
+    padding: 1.25rem 1.5rem;
+    background: var(--color-navy-600-bg-subtle);
+    border-top: 1px solid var(--color-navy-600-border);
+}
+.research-test strong { font-size: var(--text-base); }
+@media (max-width: 768px) {
+    .research-questions { grid-template-columns: 1fr; gap: 1.25rem; }
+    .research-questions p { margin-top: .2rem; }
+    .research-test { padding: 1rem; }
+}
+
 /* ---------- ⑤ 读法指引块（对应碳基分节的多小标题写法） ----------
    六条＝六张子页的入口序列；序号栏 2.6rem＝mono 微标签两位数字加余量，
    窄端收到 2rem（32–35px 容得下「01」，实测两位 mono 11.5px 约 14px）。

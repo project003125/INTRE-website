@@ -1,69 +1,4 @@
-.reveal { opacity: 1 !important; transform: none !important; }
-
-/* ============================================================
-   硅基首页专有样式（本轮新增三块：结构计数带／层级图示／收尾导流）
-   版式与取值一律照 -website/index.html（碳基首页）同名件搬：
-     ① identity-strip ② layer-stack／layer-node ③ cta-section
-   公共件已给的尺寸（.identity-num 2.6rem、.identity-label 0.64rem/.14em、
-   .layer-node 内边距与 hover 档、.layer-stack 560px）在此不重复定义，
-   本块只补：域适配的颜色、两枚新的小标签件、以及 cta 面板本体
-   （碳基那份写在它自己的内联 style 里，公共件只给了 position/overflow）。
-
-   域适配实测（WCAG，阈值 4.5，前景按 alpha 复合后再算）：
-   硅基底经 domain-switch.css 换成 Crimson 800 #7A2A21（明显亮于碳基
-   Navy 800 #122F5C），公共件的 rgba(255,255,255,.5) 与 --color-amber-500
-   在其上实测 4.02 与 4.49，均不达线 ⇒ 本页深底上的次要文字统一升到
-   --color-white-65（实测 5.00，与 domain-switch.css 补正页脚两处用的
-   同一档），Amber 高亮沿同族升到 --color-amber-100（实测 7.10）。
-   强调节点另不填 Crimson 600（--color-navy-600 在硅基即 #A63A2E，
-   白字 .65 只剩 3.63）而填 --color-navy-800；硬边缘阴影 --shadow-hard-navy* 自本轮起
-   可用（其色 --color-navy-975 已在域表就近映射到 Crimson 950），
-   但仍只给公共件本就带它的件（.stat-card），别处不新增用途。
-   ============================================================ */
-
-/* ---------- ① 结构计数带（碳基 .identity-strip 同名件） ---------- */
-/* 公共件 .identity-grid 的轨数按碳基首页那五枚牌写死（>1024 为 repeat(5,1fr)），
-   本页只有四枚 ⇒ 1200 下第五轨整空：实测四枚并集宽 864px 对容器内宽 1080px，右端空 216px。
-   此处按本页枚数改四轨（每轨 270px，并集=容器内宽）。窄端两档沿用公共件逐字同值
-   （≤1024 三轨＋row-gap 2rem／≤768 二轨），只为把本条挡在 1024 以上，窄端几何零变动。 */
-.identity-grid { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 1024px) { .identity-grid { grid-template-columns: repeat(3, 1fr); row-gap: 2rem; } }
-@media (max-width: 768px) { .identity-grid { grid-template-columns: repeat(2, 1fr); } }
-.identity-strip .identity-label { color: var(--color-white-65); }
-/* 第三枚的高亮位：公共件写的是 Amber 500，硅基底上 4.49 ⇒ 升同族一档 */
-.identity-strip .identity-item:nth-child(3) .identity-num { color: var(--color-amber-100); }
-/* mono 小注：与 .identity-label 同字号同字距（0.64rem／--tracking-tech），
-   只把上距收到 .3rem，读作上一行的附注而非第三行。 */
-.identity-note {
-    display: block;
-    margin-top: 0.3rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    letter-spacing: var(--tracking-tech);
-    text-transform: uppercase;
-    color: var(--color-white-65);
-    line-height: 1.6;
-}
-/* 锁空小标：描边档取在册 .glance span 的 rgba(255,255,255,.18)（图形件，非文字档） */
-.identity-flag {
-    display: inline-block;
-    margin-top: 0.45rem;
-    padding: 0.16rem 0.5rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    letter-spacing: var(--tracking-tech);
-    text-transform: uppercase;
-    line-height: 1.6;
-    color: var(--color-white-65);
-    border: var(--stroke-hairline) solid rgba(255, 255, 255, 0.18);
-    border-radius: var(--radius-xs);
-}
-
-/* ---------- ② 层级图示（碳基 .layer-node 同名件） ---------- */
-/* 图形带插在权威对照表上方：表不动，带只把 R1→R2→R3 的次序与两域用词画出来。
-   下距 2.8rem：公共件 .section-head 3.2rem 之后本由 shared.css 的
-   「.section-head + .layer-table{margin-top:.4rem}」给表格上距，插入本带后
-   该相邻兄弟规则不再命中，间距改由本条承担（3.6rem→2.8rem，同一档观感）。 */
+/* 硅基路线首页 */
 .layer-band { margin: 0 auto 2.8rem; }
 .layer-band .layer-arrow .arrow-label { color: var(--color-slate-600); }  /* 公共件继承 slate-400=2.56，不达线 */
 /* 两域用词对：字档照 .card-code／.lock-tag 的 mono 微标签一档 */
@@ -113,18 +48,7 @@
     border-radius: var(--radius-pill);
 }
 
-/* ---------- ②b 窄端表格滑动提示（在册件 .table-responsive 的本页用法） ----------
-   三处刻意不沿用公共件，理由都是防误导而非改观感：
-   ① 亮提示的档位收到 480——公共件在 ≤768 亮「← 滑动查看 →」，而本页这张表实际
-      只在 ≤480 才横向滚（shared.css 的 .layer-table 那条），481~768 亮提示即谎报；
-   ② 滚动件留给表格自己（公共件只给 position:relative），提示才钉在可见框右缘，
-      不会随内容滚到看不见的那一头（公共件那档在碳基页上即此病）；
-   ③ 提示字色：公共件那档 Slate 400 落在白胶囊上实测 2.58，不达 4.5 ⇒
-      本页取 Slate 600（实测 7.58），与告知函 §六 给碳基的建议同一口径。 */
-.table-responsive::after { opacity:0; color:var(--color-slate-600); }
-@media (max-width:480px) { .table-responsive::after { opacity:1; } }
-
-/* ---------- ③ 收尾导流带（碳基 .cta-section 同名件） ----------
+/* ---------- 收尾导流带（碳基 .cta-section 同名件） ----------
    深底面板的 44px 网格底纹与「内容抬到纹上」两条与 isce 定义带同值，已上收 shared.css；
    此处只留本域那圈壳：radius-sharp 与 4.4rem／3rem 内距是本页一档，不并它页。 */
 .cta-section {
@@ -134,7 +58,7 @@
     text-align: center;
 }
 .cta-section .tech-label { color: var(--color-white-65); }   /* 深底眉标：碳基走 amber，本域升白档 */
-.cta-section h3 {
+.cta-section h2 {
     /* 字档照碳基 2.1rem；CJK 标题无断词点，故加 clamp 下限（公共件
        .section-head h2 同一手法），480 窄屏不腰斩；字距回 CJK 一档 0。 */
     font-size: clamp(1.6rem, 4.6vw, 2.1rem);
@@ -176,185 +100,141 @@
     text-wrap: pretty;
 }
 .manifesto-quote strong { color: var(--color-navy-600); font-weight: 600; }
-/* 写成 .manifesto-quote p.manifesto-claim：单类名 (0,1,0) 会被上面的
-   .manifesto-quote p (0,1,1) 压回 --text-md，主张句必须赢过正文档。 */
-.manifesto-quote p.manifesto-claim {
-    font-size: clamp(var(--text-lg), 2.6vw, var(--text-xl));
-    line-height: 1.62;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--color-slate-900);
-    max-width: var(--measure-deck);
-}
 
-/* 三大研究问题与共同检验 */
-.research-questions, .research-test {
-    max-width: 820px;
-    margin: 0 auto;
+/* 研究主线、议题与工程 */
+#main-content :is(.study-grid, .study-mapping, .study-directory, .topic-tools) {
+  width: min(100%, 1060px);
+  margin-inline: auto;
 }
-.research-questions {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    padding: 0 0 1.6rem;
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(24px,3.3vw,52px);
 }
-.research-questions strong, .research-test strong {
-    display: block;
-    margin: 0;
-    font-size: var(--text-lg);
-    font-weight: 600;
+#main-content .study-grid h3, #main-content .study-directory h3 {
+  font-weight: 600;
+  font-size: clamp(20px,1.8vw,26px);
+  line-height: 1.5;
+  color: var(--text-strong);
+  margin: 0;
 }
-.research-questions strong span {
-    margin-right: .8rem;
-    font: 500 var(--text-xs) var(--font-mono);
-    letter-spacing: .08em;
-    color: var(--text-muted);
+.study-track { display: flex; flex-direction: column; border-top: 2px solid var(--link); }
+.track-sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 8px;
+  font: 500 14px var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--link);
 }
-.research-questions p, .research-test p {
-    margin: .5rem 0 0;
-    line-height: 1.85;
-    text-wrap: balance;
+.track-sign svg { width: 68px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.track-sign circle { fill: var(--paper, var(--bg-page)); }
+.study-track p, .study-note, .study-prose p, .study-test p, .study-directory dd, .study-mapping p, .study-dimensions dd {
+  text-wrap: pretty;
+  line-height: 1.85;
+  margin: 0;
 }
-.research-term { white-space: nowrap; }
-.research-test {
-    padding: 1.25rem 1.5rem;
-    background: var(--color-navy-600-bg-subtle);
-    border-top: 1px solid var(--color-navy-600-border);
+.keep-term { white-space: nowrap; }
+.study-track .study-ask { font-size: 17px; margin: 8px 0 20px; min-height: 3.7em; text-wrap: balance; }
+.study-track dl {
+  display: grid;
+  grid-template-columns: 4.4em 1fr;
+  gap: 6px 10px;
+  font-size: 15px;
+  line-height: 1.75;
+  padding: 16px 0;
+  border-block: 1px solid var(--border-subtle);
+  margin: 0;
+  flex-grow: 1;
+  align-content: start;
 }
-.research-test strong { font-size: var(--text-base); }
-@media (max-width: 768px) {
-    .research-questions { grid-template-columns: 1fr; gap: 1.25rem; }
-    .research-questions p { margin-top: .2rem; }
-    .research-test { padding: 1rem; }
+.study-track dt, .study-case, .study-note, .study-directory dd, .study-dimensions dd:last-child { color: var(--text-muted); }
+.study-track dd { margin: 0; }
+.study-track .study-case { margin: 18px 0; font-size: 15px; min-height: 4.5em; }
+.study-track a, .study-directory a, .study-mapping a { font-weight: 600; text-decoration: none; }
+.study-track a:hover, .study-directory a:hover, .study-mapping a:hover { text-decoration: underline; }
+.study-track a span { font-size: 18px; margin-left: .35em; }
+.study-note { max-width: 820px; margin: 2rem auto 0; font-size: 15px; text-align: center; text-wrap: balance; }
+#main-content #topics .section-head { margin-bottom: 8px; }
+#cross p { text-wrap: balance; }
+.topic-tools { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.topic-tools button {
+  border: 1px solid var(--border-subtle); border-radius: 6px;
+  padding: 8px 16px; background: transparent; color: var(--link); font: inherit; font-size: 14px; cursor: pointer;
 }
-
-/* ---------- ⑤ 读法指引块（对应碳基分节的多小标题写法） ----------
-   六条＝六张子页的入口序列；序号栏 2.6rem＝mono 微标签两位数字加余量，
-   窄端收到 2rem（32–35px 容得下「01」，实测两位 mono 11.5px 约 14px）。
-   条目底色不加，只走 --stroke-hairline 分隔线：整块与 .manifesto-quote
-   同处白底正文区，加底会与本域卡片带的 --shadow-xs 档打架。 */
-.read-path {
-    list-style: none;
-    max-width: var(--measure-read);
-    margin: 0 auto;
+.topic-tools button:hover { border-color: currentColor; }
+#main-content .topic-group h3 { padding-bottom: 14px; border-bottom: 2px solid var(--link); font-size: 21px; }
+.topic-group details { border-bottom: 1px solid var(--border-subtle); }
+.topic-group summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px;
+  font-size: 16px; line-height: 1.6; padding-block: 15px; font-weight: 500;
 }
-.read-step {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr;
-    column-gap: var(--space-4);
-    padding: var(--space-4) 0;
-    border-top: var(--stroke-hairline) solid var(--color-slate-200);
+.topic-group summary::-webkit-details-marker { display: none; }
+.topic-group summary span, .study-directory dt span { font: 500 13px var(--font-mono); color: var(--text-muted); }
+.topic-group summary::after { content: '+'; margin-left: auto; color: var(--link); font: 400 21px/1 var(--font-mono); }
+.topic-group details[open] summary::after { content: '−'; }
+.topic-group summary:hover, .topic-group details[open] summary { color: var(--link); }
+.topic-group p { font-size: 15px; color: var(--text-muted); margin: 0 0 18px 28px; line-height: 1.9; }
+.study-dimensions, .study-test, .study-prose { max-width: 900px; margin: 0 auto; }
+.study-dimensions > div, .study-mapping > div, .study-directory dl > div {
+  display: grid; gap: 20px; align-items: baseline;
+  border-top: 1px solid var(--border-subtle); padding: 20px 0;
 }
-.read-step:last-child { border-bottom: var(--stroke-hairline) solid var(--color-slate-200); }
-.read-step__no {
-    padding-top: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    letter-spacing: var(--tracking-tech);
-    color: var(--color-slate-600);
+.study-dimensions > div { grid-template-columns: 6em 1fr 1.5fr; }
+.study-dimensions dt, .study-mapping strong, .study-test strong { font-weight: 600; font-size: 18px; color: var(--link); }
+.study-dimensions dd, .study-directory dd { margin: 0; }
+.study-test {
+  padding: clamp(20px,3vw,36px);
+  margin-top: 16px; background: var(--color-navy-600-bg); border-left: 3px solid var(--link);
 }
-.read-step__title {
-    display: block;
-    font-size: var(--text-md);
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--color-navy-600);
+.study-test p { margin-top: 10px; }
+.study-test p:last-child { color: var(--text-muted); font-size: 15px; }
+.study-mapping > div { grid-template-columns: 16% 30% 1fr; }
+.study-mapping .map-label { border: 0; padding: 0 0 10px; color: var(--text-muted); font-size: 14px; }
+.study-mapping p a { display: block; width: fit-content; font-weight: 500; }
+.study-mapping p b { display: block; font-weight: 600; }
+.study-directory { margin-top: 38px; }
+.study-directory dl { margin: 16px 0 0; }
+.study-directory dl > div { grid-template-columns: minmax(245px,30%) 1fr; padding: 15px 0; }
+.study-directory dl > div:last-child { border-bottom: 1px solid var(--border-subtle); }
+.study-directory dt { font-weight: 600; }
+.study-directory dt span { margin-right: 18px; }
+.study-prose p + p { margin-top: 1rem; }
+#limits { color: var(--text-muted); margin-top: 1.8rem; border-top: 1px solid var(--border-subtle); padding-top: 1.4rem; font-size: 15px; }
+#limits strong { display: block; margin-bottom: .4em; }
+#main-content #unification { max-width: 21em; margin-inline: auto; text-wrap: balance; line-height: 1.5; color: var(--text-strong); }
+#main-content :is(summary, button, a):focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+#main-content :is(.atlas, .cta-section) :focus-visible { outline-color: white; }
+#main-content :is(section, h2, h3, div)[id] { scroll-margin-top: 94px; }
+@media(max-width: 940px) {
+  .study-grid { gap: 20px; }
+  .study-track dl { font-size: 14px; gap: 5px; }
+  .topic-group summary { font-size: 15px; gap: 8px; }
 }
-.read-step__title:hover { text-decoration: underline; }
-.read-step__q {
-    margin: 0.3rem 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.85;
-    color: var(--color-slate-700);
-    text-wrap: pretty;
+@media(max-width: 800px) {
+  .study-grid { grid-template-columns: 1fr; gap: 32px; }
+  .study-track { position: relative; padding-top: 18px; }
+  .track-sign { padding: 0 0 6px; }
+  .track-sign svg { position: absolute; right: 0; top: 14px; }
+  .study-track .study-ask, .study-track .study-case { min-height: 0; text-wrap: pretty; }
+  .study-track .study-case { margin: 12px 0; }
+  .study-track dl { padding: 12px 0; gap: 4px 10px; font-size: 15px; }
+  .study-note { text-align: left; text-wrap: pretty; }
+  .topic-tools { margin-block: 14px 20px; justify-content: center; }
+  .topic-group summary { gap: 12px; font-size: 16px; }
+  .study-dimensions > div, .study-mapping > div, .study-directory dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .study-mapping .map-label { display: none; }
+  .study-mapping p a { padding: 3px 0; }
+  .study-mapping p b { margin: 8px 0 0; }
+  .cta-section { padding: 3rem 1.1rem; }
+  .manifesto-quote p { font-size: var(--text-base); }
+  #main-content :is(section, h2, h3, div)[id] { scroll-margin-top: 126px; }
 }
-.read-step__q b {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    font-weight: 500;
-    letter-spacing: var(--tracking-tech);
-    color: var(--color-slate-600);
+@media(max-width:360px) {
+  .atlas .atlas-actions a { padding-inline: 12px; }
 }
-
-/* ---------- 响应式（窄端整段收紧，与碳基同档） ---------- */
-@media (max-width: 768px) {
-    .cta-section { padding: 3.2rem 1.6rem; }
-    .layer-band { margin-bottom: 2.2rem; }
-}
-@media (max-width: 480px) {
-    .layer-band .layer-node { padding: 1.1rem 1.15rem; gap: 0.9rem; }
-    .layer-flag { right: var(--space-3); }
-    .cta-actions { gap: 0.7rem; }
-}
-
-/* ---------- 新增两块的窄端补档（只作用本页新类，不改上面既有规则） ---------- */
-@media (max-width: 768px) {
-    .manifesto-quote p { font-size: var(--text-base); }
-    .manifesto-quote p.manifesto-claim { font-size: var(--text-lg); line-height: 1.6; }
-}
-@media (max-width: 480px) {
-    .read-step { grid-template-columns: 2rem 1fr; column-gap: var(--space-3); padding: var(--space-3) 0; }
-    .read-step__title { font-size: var(--text-base); }
-    .read-step__no { padding-top: 0.3rem; }
-}
-
-/* ---------- 焦点环（本页深浅底混排 ⇒ 按容器分档，不落一条全局） ----------
-   环粗与净空走 brand.css 全局 :focus-visible 那一档（3px ＋ outline-offset 2px），只把色按底另选：
-   浅底（卡列六枚＋读法指引六枚＋术语表行内链）走域色 Crimson 600（实测白底 6.43，过非文字 3:1 线）；
-   深底容器（英雄区／结构计数带／收尾导流带，皆为 --color-navy-800 即 Crimson 800）走 --color-white
-   （实测 9.63，且导流带那枚琥珀按钮底 #B45309 上 Crimson 600 只剩 1.28 ⇒ 浅底档在那儿不成立）。
-   实测本页 #main-content 内可聚焦件 15 枚：浅底 13 枚、深底 2 枚（都在收尾导流带的两枚按钮上），
-   英雄区与结构计数带当前无可聚焦件，仍按容器并进来，以免深底整段漏档。
-   特异度：深底那三条各带 #main-content（1,3,1）压过浅底那条（1,2,1），与书写先后无关。
-   导航条与切域胶囊的焦点环归公共件（components.css／domain-switch.css 各在册），此处不重复覆写。 */
-#main-content a:focus-visible, #main-content button:focus-visible {
-    outline: 3px solid var(--color-navy-600);
-    outline-offset: 2px;
-}
-#main-content .hero a:focus-visible, #main-content .hero button:focus-visible,
-#main-content .identity-strip a:focus-visible, #main-content .identity-strip button:focus-visible,
-#main-content .cta-section a:focus-visible, #main-content .cta-section button:focus-visible {
-    outline: 3px solid var(--color-white);
-    outline-offset: 2px;
-}
-
-/* ---------- 夜间：硅基红在深底只有 2.5–2.8:1（同色系压暗），文字角色提亮 ----------
-   只提文字，不动底色/描边/按钮实心块。 */
-html[data-theme="dark"] td.term,
-html[data-theme="dark"] .layer-term--si,
-html[data-theme="dark"] .read-step__title { color: #E88270; }
-html[data-theme="dark"] .layer-node--here .layer-term--si { color: var(--color-white); }
-
-/* ---------- Hero 名称注（照碳基首页同名件，色转本域暖砂档） ---------- */
-.hero-name {
-    /* 与字标同比例收紧（同碳基首页） */
-    margin: calc(-0.175 * clamp(5.5rem, 13vw, 9.5rem)) 0 1.15rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-    color: rgba(255, 243, 238, 0.55);
-    line-height: 1.6;
-}
-.hero-name-en,
-.hero-name-zh { white-space: nowrap; }
-.hero-name-en-wrap { white-space: nowrap; }
-.hero-name-sep { margin: 0 0.55rem; color: rgba(255, 226, 216, 0.58); }
-a.hero-name { display: block; text-decoration: none; }
-a.hero-name:hover .hero-name-en,
-a.hero-name:hover .hero-name-zh,
-a.hero-name:focus-visible .hero-name-en,
-a.hero-name:focus-visible .hero-name-zh {
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 226, 216, 0.32);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-}
-a.hero-name:focus-visible { outline: 2px solid var(--color-amber-500); outline-offset: 4px; }
-@media (max-width: 600px) {
-    .hero-name { margin: -0.85rem 0 1rem; font-size: var(--text-2xs); letter-spacing: 0.06em; }
-    .hero-name-en-wrap { display: block; }
-    .hero-name-zh { display: block; margin-top: 0.2rem; }
-    /* 两行排版时竖线只剩行尾一根孤线，窄屏去掉 */
-    .hero-name-sep { display: none; }
+@media print {
+  .topic-tools { display: none; }
+  .topic-group details { break-inside: avoid; }
 }

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="shared.css?v=20261207b">
 <link rel="icon" href="../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
 <link rel="icon" href="../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="../shared/pages/silicon-index.css?v=be34dda8">
+<link rel="stylesheet" href="../shared/pages/silicon-index.css?v=fdbc0e04">
 <!-- 无 JS 兜底：滚动渐显元素默认可见，避免内容永久隐藏 -->
 <noscript><link rel="stylesheet" href="../shared/pages/home-local.css">
 </noscript>
@@ -192,6 +192,58 @@
   </blockquote>
 </section>
 
+<section id="intelligence" class="home-section" aria-labelledby="intelligence-title">
+  <div class="section-head">
+    <span class="tech-label" lang="en">Working Definition</span>
+    <h2 id="intelligence-title">智能的工作定义</h2>
+  </div>
+  <div class="def-body">
+    <p class="def-main"><strong>智能</strong>，是系统在变化的环境中，为维持自身有序存在、实现所承担的目标，<strong>感知资源状态</strong>、<strong>调度资源</strong>、<strong>协调各项功能</strong>，并在必要时<strong>重塑功能结构</strong>的能力。</p>
+    <p class="def-ops">在功能系统层，INTRE 用<strong>门控、调制、校准、重联</strong>四类操作，描述如何干预系统的运行与结构。</p>
+    <details class="deriv">
+      <summary><span class="openlabel">这一定义从何而来？</span><span class="closelabel">收起定义说明</span><span class="cue" aria-hidden="true"></span></summary>
+      <div class="explain">
+        <p class="story">一份报告即将提交，团队发现两条证据互相矛盾。离截止时间只剩十分钟。团队要怎样处理这次冲突？如果同样的遗漏一再发生，又该改变什么？</p>
+        <section>
+          <h3 id="state-basis"><i aria-hidden="true">01</i> 怎样描述此刻的系统？</h3>
+          <p>要判断团队能做什么，先看各项功能由谁承担、有什么资源、资源怎样分配，以及哪些结构影响分配。INTRE 用 <a href="../pmfs/#mrds">M-R-D-S</a> 表达这四个问题。</p>
+          <dl class="rel">
+            <dt><b>M</b>模块</dt><dd>谁负责查找、判断和复核？这些功能可能由同一人兼任，也可能由多人共同承担。</dd>
+            <dt><b>R</b>资源</dt><dd>还剩多少时间？谁有权调取原始记录？团队以为可用的资源，实际能调用多少？</dd>
+            <dt><b>D</b>调度</dt><dd>此刻谁在查证、谁在等待？有限的时间分给了哪些工作？</dd>
+            <dt><b>S</b>结构</dt><dd>什么情况下必须复核？谁可以复核谁？查证与提交按什么顺序进行？</dd>
+          </dl>
+        </section>
+        <section>
+          <h3 id="ability-basis"><i aria-hidden="true">02</i> 怎样从状态判断能力？</h3>
+          <p>团队还剩十分钟，不代表它知道还剩十分钟。知道时间有限，也不保证它能及时把人手从排版调到查证。只有改变任务条件，再观察团队怎样应对，才能判断它具备哪些能力。</p>
+          <p>要调度有限的资源，系统需要知道哪些资源可用。要让查证和交付相互配合，还需要协调不同功能。若每次交接都漏掉同一项核查，再多给时间也未必有用，这时就要考察系统能否改变规则、连接或程序。</p>
+          <p>完成眼前的任务和维持系统的有序运行，有时会发生冲突。全员赶工或许能保住这次交付，却会让下一班无人接手。系统如何权衡这两个目标，仍是开放问题。</p>
+        </section>
+        <section>
+          <h3 id="op-basis"><i aria-hidden="true">03</i> 怎样辨认一次干预？</h3>
+          <p>INTRE 按操作直接改变的对象区分四类干预，合称 <a href="../pmfs/#gmar">G-M-A-R</a>。同一场核查可以用到其中一种，也可以组合使用。</p>
+          <dl class="rel ops">
+            <dt><b>G</b>门控</dt><dd><strong>改变进程的启停。</strong>暂停提交，启动已有的复核程序。</dd>
+            <dt><b>M</b>调制</dt><dd><strong>改变可用资源量。</strong>将本轮可用的核查时间从十分钟延长到二十分钟。</dd>
+            <dt><b>A</b>校准</dt><dd><strong>改变规则内容。</strong>把验收条件改为“证据相互矛盾时，须核对原始记录”。</dd>
+            <dt><b>R</b>重联</dt><dd><strong>改变连接关系。</strong>让复核员与原始记录提供者建立直接联系，减少对转述的依赖。</dd>
+          </dl>
+          <p>一次临时叫停和一次规则修改，都可能让团队当场纠错。下一次遇到类似矛盾，撤去外部提醒，团队还会主动复核吗？</p>
+        </section>
+        <aside>
+          <strong>检验边界</strong><p>可以先观察功能如何协同，再检验它们是否形成了稳定模块。一次成功也不能证明四类操作已经穷尽所有干预。INTRE 需要在结果揭晓前预测，改变哪个条件会有帮助，何时反而有害。</p>
+        </aside>
+        <div class="def-actions">
+          <button type="button" id="fold" hidden>收起说明 ↑</button>
+          <a href="isce/#definition">前往 22 号工程</a>
+          <a href="#questions">继续阅读三大研究问题 ↓</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="home-section" id="questions" aria-labelledby="research-questions">
   <div class="section-head">
     <span class="tech-label" lang="en">Research Questions</span>
@@ -239,7 +291,7 @@
       <a href="#topics-3">智能演化学的六个议题 <span aria-hidden="true">↓</span></a>
     </article>
   </div>
-  <p class="study-note">智能发生学、智能动力学与智能演化学是三个候选研究方向。<br>我们用 <a href="../pmfs/#mrds">M-R-D-S</a> 描述模块、资源、调度与结构，用 <a href="../pmfs/#gmar">G-M-A-R</a> 描述门控、调制、校准与重联四类操作。</p>
+  <p class="study-note">智能发生学、智能动力学与智能演化学是三个候选研究方向。</p>
 </section>
 
 <section class="home-section" id="topics" aria-labelledby="agenda">
@@ -522,6 +574,15 @@
 <script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
 <script>
 (() => {
+  const definition = document.querySelector('#intelligence .deriv');
+  const fold = definition.querySelector('#fold');
+  fold.addEventListener('click', () => {
+    definition.open = false;
+    definition.querySelector('summary').focus({ preventScroll: true });
+    document.getElementById('intelligence').scrollIntoView();
+  });
+  fold.hidden = false;
+
   const button = document.getElementById('topic-toggle');
   const topics = [...document.querySelectorAll('#topic-grid details')];
   const update = () => {
@@ -541,6 +602,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
 
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=986e5cb1" defer></script>
+    <script src="../shared/glossary-dock.js?v=7f72ebe3" defer></script>
 </body>
 </html>

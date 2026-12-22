@@ -238,3 +238,52 @@
   .topic-tools { display: none; }
   .topic-group details { break-inside: avoid; }
 }
+
+/* 智能的工作定义 */
+#main-content #intelligence { max-width: 820px; margin-inline: auto; border-block: 1px solid var(--border-subtle); padding: clamp(28px,3vw,44px) 0 22px; }
+#main-content #intelligence .section-head { margin: 0 auto 22px; }
+#intelligence .def-body { max-width: 740px; margin: auto; color: var(--ink); }
+#intelligence p { margin: 0; text-wrap: pretty; line-height: 1.95; font-size: 16px; color: var(--ink); }
+#intelligence .def-main { color: var(--ink-strong); font-size: clamp(17px,1.65vw,21px); line-height: 1.95; font-weight: 500; text-wrap: balance; }
+#intelligence strong { color: var(--accent-ink); font-weight: 650; }
+#intelligence .def-ops { margin-top: 14px; color: var(--ink-muted); }
+#intelligence .def-ops strong { color: var(--ink-strong); white-space: nowrap; }
+#intelligence .deriv { margin: 18px 0 0; }
+#intelligence summary { cursor: pointer; width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 12px; list-style: none; font-weight: 600; font-size: 15px; color: var(--accent-ink); min-height: 46px; }
+#intelligence summary::-webkit-details-marker { display: none; }
+#intelligence .cue { border: 1px solid var(--border-subtle); border-radius: 50%; width: 25px; height: 25px; display: grid; place-content: center; }
+#intelligence .cue:before { content: ""; width: 7px; height: 7px; transform: rotate(45deg); border-right: 1.7px solid; border-bottom: 1.7px solid; margin-top: -4px; }
+#intelligence summary:hover .cue { background: var(--accent-ink); color: var(--paper); }
+#intelligence .deriv[open] .cue { transform: rotate(180deg); }
+#intelligence .deriv[open] .openlabel, #intelligence .deriv:not([open]) .closelabel { display: none; }
+#intelligence .story { padding: 18px 23px; border-left: 3px solid var(--accent-ink); background: var(--bg-surface); margin: 14px 0 24px; }
+#intelligence .explain h3 { display: flex; align-items: baseline; gap: 14px; text-align: left; letter-spacing: .01em; color: var(--ink-strong); font-size: clamp(19px,2vw,23px); line-height: 1.5; font-weight: 650; margin: 32px 0 14px; }
+#intelligence .explain i, #intelligence .rel b { font: 600 15px var(--font-mono); color: var(--accent-ink); }
+#intelligence .rel { display: grid; grid-template-columns: 125px 1fr; gap: 0; margin: 18px 0 0; }
+#intelligence .rel dd, #intelligence .rel dt { border-top: 1px solid var(--border-faint); margin: 0; padding: 13px 0; line-height: 1.86; font-size: 15px; }
+#intelligence .rel dt { font-weight: 600; color: var(--ink-strong); }
+#intelligence .rel b { margin-right: 17px; }
+#intelligence .rel dd strong { color: var(--ink-strong); }
+#intelligence .explain p+p, #intelligence .explain dl+p { margin-top: 12px; }
+#intelligence .explain aside { margin: 25px 0 17px; padding: 16px 20px; border: 1px solid var(--border-subtle); border-radius: 12px; }
+#intelligence aside p { font-size: 15px; color: var(--ink-muted); margin-top: 6px; }
+#intelligence .def-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+#intelligence .def-actions button, #intelligence .def-actions a { padding: 0; color: var(--accent-ink); border: 0; cursor: pointer; background: none; font: 600 14px var(--font-body); text-decoration: none; line-height: 2.5; }
+#intelligence .def-actions button:hover, #intelligence .def-actions a:hover { text-decoration: underline; }
+#intelligence :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+#intelligence .def-main strong { white-space: nowrap; }
+
+#intelligence .explain p a { color: var(--accent-ink); white-space: nowrap; text-underline-offset: .2em; }
+@media (max-width: 650px) {
+  #intelligence .rel { display: block; }
+  #intelligence .rel dt { padding-bottom: 0; }
+  #intelligence .rel dd { padding-top: 3px; border: 0; }
+  #intelligence .rel b { margin-right: 9px; }
+  #intelligence .def-ops, #intelligence .explain p { font-size: 15px; }
+  #intelligence .story { padding: 14px; }
+  #intelligence .explain h3 { gap: 10px; }
+}
+@media print {
+  #intelligence summary, #intelligence .def-actions { display: none!important; }
+  #main-content #intelligence { padding: 0; }
+}

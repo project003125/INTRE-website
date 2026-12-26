@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f7fb">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
     <title>复核 · INTRE</title>
-    <meta name="description" content="INTRE 复核收录核心预测、检验路径、ACT 与 IET 读者版、研究材料和修正记录。">
+    <meta name="description" content="INTRE 复核公布科学研究与范式建设七项原则及公开承诺，收录核心预测、检验路径、ACT 与 IET 读者版、研究材料和修正记录。">
     <meta property="og:title" content="复核 · INTRE">
-    <meta property="og:description" content="查阅研究预测、制度与透明度、复现材料和争鸣修正记录。">
+    <meta property="og:description" content="查阅七项原则与公开承诺、研究预测、复现材料和争鸣修正记录。">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
     <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="../shared/domain-switch.css?v=4f89f614">
     <link rel="stylesheet" href="../shared/pages/research-local.css">
     <link rel="stylesheet" href="../shared/pages/page-header.css">
-    <link rel="stylesheet" href="review.css">
+    <link rel="stylesheet" href="review.css?v=57759ba2">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -54,7 +54,7 @@
         <div class="page-header">
             <div class="page-header-inner">
                 <h1>复核</h1>
-                <p class="sub">查阅研究依据、协作规则与修正记录。</p>
+                <p class="sub">查阅研究原则、检验依据与修正记录。</p>
                 <div class="stats">
                     <span><i class="fas fa-file-lines" aria-hidden="true"></i> 4 份研究文档</span>
                     <span><i class="fas fa-route" aria-hidden="true"></i> 4 条检验路径</span>
@@ -62,6 +62,26 @@
                 </div>
             </div>
         </div>
+
+        <section class="pledge" aria-labelledby="principles">
+            <h2 id="principles">科学研究与范式建设基本原则</h2>
+            <p class="pledge-limit">不得以维护和谐为由降低科学标准，也不得以追求科学真理为由制造可以避免的伤害。</p>
+            <dl>
+                <div><dt>尊重已有知识</dt><dd>讲清对方最有力的解释和成果。</dd></div>
+                <div><dt>坚持理论创新</dt><dd>有依据，就可以质疑根本前提。</dd></div>
+                <div><dt>坚持公平检验</dt><dd>同等条件，接受平局或失败。</dd></div>
+                <div><dt>主动接受纠错</dt><dd>事先说清什么证据能推翻主张。</dd></div>
+                <div><dt>维护研究者尊严</dt><dd>批评论点，尊重异议者。</dd></div>
+                <div><dt>降低转型代价</dt><dd>讲清旧成果如何继续用。</dd></div>
+                <div><dt>增进共同福祉</dt><dd>看谁受益、谁担风险，尊重选择。</dd></div>
+            </dl>
+            <p class="pledge-text"><strong>公开承诺</strong>以上原则同样适用于 INTRE 自身。任何人均可依据这些原则，审查我们的理论、研究方法、学术批评与公开行为，并对违反原则之处提出异议。</p>
+            <div class="pledge-links">
+                <a href="../standards/#principles">查看完整准则</a>
+                <a href="../standards/#corrections">提出异议</a>
+                <a href="debate/#changes">查阅修正记录</a>
+            </div>
+        </section>
 
         <div class="review-layout">
             <nav class="review-nav" aria-label="复核目录">
@@ -112,7 +132,7 @@
             </section>
             <section aria-labelledby="standards">
                 <h2 id="standards"><span>02</span>制度与透明度</h2>
-                <p>观点和文字由谁形成？证据如何标注？ <a href="../standards/">制度导读 →</a></p>
+                <p><a href="#principles">七项原则与公开承诺</a> · 观点和文字由谁形成？证据如何标注？ <a href="../standards/">制度导读 →</a></p>
                 <ul>
                     <li class="resource"><a href="../standards/act/v1.3.1/"><strong>作者身份与协作 · ACT</strong><span>ACT v1.3.1 · 读者版 →</span></a></li>
                     <li class="resource"><a href="../standards/#sources"><strong>来源与引用</strong><span>引文、转述与学术致谢 →</span></a></li>
@@ -152,7 +172,7 @@
                 <ul>
                     <li><strong>版本会动。</strong>这些是研究中的快照，标注了版本与日期；引用具体数字时请注明文件名、版本和章节。</li>
                     <li><strong>证据分阶。</strong>模型间一致性不能证明分类正确。逻辑审查不能证明实际效果。框架尚待实证，不构成临床承诺。</li>
-                    <li><strong>欢迎拆台。</strong>证伪条件已公开，按它推翻比按印象质疑更省双方时间；勘误与反驳可通过 <a href="https://github.com/project003125/INTRE-website/issues">GitHub Issues</a> 提交。</li>
+                    <li><strong>欢迎提出异议。</strong>可指明原文、依据或反例，也可以就我们的研究和公开行为提出质疑。请勿公开敏感信息。可通过 <a href="https://github.com/project003125/INTRE-website/issues">GitHub Issues</a> 提交。</li>
                 </ul>
             </div>
         </div>
@@ -180,6 +200,6 @@
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
     <script src="review.js" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=986e5cb1" defer></script>
+    <script src="../shared/glossary-dock.js?v=b86eec44" defer></script>
 </body>
 </html>

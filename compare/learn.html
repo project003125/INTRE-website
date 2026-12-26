@@ -36,6 +36,46 @@
 #goals td:nth-child(2):before,#goals td:nth-child(3):before{display:block;color:var(--teal);font-size:12px;font-weight:700}
 #goals td:nth-child(2):before{content:"变量研究可以做什么"}#goals td:nth-child(3):before{content:"何时还要看过程"}
 }
+/* 首页总表 */
+#comparison,#practice,#comparison-title,#goal-title{scroll-margin-top:calc(var(--topbar) + 18px)}
+#comparison{margin:44px auto 55px;line-height:1.75}
+#comparison h2,#goal-title,#practice>h2{font:700 clamp(25px,3vw,34px)/1.35 var(--serif);margin:8px 0 14px}
+.matrix-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#comparison p{color:var(--ink-soft);font-size:16px;margin:12px 0 20px}
+#comparison p:last-child{color:var(--muted);font-size:14px;margin:16px 0 20px}
+#comparison p:last-child strong{color:var(--ink)}
+.matrix-table{width:100%;border-spacing:0;table-layout:fixed;font-size:14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}
+.matrix-table :is(td,th){padding:12px 13px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border:0;line-height:1.65}
+.matrix-table th{background:var(--surface-3);position:sticky;top:var(--topbar);z-index:3;box-shadow:0 1px 0 var(--line-strong);font-size:15px}
+.matrix-table th:first-child{width:18%;border-radius:11px 0 0 0}.matrix-table th:last-child{border-radius:0 11px 0 0}
+.matrix-table th:nth-child(2){color:var(--accent-deep)}.matrix-table th:nth-child(3){color:var(--teal-deep)}
+.matrix-table td{border-top:1px solid var(--line);color:var(--ink-soft)}
+.matrix-table td:first-child{color:var(--ink);font-weight:650}
+.matrix-table td:first-child span{display:block;font:12px var(--mono);color:var(--muted);margin-bottom:4px}
+.matrix-table td:last-child{background:var(--surface-2)}
+.matrix-table tr:nth-child(8) td,.matrix-table tr:nth-child(12) td,.matrix-table tr:nth-child(16) td{border-top:2px solid var(--line-strong)}
+.matrix-table tbody tr:last-child td{background:var(--teal-soft);color:var(--teal-deep);font-weight:650}
+.matrix-table tbody tr:last-child td:first-child{border-radius:0 0 0 11px}.matrix-table tbody tr:last-child td:last-child{border-radius:0 0 11px 0}
+.matrix-table tbody tr:hover td{background:var(--teal-soft)}
+.matrix-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.matrix-links a,.matrix-download{display:inline-block;border:1px solid var(--line-strong);padding:8px 13px;color:var(--teal-deep);background:var(--surface);border-radius:8px;font:600 14px/1.55 var(--sans);text-decoration:none}
+.matrix-links a:hover,.matrix-download:hover{border-color:var(--teal)}
+#practice{margin-top:44px}#series{margin-top:12px}
+@media(min-width:1280px){#comparison{width:min(1000px,calc(90vw - 298px));position:relative;left:50%;transform:translateX(-50%)}.matrix-table{font-size:15px}}
+@media(max-width:760px){
+.matrix-table,.matrix-table tbody,.matrix-table tr,.matrix-table td{display:block;width:100%;border:0;background:none}
+.matrix-table thead{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+.matrix-table tbody tr{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.matrix-table tbody tr td{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:start;gap:6px;font-size:15px;padding:10px 13px;border-top:0!important}
+.matrix-table tbody tr td:first-child{display:flex;align-items:center;gap:12px;background:var(--surface-3);font-size:17px}
+.matrix-table td:first-child span{margin:0}.matrix-table td:not(:first-child)::before{font-size:13px;font-weight:650;line-height:1.9}
+.matrix-table td:nth-child(2)::before{content:"变量范式";color:var(--accent-deep)}.matrix-table td:nth-child(3)::before{content:"状态范式";color:var(--teal-deep)}.matrix-table td:nth-child(4)::before{content:"两者关系";color:var(--muted)}
+.matrix-table tbody tr:last-child td{border-radius:0}
+}
+@media print{.matrix-table th{position:static}.matrix-table tr{break-inside:avoid}}
+
+#comparison.table-responsive{overflow:visible}
+@media(max-width:760px){#comparison .matrix-top{gap:4px}#comparison .matrix-download{padding:5px 9px;font-size:13px}#comparison .eyebrow{font-size:12px;letter-spacing:.05em}}
 </style>
 </head>
 <body data-page="index">
@@ -56,7 +96,7 @@
 </header>
 <div class="reading-bar"><span id="readingBar"></span></div>
 <div class="shell">
-  <div class="page-wrap" data-page="index"><aside class="sidebar" id="sidebar-index"><div class="side-head"><div class="side-eyebrow">INTRE · PHENO</div><h2 class="side-title">双范式对比</h2><p class="side-sub">从两次走神报告到双范式协作</p></div><nav aria-label="十步学习路径"><div class="side-section">十步学习路径</div><a class="side-link trail" href="#step-01">四个目标<small>01</small></a><a class="side-link trail" href="#step-02">描述单位<small>02</small></a><a class="side-link trail" href="#step-03">变量研究<small>03</small></a><a class="side-link trail" href="#step-04">已有成就<small>04</small></a><a class="side-link trail" href="#step-05">范式分工<small>05</small></a><a class="side-link trail" href="#step-06">证据要求<small>06</small></a><a class="side-link trail" href="#step-07">强模型<small>07</small></a><a class="side-link trail" href="#step-08">能力边界<small>08</small></a><a class="side-link trail" href="#step-09">状态方案<small>09</small></a><a class="side-link trail" href="#step-10">增量检验<small>10</small></a><a class="side-link" href="#quiz-index">总览自测<small>5 题</small></a></nav><div class="side-section">按系列查阅</div><a class="side-link" href="#page-mod" data-goto-page="mod">变量研究<small>MOD</small></a><a class="side-link" href="#page-smod" data-goto-page="smod">状态研究<small>SMOD</small></a><a class="side-link" href="#page-disc" data-goto-page="disc">专题讨论<small>DISC</small></a><a class="side-link" href="#page-meta" data-goto-page="meta">方法反思<small>META</small></a><a class="side-link" href="#page-app" data-goto-page="app">工具与算例<small>APP</small></a><div class="sidebar-foot">03 · 现象层对接<br>总览与 41 篇分课</div></aside><main class="main"><div class="main-inner"><div id="overview-prose"><section class="entry" id="top">
+  <div class="page-wrap" data-page="index"><aside class="sidebar" id="sidebar-index"><div class="side-head"><div class="side-eyebrow">INTRE · PHENO</div><h2 class="side-title">双范式对比</h2><p class="side-sub">从两次走神报告到双范式协作</p></div><a class="side-link" href="#goals">四大目标<small>导读</small></a><a class="side-link" href="#comparison">双范式总对比表<small>16 项</small></a><nav aria-label="十步学习路径"><div class="side-section">十步学习路径</div><a class="side-link trail" href="#step-01">四个目标<small>01</small></a><a class="side-link trail" href="#step-02">描述单位<small>02</small></a><a class="side-link trail" href="#step-03">变量研究<small>03</small></a><a class="side-link trail" href="#step-04">已有成就<small>04</small></a><a class="side-link trail" href="#step-05">范式分工<small>05</small></a><a class="side-link trail" href="#step-06">证据要求<small>06</small></a><a class="side-link trail" href="#step-07">强模型<small>07</small></a><a class="side-link trail" href="#step-08">能力边界<small>08</small></a><a class="side-link trail" href="#step-09">状态方案<small>09</small></a><a class="side-link trail" href="#step-10">增量检验<small>10</small></a><a class="side-link" href="#series">五个系列<small>41 篇</small></a><a class="side-link" href="#practice">组合练习<small>试算</small></a><a class="side-link" href="#quiz-index">总览自测<small>5 题</small></a></nav><div class="side-section">按系列查阅</div><a class="side-link" href="#page-mod" data-goto-page="mod">变量研究<small>MOD</small></a><a class="side-link" href="#page-smod" data-goto-page="smod">状态研究<small>SMOD</small></a><a class="side-link" href="#page-disc" data-goto-page="disc">专题讨论<small>DISC</small></a><a class="side-link" href="#page-meta" data-goto-page="meta">方法反思<small>META</small></a><a class="side-link" href="#page-app" data-goto-page="app">工具与算例<small>APP</small></a><div class="sidebar-foot">03 · 现象层对接<br>总览与 41 篇分课</div></aside><main class="main"><div class="main-inner"><div id="overview-prose"><section class="entry" id="top">
 <div class="eyebrow">双范式对比　 / 　十步学习路径</div>
 <h1>两次走神，<br>该怎样帮？</h1>
 <p>读者两次说自己走神了。老师该让他歇一会儿，还是给一句接上前文的提示？</p>
@@ -70,9 +110,9 @@
 </svg>
 <div>两端是回答，虚线是两种可能。中间发生了什么？</div>
 </div>
-<div class="begin"><a id="startRoute" href="#step-01">从第 1 步开始 →</a><a href="#series">查阅五个系列</a><span id="walkcount" aria-live="polite">已学 0 / 10</span></div>
+<div class="begin"><a id="startRoute" href="#step-01">从第 1 步开始 →</a><a href="#comparison">看总对比表</a><a href="#series">查阅五个系列</a><span id="walkcount" aria-live="polite">已学 0 / 10</span></div>
 </section>
-<div id="goals" class="prose"><p>表现相同，过程可能不同。要选帮助，可以直接比较效果。要解释帮助为什么奏效，还得说明哪一步发生了变化，并事先说出怎样看得出来。</p>
+<section id="goals" class="prose"><h2 id="goal-title">心理学的四大目标</h2><p>表现相同，过程可能不同。要选帮助，可以直接比较效果。要解释帮助为什么奏效，还得说明哪一步发生了变化，并事先说出怎样看得出来。</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -104,7 +144,116 @@
 </tr>
 </tbody>
 </table></div>
-<p>这两份工作可以由同一个模型完成。研究功能过程有明确理由，统一架构能否少走弯路、INTRE 能否做到，仍须分开检验。</p></div><div class="walkhead" id="route"><div class="eyebrow">学习路径　/　10 步</div><h2>沿着同一个问题往下走</h2><p>读完每一步，先想想自己的答案。链接通向相关分课，随时可以回来。</p></div><section id="step-01" class="way"><div class="ordinal">01</div><div class="waybody"><div class="eyebrow">四个目标</div><h2 id="topic-01">老师到底想知道什么？</h2><p>“我又走神了。”老师想记下这件事，还想知道为什么、下一段会怎样、此刻怎么帮。四个问题看起来挨得很近，答案却各有各的证据。</p><p>描述可通约，先让不同记录能对照。解释达机制，要说清哪一环怎样起作用。预测到个体，要用这个人接下来的表现核对。干预中靶点，还要查行动实际改变了哪一环。</p><details class="reveal"><summary>知道班里有多少人答错，足以安排复习。能凭这个数断定眼前这位读者忘了前提吗？</summary><p>不能。班级平均没有告诉我们这个人当时还记得什么。先查两次回答各指哪一刻。</p></details><div class="subread"><p><a class="deep" href="#ch-disc-02" data-goto-page="disc" data-chapter="disc-02">DISC-02 逻辑链</a>　·　<a class="deep" href="#ch-mod-00" data-goto-page="mod" data-chapter="mod-00">MOD-00 七模块地图</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="01">标记已学</button><a href="#step-02">下一步 →</a></div></div></section><section id="step-02" class="way"><div class="ordinal">02</div><div class="waybody"><div class="eyebrow">描述单位</div><h2 id="topic-02">两声“是”，能算几次走神？</h2><p>10:00 和 10:05，老师各问一次“此刻走神了吗”。两次都答“是”。可能五分钟都没接上，也可能中间读懂过，后来又断了。</p><p>先约定要数回答、时长还是发作段数。两次报告可以直接计数。要数段，还得约好怎样才算恢复。不同记录之间有可靠的换算办法，局部对照也够用。</p><details class="reveal"><summary>假定每次回答都准确反映当下。10:02 能独立接上前文，说明了什么？</summary><p>按“重新接上就算恢复”的约定，至少两段。还可能有更多反复。若那一刻仍走神，也不能排除别的时点曾恢复。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-02" data-goto-page="mod" data-chapter="mod-02">MOD-02 构念与测量</a>　·　<a class="deep" href="#ch-disc-07" data-goto-page="disc" data-chapter="disc-07">DISC-07 变量四层</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="02">标记已学</button><a href="#step-03">下一步 →</a></div></div></section><section id="step-03" class="way"><div class="ordinal">03</div><div class="waybody"><div class="eyebrow">变量研究</div><h2 id="topic-03">把回答记成 1，研究就定型了吗？</h2><p>每次走神记 1，没走神记 0，没回答另记。研究者可以看走神和答错的关系，也可以追踪一个人何时从听懂转为没听懂。</p><p>这里把围绕属性取值及其关系来组织证据的做法称为变量研究。写公式用到变量、用变量组织知识、认定某个变量就是原因，是三件不同的事。</p><details class="reveal"><summary>给“接上前文”取名 X，这就解释了读者为什么答错吗？</summary><p>名字只告诉读者要追踪什么。还得交代如何知道 X、它怎样变化、改变它会有什么后果。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-01" data-goto-page="mod" data-chapter="mod-01">MOD-01 哲学预设</a>　·　<a class="deep" href="#ch-mod-04" data-goto-page="mod" data-chapter="mod-04">MOD-04 统计与建模</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="03">标记已学</button><a href="#step-04">下一步 →</a></div></div></section><section id="step-04" class="way"><div class="ordinal">04</div><div class="waybody"><div class="eyebrow">已有成就</div><h2 id="topic-04">还没弄清原因，能先帮上忙吗？</h2><p>给同一个人安排许多可比较的阅读时段，随机选一些时段给一句提示，其余照常。记录新题答对率，也记下打断多久。</p><p>在分配可靠、结果可比、上次提示不会干扰下次等条件下，可以先比较哪种做法平均更有用。测量校准、个体预报、动态建模也各有成熟办法。</p><details class="reveal"><summary>提示组答得更好，能说一定是提示的内容起了作用吗？</summary><p>可能只是停下来喘了口气。要分开内容和停顿，可以增加等时长、无关内容的对照。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-03" data-goto-page="mod" data-chapter="mod-03">MOD-03 设计与抽样</a>　·　<a class="deep" href="#ch-mod-05" data-goto-page="mod" data-chapter="mod-05">MOD-05 因果识别</a>　·　<a class="deep" href="#ch-app-01" data-goto-page="app" data-chapter="app-01">APP-01 工具箱</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="04">标记已学</button><a href="#step-05">下一步 →</a></div></div></section><section id="step-05" class="way"><div class="ordinal">05</div><div class="waybody"><div class="eyebrow">范式分工</div><h2 id="topic-05">选对了帮助，为什么还要追问过程？</h2><p>如果问题只是“要不要提示”，直接比较效果可能已经够了。如果还要说“提示让他重新想起前提”，就得知道原来卡在哪里、后来哪一步变了。</p><p>这就是研究功能系统的理由。变量研究擅长量准表现、找规律、验效果。状态研究尝试接起各环节，说明状态怎样变化。双方靠能观察到的后果核对，同一套模型也可以兼做两项工作。</p><details class="reveal"><summary>需要解释过程，就必须先接受 INTRE 的整套架构吗？</summary><p>只要求说明过程并接受检验。跨任务共用一套架构是否更好、INTRE 能否做到，都留待比较。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-01" data-goto-page="smod" data-chapter="smod-01">SMOD-01 层级</a>　·　<a class="deep" href="#ch-smod-06" data-goto-page="smod" data-chapter="smod-06">SMOD-06 测量与观测</a>　·　<a class="deep" href="#ch-disc-06" data-goto-page="disc" data-chapter="disc-06">DISC-06 分工收束</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="05">标记已学</button><a href="#step-06">下一步 →</a></div></div></section><section id="step-06" class="way"><div class="ordinal">06</div><div class="waybody"><div class="eyebrow">证据要求</div><h2 id="topic-06">哪两段经历可以先当成一样？</h2><p>给每段经历列一份“答案簿”。这一刻不帮、给提示、停一停，分别会带来怎样的结果？先固定人群、时间范围、行动和想看的结果。</p><p>如果两份答案在所有这些行动下的结果分布都相同，只为回答这些问题就可合并。换行动要重新核对。知道怎样分组、能从资料算出效果、能解释为何有效，三项要分开。</p><details class="reveal"><summary>改了试卷上的分数，就改变了读者对前文的理解吗？</summary><p>能推算改分后的总分，只说明计分规则清楚。若主张理解恢复了，就得预告独立新题等表现怎样改变。</p></details><div class="subread"><p><a class="deep" href="#ch-disc-11" data-goto-page="disc" data-chapter="disc-11">DISC-11 因果审查</a>　·　<a class="deep" href="#ch-disc-03" data-goto-page="disc" data-chapter="disc-03">DISC-03 可检验范围</a>　·　<a class="deep" href="#ch-disc-04" data-goto-page="disc" data-chapter="disc-04">DISC-04 定义循环</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="06">标记已学</button><a href="#step-07">下一步 →</a></div></div></section><section id="step-07" class="way"><div class="ordinal">07</div><div class="waybody"><div class="eyebrow">强模型</div><h2 id="topic-07">变量模型也能把过程讲清楚吗？</h2><p>可以让动态模型同时跟踪“读到哪儿”和“能否取用前提”，也可以用选择和用时反推取证过程。把它们同 INTRE 的功能状态 Ψ 放到同一道题上。</p><p>三方拿到相同记录，也都能提出有根据的机制约束。如果把状态、更新、观测和行动规则完整地换一套符号写出来，预报可以完全一样。</p><details class="reveal"><summary>两套模型的旧预报相同，接下来比什么？</summary><p>比谁能在新结果揭晓前讲清依据、排除一种结果，或用更少的新资料修正错误。不能靠改名领取增量。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-06" data-goto-page="mod" data-chapter="mod-06">MOD-06 计算与预测</a>　·　<a class="deep" href="#ch-disc-01" data-goto-page="disc" data-chapter="disc-01">DISC-01 形式和含义</a>　·　<a class="deep" href="#ch-mod-08" data-goto-page="mod" data-chapter="mod-08">MOD-08 数学对比</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="07">标记已学</button><a href="#step-08">下一步 →</a></div></div></section><section id="step-08" class="way"><div class="ordinal">08</div><div class="waybody"><div class="eyebrow">能力边界</div><h2 id="topic-08">算不准，究竟是哪一步出了问题？</h2><p>设两类时段的记录都压缩成同一个回答总数，提示后答对率却是 0.85 和 0.60。只看这个总数，给两类的预报必定相同。猜中平均数 0.725，两端各差 0.125。</p><p>两端相距 0.25，同一个预报至少离其中一端 0.125。这个限制针对只看总数、还想分组预报的任务。换成 Ψ，只给总数也绕不过去。</p><details class="reveal"><summary>中间表现原来有记录，后来只保存总分，和从来没问过有何不同？</summary><p>前者要改保存和合并办法，后者要补观察。若资料齐全还错，再查模型假设、谁得到过帮助和换环境后哪些条件变了。</p></details><div class="subread"><p><a class="deep" href="#ch-meta-03" data-goto-page="meta" data-chapter="meta-03">META-03 失败方式</a>　·　<a class="deep" href="#ch-mod-08" data-goto-page="mod" data-chapter="mod-08">MOD-08 数学对比</a>　·　<a class="deep" href="#ch-disc-05" data-goto-page="disc" data-chapter="disc-05">DISC-05 观测代价</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="08">标记已学</button><a href="#step-09">下一步 →</a></div></div></section><section id="step-09" class="way"><div class="ordinal">09</div><div class="waybody"><div class="eyebrow">状态方案</div><h2 id="topic-09">读到“东门封闭”，为什么还答错？</h2><p>前文说运货车只能从东门进，车还在门外。后文说东门暂时封闭。读者能复述后一句，却答不出车能否进场。可能是没余力同时维持两句，也可能有余力却没想起前提。</p><p>INTRE 在这里提出两个可检查的条件。R 表示余力够不够，K 表示前提能否取用。换一个相近负荷的任务查余力，再看能否自己复述前提、解决同结构新题。两项也可能同时缺。</p><details class="reveal"><summary>如果提示只让原题答得更好，独立新题毫无改善呢？</summary><p>要重新检查是否泄题、一般提醒或练习起效。仅凭原题答对，不能判定前提取用已经恢复，更不能填满 Ψ 的 42 个坐标。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-02" data-goto-page="smod" data-chapter="smod-02">SMOD-02 状态语法</a>　·　<a class="deep" href="#ch-smod-03" data-goto-page="smod" data-chapter="smod-03">SMOD-03 操作语法</a>　·　<a class="deep" href="#ch-smod-05" data-goto-page="smod" data-chapter="smod-05">SMOD-05 动力学与引擎</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="09">标记已学</button><a href="#step-10">下一步 →</a></div></div></section><section id="step-10" class="way"><div class="ordinal">10</div><div class="waybody"><div class="eyebrow">增量检验</div><h2 id="topic-10">把停顿和提示合起来，值得吗？</h2><p>先把旧选项算清，再试一个没做过的组合。假定甲有余力但缺前提，乙两者都缺。给提示能补前提，停顿能否在答题前恢复余力，旧成绩没有告诉我们。</p><p>先写下预期，再核对新结果。让带交互项的变量模型使用相同假设，它也能算到同一个答案。多一条线索、选对行动、节省试错是三种不同的收益。</p><details class="reveal"><summary>如果把阅读规则搬到听课，受益的组刚好反过来，会怎样？</summary><p>沿用只提示甲的策略，平均净收益只剩 0.550，低于都提示的 0.625。这笔账假设甲乙各半，提示花 0.10，不帮答对率为 0.60，受益组提示后为 0.85，另一组仍为 0.60。共同架构要交代什么可以沿用，什么必须重新校准。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-07" data-goto-page="smod" data-chapter="smod-07">SMOD-07 干预与验证</a>　·　<a class="deep" href="#ch-disc-06" data-goto-page="disc" data-chapter="disc-06">DISC-06 分工收束</a>　·　<a class="deep" href="#ch-app-02" data-goto-page="app" data-chapter="app-02">APP-02 科学与工程</a>　·　<a class="deep" href="#ch-app-03" data-goto-page="app" data-chapter="app-03">APP-03 科学与制度</a></p></div><section class="trial" aria-label="组合行动练习">
+<p>这两份工作可以由同一个模型完成。研究功能过程有明确理由，统一架构能否少走弯路、INTRE 能否做到，仍须分开检验。</p></section><section id="comparison" class="table-responsive"><div class="matrix-top"><div class="eyebrow">全景对照　/　16 个维度</div><a class="matrix-download" href="../downloads/#g-compare">下载总表与离线版 ↓</a></div><h2 id="comparison-title">双范式总对比表</h2><p>两条路线都想理解人、帮助人。变量研究常从“哪些因素一起变”问起，状态研究常从“哪些环节在配合”问起。同一项研究可以把两种问题都问完。</p>
+<table class="matrix-table" aria-labelledby="comparison-title">
+<thead>
+<tr>
+<th>比较维度</th>
+<th>变量范式</th>
+<th>状态范式</th>
+<th>两者的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span>01</span>共同目标</td>
+<td>描述、解释、预测、干预</td>
+<td>描述、解释、预测、干预</td>
+<td>共同追求四大科学目标</td>
+</tr>
+<tr>
+<td><span>02</span>研究视角</td>
+<td>人的心理属性及其相互关系</td>
+<td>心理功能怎样组织、运行和变化</td>
+<td>从不同侧面研究同一个人</td>
+</tr>
+<tr>
+<td><span>03</span>核心问题</td>
+<td>哪些因素有关？改变什么会产生什么效果？</td>
+<td>系统怎样运行？哪些环节发生了变化？</td>
+<td>发现规律能引出过程假设，过程假设也能预告新规律</td>
+</tr>
+<tr>
+<td><span>04</span>基本描述单位</td>
+<td>变量及其取值</td>
+<td>功能状态及其变化</td>
+<td>组织研究的两种起点</td>
+</tr>
+<tr>
+<td><span>05</span>概念定义</td>
+<td>结合理论含义、测量规则和变量之间的关系来界定</td>
+<td>结合功能角色、作用条件和在系统中的位置来界定</td>
+<td>两边都要说明含义，并接受检验</td>
+</tr>
+<tr>
+<td><span>06</span>知识组织</td>
+<td>围绕变量及其关系积累研究成果</td>
+<td>围绕功能系统及其运行规则积累研究成果</td>
+<td>共用一套架构能否减少重复工作，还需比较</td>
+</tr>
+<tr>
+<td><span>07</span>数学表达</td>
+<td>概率分布、变量关系、因果结构、动态模型等</td>
+<td>状态空间、观测映射、状态转移和行动规则等</td>
+<td>数学表达可以重叠，完整保留规则时甚至可以等价</td>
+</tr>
+<tr>
+<td><span>08</span>描述可通约</td>
+<td>建立共同量尺，让不同测量结果可以比较</td>
+<td>建立功能参照，让不同表现背后的过程可以比较</td>
+<td>分数能换算，仍要查它们是否反映同一过程</td>
+</tr>
+<tr>
+<td><span>09</span>解释达机制</td>
+<td>识别因果关系，建立并检验局部或系统机制模型</td>
+<td>说明各功能环节怎样共同产生心理现象</td>
+<td>双方都能研究机制，都要提出能区分不同解释的证据</td>
+</tr>
+<tr>
+<td><span>10</span>预测到个体</td>
+<td>利用个人历史、动态关系和其他信息预测</td>
+<td>根据当前功能状态和演化规则预测</td>
+<td>用同一个人后来的表现核对，看谁在什么条件下更准</td>
+</tr>
+<tr>
+<td><span>11</span>干预中靶点</td>
+<td>确定什么行动对什么人有效</td>
+<td>解释行动改变了哪个功能环节，后果怎样传递</td>
+<td>既查帮助是否有效，也查是否通过预想的环节起效</td>
+</tr>
+<tr>
+<td><span>12</span>证据要求</td>
+<td>测量质量、模型检验、因果识别、样本外验证</td>
+<td>状态辨识、功能约束、过程预测、干预验证</td>
+<td>都要说清什么结果会推翻自己的判断</td>
+</tr>
+<tr>
+<td><span>13</span>典型困难</td>
+<td>关键区别可能在测量、归类或建模时丢失</td>
+<td>功能划分可能错误，状态难以辨识，架构可能过于复杂</td>
+<td>双方都可能出现理论错误和技术错误</td>
+</tr>
+<tr>
+<td><span>14</span>具体实现</td>
+<td>心理测量、结构方程、动态结构方程模型（DSEM）、因果模型、计算模型等</td>
+<td>INTRE 提出的 M-R-D-S、G-M-A-R、功能状态 Ψ 和计算引擎 PSCE 等</td>
+<td>在相同任务、资料和条件下检验具体模型</td>
+</tr>
+<tr>
+<td><span>15</span>科学增量</td>
+<td>寻找新规律，改善预测和干预效果</td>
+<td>尝试发现机制、跨任务复用知识、预判新情境</td>
+<td>核算多解决了什么、付出多少成本，允许平手或表现变差</td>
+</tr>
+<tr>
+<td><span>16</span>总体关系</td>
+<td>主要围绕心理属性及其关系组织研究</td>
+<td>主要围绕心理功能系统组织研究</td>
+<td>范式分工、能力交叉、相互检验、协同积累</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较说明</strong>　表中概括的是两种研究取向各自常从哪里入手，不限定能力上限。INTRE 是状态范式的一种候选实现，其科学价值仍需独立检验。欢迎指出具体一行的异议，给出反例、替代解释或复核结果。若改变了条件，请说明改了哪一项。</p><div class="matrix-links"><a href="#route">沿十步看依据 →</a><a href="#practice">试算行动收益</a></div></section><div class="walkhead" id="route"><div class="eyebrow">学习路径　/　10 步</div><h2>沿着同一个问题往下走</h2><p>读完每一步，先想想自己的答案。链接通向相关分课，随时可以回来。</p></div><section id="step-01" class="way"><div class="ordinal">01</div><div class="waybody"><div class="eyebrow">四个目标</div><h2 id="topic-01">老师到底想知道什么？</h2><p>“我又走神了。”老师想记下这件事，还想知道为什么、下一段会怎样、此刻怎么帮。四个问题看起来挨得很近，答案却各有各的证据。</p><p>描述可通约，先让不同记录能对照。解释达机制，要说清哪一环怎样起作用。预测到个体，要用这个人接下来的表现核对。干预中靶点，还要查行动实际改变了哪一环。</p><details class="reveal"><summary>知道班里有多少人答错，足以安排复习。能凭这个数断定眼前这位读者忘了前提吗？</summary><p>不能。班级平均没有告诉我们这个人当时还记得什么。先查两次回答各指哪一刻。</p></details><div class="subread"><p><a class="deep" href="#ch-disc-02" data-goto-page="disc" data-chapter="disc-02">DISC-02 逻辑链</a>　·　<a class="deep" href="#ch-mod-00" data-goto-page="mod" data-chapter="mod-00">MOD-00 七模块地图</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="01">标记已学</button><a href="#step-02">下一步 →</a></div></div></section><section id="step-02" class="way"><div class="ordinal">02</div><div class="waybody"><div class="eyebrow">描述单位</div><h2 id="topic-02">两声“是”，能算几次走神？</h2><p>10:00 和 10:05，老师各问一次“此刻走神了吗”。两次都答“是”。可能五分钟都没接上，也可能中间读懂过，后来又断了。</p><p>先约定要数回答、时长还是发作段数。两次报告可以直接计数。要数段，还得约好怎样才算恢复。不同记录之间有可靠的换算办法，局部对照也够用。</p><details class="reveal"><summary>假定每次回答都准确反映当下。10:02 能独立接上前文，说明了什么？</summary><p>按“重新接上就算恢复”的约定，至少两段。还可能有更多反复。若那一刻仍走神，也不能排除别的时点曾恢复。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-02" data-goto-page="mod" data-chapter="mod-02">MOD-02 构念与测量</a>　·　<a class="deep" href="#ch-disc-07" data-goto-page="disc" data-chapter="disc-07">DISC-07 变量四层</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="02">标记已学</button><a href="#step-03">下一步 →</a></div></div></section><section id="step-03" class="way"><div class="ordinal">03</div><div class="waybody"><div class="eyebrow">变量研究</div><h2 id="topic-03">把回答记成 1，研究就定型了吗？</h2><p>每次走神记 1，没走神记 0，没回答另记。研究者可以看走神和答错的关系，也可以追踪一个人何时从听懂转为没听懂。</p><p>这里把围绕属性取值及其关系来组织证据的做法称为变量研究。写公式用到变量、用变量组织知识、认定某个变量就是原因，是三件不同的事。</p><details class="reveal"><summary>给“接上前文”取名 X，这就解释了读者为什么答错吗？</summary><p>名字只告诉读者要追踪什么。还得交代如何知道 X、它怎样变化、改变它会有什么后果。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-01" data-goto-page="mod" data-chapter="mod-01">MOD-01 哲学预设</a>　·　<a class="deep" href="#ch-mod-04" data-goto-page="mod" data-chapter="mod-04">MOD-04 统计与建模</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="03">标记已学</button><a href="#step-04">下一步 →</a></div></div></section><section id="step-04" class="way"><div class="ordinal">04</div><div class="waybody"><div class="eyebrow">已有成就</div><h2 id="topic-04">还没弄清原因，能先帮上忙吗？</h2><p>给同一个人安排许多可比较的阅读时段，随机选一些时段给一句提示，其余照常。记录新题答对率，也记下打断多久。</p><p>在分配可靠、结果可比、上次提示不会干扰下次等条件下，可以先比较哪种做法平均更有用。测量校准、个体预报、动态建模也各有成熟办法。</p><details class="reveal"><summary>提示组答得更好，能说一定是提示的内容起了作用吗？</summary><p>可能只是停下来喘了口气。要分开内容和停顿，可以增加等时长、无关内容的对照。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-03" data-goto-page="mod" data-chapter="mod-03">MOD-03 设计与抽样</a>　·　<a class="deep" href="#ch-mod-05" data-goto-page="mod" data-chapter="mod-05">MOD-05 因果识别</a>　·　<a class="deep" href="#ch-app-01" data-goto-page="app" data-chapter="app-01">APP-01 工具箱</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="04">标记已学</button><a href="#step-05">下一步 →</a></div></div></section><section id="step-05" class="way"><div class="ordinal">05</div><div class="waybody"><div class="eyebrow">范式分工</div><h2 id="topic-05">选对了帮助，为什么还要追问过程？</h2><p>如果问题只是“要不要提示”，直接比较效果可能已经够了。如果还要说“提示让他重新想起前提”，就得知道原来卡在哪里、后来哪一步变了。</p><p>这就是研究功能系统的理由。变量研究擅长量准表现、找规律、验效果。状态研究尝试接起各环节，说明状态怎样变化。双方靠能观察到的后果核对，同一套模型也可以兼做两项工作。</p><details class="reveal"><summary>需要解释过程，就必须先接受 INTRE 的整套架构吗？</summary><p>只要求说明过程并接受检验。跨任务共用一套架构是否更好、INTRE 能否做到，都留待比较。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-01" data-goto-page="smod" data-chapter="smod-01">SMOD-01 层级</a>　·　<a class="deep" href="#ch-smod-06" data-goto-page="smod" data-chapter="smod-06">SMOD-06 测量与观测</a>　·　<a class="deep" href="#ch-disc-06" data-goto-page="disc" data-chapter="disc-06">DISC-06 分工收束</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="05">标记已学</button><a href="#step-06">下一步 →</a></div></div></section><section id="step-06" class="way"><div class="ordinal">06</div><div class="waybody"><div class="eyebrow">证据要求</div><h2 id="topic-06">哪两段经历可以先当成一样？</h2><p>给每段经历列一份“答案簿”。这一刻不帮、给提示、停一停，分别会带来怎样的结果？先固定人群、时间范围、行动和想看的结果。</p><p>如果两份答案在所有这些行动下的结果分布都相同，只为回答这些问题就可合并。换行动要重新核对。知道怎样分组、能从资料算出效果、能解释为何有效，三项要分开。</p><details class="reveal"><summary>改了试卷上的分数，就改变了读者对前文的理解吗？</summary><p>能推算改分后的总分，只说明计分规则清楚。若主张理解恢复了，就得预告独立新题等表现怎样改变。</p></details><div class="subread"><p><a class="deep" href="#ch-disc-11" data-goto-page="disc" data-chapter="disc-11">DISC-11 因果审查</a>　·　<a class="deep" href="#ch-disc-03" data-goto-page="disc" data-chapter="disc-03">DISC-03 可检验范围</a>　·　<a class="deep" href="#ch-disc-04" data-goto-page="disc" data-chapter="disc-04">DISC-04 定义循环</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="06">标记已学</button><a href="#step-07">下一步 →</a></div></div></section><section id="step-07" class="way"><div class="ordinal">07</div><div class="waybody"><div class="eyebrow">强模型</div><h2 id="topic-07">变量模型也能把过程讲清楚吗？</h2><p>可以让动态模型同时跟踪“读到哪儿”和“能否取用前提”，也可以用选择和用时反推取证过程。把它们同 INTRE 的功能状态 Ψ 放到同一道题上。</p><p>三方拿到相同记录，也都能提出有根据的机制约束。如果把状态、更新、观测和行动规则完整地换一套符号写出来，预报可以完全一样。</p><details class="reveal"><summary>两套模型的旧预报相同，接下来比什么？</summary><p>比谁能在新结果揭晓前讲清依据、排除一种结果，或用更少的新资料修正错误。不能靠改名领取增量。</p></details><div class="subread"><p><a class="deep" href="#ch-mod-06" data-goto-page="mod" data-chapter="mod-06">MOD-06 计算与预测</a>　·　<a class="deep" href="#ch-disc-01" data-goto-page="disc" data-chapter="disc-01">DISC-01 形式和含义</a>　·　<a class="deep" href="#ch-mod-08" data-goto-page="mod" data-chapter="mod-08">MOD-08 数学对比</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="07">标记已学</button><a href="#step-08">下一步 →</a></div></div></section><section id="step-08" class="way"><div class="ordinal">08</div><div class="waybody"><div class="eyebrow">能力边界</div><h2 id="topic-08">算不准，究竟是哪一步出了问题？</h2><p>设两类时段的记录都压缩成同一个回答总数，提示后答对率却是 0.85 和 0.60。只看这个总数，给两类的预报必定相同。猜中平均数 0.725，两端各差 0.125。</p><p>两端相距 0.25，同一个预报至少离其中一端 0.125。这个限制针对只看总数、还想分组预报的任务。换成 Ψ，只给总数也绕不过去。</p><details class="reveal"><summary>中间表现原来有记录，后来只保存总分，和从来没问过有何不同？</summary><p>前者要改保存和合并办法，后者要补观察。若资料齐全还错，再查模型假设、谁得到过帮助和换环境后哪些条件变了。</p></details><div class="subread"><p><a class="deep" href="#ch-meta-03" data-goto-page="meta" data-chapter="meta-03">META-03 失败方式</a>　·　<a class="deep" href="#ch-mod-08" data-goto-page="mod" data-chapter="mod-08">MOD-08 数学对比</a>　·　<a class="deep" href="#ch-disc-05" data-goto-page="disc" data-chapter="disc-05">DISC-05 观测代价</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="08">标记已学</button><a href="#step-09">下一步 →</a></div></div></section><section id="step-09" class="way"><div class="ordinal">09</div><div class="waybody"><div class="eyebrow">状态方案</div><h2 id="topic-09">读到“东门封闭”，为什么还答错？</h2><p>前文说运货车只能从东门进，车还在门外。后文说东门暂时封闭。读者能复述后一句，却答不出车能否进场。可能是没余力同时维持两句，也可能有余力却没想起前提。</p><p>INTRE 在这里提出两个可检查的条件。R 表示余力够不够，K 表示前提能否取用。换一个相近负荷的任务查余力，再看能否自己复述前提、解决同结构新题。两项也可能同时缺。</p><details class="reveal"><summary>如果提示只让原题答得更好，独立新题毫无改善呢？</summary><p>要重新检查是否泄题、一般提醒或练习起效。仅凭原题答对，不能判定前提取用已经恢复，更不能填满 Ψ 的 42 个坐标。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-02" data-goto-page="smod" data-chapter="smod-02">SMOD-02 状态语法</a>　·　<a class="deep" href="#ch-smod-03" data-goto-page="smod" data-chapter="smod-03">SMOD-03 操作语法</a>　·　<a class="deep" href="#ch-smod-05" data-goto-page="smod" data-chapter="smod-05">SMOD-05 动力学与引擎</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="09">标记已学</button><a href="#step-10">下一步 →</a></div></div></section><section id="step-10" class="way"><div class="ordinal">10</div><div class="waybody"><div class="eyebrow">增量检验</div><h2 id="topic-10">把停顿和提示合起来，值得吗？</h2><p>先把旧选项算清，再试一个没做过的组合。假定甲有余力但缺前提，乙两者都缺。给提示能补前提，停顿能否在答题前恢复余力，旧成绩没有告诉我们。</p><p>先写下预期，再核对新结果。让带交互项的变量模型使用相同假设，它也能算到同一个答案。多一条线索、选对行动、节省试错是三种不同的收益。</p><details class="reveal"><summary>如果把阅读规则搬到听课，受益的组刚好反过来，会怎样？</summary><p>沿用只提示甲的策略，平均净收益只剩 0.550，低于都提示的 0.625。这笔账假设甲乙各半，提示花 0.10，不帮答对率为 0.60，受益组提示后为 0.85，另一组仍为 0.60。共同架构要交代什么可以沿用，什么必须重新校准。</p></details><div class="subread"><p><a class="deep" href="#ch-smod-07" data-goto-page="smod" data-chapter="smod-07">SMOD-07 干预与验证</a>　·　<a class="deep" href="#ch-disc-06" data-goto-page="disc" data-chapter="disc-06">DISC-06 分工收束</a>　·　<a class="deep" href="#ch-app-02" data-goto-page="app" data-chapter="app-02">APP-02 科学与工程</a>　·　<a class="deep" href="#ch-app-03" data-goto-page="app" data-chapter="app-03">APP-03 科学与制度</a></p></div><div class="nextway"><button type="button" class="stepdone" data-done="10">标记已学</button><a href="#series">查阅五个系列 →</a></div></div></section></div><section id="series"><h2>按问题查阅</h2><div class="shelves"><a class="series-card" data-series="mod" data-total="9" href="#page-mod" data-goto-page="mod"><div class="eyebrow">MOD　/　9 篇</div><h3>变量研究 →</h3><p>怎样把表现量准、把行动效果验清？</p><div class="series-progress"><span></span></div><span class="series-count">0 / 9</span></a><a class="series-card" data-series="smod" data-total="11" href="#page-smod" data-goto-page="smod"><div class="eyebrow">SMOD　/　11 篇</div><h3>状态研究 →</h3><p>INTRE 怎样把一个过程写成可以检验的预报？</p><div class="series-progress"><span></span></div><span class="series-count">0 / 11</span></a><a class="series-card" data-series="disc" data-total="11" href="#page-disc" data-goto-page="disc"><div class="eyebrow">DISC　/　11 篇</div><h3>专题讨论 →</h3><p>让不同解释对同一道题作答，查清证据缺在哪里。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 11</span></a><a class="series-card" data-series="meta" data-total="7" href="#page-meta" data-goto-page="meta"><div class="eyebrow">META　/　7 篇</div><h3>方法反思 →</h3><p>定位错误和迁移成本。范式地位与历史可选读。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 7</span></a><a class="series-card" data-series="app" data-total="3" href="#page-app" data-goto-page="app"><div class="eyebrow">APP　/　3 篇</div><h3>工具与算例 →</h3><p>查方法、算收益，对照两条研究流程。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 3</span></a></div></section><section id="practice"><h2>动手试一试</h2><section class="trial" aria-label="组合行动练习">
 <div class="eyebrow">假设算例　/　先选再算</div>
 <h3>乙要不要同时用两种帮助？</h3>
 <p>不帮、只停顿、只提示，乙的答对率都是 0.60。停顿和提示各花 0.10，答对记 1，答错记 0。只凭这些记录，你怎么选？</p>
@@ -146,7 +295,7 @@
 </table></div>
 <p><strong>先算旧行动。</strong> 只提示甲，平均净收益为 (0.85 − 0.10 + 0.60) ÷ 2 = 0.675。都提示得 0.625。新增的 0.05 属于分组线索，简单规则已经用尽它。</p>
 <p><strong>再问乙。</strong> 若两组共用 0.25 的增幅、停顿及时恢复余力、提示补足前提，乙合用得 0.85 − 0.20 = 0.65。若恢复太晚，只有 0.60 − 0.20 = 0.40。两种解释都符合旧记录。乙要超过不帮的 0.60，合用答对率须高于 0.80。恰好 0.80 时打平。</p>
-<p><strong>最后回到同一人群。</strong> 若及时恢复且其他假设成立，甲仍只提示，乙改合用，全体得 (0.75 + 0.65) ÷ 2 = 0.700。若恢复太迟就不帮乙，全体仍得 0.675。旧结果无法代替新证据。</p></div></details><div class="nextway"><button type="button" class="stepdone" data-done="10">标记已学</button><a href="#quiz-index">去自测 →</a></div></div></section></div><section id="quiz-index"><div class="eyebrow">自测　/　5 题</div><h2>这些证据能说明什么？</h2><div class="quiz-app"></div></section><section id="series"><h2>按问题查阅</h2><div class="shelves"><a class="series-card" data-series="mod" data-total="9" href="#page-mod" data-goto-page="mod"><div class="eyebrow">MOD　/　9 篇</div><h3>变量研究 →</h3><p>怎样把表现量准、把行动效果验清？</p><div class="series-progress"><span></span></div><span class="series-count">0 / 9</span></a><a class="series-card" data-series="smod" data-total="11" href="#page-smod" data-goto-page="smod"><div class="eyebrow">SMOD　/　11 篇</div><h3>状态研究 →</h3><p>INTRE 怎样把一个过程写成可以检验的预报？</p><div class="series-progress"><span></span></div><span class="series-count">0 / 11</span></a><a class="series-card" data-series="disc" data-total="11" href="#page-disc" data-goto-page="disc"><div class="eyebrow">DISC　/　11 篇</div><h3>专题讨论 →</h3><p>让不同解释对同一道题作答，查清证据缺在哪里。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 11</span></a><a class="series-card" data-series="meta" data-total="7" href="#page-meta" data-goto-page="meta"><div class="eyebrow">META　/　7 篇</div><h3>方法反思 →</h3><p>定位错误和迁移成本。范式地位与历史可选读。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 7</span></a><a class="series-card" data-series="app" data-total="3" href="#page-app" data-goto-page="app"><div class="eyebrow">APP　/　3 篇</div><h3>工具与算例 →</h3><p>查方法、算收益，对照两条研究流程。</p><div class="series-progress"><span></span></div><span class="series-count">0 / 3</span></a></div></section><div class="footer-note">比较限于写明的任务、资料和假设。欢迎指出具体一格的遗漏，提出替代解释或按相同条件复算。条件相同、结果相同就记为相同。改变条件请说明改了哪一项。</div></div></main></div><div class="page-wrap" data-page="mod"><aside class="sidebar" id="sidebar-mod"><div class="side-head"><div class="side-eyebrow">INTRE · PHENO</div><h2 class="side-title">变量研究</h2><p class="side-sub">怎样把表现量准、把行动效果验清？</p></div><a class="side-link" href="#page-index" data-goto-page="index">十步总览<small>INDEX</small></a><div class="side-progress"><div class="side-progress-line"><span id="sideProgressBar-mod"></span></div><div class="side-progress-text"><span>本系列已读</span><span id="sideProgressText-mod"></span></div></div><nav class="side-list"><a class="side-item" href="#ch-mod-00" data-chapter="mod-00"><span class="side-code">MOD-00</span><span class="side-label">从一个问题找到合适的方法</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-01" data-chapter="mod-01"><span class="side-code">MOD-01</span><span class="side-label">用变量，等于相信它是原因吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-02" data-chapter="mod-02"><span class="side-code">MOD-02</span><span class="side-label">两次得分相同，量到的东西相同吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-03" data-chapter="mod-03"><span class="side-code">MOD-03</span><span class="side-label">把提示安排在哪一刻？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-04" data-chapter="mod-04"><span class="side-code">MOD-04</span><span class="side-label">平均规律能用在这个人身上吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-05" data-chapter="mod-05"><span class="side-code">MOD-05</span><span class="side-label">提示真的有用吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-06" data-chapter="mod-06"><span class="side-code">MOD-06</span><span class="side-label">从选择和用时能看出什么？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-07" data-chapter="mod-07"><span class="side-code">MOD-07</span><span class="side-label">选读 · 哪些看不见的选择改变了结论？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-08" data-chapter="mod-08"><span class="side-code">MOD-08</span><span class="side-label">换一种写法，会丢掉什么？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-quiz" data-chapter="quiz"><span class="side-code">自测</span><span class="side-label">五道题</span></a></nav><div class="side-section">按系列查阅</div><a class="side-link" href="#page-smod" data-goto-page="smod">状态研究<small>SMOD</small></a><a class="side-link" href="#page-disc" data-goto-page="disc">专题讨论<small>DISC</small></a><a class="side-link" href="#page-meta" data-goto-page="meta">方法反思<small>META</small></a><a class="side-link" href="#page-app" data-goto-page="app">工具与算例<small>APP</small></a><div class="sidebar-foot">03 · 现象层对接<br>总览与 41 篇分课</div></aside><main class="main"><div class="main-inner"><article class="chapter" id="ch-mod-00" data-chapter="mod-00"><header class="chapter-head"><div class="kicker">变量研究　/　精读　·　对应第 3–4 步</div><h1>从一个问题找到合适的方法</h1><div class="chapter-meta"><span class="meta-pill accent">MOD-00</span><span class="meta-pill">v1.0.0</span><span class="meta-pill">2026-12-26</span><button class="meta-pill" type="button" data-copy-link>复制本章链接</button><a class="meta-pill backroute" href="#step-03">回到学习路径</a></div></header><div class="prose"><p>别人交给你一张表，每行都是“这个人某一刻是否走神”。如果你想知道谁更容易走神，先比较人。如果你想知道什么时候该提醒他，先看同一个人不同时段的差异。问题变了，表里需要保留的列也跟着变。</p>
+<p><strong>最后回到同一人群。</strong> 若及时恢复且其他假设成立，甲仍只提示，乙改合用，全体得 (0.75 + 0.65) ÷ 2 = 0.700。若恢复太迟就不帮乙，全体仍得 0.675。旧结果无法代替新证据。</p></div></details></section><section id="quiz-index"><div class="eyebrow">自测　/　5 题</div><h2>这些证据能说明什么？</h2><div class="quiz-app"></div></section><div class="footer-note">比较限于写明的任务、资料和假设。欢迎指出具体一格的遗漏，提出替代解释或按相同条件复算。条件相同、结果相同就记为相同。改变条件请说明改了哪一项。</div></div></main></div><div class="page-wrap" data-page="mod"><aside class="sidebar" id="sidebar-mod"><div class="side-head"><div class="side-eyebrow">INTRE · PHENO</div><h2 class="side-title">变量研究</h2><p class="side-sub">怎样把表现量准、把行动效果验清？</p></div><a class="side-link" href="#page-index" data-goto-page="index">十步总览<small>INDEX</small></a><div class="side-progress"><div class="side-progress-line"><span id="sideProgressBar-mod"></span></div><div class="side-progress-text"><span>本系列已读</span><span id="sideProgressText-mod"></span></div></div><nav class="side-list"><a class="side-item" href="#ch-mod-00" data-chapter="mod-00"><span class="side-code">MOD-00</span><span class="side-label">从一个问题找到合适的方法</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-01" data-chapter="mod-01"><span class="side-code">MOD-01</span><span class="side-label">用变量，等于相信它是原因吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-02" data-chapter="mod-02"><span class="side-code">MOD-02</span><span class="side-label">两次得分相同，量到的东西相同吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-03" data-chapter="mod-03"><span class="side-code">MOD-03</span><span class="side-label">把提示安排在哪一刻？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-04" data-chapter="mod-04"><span class="side-code">MOD-04</span><span class="side-label">平均规律能用在这个人身上吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-05" data-chapter="mod-05"><span class="side-code">MOD-05</span><span class="side-label">提示真的有用吗？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-06" data-chapter="mod-06"><span class="side-code">MOD-06</span><span class="side-label">从选择和用时能看出什么？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-07" data-chapter="mod-07"><span class="side-code">MOD-07</span><span class="side-label">选读 · 哪些看不见的选择改变了结论？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-08" data-chapter="mod-08"><span class="side-code">MOD-08</span><span class="side-label">换一种写法，会丢掉什么？</span><span class="read-dot"></span></a><a class="side-item" href="#ch-mod-quiz" data-chapter="quiz"><span class="side-code">自测</span><span class="side-label">五道题</span></a></nav><div class="side-section">按系列查阅</div><a class="side-link" href="#page-smod" data-goto-page="smod">状态研究<small>SMOD</small></a><a class="side-link" href="#page-disc" data-goto-page="disc">专题讨论<small>DISC</small></a><a class="side-link" href="#page-meta" data-goto-page="meta">方法反思<small>META</small></a><a class="side-link" href="#page-app" data-goto-page="app">工具与算例<small>APP</small></a><div class="sidebar-foot">03 · 现象层对接<br>总览与 41 篇分课</div></aside><main class="main"><div class="main-inner"><article class="chapter" id="ch-mod-00" data-chapter="mod-00"><header class="chapter-head"><div class="kicker">变量研究　/　精读　·　对应第 3–4 步</div><h1>从一个问题找到合适的方法</h1><div class="chapter-meta"><span class="meta-pill accent">MOD-00</span><span class="meta-pill">v1.0.0</span><span class="meta-pill">2026-12-26</span><button class="meta-pill" type="button" data-copy-link>复制本章链接</button><a class="meta-pill backroute" href="#step-03">回到学习路径</a></div></header><div class="prose"><p>别人交给你一张表，每行都是“这个人某一刻是否走神”。如果你想知道谁更容易走神，先比较人。如果你想知道什么时候该提醒他，先看同一个人不同时段的差异。问题变了，表里需要保留的列也跟着变。</p>
 <h2 id="mod-00--h1">七个模块怎样接起来<a class="anchor" href="#ch-mod-00/mod-00--h1" aria-label="本节锚点">#</a></h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2923,7 +3072,7 @@
   function pageForChapter(id) {
     if (!id) return null;
     if (/^topic-\d+$/.test(id)) return "index";
-    if (/^(step-\d+|quiz-index|goals|top|series|route)$/.test(id)) return "index";
+    if (/^(step-\d+|quiz-index|goals|top|series|route|comparison|comparison-title|practice|goal-title)$/.test(id)) return "index";
     if (id.endsWith("-quiz") && PAGES[id.slice(0,-5)]) return id.slice(0,-5);
     if (id.startsWith("page-") && PAGES[id.slice(5)]) return id.slice(5);
     for (const pid of Object.keys(PAGES)) {
@@ -3861,6 +4010,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=3c814541" defer></script>
+    <script src="../shared/glossary-dock.js?v=fa52910c" defer></script>
 </body>
 </html>

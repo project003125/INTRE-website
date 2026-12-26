@@ -80,3 +80,4 @@
     .dl-table td.dl-meta { white-space: normal; }
     .dl-table td[data-label]:empty { display: none; }
 }
+@media (max-width:720px) { section[aria-labelledby="g-compare"] .dl-table tr { padding:.65rem .9rem; } section[aria-labelledby="g-compare"] .dl-table td a[download] { display:inline-block; padding:.45rem 0; font-weight:600; } }

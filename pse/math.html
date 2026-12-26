@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>PSCE 数学专栏 · 从一次中断，看懂心理计算 · INTRE</title>
+    <meta name="description" content="从一次任务中断出发，了解 PSCE 如何观察、推演、比较行动并修正判断。">
+    <meta property="og:title" content="PSCE 数学专栏 · 从一次中断，看懂心理计算 · INTRE">
+    <meta property="og:description" content="从一次任务中断出发，了解 PSCE 如何观察、推演、比较行动并修正判断。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://project003125.github.io/INTRE-website/pse/math.html">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PSCE 数学专栏 · 从一次中断，看懂心理计算 · INTRE">
+    <meta name="twitter:description" content="从一次任务中断出发，了解 PSCE 如何观察、推演、比较行动并修正判断。">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/pse/math.html">
+    <link rel="icon" href="../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=f3dc1d39">
+<link rel="stylesheet" href="../shared/fonts.css?v=5a80545d">
+<link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../shared/components.css?v=bcbff96c">
+    <link rel="stylesheet" href="../shared/module-hero.css?v=447211fd">
+    <link rel="stylesheet" href="../shared/domain-switch.css?v=4f89f614">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PSCE 数学专栏 · 从一次中断，看懂心理计算 · INTRE",
+  "description": "从一次任务中断出发，了解 PSCE 如何观察、推演、比较行动并修正判断。",
+  "url": "https://project003125.github.io/INTRE-website/pse/math.html",
+  "publisher": {"@type": "Organization", "name": "INTRE", "url": "https://project003125.github.io/INTRE-website/"}
+}
+</script>
+    <link rel="stylesheet" href="../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../shared/carbon-reader.css?v=f15f0ba1">
+
+<style>
+.column{max-width:1060px;margin:auto;padding:24px 0 48px;color:var(--text-body);--deep:#122f50}
+.column a{color:var(--diagram);font-weight:600;text-decoration:none}
+.column a:hover{text-decoration:underline}
+.column .back{display:inline-block;margin-bottom:20px;font-size:14px}
+.column .cover{background:linear-gradient(118deg,#102942,#163d63);display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:4%;border-radius:18px;padding:clamp(25px,4vw,54px);color:#fff}
+.column .rubric{font:600 14px/1.6 var(--font-body);color:var(--brass);letter-spacing:.12em}
+.column .cover .rubric{color:#ffca8c}
+.column .cover h1{margin:18px 0;color:white;font:700 clamp(34px,4vw,54px)/1.22 var(--font-body);letter-spacing:.02em}
+.column p,.column dd{margin:0;font:400 17px/1.88 var(--font-body);text-wrap:pretty}
+.column .cover p{color:#e0ebf8;font-size:16px}
+.column figure{margin:0}
+.column figure svg{display:block;width:100%;height:auto}
+.column figcaption{text-align:center;color:#c9d9ed;font-size:13px;letter-spacing:.08em}
+.column section,.column aside,.column .endnote{max-width:830px;margin:0 auto;padding:46px 0 0}
+.column h2{margin:8px 0 18px;padding:0;border:0;font:700 clamp(23px,2.3vw,30px)/1.45 var(--font-body);color:var(--text-strong);text-wrap:balance}
+.column p+p{margin-top:12px}
+.column strong,.column h3,.column dt{color:var(--diagram)}
+.column dl{margin:0;border-bottom:1px solid var(--hair)}
+.column dl>div{display:grid;grid-template-columns:155px 1fr;align-items:center;padding:19px 0;border-top:1px solid var(--hair)}
+.column dt{font-size:18px;font-weight:650;display:flex;align-items:center;gap:16px}
+.column dt i{font:italic 38px/1.2 Georgia,serif;width:42px;text-align:center;color:var(--brass)}
+.column dd b{display:block;color:var(--text-strong)}
+.column .loops{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.column .loops>div{border-top:3px solid var(--diagram);padding-top:16px}
+.column .loops>div+div{border-color:var(--brass)}
+.column h3{margin:0 0 8px;font-size:20px}
+.column .loops p{font-size:16px}
+.column .limit{background:color-mix(in srgb,var(--diagram) 6%,transparent);padding:24px 28px;margin-top:36px;border-radius:12px}
+.column .limit h2{font-size:21px;margin:0 0 8px}
+.column .endnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:24px;gap:16px;font-size:14px;color:var(--text-muted);line-height:1.8}
+@media(max-width:780px){
+.column{padding-top:8px}
+.column .cover{grid-template-columns:1fr;gap:22px;padding:24px 20px}
+.column figure{max-width:420px;margin:auto;width:100%}
+.column .cover h1{font-size:clamp(29px,8vw,40px)}
+.column section{padding-top:32px}
+.column dl>div,.column .loops{grid-template-columns:1fr;gap:10px}
+.column dt{gap:10px}
+.column dt i{font-size:28px;width:24px}
+.column .loops{gap:22px}
+.column p,.column dd{font-size:16px}
+.column .limit{padding:20px}
+}
+</style>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../pmfs/">PMFS</a>
+            <a href="../etfs/">ETFS</a>
+            <a href="./" class="active">PSCE</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../review/">复核</a>
+            <a href="../downloads/">下载</a>
+            <a href="../glossary/">术语</a>
+            <a href="../statement/">自述</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="container">
+
+        <article class="column">
+            <a class="back" href="./index.html">←　PSCE 心理系统计算引擎</a>
+            <header class="cover">
+                <div>
+                    <div class="rubric">PSCE　 /　 数学专栏</div>
+                    <h1>从一次中断，<br>看懂心理计算</h1>
+                    <p>工作被打断后，为什么迟迟没有重新开始？可能是累了，也可能是下一步不清楚。同样的停顿，原因不同，合适的做法也会不同。</p>
+                </div>
+                <figure>
+                    <svg viewBox="0 0 460 272" role="img" aria-labelledby="plotTitle plotDesc">
+                        <title id="plotTitle">从相同的中断出发，比较两种可能的进度</title>
+                        <desc id="plotDesc">任务中断后，两条假想路径一条较早恢复，一条较晚恢复。曲线只作概念示意。</desc>
+                        <defs>
+                            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#afd4f6" opacity=".2"/></pattern>
+                            <linearGradient id="fan"><stop stop-color="#74dacc" stop-opacity=".38"/><stop offset="1" stop-color="#74dacc" stop-opacity=".04"/></linearGradient>
+                        </defs>
+                        <rect x="30" y="32" width="400" height="192" fill="url(#grid)"/>
+                        <path d="M30 32V224H433m-7-5 7 5-7 5" stroke="#a0b9d3" fill="none"/>
+                        <path d="M157 147C226 147 228 42 415 28L415 89C270 96 254 147 157 147" fill="url(#fan)"/>
+                        <g fill="none" stroke-linecap="round">
+                            <path d="M38 213C78 208 90 147 157 147" stroke="white" stroke-width="3"/>
+                            <path d="M157 52V224" stroke="#cedff2" stroke-dasharray="3 6"/>
+                            <path d="M157 147C247 147 230 73 415 56" stroke="#79e2cc" stroke-width="3"/>
+                            <path d="M157 147C309 147 329 155 415 115" stroke="#ffbf76" stroke-width="3" stroke-dasharray="7 6"/>
+                        </g>
+                        <circle cx="157" cy="147" r="15" fill="#fff" opacity=".13"/><circle cx="157" cy="147" r="5" fill="#fff"/>
+                        <g fill="#deebfa" font-size="16"><text x="23" y="22">任务进度</text><text x="157" y="43" text-anchor="middle">中断</text><text x="394" y="249">时间</text>
+                        <text x="257" y="69" fill="#79e2cc">较早恢复</text><text x="300" y="177" fill="#ffbf76">较晚恢复</text></g>
+                    </svg>
+                    <figcaption>两种可能的进度 · 概念示意</figcaption>
+                </figure>
+            </header>
+            <section class="idea">
+                <h2>先看功能，再选数学工具</h2>
+                <p>PSCE 关注人怎样分配资源、调度任务、适应环境。我们用<strong>系统动力学</strong>梳理消耗、恢复、反馈和延迟，用<strong>广义状态空间</strong>描述这些变化，再借助<strong>控制理论</strong>比较可行的行动。</p>
+                <p>精力可以慢慢恢复，来电却会突然打断工作。为了同时表达渐变、突变和偶然性，我们把非线性随机混合状态空间模型作为主要候选。简单模型能说明问题时，就用简单模型。</p>
+                <p>这里要分清三件事。<strong>功能状态</strong>指人此刻的实际状况。<strong>计算状态</strong>还会记下环境和中断经历。<strong>认识状态</strong>则表达我们根据线索作出的判断，以及有多大把握。</p>
+            </section>
+            <section class="questions">
+                <div class="rubric">四类模型</div>
+                <h2>同一次停顿，问四个问题</h2>
+                <dl>
+                    <div><dt><i>H</i>观测</dt><dd><b>我们看到了什么？</b>屏幕没有操作记录。人可能在休息，也可能正在构思。</dd></div>
+                    <div><dt><i>F</i>演化</dt><dd><b>照原样继续会怎样？</b>如果是疲劳，稍等或许能恢复。如果是步骤不清，等一等可能仍然卡住。</dd></div>
+                    <div><dt><i>I</i>干预</dt><dd><b>改变安排会怎样？</b>试着比较休息和列出下一步。计划休息十分钟，还要考虑实际只休息了两分钟的情形。</dd></div>
+                    <div><dt><i>V</i>评价</dt><dd><b>哪种结果更值得？</b>尽快完成，还是为明天保留精力？要听当事人的目标，也要看代价和风险。</dd></div>
+                </dl>
+            </section>
+            <section class="run">
+                <div class="rubric">七项能力 · 两个闭环</div>
+                <h2>行动可以当场调整，模型怎样修正？</h2>
+                <p>引擎先整理观测证据，推断状态与情境，解释机制并推演结果。再比较证据对不同模型的支持，评价结果，选择方案，最后核对执行与反馈。</p>
+                <div class="loops">
+                    <div><h3>调整这一次行动</h3><p>如果休息时又接到电话，就按实际发生的事重新判断。原计划可以调整，也可以暂停。</p></div>
+                    <div><h3>修正对规律的认识</h3><p>如果预测反复落空，先核查记录、环境和执行偏差。仍解释不通，再离线比较模型，经过审查后更新。</p></div>
+                </div>
+            </section>
+            <aside class="limit"><h2>知道何时停下</h2>
+                <p>证据有多可靠？推断在什么条件下成立？计算结果稳定吗？如果暂时分不清疲劳和调度困难，就保留两种解释。即使预期有益，行动也须获得授权，并通过 REVER 的独立伦理审查。</p>
+            </aside>
+            <div class="endnote"><span>依据 PSCE 主文 §1.4 · 数学架构与计算思想<br>架构设计阶段，具体机制仍待验证。</span><a href="./index.html#walkthrough">看一次模拟走查 →</a></div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>版本 v3.0 (2026-11-02) · CC0 1.0</p>
+
+<p class="footer-credit"><a href="../credits/">字体与图标许可</a> · <a href="../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="../shared/domain-switch.js?v=11c6f749"></script>
+    <script src="../shared/gate.js?v=1b9e8544" defer></script>
+    <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+    <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
+    <script src="../shared/glossary-dock.js?v=986e5cb1" defer></script>
+</body>
+</html>

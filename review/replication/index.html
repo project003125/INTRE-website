@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f7fb">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
     <title>多模型盲评复现指南 · INTRE</title>
-    <meta name="description" content="复算来自作废第一轮的多模型盲评统计，区分整体一致性和逐模块一致性，说明独立重做的条件。">
+    <meta name="description" content="用 D-R2b 匿名汇总复算主卷一致性与换位不一致率，了解工作定义为何仍为预览版。">
     <meta property="og:title" content="多模型盲评复现指南 · INTRE">
-    <meta property="og:description" content="复算来自作废第一轮的多模型盲评统计，区分整体一致性和逐模块一致性，说明独立重做的条件。">
+    <meta property="og:description" content="用 D-R2b 匿名汇总复算主卷一致性与换位不一致率，了解工作定义为何仍为预览版。">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
     <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../../review/review.css">
     <link rel="stylesheet" href="../reading.css">
     <link rel="stylesheet" href="calc.css">
-    <script defer src="agreement.js"></script>
+    <script defer src="dr2b.js"></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -57,62 +57,54 @@
         <a href="../#replication">← 开放材料与复现</a>
         <div class="page-header">
             <h1>多模型盲评复现指南</h1>
-            <p>案例 01 · 2026-12-26 · 历史统计复算</p>
+            <p>D-R2b · 2026-12-26 · 多模型分类一致性</p>
         </div>
-        <p class="takeaway"><strong>本例来自作废的第一轮。</strong>2026-08-23，项目因数据与评估流程问题将该轮整体作废。以下计算只能核对旧报告的数字，不能用来证明模块有效或代替独立复现。<a href="../debate/#round-one">查看作废原因与影响 →</a></p>
+        <p class="takeaway"><strong>模型之间常常同意，换个位置后，同一模型还会坚持原判断吗？</strong>主卷满足修订后的判据，但换位后有 28 对判断改变，占 12.79%，超过 5% 上限。2026-09-27，项目据此确认换位复测未通过。M1–M6 工作定义 v0.10.4 仍为预览版（Preview）。</p>
         <nav class="topics" aria-label="本页目录"><a href="#run">在线复算</a><a href="#input">数据口径</a><a href="#math">手算核对</a><a href="#repeat">独立重做</a></nav>
         <section>
-            <h2 id="run">先复算一次</h2>
-            <p>本节使用已作废的第一轮历史计数。同一组评分可以回答两个问题。五个模型在七个类别之间的选择有多一致？只看某一个模块时，任意两个模型能否一致地判断一个词属于它？</p>
+            <h2 id="run">复算两项检验</h2>
+            <p>先看三个模型给同一道题的分类有多一致，再看同一模型在 A、B 两批中是否改变分类。κ 衡量扣除随机一致后的一致性，不能当作答对的比例。</p>
             <div class="calculator">
-                <label for="metric">选择指标</label>
+                <label for="metric">选择检验</label>
                 <select id="metric">
-                    <option value="all">整体 · 七分类 Fleiss κ</option>
-                    <option value="M1">M1 · 二分类平均 Cohen κ</option>
-                    <option value="M2">M2 · 二分类平均 Cohen κ</option>
-                    <option value="M3">M3 · 二分类平均 Cohen κ</option>
-                    <option value="M4">M4 · 二分类平均 Cohen κ</option>
-                    <option value="M5">M5 · 二分类平均 Cohen κ</option>
-                    <option value="M6">M6 · 二分类平均 Cohen κ</option>
+                    <option value="main">主卷 R5 · 模型间一致性</option>
+                    <option value="gate">换位复测 · 合并 κ 与不一致率</option>
                 </select>
                 <button type="button" id="compute" hidden>复算</button>
                 <output id="result" aria-live="polite"></output>
             </div>
-            <noscript>在线复算需启用 JavaScript。也可按下方步骤手算或离线运行。</noscript>
-            <p><a href="pairs.csv" download>下载匿名计数 CSV</a>　<a href="agreement.js" download>下载复算脚本 JS</a></p>
-            <p>浏览器直接读取站内计数表，在本机计算。离线核对时，把两个文件放在同一目录，安装了 Node.js 的电脑可在该目录运行 <code>node agreement.js</code>，无需额外软件包。</p>
+            <noscript>在线复算需要 JavaScript。也可按下文手算或离线运行。</noscript>
+            <p><a href="dr2b.csv" download>下载匿名汇总 CSV ↓</a>　<a href="dr2b.js" download>下载复算脚本 JS ↓</a></p>
+            <p>把两个文件放在同一目录，用 Node.js 运行 <code>node dr2b.js</code> 即可离线核对两组结果。</p>
+            <h3>为什么主卷过了，工作定义仍未转正？</h3>
+            <p><b>主卷 R5（2026-09-20）。</b>1,065 题的 κ 为 0.704431，95% 置信区间为 [0.6796, 0.7285]。点估计达到 0.70，下界达到 0.65，但下界低于 0.70，点估计也未达到预注册原线 0.75。报告中 38.2% 的重抽样结果低于 0.70。</p>
+            <p>项目在看到前次 D-R2 结果后将点估计门槛从 0.75 调至 0.70，在 D-R2b 开始前冻结了修订判据。这里同时列出两条线，方便读者判断改动的影响。</p>
+            <p><b>换位复测（门 A）。</b>合并 κ 为 0.752468，达到 0.68，A、B 两批覆盖率均为 100%，达到 95%。但同一模型换位后改变分类的比例超过上限。三项必须同时满足，合并 κ 再高也无法抵消这一项。</p>
         </section>
         <section>
-            <h2 id="input">数据从哪里来？</h2>
-            <p>2026 年 7 月的首轮任务要求模型将同一批 200 条心理学术语各归入一个主模块 M1–M6 或域外（OUT）。六个模型参加。本例复算 05-R-05 §2 排除 MiniMax-M3 的五模型结果，不混入后续修订定义的复测。</p>
-            <p>原记录中的五个模型为 DeepSeek V4 Pro、GLM 5.2、Kimi 2.7、Qwen 3.8 和 Seed 2.1 Pro。汇总时按条目标识对齐 200 条共同记录，只取主分类，原记录明确的空主分类按域外计。缺失整条评分不能这样处理。</p>
-            <p>五个模型用 A–E 代号表示。每两个模型组成一对，共 10 对。每对有七行，分别列出类别、样本数、左侧选此类的次数、右侧选此类的次数、两边同时选此类的次数。最后一列 <code>superseded</code> 标志该轮已作废。</p>
-            <p>70 行反复使用同一批术语。原词条、个别评分和模型回答均未发布。汇总计数足以复算这里的指标，无法追溯哪个词发生了分歧。</p>
+            <h2 id="input">从评分到两行汇总</h2>
+            <p><b>主卷。</b>每题由三个模型分别判断三轮，每个模型取多数票。三轮各异时追加一轮，仍无多数则回用第一票。按每项任务最后一条记录计，1,066 题中有一题评分不全，余下 1,065 题各有三张有效票。重复回答可能相关，不能当成九个独立模型。</p>
+            <p><b>换位复测。</b>73 题分 A、B 两批换位呈现，每个模型每批取三轮多数票，三轮各异则取第一票。合并计算时每题有六张票，逐对比较时只配对同一题、同一模型在两批的判断。</p>
+            <p><b>公开范围。</b>CSV 只列题数、每题票数、同类票对数、六类票数和换位配对统计。各行的类别票数分别从小到大排列，列序不对应模块编号。题面、逐题评分和内部核验材料不公开。置信区间、重抽样比例及覆盖率引自报告，无法从这两行汇总还原。</p>
         </section>
         <section>
             <h2 id="math">怎样手算核对？</h2>
-            <p>两种算法都先扣除机会一致率。κ =（实际一致率 − 机会一致率）÷（1 − 机会一致率）。差别在于怎样计算机会一致率，以及何时取平均。</p>
-            <h3 id="fleiss"><a href="#fleiss">整体七分类</a></h3>
+            <h3 id="fleiss">主卷与换位合并的 Fleiss κ</h3>
             <ol>
-                <li>将 70 行的共同选择数相加，得到 1,668。除以 200 × 10，实际一致率为 0.834。</li>
-                <li>每个模型各取一份类别计数，避免重复统计同一模型。按 M1–M6、OUT 排列，合计为 39、128、29、56、52、57、639，共 1,000 票。</li>
-                <li>把七个票数分别除以 1,000，平方后求和，机会一致率为 0.436156。代入公式得到已作废首轮的 Fleiss κ ≈ <b>0.7056</b>，保留两位小数为 0.71。</li>
+                <li>每题的票两两配对。主卷每题三对，实际一致率为 2,413 ÷ 3,195 ≈ 0.755243。换位合并后每题十五对，实际一致率为 880 ÷ 1,095 ≈ 0.803653。</li>
+                <li>把每类票数除以总票数，分别平方再求和，得到机会一致率。主卷六类票数为 391、454、525、556、580、689，共 3,195 票。换位合并为 19、30、89、90、92、118，共 438 票。</li>
+                <li>κ =（实际一致率 − 机会一致率）÷（1 − 机会一致率）。保留中间值精度，最后再取六位小数。</li>
             </ol>
-            <h3 id="cohen"><a href="#cohen">单模块二分类</a></h3>
-            <p>只选 M1 的十行。以 A、B 为例，双方分别选 M1 共 8 次、4 次，其中共同选择 2 次，共同排除 200 − 8 − 4 + 2 = 190 次。实际一致率是 192 ÷ 200，机会一致率是 (8 × 4 + 192 × 196) ÷ 200²。</p>
-            <p>每一对单独计算 Cohen κ，再对十个未舍入的结果等权取平均。已作废首轮 M1 到 M6 的历史复算值依次为 <b>0.4601、0.6957、0.6410、0.7618、0.7481、0.6486</b>。若 M1 算出约 0.4797，检查是否误用了合并五个模型的二分类 Fleiss κ。</p>
+            <h3 id="paired">换位前后，同一模型有多少次改判？</h3>
+            <p>73 题 × 3 个模型 = 219 对。其中 191 对一致，28 对不一致。28 ÷ 219 ≈ 12.79%。这里的分母只包含同模型配对，不能用合并计算时的 1,095 对。</p>
         </section>
         <section>
-            <h2 id="repeat">若要独立重做，哪些步骤要重新设计？</h2>
-            <ol>
-                <li><b>先固定方案。</b>记录模块定义版本、域外边界、样本纳入条件、模型版本、提示词、参数、缺失值规则与主要指标。事先说明排除条件，报告所有参与者和排除理由。</li>
-                <li><b>另取新样本。</b>使用有权使用、来源可查的材料，检查重复项与类别失衡。若还要测准确率，另设独立参考标准，避免用同一来源生成题目和答案。</li>
-                <li><b>隔离评审。</b>每个模型用独立会话，只看统一定义与待评材料，看不到其他回答。记录随机顺序、批次与失败重试。调试过的题目不再充当留出样本。</li>
-                <li><b>分别报告。</b>先检查每个条目的有效票数，再报告类别分布、整体与逐模块一致性、域外分歧及敏感性分析。共享训练材料可能抬高一致性。</li>
-            </ol>
-            <p>复算工具仅接受本例的固定格式和人数。重新采样后，目标是解释分歧与不确定性，无需追求旧数字。<a href="../../standards/#corrections">反馈复算差异或提交独立研究链接 →</a></p>
+            <h2 id="repeat">如何独立重做？</h2>
+            <p>另取有使用权的新题，事先登记定义版本、模型版本、提示词、判据与缺失票处理办法。隔离模型会话，随机安排换位顺序，保留各轮结果与重试记录。分别报告主卷、换位配对及按题重抽样的区间，并检查重复回答的相关性。</p>
+            <p>本页只复算既有统计量。<a href="../../standards/#corrections">反馈差异或提交独立研究链接 →</a></p>
         </section>
-        <p class="source">来源　2026 年 7 月原始评分的匿名聚合、05-R-05 v1.0.2 §1–3、第一轮作废声明 v1.0.1。本页由 AI 按主理人选定的案例整理并复算。独立重做部分为方法建议。</p>
+        <p id="cohen"><a href="../debate/#round-one">查看已作废首轮的修正记录及历史复算材料 →</a></p>
+        <p class="source">依据　D-R2b 主卷 R5 与门 A 复算记录 v2、全局结果总报告 v1.4.0 §1.1、2026-09-27 门 A 裁定及 2026-12-02 工作定义决议。本页由 AI 按主理人选定的案例整理并复算。</p>
         <a href="#main-content">回到页首 ↑</a>
     </main>
 

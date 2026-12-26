@@ -83,6 +83,75 @@
 .column p,.column dd{font-size:16px}
 .column .limit{padding:20px}
 }
+.column .atlas{max-width:1060px}
+.atlas-paper{--blue:var(--diagram);--gold:var(--brass);--wash:color-mix(in srgb,var(--blue) 6%,var(--paper,#fff));border:1px solid var(--hair);border-radius:18px;background:var(--paper);padding:clamp(14px,2.5vw,32px);font-size:16px;line-height:1.55}
+.atlas-top,.atlas-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.atlas-top span,.atlas-bridge,.atlas-paper figcaption{color:var(--text-muted);font-size:14px}
+.model-row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;padding:18px 0;border-radius:10px;background:#143453;color:#fff}
+.model-row div{font-weight:600;text-align:center}
+.model-row div+div{border-left:1px solid #ffffff38}
+.model-row i{font:italic 29px/1 Georgia,serif;color:#ffd399;margin-right:10px}
+.model-row span{display:block;color:#d9e8f8;font-size:14px;font-weight:400;margin-top:6px}
+.atlas-bridge{text-align:center;padding:12px 0 18px;border-bottom:1px solid var(--hair)}
+.atlas-tools{margin:18px 0 0}
+.atlas-tools [role=group]:not([hidden]){display:flex;gap:4px}
+.atlas-tools button{cursor:pointer;font:600 14px/1.5 var(--font-body);padding:8px 13px;background:transparent;border:1px solid var(--hair);border-radius:20px;color:var(--text-body)}
+.atlas-tools button:hover,.atlas-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.atlas-tools button[aria-pressed=true]{color:var(--paper,#fff);background:var(--blue)}
+.atlas-tools button[data-path=learn][aria-pressed=true]{background:var(--gold)}
+.circuits{position:relative;margin:27px 0 14px;padding:36px 0 114px;isolation:isolate}
+.operations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.operations li,.learn{position:relative;font-weight:600;font-size:15px;line-height:1.45;padding:10px 2px;text-align:center;border-radius:9px;border:1px solid currentColor;color:var(--blue);background:var(--wash);margin:0 11px}
+.operations li{min-height:94px}
+.circuits small{display:block;letter-spacing:.08em;font:600 13px/1.5 var(--font-mono);margin-bottom:6px}
+.operations li+li:before{position:absolute;content:"→";font-size:19px;line-height:22px;left:-23px;width:22px;top:calc(50% - 11px)}
+.return-path,.review-path{position:absolute;font-size:14px;text-align:center;font-weight:600}
+.return-path{color:var(--blue);inset:0 8.333% auto;height:36px;border:solid currentColor;border-width:2px 2px 0;border-radius:14px 14px 0 0}
+.return-path span,.review-path span{position:absolute;background:var(--paper,#fff);padding:0 9px;transform:translate(-50%,-50%);white-space:nowrap}
+.return-path span{left:50%;top:-1px}
+.return-path:after,.review-path:after,.learn:before{content:"";position:absolute;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0}
+.return-path:after{left:-5.5px;bottom:2px;transform:rotate(45deg)}
+.review-path{color:var(--gold);left:41.667%;right:8.333%;bottom:49px;height:65px;border:solid currentColor;border-width:0 2px 2px;border-radius:0 0 14px 14px}
+.review-path:after{left:-5.5px;top:2px;transform:rotate(225deg)}
+.review-path .learn{position:absolute;left:42%;top:100%;width:156px;transform:translate(-50%,-50%);margin:0;background:color-mix(in srgb,var(--gold) 8%,var(--paper,#fff));color:var(--gold)}
+.learn:before{right:-10px;top:calc(50% - 4px);transform:rotate(135deg)}
+.diffs{top:50%;left:100%;font-size:13px}
+.recheck{left:0;top:50%;font-size:13px}
+.atlas-paper figcaption{margin:0 auto 20px;min-height:3.3em;line-height:1.65;text-wrap:pretty}
+.atlas-paper[data-view=act] .review-path,.atlas-paper[data-view=learn] :is(.return-path,li:not(:nth-child(3),:last-child)){opacity:.36}
+.atlas-paper[data-view=learn] li:nth-child(3):before,.atlas-paper[data-view=learn] li:last-child:before{opacity:.35}
+.atlas-paper[data-view=learn] .operations li:is(:nth-child(3),:last-child){color:var(--gold)}
+.checks{padding:17px 10px;border-radius:10px;background:var(--wash);text-align:center;color:var(--blue)}
+.column .checks dl{display:grid;grid-template-columns:repeat(3,1fr);border:none;margin-top:12px}
+.column .checks dl>div{display:block;border:none;padding:0 6px}
+.column .checks dl>div+div{border-left:1px solid var(--hair)}
+.column .checks dt{display:block;font-size:15px}
+.column .checks dd{font-size:14px;color:var(--text-muted)}
+@media(max-width:850px){
+.atlas-paper{padding:14px}
+.atlas-tools button{padding:8px 10px;font-size:13px}
+.model-row{grid-template-columns:1fr 1fr;row-gap:18px;padding:13px 0}
+.model-row div:nth-child(3){border:none}
+.model-row span,.atlas-top span,.atlas-bridge{font-size:13px}
+.circuits{width:100%;max-width:480px;margin:18px auto;padding:0 43% 0 12%}
+.operations{display:flex;flex-direction:column;gap:19px}
+.operations li{margin:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;padding:4px 0}
+.operations li>br{display:none}
+.circuits small{margin:0;font-size:12px}
+.operations li+li:before{left:calc(50% - 11px);top:-20px;line-height:18px;transform:rotate(90deg)}
+.return-path{inset:29px auto 29px 2%;width:10%;height:auto;border-width:2px 0 2px 2px;border-radius:12px 0 0 12px}
+.return-path span{left:-1px;top:50%;writing-mode:vertical-rl;padding:8px 0;letter-spacing:.12em}
+.return-path:after{left:auto;right:2px;top:-5.5px;transform:rotate(-45deg)}
+.review-path{inset:calc(40% + 6px) 16% 29px 57%;height:auto;border-width:2px 2px 2px 0;border-radius:0 12px 12px 0}
+.review-path:after{top:-5.5px;left:2px;transform:rotate(135deg)}
+.review-path .learn{left:100%;text-wrap:balance;top:48%;width:116%;max-width:140px;font-size:14px;padding:9px 6px}
+.learn:before{top:auto;bottom:-10px;right:calc(50% - 4px);transform:rotate(225deg)}
+.review-path span{white-space:normal;padding:3px;line-height:1.5;width:136%;left:90%}
+.recheck{top:17%}
+.diffs{top:81%;text-wrap:balance}
+.column .checks dl{display:block}
+.column .checks dl>div+div{border:none;border-top:1px solid var(--hair);padding-top:8px;margin-top:8px}
+}
 </style>
 </head>
 <body data-domain="carbon" lang="zh">
@@ -150,6 +219,67 @@
                 <p>精力可以慢慢恢复，来电却会突然打断工作。为了同时表达渐变、突变和偶然性，我们把非线性随机混合状态空间模型作为主要候选。简单模型能说明问题时，就用简单模型。</p>
                 <p>这里要分清三件事。<strong>功能状态</strong>指人此刻的实际状况。<strong>计算状态</strong>还会记下环境和中断经历。<strong>认识状态</strong>则表达我们根据线索作出的判断，以及有多大把握。</p>
             </section>
+            <section class="atlas" aria-labelledby="architecture">
+                <div class="rubric">PSCE　 /　 总览</div>
+                <h2 id="architecture">数学架构全景图</h2>
+                <figure class="atlas-paper" data-view="all" aria-labelledby="architecture">
+                    <div class="atlas-top"><b>四类模型</b><span>共同表示基础 · 广义状态空间</span></div>
+                    <div class="model-row">
+                        <div><i>H</i>观测<span>表现从哪里来</span></div>
+                        <div><i>F</i>演化<span>状态怎样变化</span></div>
+                        <div><i>I</i>干预<span>行动如何起效</span></div>
+                        <div><i>V</i>评价<span>结果是否值得</span></div>
+                    </div>
+                    <div class="atlas-bridge">↓　为推断、推演和选择提供依据　↓</div>
+                    <div class="atlas-tools"><b>七项能力 · 两个闭环</b>
+                        <div role="group" aria-label="高亮反馈路径" hidden>
+                            <button type="button" data-path="all" aria-pressed="true">全景</button>
+                            <button type="button" data-path="act" aria-pressed="false">调整行动</button>
+                            <button type="button" data-path="learn" aria-pressed="false">修正模型</button>
+                        </div>
+                    </div>
+                    <div class="circuits">
+                        <div class="return-path"><span>新观测回到下一轮</span></div>
+                        <ol class="operations" aria-label="系统运行与干预闭环">
+                            <li><small>C1</small>观测编译</li>
+                            <li><small>C2</small>状态与情境<br>推断</li>
+                            <li><small>C3</small><span>机制解释与<br>动力学推演</span></li>
+                            <li><small>C5</small>目标与结果<br>评价</li>
+                            <li><small>C6</small>决策与规划</li>
+                            <li><small>C7</small>执行与反馈</li>
+                        </ol>
+                        <div class="review-path" aria-label="模型认识与修正闭环">
+                            <span class="diffs">核对预测与实况</span>
+                            <div class="learn"><small>C4</small>模型学习与辨识</div>
+                            <span class="recheck">经审查再推演</span>
+                        </div>
+                    </div>
+                    <figcaption aria-live="polite">蓝线随新观测调整行动，金线依据预测偏差复核模型。两条回路共享执行反馈。</figcaption>
+                    <div class="checks"><b>三项数学保障 · 贯穿两个闭环</b>
+                        <dl><div><dt>不确定性管理</dt><dd>判断有多大把握？</dd></div>
+                        <div><dt>数学分析与验证</dt><dd>结论在什么条件下成立？</dd></div>
+                        <div><dt>数值计算与计算可行性</dt><dd>能否在有限资源下可靠求解？</dd></div></dl>
+                    </div>
+                </figure>
+                <script>
+                (() => {
+                    const chart = document.querySelector('.atlas-paper');
+                    const group = chart.querySelector('[role="group"]');
+                    const caption = chart.querySelector('figcaption');
+                    const notes = {
+                        all: caption.textContent,
+                        act: '系统运行与干预闭环 · 实际只休息了两分钟。把这条新证据带回 C1，重新估计状态，调整下一步行动。',
+                        learn: '模型认识与修正闭环 · 若预测反复落空，C4 比较不同解释。离线审查后，可以保留或修正模型，也可以暂缓判断。'
+                    };
+                    group.hidden = false;
+                    group.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+                        chart.dataset.view = btn.dataset.path;
+                        for (const item of group.children) item.setAttribute('aria-pressed', String(item === btn));
+                        caption.textContent = notes[btn.dataset.path];
+                    }));
+                })();
+                </script>
+            </section>
             <section class="questions">
                 <div class="rubric">四类模型</div>
                 <h2>同一次停顿，问四个问题</h2>
@@ -163,7 +293,7 @@
             <section class="run">
                 <div class="rubric">七项能力 · 两个闭环</div>
                 <h2>行动可以当场调整，模型怎样修正？</h2>
-                <p>引擎先整理观测证据，推断状态与情境，解释机制并推演结果。再比较证据对不同模型的支持，评价结果，选择方案，最后核对执行与反馈。</p>
+                <p>系统运行与干预闭环关注下一步怎么做。模型认识与修正闭环关注我们对规律的理解是否可靠。两者可以共用同一份执行记录。</p>
                 <div class="loops">
                     <div><h3>调整这一次行动</h3><p>如果休息时又接到电话，就按实际发生的事重新判断。原计划可以调整，也可以暂停。</p></div>
                     <div><h3>修正对规律的认识</h3><p>如果预测反复落空，先核查记录、环境和执行偏差。仍解释不通，再离线比较模型，经过审查后更新。</p></div>

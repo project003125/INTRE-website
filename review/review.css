@@ -114,3 +114,10 @@
     .reader h2 { font-size: 1.14rem; }
     .reader [id], .review-body [id] { scroll-margin-top: 7rem; }
 }
+
+.review-body #counts { margin-top: 1.25rem; }
+.review-body .scope { padding: .6rem .8rem; border-left: 2px solid var(--color-slate-200); }
+.review-body .scope p { margin: .4rem 0; line-height: 1.65; font-size: .92rem; }
+.review-body .actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .45rem 1rem; }
+.review-body .actions a:first-child { font-weight: 600; }
+@media (max-width: 600px) { .review-body .actions { justify-content: start; } }

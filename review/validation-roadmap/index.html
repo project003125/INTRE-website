@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>系统预测与验证路线图 · INTRE</title>
+    <meta name="description" content="主清单含 5 条核心证伪和 7 条应用增值。四份附录各列 6、5、5、5 项，含建模总目标，共 21 项。全表 33 项按行计数，不能理解为 33 次已做的实验。">
+    <meta property="og:title" content="系统预测与验证路线图 · INTRE">
+    <meta property="og:description" content="主清单含 5 条核心证伪和 7 条应用增值。四份附录各列 6、5、5、5 项，含建模总目标，共 21 项。全表 33 项按行计数，不能理解为 33 次已做的实验。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/review/validation-roadmap/">
+    <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=f3dc1d39">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="../../shared/pages/research-local.css">
+    <link rel="stylesheet" href="../../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../../review/review.css">
+    <link rel="stylesheet" href="../reading.css">
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../../pmfs/">PMFS</a>
+            <a href="../../etfs/">ETFS</a>
+            <a href="../../pse/">PSCE</a>
+            <a href="../../uplp/">UPLP</a>
+            <a href="../../unip/">UNIP</a>
+            <a href="../../ubmp/">UBMP</a>
+            <a href="../../rever/">REVER</a>
+            <a href="../../textbook/">教材</a>
+            <a href="../../compare/">对比</a>
+            <a href="../../review/" class="active">复核</a>
+            <a href="../../downloads/">下载</a>
+            <a href="../../glossary/">术语</a>
+            <a href="../../statement/">自述</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="reader report">
+        <a href="../#g-agenda">← 研究复核</a>
+        <div class="page-header"><h1>系统预测与验证路线图</h1>
+            <p>05-M-03 · v4.4.1 · 草稿 · 原文 2026-11-10</p>
+        </div>
+        <p class="takeaway">主清单含 5 条核心证伪和 7 条应用增值。四份附录各列 6、5、5、5 项，含建模总目标，共 21 项。全表 33 项按行计数，不能理解为 33 次已做的实验。</p>
+        <p><a href="../#counts">比较 17、12 和 33 的计数口径 →</a></p>
+        <p class="source">公开整理版 2026-12-26 · <a download href="../files/validation-roadmap.md">下载 Markdown ↓</a></p>
+        <p class="source">本版由 AI 依据项目原文整理，保留主要论证、表格和历史判断，省略内部工作记录，补充引用范围与版本说明。研究方案不构成诊疗建议。</p>
+        <nav class="topics" aria-label="本页目录"><a href="#sec-1">摘要</a><a href="#sec-2">主清单：核心理论与应用增值验证</a><a href="#sec-3">附录 A：UNIP 工程验收与架构验证</a><a href="#sec-4">附录 B：PSCE 建模验证</a><a href="#sec-5">附录 C：REVER 安全与伦理验证（护栏专项）</a><a href="#sec-6">附录 D：探索性神经机制与长期扩展（非核心证伪）</a><a href="#sec-7">边界声明</a><a href="#sec-8">结论</a></nav>
+        <article>
+<blockquote>
+<p><strong>文档定位</strong>：研究纲领与验证路线图，供基金申请、预注册、多实验室协作使用。
+<strong>核心原则</strong>：主清单仅包含核心理论证伪与应用增值验证，工程验收、伦理安全、探索机制、长期扩展归入附录。
+<strong>主清单条数</strong>：<strong>12 条</strong>（L1 理论证伪 5 条，L2 应用增值 7 条）。
+<strong>总条目</strong>：主清单 12 条 + 附录 21 条 = <strong>33 条</strong>。
+<strong>编号说明</strong>　C1–C5、A1–A7 属于本路线图。对照其他文件时，请按预测内容和版本核查，不按编号直接对应。</p>
+</blockquote>
+<h2 id="sec-1"><a href="#sec-1">摘要</a></h2>
+<p>本路线图区分核心理论、应用增值、工程验收与探索目标，分别列出检验方法和触发修订的条件。从 v4.4.0 起，M3-RES-D 不再作为独立检验对象，主清单从 15 条调整为 12 条。</p>
+<p><strong>关键词</strong>：验证路线图；核心证伪；应用增值；UNIP；PSCE；REVER；L1-L3 分级</p>
+<blockquote>
+<p><strong>设计值说明</strong>　效应量、样本量与验收门槛为 AI 起草的预设值，未经实证校准，实验前需重新核定。</p>
+<p><strong>IET 类型说明</strong>：使用 D/L/F/X/P/N/E/R 八类主张，复合标记（如 P/L）表示该条目兼具预测性检验与逻辑边界审查性质。证据形态分为：theoretical review / clinical taxonomy / experimental / behavioral / physiological / EMA / clinical trial / longitudinal / engineering / computational 等。</p>
+</blockquote>
+<hr />
+<h2 id="sec-2"><a href="#sec-2">一、主清单：核心理论与应用增值验证</a></h2>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">层级</th>
+<th scope="col">预测内容</th>
+<th scope="col">检验方法</th>
+<th scope="col">证伪/修订触发条件</th>
+<th scope="col">理论重要性</th>
+<th scope="col">执行优先级</th>
+<th scope="col">IET 类型</th>
+<th scope="col">证据形态</th>
+<th scope="col">验证阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID"><strong>C1</strong></td>
+<td data-label="层级">L1</td>
+<td data-label="预测内容"><strong>M1‑M6 模块区分效度</strong>：主流临床与认知功能缺损可归入 M1‑M6 或其组合；每个模块严重损害产生相对特异的功能崩溃模式，其他模块可部分代偿但不能长期无损替代。</td>
+<td data-label="检验方法">跨临床群体比较 + 文献系统性归因审查</td>
+<td data-label="证伪/修订触发条件">多团队报告稳定缺损无法由 M1‑M6 或组合解释，且具有独立临床意义。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P/L</td>
+<td data-label="证据形态">theoretical review + clinical taxonomy</td>
+<td data-label="验证阶段">持续性</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>C2</strong></td>
+<td data-label="层级">L1</td>
+<td data-label="预测内容"><strong>R‑D‑S 相对可分离性</strong>：RES、DSP、STR 在操纵响应、时间尺度和干预敏感性上呈现相对双分离。</td>
+<td data-label="检验方法">多操纵实验（资源/调度/结构），测量三维独立指标</td>
+<td data-label="证伪/修订触发条件">多范式中 RES、DSP、STR 的操纵效应长期无法显示主靶点优势，且三个维度在时间尺度、干预响应和预测功能上均高度重合。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">高</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">experimental</td>
+<td data-label="验证阶段">Phase I</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>C3</strong></td>
+<td data-label="层级">L1</td>
+<td data-label="预测内容"><strong>DSP‑F 与 DSP‑B 行为双分离</strong>：在资源消耗、意识参与度和干预响应上可分离；资源枯竭时 DSP‑F 任务下降 &gt; DSP‑B 任务；外部感官锚定、注意重定向或去自动化训练优先降低 DSP‑B 相关自动触发/反刍指标。</td>
+<td data-label="检验方法">2×2 混合设计（资源操纵 × 任务类型），辅以去自动化干预验证</td>
+<td data-label="证伪/修订触发条件">资源枯竭对两类任务影响无交互，或 DSP‑B 下降幅度 ≥ DSP‑F；且去自动化/感官锚定类操作无法相对优先降低 DSP‑B 自动触发/反刍指标。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">高</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">behavioral</td>
+<td data-label="验证阶段">Phase I</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>C4</strong></td>
+<td data-label="层级">L1</td>
+<td data-label="预测内容"><strong>G‑M‑A‑R 操作‑靶点匹配原则</strong>：① 匹配操作相对于非匹配操作在对应功能问题上更有效、更稳定或副作用更低；② 非匹配操作在多问题类型上长期不劣于匹配操作则合法性矩阵需修订。</td>
+<td data-label="检验方法">2×2 RCT（匹配操作 vs 非匹配操作）逐步检验，不要求一次性四重双分离</td>
+<td data-label="证伪/修订触发条件">多个预注册研究中，非匹配操作在多问题类型上均不劣于匹配操作（非劣效边界 d=0.20），且无稳定方向性差异。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">clinical trial</td>
+<td data-label="验证阶段">Phase I‑II</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>C5</strong></td>
+<td data-label="层级">L1</td>
+<td data-label="预测内容"><strong>S‑P 独立调制效应</strong>：S‑P 环境输入对状态变化、依从性、复发风险或干预响应具有增量预测，独立于个体内部 M‑R‑D‑S 基线。</td>
+<td data-label="检验方法">多水平 EMA + 控制个体差异</td>
+<td data-label="证伪/修订触发条件">跨样本、跨模型均无稳定增量预测（按结果变量预注册阈值）。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">EMA + multilevel modeling</td>
+<td data-label="验证阶段">Phase I‑II</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>v4.4.0 说明</strong>：原 C4（M3‑RES‑D 收敛效度）作为测试探针的主张已废除——M3‑RES‑D 保留为架构构念、不再承担独立实证靶点角色；实证测试探针锚定于 DIVE（DMD 法），原 C5/C6 重编号为 C4/C5。</p>
+</blockquote>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">层级</th>
+<th scope="col">预测内容</th>
+<th scope="col">检验方法</th>
+<th scope="col">证伪/修订触发条件</th>
+<th scope="col">理论重要性</th>
+<th scope="col">执行优先级</th>
+<th scope="col">IET 类型</th>
+<th scope="col">证据形态</th>
+<th scope="col">验证阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID"><strong>A1</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>恢复不对称</strong>：RES‑D 恢复系统性慢于消耗，比值 &gt;1.3（2.0 为强目标）。</td>
+<td data-label="检验方法">实验室压力诱导，高频采集，拟合动力学</td>
+<td data-label="证伪/修订触发条件">恢复速率常数 ≥ 消耗速率常数（比值 ≤1.0）。</td>
+<td data-label="理论重要性">中</td>
+<td data-label="执行优先级">高</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">physiological + behavioral</td>
+<td data-label="验证阶段">Phase I</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A2</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>ALIGN vs RELINK 适应症</strong>：信念扭曲主导问题 ALIGN 优先优于 RELINK；情感连接主导问题相反（方向性交互）。</td>
+<td data-label="检验方法">2×2 RCT（问题类型 × 干预优先次序）</td>
+<td data-label="证伪/修订触发条件">无方向性交互，或匹配条件简单效应 d &lt;0.30。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">高</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">clinical trial</td>
+<td data-label="验证阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A3</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>DMD 反刍中断</strong>：单次感官锚定后，反刍即刻中断成功率 &gt;50%（实验室）或 &gt;35%（EMA），优于主动控制。</td>
+<td data-label="检验方法">实验室诱发 + EMA，成功标准：VAS 下降 ≥30% 且 3‑5 分钟内未回弹至峰值 80%；主动控制需区分自然消退、一般注意转移与结构化感官锚定。</td>
+<td data-label="证伪/修订触发条件">实验室成功率 &lt;30%，或 EMA 成功率 &lt;20%，或与主动控制无差异（d &lt;0.20）。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">高</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">experimental / EMA</td>
+<td data-label="验证阶段">Phase I</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A4</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>DMD 非劣效于 CBT</strong>：8 周 DMD 改善反刍不劣于 CBT（非劣效边界 d=0.25）。</td>
+<td data-label="检验方法">预注册 RCT，N≥120，非劣效检验</td>
+<td data-label="证伪/修订触发条件">在阳性对照有效且治疗执行达标的前提下，DMD 显著劣于 CBT，且差异超过预注册非劣效边界。若 CBT 未优于等待组，则该试验不用于非劣效判定。</td>
+<td data-label="理论重要性">中高</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">clinical trial</td>
+<td data-label="验证阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A5</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>DMD 机制独立性</strong>：DMD 效果不能被认知重构完全中介；调度能力改善独立预测症状（增量 R² ≥0.05）。</td>
+<td data-label="检验方法">中介分析，控制信念改变</td>
+<td data-label="证伪/修订触发条件">增量 R² &lt;0.05 或间接效应 &gt;80%。</td>
+<td data-label="理论重要性">中</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">mediation analysis</td>
+<td data-label="验证阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A6</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>S‑P 调制应用增值</strong>（基于 C5）：基于 S‑P 分析的情境调制（调整 G‑M‑A‑R 优先级/时序）相比无调制标准干预，提升干预依从性 ≥10% 或效果持久性延长 ≥1 个月。</td>
+<td data-label="检验方法">RCT 比较有/无 S‑P 调制的干预方案</td>
+<td data-label="证伪/修订触发条件">依从性提升 5–10% 或持久性效应较弱视为灰区；若多研究中依从性提升 &lt;5% 且持久性无差异（d &lt;0.15），则 S‑P 调制的应用增值需修订。</td>
+<td data-label="理论重要性">中</td>
+<td data-label="执行优先级">中</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">clinical trial</td>
+<td data-label="验证阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID"><strong>A7</strong></td>
+<td data-label="层级">L2</td>
+<td data-label="预测内容"><strong>RES‑D vs RES‑B 纵向可分离性</strong>：RES‑D 对 MODULATE+ 敏感，RES‑B 仅对结构性干预敏感，且改善滞后于 RES‑D。</td>
+<td data-label="检验方法">纵向追踪（6 个月），分层干预设计</td>
+<td data-label="证伪/修订触发条件">两类资源时间尺度无显著差异（交叉相关峰值 &gt;0.7），或 RES‑B 在 MODULATE+ 后 2 周内出现稳定且具有临床意义的改善（提示其并非慢性结构性资源维度）。</td>
+<td data-label="理论重要性">高</td>
+<td data-label="执行优先级">中低</td>
+<td data-label="IET 类型">P</td>
+<td data-label="证据形态">longitudinal</td>
+<td data-label="验证阶段">Phase III</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>v4.4.0 说明</strong>：原 L2 预测 A1（资源级联时序 Cascade‑1，M1→M3→M6 级联）、A3（M3‑RES‑D vs M6‑RES‑D 双分离）两条 M3‑RES‑D 锚定预测已移除——M3‑RES‑D 保留为架构构念、不再承担独立实证靶点角色；原 A2/A4‑A9 重编号为 A1‑A7。</p>
+</blockquote>
+<hr />
+<h2 id="sec-3"><a href="#sec-3">二、附录 A：UNIP 工程验收与架构验证</a></h2>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">条目</th>
+<th scope="col">验收标准</th>
+<th scope="col">类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID">U‑1</td>
+<td data-label="条目">NFI 跨实验室复现性</td>
+<td data-label="验收标准">低阶信号特征 r≥0.60；中阶状态特征 r≥0.40‑0.60；高阶功能似然看校准度</td>
+<td data-label="类型">工程验收</td>
+</tr>
+<tr>
+<td data-label="ID">U‑2</td>
+<td data-label="条目">RTE 实时延迟</td>
+<td data-label="验收标准">简单 &lt;30ms，中等 &lt;50ms，复杂 &lt;150ms（95 分位）</td>
+<td data-label="类型">工程验收</td>
+</tr>
+<tr>
+<td data-label="ID">U‑3</td>
+<td data-label="条目">L5 硬约束裁剪</td>
+<td data-label="验收标准">生理不合理输出率 &lt;1%</td>
+<td data-label="类型">合约测试</td>
+</tr>
+<tr>
+<td data-label="ID">U‑4</td>
+<td data-label="条目">RTE‑Cal 校准增益</td>
+<td data-label="验收标准">log‑likelihood 损失降低 ≥10%，优于预注册的朴素在线更新基线（如指数平滑、个体均值更新或基础卡尔曼滤波）</td>
+<td data-label="类型">工程性能</td>
+</tr>
+<tr>
+<td data-label="ID">U‑5</td>
+<td data-label="条目">NFM 多模型一致性</td>
+<td data-label="验收标准">冲突检测准确率 ≥80%，模型间相关符合预期</td>
+<td data-label="类型">工程验收</td>
+</tr>
+<tr>
+<td data-label="ID">U‑6</td>
+<td data-label="条目">UNIP 六层不可无损合并</td>
+<td data-label="验收标准">相邻层合并后性能/可解释性显著下降</td>
+<td data-label="类型">工程架构验证</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-4"><a href="#sec-4">三、附录 B：PSCE 建模验证</a></h2>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">条目</th>
+<th scope="col">验证目标</th>
+<th scope="col">阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID"><strong>P‑Total</strong></td>
+<td data-label="条目"><strong>PSCE 个体化预测总目标</strong>（PSCE 各管线级总体验证目标，非主清单证伪项）</td>
+<td data-label="验证目标">连续状态预测 RMSE 降低 ≥10%；复发风险 AUC ≥0.70；预测区间校准良好</td>
+<td data-label="阶段">Phase II‑III</td>
+</tr>
+<tr>
+<td data-label="ID">P‑1</td>
+<td data-label="条目">状态空间可识别性</td>
+<td data-label="验证目标">核心参数在密集采样下 CV &lt;20%（关键子空间优先）</td>
+<td data-label="阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID">P‑2</td>
+<td data-label="条目">集合预报校准度</td>
+<td data-label="验证目标">95% 预测区间覆盖率 90‑98%，同时报告区间宽度</td>
+<td data-label="阶段">Phase II</td>
+</tr>
+<tr>
+<td data-label="ID">P‑3</td>
+<td data-label="条目">反事实推理准确性</td>
+<td data-label="验证目标">方向准确率 &gt;70%，组间差异误差 ≤15%</td>
+<td data-label="阶段">Phase III</td>
+</tr>
+<tr>
+<td data-label="ID">P‑4</td>
+<td data-label="条目">生态位冷启动</td>
+<td data-label="验证目标">前 7 天后验熵比均匀分布低 ≥20%，收敛天数减少 ≥25%</td>
+<td data-label="阶段">Phase II</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-5"><a href="#sec-5">四、附录 C：REVER 安全与伦理验证（护栏专项）</a></h2>
+<blockquote>
+<p><strong>统一量尺</strong>：D_s（依赖雷达综合分数）为 0–100 分。
+<strong>风险分层</strong>：0–39 低，40–69 中，70–100 高。
+<strong>用途</strong>：风险筛查、门控触发、纵向预测；不直接作为临床诊断。</p>
+</blockquote>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">条目</th>
+<th scope="col">验证目标</th>
+<th scope="col">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID">R‑1</td>
+<td data-label="条目">依赖雷达准确性</td>
+<td data-label="验证目标">总分与金标准相关 ≥0.65，高风险识别 AUC ≥0.70</td>
+<td data-label="说明">不用于独立诊断</td>
+</tr>
+<tr>
+<td data-label="ID">R‑2</td>
+<td data-label="条目">门控拦截率</td>
+<td data-label="验证目标">拟人化语句拦截率：最低验收 ≥95%，发布目标 ≥98%，高安全目标 ≥99%；同时报告误报率</td>
+<td data-label="说明">工程安全</td>
+</tr>
+<tr>
+<td data-label="ID">R‑3</td>
+<td data-label="条目">依赖干预效果</td>
+<td data-label="验证目标">D_s &gt;70 用户在 2‑4 周内表现出风险下降趋势，目标下降 ≥10‑20%，且不以简单减少使用时长作为唯一成功指标；同时观察反弹、迁移、主观痛苦等替代风险指标</td>
+<td data-label="说明">应用验证</td>
+</tr>
+<tr>
+<td data-label="ID">R‑4</td>
+<td data-label="条目">依赖雷达纵向预测</td>
+<td data-label="验证目标">6 个月 PPV ≥0.60，AUC：探索性 ≥0.65，风险筛查可用 ≥0.70，门控触发依据 ≥0.75 且校准良好</td>
+<td data-label="说明">纵向效度</td>
+</tr>
+<tr>
+<td data-label="ID">R‑5</td>
+<td data-label="条目">Love_Index 功能效度</td>
+<td data-label="验证目标">Love_Index &gt;1.2 系统在感知关怀评分上优于 &lt;0.8 系统</td>
+<td data-label="说明">产品指标（非理论证伪）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-6"><a href="#sec-6">五、附录 D：探索性神经机制与长期扩展（非核心证伪）</a></h2>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">条目</th>
+<th scope="col">探索方向</th>
+<th scope="col">阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="ID">X‑1</td>
+<td data-label="条目">DSP‑F/DSP‑B 神经分离（fMRI）</td>
+<td data-label="探索方向">DMN/FPN 动态模式与功能分离的关系（方向性探索，不作核心证伪）</td>
+<td data-label="阶段">Phase III</td>
+</tr>
+<tr>
+<td data-label="ID">X‑2</td>
+<td data-label="条目">DMD 神经可塑性（fMRI）</td>
+<td data-label="探索方向">DMN‑FPN 切换效率变化（方向性探索，不设强数值阈值）</td>
+<td data-label="阶段">Phase III</td>
+</tr>
+<tr>
+<td data-label="ID">X‑3</td>
+<td data-label="条目">MPT 塑性时间窗</td>
+<td data-label="探索方向">记忆再激活后的较短时间窗可能增强 STR‑C 更新的稳定性；时间窗长度与效应大小作为实证估计对象（不设早期阈值）</td>
+<td data-label="阶段">Phase III</td>
+</tr>
+<tr>
+<td data-label="ID">X‑4a</td>
+<td data-label="条目">STR‑C 跨文化测量不变性</td>
+<td data-label="探索方向">配置不变性为必须，度量不变性为主要目标</td>
+<td data-label="阶段">Phase III‑IV</td>
+</tr>
+<tr>
+<td data-label="ID">X‑4b</td>
+<td data-label="条目">S‑P 六层环境分类跨文化适配</td>
+<td data-label="探索方向">配置不变性为必须，度量不变性为主要目标</td>
+<td data-label="阶段">Phase III‑IV</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-7"><a href="#sec-7">边界声明</a></h2>
+<p><strong>适用范围</strong>：本文档定义 INTRE 框架的系统预测与验证路线图，覆盖 L1 理论证伪、L2 应用增值验证、以及附录（UNIP 工程验收、PSCE 建模验证、REVER 安全与伦理验证、探索性神经机制与长期扩展）。</p>
+<p><strong>不适用范围</strong>：本文档不替代各子系统的详细实验设计和验证协议；附录条目仅为验收标准和验证目标，不包含工程实施细节；本文档不预设具体实验的执行顺序或资源分配。</p>
+<p><strong>已知局限</strong>　路线图与核心预测清单各自分层。STR 三分法、DSP 二分法、D→R→S 序列仍缺独立检验条目。</p>
+<hr />
+<h2 id="sec-8"><a href="#sec-8">结论</a></h2>
+<p>主清单与附录分别记录理论和应用层面的检验，以及子系统验收与探索目标。具体执行次序与实验设计另定。</p>
+        </article>
+        <p class="source">引用时请附 05-M-03 v4.4.1、公开整理日期与章节链接。<a href="../../standards/iet/v4.0.0/#s12-1">核对数字口径</a>　<a href="../../standards/#corrections">提出质疑或勘误</a></p>
+        <a href="#main-content">回到页首 ↑</a>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>CC0 1.0</p>
+
+<p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="../../shared/domain-switch.js?v=11c6f749"></script>
+    <script src="../../shared/gate.js?v=1b9e8544" defer></script>
+    <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
+</body>
+</html>

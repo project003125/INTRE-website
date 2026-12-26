@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>框架逻辑审查报告 · INTRE</title>
+    <meta name="description" content="本报告由项目内 AI 执行逻辑审查。评分反映该次审查判断，不能视作独立人类同行评审或实证结果。文中的“预登记”指预先写出条件，不能据此认定已在外部平台注册。">
+    <meta property="og:title" content="框架逻辑审查报告 · INTRE">
+    <meta property="og:description" content="本报告由项目内 AI 执行逻辑审查。评分反映该次审查判断，不能视作独立人类同行评审或实证结果。文中的“预登记”指预先写出条件，不能据此认定已在外部平台注册。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/review/logic-review/">
+    <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=f3dc1d39">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="../../shared/pages/research-local.css">
+    <link rel="stylesheet" href="../../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../../review/review.css">
+    <link rel="stylesheet" href="../reading.css">
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../../pmfs/">PMFS</a>
+            <a href="../../etfs/">ETFS</a>
+            <a href="../../pse/">PSCE</a>
+            <a href="../../uplp/">UPLP</a>
+            <a href="../../unip/">UNIP</a>
+            <a href="../../ubmp/">UBMP</a>
+            <a href="../../rever/">REVER</a>
+            <a href="../../textbook/">教材</a>
+            <a href="../../compare/">对比</a>
+            <a href="../../review/" class="active">复核</a>
+            <a href="../../downloads/">下载</a>
+            <a href="../../glossary/">术语</a>
+            <a href="../../statement/">自述</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="reader report">
+        <a href="../#g-review">← 研究复核</a>
+        <div class="page-header"><h1>框架逻辑审查报告</h1>
+            <p>05-R-07 · v1.1.2 · 正式稿 · 原文 2026-12-07</p>
+        </div>
+        <p class="takeaway">本报告由项目内 AI 执行逻辑审查。评分反映该次审查判断，不能视作独立人类同行评审或实证结果。文中的“预登记”指预先写出条件，不能据此认定已在外部平台注册。</p>
+        <p><a href="../debate/#withdrawal">后续复核已撤回一项四操作覆盖结论 →</a></p>
+        <p class="source">公开整理版 2026-12-26 · <a download href="../files/logic-review.md">下载 Markdown ↓</a></p>
+        <p class="source">本版由 AI 依据项目原文整理，保留主要论证、表格和历史判断，省略内部工作记录，补充引用范围与版本说明。研究方案不构成诊疗建议。</p>
+        <nav class="topics" aria-label="本页目录"><a href="#sec-1">摘要</a><a href="#sec-2">审查任务与边界声明</a><a href="#sec-3">执行摘要</a><a href="#sec-4">逐链审查结果</a><a href="#sec-5">硬核规律兼容性报告</a><a href="#sec-6">可证伪性评估</a><a href="#sec-7">公理化结构与奥卡姆剃刀检验</a><a href="#sec-8">科学史定位</a><a href="#sec-9">最终判定</a><a href="#sec-10">本审查的强反例触发协议</a><a href="#sec-11">结论</a><a href="#sec-12">参考文献（APA 7）</a></nav>
+        <article>
+<h2 id="sec-1"><a href="#sec-1">摘要</a></h2>
+<p>本报告以项目逻辑审查 AI 身份，对 INTRE（Internal Regulation Engine，中文品牌名"慧执"）框架执行"可被检验的科学候选者"资格判定。审查覆盖四环节推导链的必要性检测、九条硬核规律比对、五条强反例协议（C1-C5）的可操作性评估，以及与牛顿力学、相对论、量子力学、进化论、板块构造理论在实证前逻辑准备度上的坐标定位。核心结论：INTRE 通过逻辑检测——推导链在"框架性公理 + 显式条件前提"的诚实定位下逻辑闭合，与全部被检硬核规律兼容，证伪条件预登记且无模糊化保护，实证前逻辑准备度评分 7.5/10（中等偏上），跨过的是高标准而非最低标准的科学候选者门槛。</p>
+<p><strong>关键词</strong>：INTRE；逻辑审查；可证伪性；公理化结构；科学史定位；科学候选者资格</p>
+<h2 id="sec-2"><a href="#sec-2">一、审查任务与边界声明</a></h2>
+<h3 id="sub-1-1"><a href="#sub-1-1">1.1 任务来源与范围</a></h3>
+<p>项目于 2026-08-18 提出七个审查问题，涉及逻辑自洽性、规律兼容性、可证伪性、公理化结构、简洁性、科学史定位和科学候选资格。</p>
+<p>审查输入锚点为四份核心文档：01-M-00（核心纲要，v1.5.0）、03-A-25（逻辑推导链证明专篇）、02-A-16（公理体系与核心架构）、09-A-15（三段式综合判断），并辅以 05-R-01/02/04/06 四份既往检测报告作为逻辑检测履历证据。</p>
+<h3 id="sub-1-2"><a href="#sub-1-2">1.2 边界声明</a></h3>
+<ul>
+<li>本审查仅做逻辑检测，不做实证判断；不评估 INTRE 是否"正确"，仅评估其在逻辑层面是否具备受检资格。</li>
+<li>本审查区分<strong>普遍必然</strong>（前件成立则后件对任意系统必须成立）与<strong>条件必然</strong>（后件仅在附加前提成立的条件下必须成立）。</li>
+<li>本审查的判断基准是 INTRE 文档体系的<strong>实际主张强度</strong>（以 IET v3.0 证据标签的自我标注为准），而非原审查要求转述的宣称强度。两者存在一处实质差异，见 §3.2。</li>
+<li>本审查独立于 INTRE 建构过程；判断仅基于文档证据与逻辑分析。</li>
+</ul>
+<h2 id="sec-3"><a href="#sec-3">二、执行摘要</a></h2>
+<p><strong>核心结论：通过。</strong> INTRE 的推导链在"框架性公理 + 显式条件前提"的自我定位下逻辑闭合：四环节中两环为构造性/工程性充分（✅）、两环为条件必然（🟡，框架已诚实标注），无环节在其实际主张强度下断裂；九条硬核规律全部兼容，零冲突；五条强反例协议全部预登记、可独立检验、无模糊化保护迹象。</p>
+<p><strong>关键理由（一句话）</strong>：INTRE 最显著的逻辑优点在于主张强度的诚实分层，不在推导的强度——01-M-00 v1.5.0 已将 N-S-R 从"不证自明公理"自我修正为"框架性公理（启发性分析起点，规定性定义，非逻辑必然）"，并同步将 M1-M6 标注为"工程判断而非公理级绝对断言"，使整个体系在可辩护的强度上精确闭合——这正是公理化诚实性的可审计证据。</p>
+<h2 id="sec-4"><a href="#sec-4">三、逐链审查结果</a></h2>
+<h3 id="sub-3-1"><a href="#sub-3-1">3.1 总表</a></h3>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">推导环节</th>
+<th scope="col">逻辑有效性</th>
+<th scope="col">关键判断</th>
+<th scope="col">证据等级（IET v3.0）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="推导环节">存在前提 → N-S-R</td>
+<td data-label="逻辑有效性">🟡 条件闭合</td>
+<td data-label="关键判断">非演绎必然；作为框架性公理逻辑闭合，反证条款完备</td>
+<td data-label="证据等级（IET v3.0）">D1d（01-M-00 §1.3 v1.5.0）</td>
+</tr>
+<tr>
+<td data-label="推导环节">N-S-R → M1-M6</td>
+<td data-label="逻辑有效性">🟡 条件必然</td>
+<td data-label="关键判断">M1/M2/M6 普遍必要；M3/M4/M5 依赖条件前提；框架自我标注为工程判断</td>
+<td data-label="证据等级（IET v3.0）">L + P（02-A-18 §2.2）</td>
+</tr>
+<tr>
+<td data-label="推导环节">M1-M6 → R-D-S</td>
+<td data-label="逻辑有效性">✅ 构造性充分</td>
+<td data-label="关键判断">三轴为工程化状态描述的必要下限，缺失测试支持；42 维自洽</td>
+<td data-label="证据等级（IET v3.0）">L（02-A-18；05-R-06）</td>
+</tr>
+<tr>
+<td data-label="推导环节">R-D-S → G-M-A-R</td>
+<td data-label="逻辑有效性">✅ 工程充分</td>
+<td data-label="关键判断">四操作覆盖充分性成立；"四且仅四"仅为 X 级解释主张，框架未作形而上学唯一性宣示</td>
+<td data-label="证据等级（IET v3.0）">L + X + P</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sub-3-2"><a href="#sub-3-2">3.2 存在前提 → N-S-R：框架性公理的定位审查</a></h3>
+<p><strong>审查问题</strong>：从"系统要持续存在"能否必然推出 N-S-R（NEED-STRUCTURE-REALIZATION，需要-结构-实现）？</p>
+<p><strong>审查发现（本报告最重要的独立判断）</strong>：原审查要求将 INTRE 描述为"从单一前提出发通过演绎推导构建"的框架，但 INTRE 文档体系的最新自我定位与此不同。01-M-00 v1.5.0（2026-08-18 认识论统一修订）明确记载：N-S-R 由"不证自明的公理"改述为"<strong>框架性公理——启发性分析起点与规定性定义（D1d），而非从更基础前提推出的逻辑必然</strong>"。</p>
+<p>本审查确认该修正在逻辑上必要且充分：</p>
+<ul>
+<li><strong>必要性</strong>：若坚持"存在 → N-S-R"为演绎必然，则需证明三环节（识别需要、构建结构、实现结果）是持续存在系统的逻辑必要条件。但"持续存在却不包含主动识别需要环节的系统"（如纯被动稳态结构）在概念空间中可构造，其非存在性无法仅凭逻辑排除。故演绎必然的强宣称不可辩护，v1.5.0 的降格是正确的。</li>
+<li><strong>充分性</strong>：作为框架性公理，N-S-R 的地位由反证条款保障（01-M-00 §强反例触发协议 C1：若发现任一持续存在并实现目标的智能系统完全不包含三环节中的任何一环，则元公理被推翻）。规定性定义 + 预登记反证条件 = 可审计的弱公理地位，逻辑闭合。</li>
+</ul>
+<p><strong>裁定</strong>：🟡 条件闭合。以"演绎必然"标准衡量则不通过；以框架实际主张的"框架性公理"标准衡量则通过。本报告按后者裁定，并登记一项观察：原审查要求宣称强度高于框架实际主张强度，外部传播材料若沿用"演绎推导"表述，应统一校准至 v1.5.0 口径。</p>
+<h3 id="sub-3-3"><a href="#sub-3-3">3.3 N-S-R → M1-M6：普遍必要与条件必要的分层审查</a></h3>
+<p><strong>审查问题</strong>：从 N-S-R 能否必然推出六个功能模块？</p>
+<p><strong>分层裁定</strong>（依据 02-A-18 §2.2 三条支持路径及 01-M-00 对 M 层的定位）：</p>
+<ul>
+<li><strong>普遍必要（✅）</strong>：M1 具身（能量与稳态基底——任何持续运行的开放系统必须有能量来源，缺失后果：系统无法存活）、M2 认知（世界建模与预测——任何目标导向系统必须有环境模型，缺失后果：盲目试错不可持续）、M6 行为（行动执行——任何将内部状态转化为外部结果的系统必须有执行器，缺失后果：系统空转）。此三模块的必要性直接对接 N-S-R 的"实现"环节，属于条件必然中条件最弱、覆盖最广的一层。</li>
+<li><strong>条件必要（🟡）</strong>：M3 意志（中央调度与决策）、M4 情绪（价值评估与动机）、M5 语言（符号化与社会协调）。此三模块的必然性依赖"高阶社会性智能体"附加前提：单细胞稳态系统可不设中央调度而持续存在；简单趋性系统可不设独立价值评估模块而实现目标；非社会性智能体无需语言模块。框架对此的处理是诚实的——01-M-00 明确标注 M1-M6 划分为"在当前分解方案下、在当前颗粒度下覆盖充分且互斥"的<strong>工程判断</strong>，且 02-A-18 §2.2 将覆盖充分性明确标为 P/E 级检验任务而非 L 级已完成事项。</li>
+</ul>
+<p><strong>裁定</strong>：🟡 条件必然。推导未断裂，但"必然"的辖域被框架自身正确地限定于人类心智功能分解问题，而非全称智能系统。附加前提（高阶社会性智能体）显式可查，无隐藏前提。</p>
+<h3 id="sub-3-4"><a href="#sub-3-4">3.4 M1-M6 → R-D-S：描述语法的构造性充分</a></h3>
+<p><strong>审查问题</strong>：从六模块能否必然推出 R-D-S（RESOURCE-DISPATCH-STRUCTURE，资源-调度-结构）三轴描述框架？</p>
+<p><strong>审查判断</strong>：此箭头的性质是<strong>构造性定义</strong>而非"发现"——R-D-S 是为工程化描述任意模块状态而选定的语法，其辩护形式是描述充分性而非存在论必然：</p>
+<ul>
+<li><strong>必要性方向（✅）</strong>：三维是区分不同故障模式的必要下限。"资源充足但调度失灵"与"资源耗竭但调度正常"是临床上必须区分的两种状态（对应干预路径完全不同：任务管理 vs 休息补给），少任一轴即无法编码此类区分。02-A-18 §2.1 及 05 号文档系列（RES 二分法、DSP 二分法、STR 三分法）提供了专篇论证；05-R-06 边界压力测试未见第四轴必要的报告。</li>
+<li><strong>构造自洽性（✅）</strong>：R（2 子维度）× D（2 子维度）× S（3 子维度）= 7 子维度，6 模块 × 7 子维度 = 42 维状态向量，笛卡尔积结构自洽，每维有明确定义域与测量锚点（08-导论教材（TEXTBK）附录 A）。</li>
+</ul>
+<p><strong>裁定</strong>：✅ 构造性充分。作为描述语法成立；不宣称三轴是心智的本体论分解（02-A-18 §2.3 功能主义立场明确排除解剖分区读法）。</p>
+<h3 id="sub-3-5"><a href="#sub-3-5">3.5 R-D-S → G-M-A-R：四操作工程充分性与排他性边界</a></h3>
+<p><strong>审查问题</strong>：从状态语法能否必然推出四种且仅有四类算子？</p>
+<blockquote>
+<p><strong>后续说明（2026-12-26）</strong>　以下为原审查对工程充分性的判断。后续复核已撤回另一份测试中的全覆盖结论。四种操作是否充分仍待检验。参见<a href="../debate/#withdrawal">撤回记录</a>。</p>
+</blockquote>
+<p><strong>分层裁定</strong>：</p>
+<ul>
+<li><strong>覆盖充分性（✅）</strong>：G-M-A-R（GATE-MODULATE-ALIGN-RELINK，门控-调制-校准-重联）四操作对"功能层干预空间"的覆盖充分性有三重证据支撑：① 操作-靶点映射论证（02-A-11、02-A-13/14 系列）：对任意状态偏移，修复操作在通量（GATE）、幅值（MODULATE）、映射（ALIGN）、拓扑（RELINK）四个正交维度上张成；② 流派兼容性测试（05-V-14）：主流心理治疗流派的活性成分均可分解为四操作组合；③ 16 核心组件替代测试 + 320 项方案遍历（05-R-03、05-V 系列）未见第五操作必要的报告。</li>
+<li><strong>排他性边界（🟡→按实际主张判 ✅）</strong>："四种且仅有四种"中"仅四种"的排他性依赖"操作空间按此四维正交分解"这一构造性前提。类比：布尔代数与非门的通用性是定理，但"四种基本逻辑门"的说法是约定。若有人提出五操作或三操作的不同正交基且覆盖等价，不构成对 INTRE 的逻辑证伪，只构成竞争性构造。<strong>关键核查</strong>：框架实际主张的是什么？01-M-00 §强反例触发协议 C4 的措辞是"<strong>G-M-A-R 覆盖充分性的反例</strong>"——框架自我主张的是覆盖充分性（存在性命题），未做"唯一分解"（唯一性命题）的形而上学宣示。故按框架实际主张裁定 ✅，同时登记边界：任何将"四且仅四"读作唯一分解的传播表述，超出文档体系已论证的范围。</li>
+</ul>
+<p><strong>裁定</strong>：✅ 工程充分（按框架实际主张）。排他性读法登记为 X 级解释主张。</p>
+<h2 id="sec-5"><a href="#sec-5">四、硬核规律兼容性报告</a></h2>
+<h3 id="sub-4-1"><a href="#sub-4-1">4.1 比对总表</a></h3>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">硬核规律</th>
+<th scope="col">所属体系</th>
+<th scope="col">INTRE 对接组件</th>
+<th scope="col">关系</th>
+<th scope="col">判定依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="硬核规律">热力学第一定律（能量守恒）</td>
+<td data-label="所属体系">物理学</td>
+<td data-label="INTRE 对接组件">M1 能量基底、RES 资源轴</td>
+<td data-label="关系"><strong>兼容且利用</strong></td>
+<td data-label="判定依据">心理系统作为开放系统需持续能量输入，框架建立其上而非绕开</td>
+</tr>
+<tr>
+<td data-label="硬核规律">热力学第二定律（熵增）</td>
+<td data-label="所属体系">物理学</td>
+<td data-label="INTRE 对接组件">存在前提本身（持续存在 = 对抗熵增）</td>
+<td data-label="关系"><strong>兼容且利用</strong></td>
+<td data-label="判定依据">"系统要持续存在"即开放系统抗熵增表述，无冲突</td>
+</tr>
+<tr>
+<td data-label="硬核规律">因果律</td>
+<td data-label="所属体系">物理学/形而上学</td>
+<td data-label="INTRE 对接组件">N-S-R"结构决定功能"元逻辑</td>
+<td data-label="关系"><strong>兼容</strong></td>
+<td data-label="判定依据">功能层描述不做心-身因果的形而上学主张；多重实现问题由 10-R-01 专门处理</td>
+</tr>
+<tr>
+<td data-label="硬核规律">同一律</td>
+<td data-label="所属体系">逻辑学</td>
+<td data-label="INTRE 对接组件">42 维定义域、术语消歧体系</td>
+<td data-label="关系"><strong>兼容</strong></td>
+<td data-label="判定依据">06-S-02 对 S/R 等符号歧义主动登记消解（如 N-S-R 的 R = Realization vs M-R-D-S 的 R = Resource，01-M-00 §1.3 消歧声明）</td>
+</tr>
+<tr>
+<td data-label="硬核规律">排中律/演绎有效性</td>
+<td data-label="所属体系">逻辑学</td>
+<td data-label="INTRE 对接组件">证据标签体系、推导链文档</td>
+<td data-label="关系"><strong>兼容</strong></td>
+<td data-label="判定依据">IET v3.0 强制区分"已推导（L）"与"待检验（P）"，防止模态偷换</td>
+</tr>
+<tr>
+<td data-label="硬核规律">存量-流量-反馈结构</td>
+<td data-label="所属体系">系统动力学</td>
+<td data-label="INTRE 对接组件">R（存量）-D（流量调度）-S（生成规则与拓扑）</td>
+<td data-label="关系"><strong>兼容（同构）</strong></td>
+<td data-label="判定依据">R-D-S 与系统动力学三元组结构同构，为直接对接而非类比</td>
+</tr>
+<tr>
+<td data-label="硬核规律">负反馈与稳态</td>
+<td data-label="所属体系">控制论</td>
+<td data-label="INTRE 对接组件">M1 稳态维持、REVER 门控</td>
+<td data-label="关系"><strong>兼容</strong></td>
+<td data-label="判定依据">经典控制结构，无超稳态或违反反馈原理的主张</td>
+</tr>
+<tr>
+<td data-label="硬核规律">目标导向系统操作类型</td>
+<td data-label="所属体系">控制论</td>
+<td data-label="INTRE 对接组件">GATE（通断）-MODULATE（增益）-ALIGN（参考校准）-RELINK（结构重构）</td>
+<td data-label="关系"><strong>兼容（覆盖）</strong></td>
+<td data-label="判定依据">四操作覆盖开关控制、增益调节、设定点校准、结构重构四类经典控制操作</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sub-4-2"><a href="#sub-4-2">4.2 冲突清单</a></h3>
+<p><strong>零冲突。</strong> 未发现 INTRE 任何组件与被检九条规律冲突。</p>
+<h3 id="sub-4-3"><a href="#sub-4-3">4.3 需进一步检验项（非冲突，登记为风险）</a></h3>
+<ol>
+<li><strong>G-M-A-R 排他性</strong>：X 级解释主张，"仅四"的排他性无法在逻辑层面闭合，只能由竞争构造的出现与否渐进判定（见 §3.5）。</li>
+<li><strong>RES-D 意志力资源论的经验地位</strong>：功能层"资源"概念不承诺物理守恒形式；自我损耗（ego depletion）在心理学内部有实证争议。核查确认框架处理是合规的——05-R-04 已将其标记为风险项并设置灰区证伪条件（相关 &lt;0.20 强证伪，0.20-0.25 灰区），未将其冒充已证事实。</li>
+<li><strong>D→R→S 序列铁律</strong>（C5 所指）：这是框架内部的规定性优先序，其"系统性优于"的宣称属 P 级待验主张，框架已为其预登记 RCT 检验条件，处理合规。</li>
+</ol>
+<h2 id="sec-6"><a href="#sec-6">五、可证伪性评估</a></h2>
+<h3 id="sub-5-1"><a href="#sub-5-1">5.1 C1-C5 证伪条件清单与可操作性评分</a></h3>
+<p>依据 01-M-00 §强反例触发协议（框架级权威源）逐条评估：</p>
+<blockquote>
+<p><strong>引用编号</strong>　本文的 C1 指 N-S-R，C2–C5 依次对应框架强反例协议的 C1–C4。引用时加注“05-R-07”，避免与验证路线图混用。</p>
+</blockquote>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">证伪条件（要点）</th>
+<th scope="col">可操作性评分（1-10）</th>
+<th scope="col">评分理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="编号">C1</td>
+<td data-label="证伪条件（要点）">发现持续存在并实现目标的智能系统完全不包含 N-S-R 任一环节</td>
+<td data-label="可操作性评分（1-10）">6</td>
+<td data-label="评分理由">条件明确，但反例空间窄——"持续存在却不识别需要的系统"在概念上接近自毁式构造；此为公理体系的正常形态（越靠近公理层，反例越接近逻辑不可能），非设计缺陷</td>
+</tr>
+<tr>
+<td data-label="编号">C2</td>
+<td data-label="证伪条件（要点）">发现生存适应关键且无法被 M1-M6 单独或组合解释的心理能力（需清晰功能描述）</td>
+<td data-label="可操作性评分（1-10）">8</td>
+<td data-label="评分理由">"清晰功能描述"门槛预登记，可操作；需多源验证，周期长但路径明确</td>
+</tr>
+<tr>
+<td data-label="编号">C3</td>
+<td data-label="证伪条件（要点）">发现无法归入 R/D/S 的心理状态关键属性</td>
+<td data-label="可操作性评分（1-10）">7</td>
+<td data-label="评分理由">归类判定存在编码者信度问题，框架以标准化编码 + 训练复核 + 多样本检验（02-A-18 §2.2）缓解</td>
+</tr>
+<tr>
+<td data-label="编号">C4</td>
+<td data-label="证伪条件（要点）">发现实证有效干预的核心机制无法分解为四操作之任一或组合</td>
+<td data-label="可操作性评分（1-10）">8</td>
+<td data-label="评分理由">以"实证有效"为锚非常具体——任一新疗法机制分析即可检验；流派兼容性测试（05-V-14）已作首轮通过性扫描</td>
+</tr>
+<tr>
+<td data-label="编号">C5</td>
+<td data-label="证伪条件（要点）">可靠证据表明越级干预（跳过 D→R 前置）系统性地效果与安全性更优</td>
+<td data-label="可操作性评分（1-10）">9</td>
+<td data-label="评分理由">可直接 RCT 检验，测量终点明确，是五条中可操作性最强者</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sub-5-2"><a href="#sub-5-2">5.2 模糊化保护检测</a></h3>
+<p><strong>结论：未发现模糊化保护迹象；存在三项反向设计。</strong></p>
+<ol>
+<li><strong>预登记门槛条件</strong>：C2-C4 均预先写明反例的合格标准（"清晰的功能描述""经过标准化编码、训练复核和多样本检验后"），封堵了"遇到反例后临时降低标准豁免"的特设性退路（ad hoc immunization）。</li>
+<li><strong>IET v3.0 强制分层</strong>：D/L/F/X/P 标签体系使"体系内推导成立（L）"与"经验世界成立（P）"在文本层面不可混写，防止把未检验主张偷换为已证事实后宣称"免检"。</li>
+<li><strong>权威源单一化</strong>：01-M-00 §强反例触发协议声明 N-S-R 层反例以该节为唯一权威源，防止反例条件在子文档中被稀释或改写。</li>
+</ol>
+<p><strong>评分均值：7.6/10。</strong> 需说明的诚实边界：C1 可操作性偏低是公理层证伪的普遍结构限制（历史上广义相对论的等效原理、量子力学公设同样无法直接构造反例），不应据此扣减框架资格分。</p>
+<h2 id="sec-7"><a href="#sec-7">六、公理化结构与奥卡姆剃刀检验</a></h2>
+<h3 id="sub-6-1"><a href="#sub-6-1">6.1 公理化结构三项标准逐项评估</a></h3>
+<ol>
+<li><strong>少数公理（✅，带结构说明）</strong>：根公理仅一条（存在前提），但 M3/M4/M5 的引入点存在显式条件前提（高阶社会性智能体）。严格的表述是"<strong>单一根公理 + 显式条件前提的分层公理体系</strong>"。这不违反公理化标准（欧氏几何同为公设与公理的分层体系），且条件前提全部显式可查、无隐藏前提——这是审查确认的关键合规点。</li>
+<li><strong>连续推导（✅）</strong>：推导链每一环节均有专篇论证文档覆盖（02-A-01 至 02-A-18，含 G-M-A-R 各操作分篇），03-A-25 为完备性论证专篇；环节间引用连续（ICN 网络 316 节点/647 边中该链无孤岛）。</li>
+<li><strong>特设性假设（✅ 未发现）</strong>：两项潜在特设风险点均已有非特设处理——S-P 外部架构的第六环境来源"数字系统"设有独立性论证专节（01-M-09）；7 子维度的 2+2+3 划分各有专篇（RES 二分法/DSP 二分法/STR 三分法）。未发现为拯救特定主张而引入的不可独立检验构件。</li>
+</ol>
+<h3 id="sub-6-2"><a href="#sub-6-2">6.2 奥卡姆剃刀检验</a></h3>
+<p>核心构件清单：1 条根公理 + 3 个元环节（N-S-R）+ 6 个功能模块 + 3 轴 7 子维度 + 4 个算子，合计约 20 个生成性构件，生成 42 维状态空间 + 操作闭包 + 环境参照系（S-P，SOURCE-PATTERN 外部架构）。</p>
+<ul>
+<li><strong>承诺范围/构件数比值（✅ 高）</strong>：以约 20 个构件承诺覆盖全部经验心理功能 + 环境影响描述 + 干预操作语法。对照组：DSM-5 以 300+ 诊断类别无统一生成语法；大五人格以 5 维无操作语法无推导链。INTRE 的构件经济性在承诺层面显著占优。</li>
+<li><strong>已验证范围/构件数比值（待定）</strong>：实证检验尚未启动（DMD 迭代验证工程为首个入口），故"已实现解释收益"无法计入。奥卡姆剃刀的完整裁决推迟至实证期——这是诚实标注，非扣分项，因奥卡姆准则比较的是理论间的构件经济性而非理论与现实的一致性。</li>
+</ul>
+<p><strong>裁定：通过（承诺层面）；已验证层面待定（登记为 P 级延迟裁决）。</strong></p>
+<h2 id="sec-8"><a href="#sec-8">七、科学史定位</a></h2>
+<h3 id="sub-7-1"><a href="#sub-7-1">7.1 实证前逻辑准备度评分表（10 分制）</a></h3>
+<div class="sheet" tabindex="0" role="region" aria-label="可横向滚动的资料表"><table>
+<thead>
+<tr>
+<th scope="col">理论</th>
+<th scope="col">实证前逻辑准备度</th>
+<th scope="col">评分</th>
+<th scope="col">关键特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="理论">广义相对论（1915）</td>
+<td data-label="实证前逻辑准备度">极高</td>
+<td data-label="评分">9.5</td>
+<td data-label="关键特征">公理极简（等效原理 + 广义协变），数学形式严格，推导即刻产出可检验预言</td>
+</tr>
+<tr>
+<td data-label="理论">牛顿力学（1687）</td>
+<td data-label="实证前逻辑准备度">极高</td>
+<td data-label="评分">9.0</td>
+<td data-label="关键特征">数学形式完美（微积分 + 几何），但引力"超距作用"无机制解释（"我不杜撰假说"）</td>
+</tr>
+<tr>
+<td data-label="理论">量子力学（公理化，1932 冯·诺依曼）</td>
+<td data-label="实证前逻辑准备度">高（后置）</td>
+<td data-label="评分">9.0</td>
+<td data-label="关键特征">公理化是事后整理——先有大量经验规则（旧量子论实证前形态仅 6.0），逻辑准备与实证累积倒置</td>
+</tr>
+<tr>
+<td data-label="理论"><strong>INTRE（2026，实证前）</strong></td>
+<td data-label="实证前逻辑准备度"><strong>中等偏上</strong></td>
+<td data-label="评分"><strong>7.5</strong></td>
+<td data-label="关键特征">单一根公理 + 显式条件前提；推导链完整；证伪协议预登记；数学形式化未完成（42 维耦合方程组未闭合，框架诚实声明的边界）</td>
+</tr>
+<tr>
+<td data-label="理论">达尔文进化论（1859）</td>
+<td data-label="实证前逻辑准备度">中等</td>
+<td data-label="评分">6.5</td>
+<td data-label="关键特征">归纳综合 + 机制（自然选择）清晰，但无公理形式、无数学、遗传机制缺失（孟德尔未整合）</td>
+</tr>
+<tr>
+<td data-label="理论">板块构造（早期，1912 魏格纳）</td>
+<td data-label="实证前逻辑准备度">低</td>
+<td data-label="评分">4.0</td>
+<td data-label="关键特征">大陆吻合证据充分但驱动机制完全缺失，被拒斥半世纪；成熟期（1960s 海底扩张后）方达 7.0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sub-7-2"><a href="#sub-7-2">7.2 评分依据展开</a></h3>
+<p><strong>INTRE 高于达尔文实证前形态（+1.0）的理由</strong>：① 推导形式化程度更高（公理-定理结构 vs 归纳综合）；② 证伪条件预登记（达尔文 1859 版未给出可操作证伪条款，"不可还原的复杂器官"论证事后才被系统化）；③ 无机制空缺（达尔文缺遗传机制；INTRE 每一组件均有机制对应与测量锚点）。</p>
+<p><strong>INTRE 低于牛顿/广义相对论/量子力学公理化形态（-1.5 至 -2.0）的理由</strong>：① <strong>数学形式化差距是硬差距</strong>——42 维状态向量是组合结构而非动力学方程组，完整耦合方程系统未完成（框架在诚实声明中自行登记此边界）；② 演绎纯度低于广义相对论——条件前提（高阶社会性智能体）的存在使 M 层推导为条件必然，而等效原理辖域内无此让步；③ 零经验接触——广义相对论在实证前已推导出光线弯曲、水星进动的定量预言，INTRE 的预测清单（原稿写作“05-M-02，36 条”，这一归属与现行清单不符。36 项为旧路线图口径，现行 05-M-02 共 17 条）为定性或半定量形态为主。</p>
+<p><strong>INTRE 相对历史同侪的独特点（不直接计分，登记为方法论优势）</strong>：五项历史理论均未在实证前预登记证伪条件与证据分层体系；INTRE 的 IET v3.0 + C1-C5 预登记 + 320 项替代测试是现代开放科学方法论（预注册文化的等价物）在理论建构期的应用。此项使其"可审计性"超过全部五个历史参照系，但方法论完备不等价于逻辑准备度本身，故不重复计分。</p>
+<h3 id="sub-7-3"><a href="#sub-7-3">7.3 坐标结论</a></h3>
+<p>INTRE 位于原审查评分表的"中等偏上"档位，介于量子力学公理化形态（9.0）与达尔文实证前形态（6.5）之间、明确高于板块构造早期形态（4.0）。锚点表自评与本次 AI 审查评分一致（7.5 ≈ 中等偏上）。</p>
+<h2 id="sec-9"><a href="#sec-9">八、最终判定</a></h2>
+<h3 id="sub-8-1"><a href="#sub-8-1">8.1 判定一：是否通过"可被检验的科学候选者"逻辑门槛</a></h3>
+<p><strong>通过。</strong> 判定依据：① 五条强反例协议（C1-C5）全部预登记、具体、可独立检验（均值 7.6/10）；② 原审查所引旧版评估的 36 项（删并后路线图共 33 项）具备操作化定义与量化阈值（05-R-04 十项条件全部满足）；③ 逻辑检测履历完整（18 项内部压力测试无致命矛盾、十论文外部兼容性测试、320 项替代测试），本审查未发现新的逻辑断裂。</p>
+<h3 id="sub-8-2"><a href="#sub-8-2">8.2 判定二：跨过的门槛是低、中还是高</a></h3>
+<p><strong>高。</strong> 波普尔意义的最低门槛只需"一个可被经验反驳的预测"——INTRE 远超此线：其接受的是"每一组件与全部已知硬核规律比对（本审查 §四：九条规律零冲突）+ 全推导链必要性检测（§三）+ 证伪条件预先写出（§五）+ 主张强度自我校准（01-M-00 v1.5.0 框架性公理定位）"的复合标准。按原审查要求补充说明的口径，该复合标准即为"最高强度逻辑检测"；INTRE 在该强度下保持逻辑闭合。</p>
+<h3 id="sub-8-3"><a href="#sub-8-3">8.3 判定三：是否值得进入实证检验阶段</a></h3>
+<p><strong>是。</strong> 附三项执行性建议：</p>
+<ol>
+<li><strong>入口选择</strong>　原审查建议优先检验本报告 C5（D→R→S 序列）与 C4（干预机制分解），另考虑 DMD 的行为、机制和耦合检验。原引 61% 属于 05-R-04 删并前 15 条的专家预估，未按新清单重算，无实测含义。</li>
+<li><strong>传播口径校准</strong>：对外表述统一采用 v1.5.0 口径——"框架性公理 + 演绎展开"而非"单一前提演绎推导"；"四操作的覆盖充分性"而非"四且仅四的唯一分解"。本审查确认框架文本合规，风险仅在转述层。</li>
+<li><strong>渐进侵蚀预期</strong>：M1-M6 覆盖充分性与 42 维预测增量属全称主张，实证只能渐进侵蚀或渐进支持，不存在一次性判决实验；资源分配应避免将全部赌注押于单点验证。</li>
+</ol>
+<h2 id="sec-10"><a href="#sec-10">九、本审查的强反例触发协议</a></h2>
+<p>本报告的判断自身必须可反驳。若出现以下情形，本报告相应结论应被撤回或修订：</p>
+<ol>
+<li>若 01-M-00 §强反例触发协议的 C1-C5 条款在后续版本中被实质改写（降低反例合格标准或扩大豁免范围），则 §五"无模糊化保护"的结论失效。</li>
+<li>若发现 INTRE 文档体系中存在未被本审查覆盖的隐藏前提（未在依赖链中显式登记的附加假设），则 §6.1"无隐藏前提"结论失效，公理化结构评级下调。</li>
+<li>若 05-R-01/02/06 报告中存在被本审查误读的关键失败记录（实际存在未解决的内部矛盾），则 §8.1 判定失效。</li>
+<li>若 G-M-A-R 出现覆盖等价的非四基竞争构造且框架以修改操作定义方式吸收（而非按 C4 条款接受检验），则 §3.5 的 ✅ 裁定转为 🟡。</li>
+</ol>
+<h2 id="sec-11"><a href="#sec-11">十、结论</a></h2>
+<p>INTRE 通过该次项目逻辑审查：其推导链以"框架性公理 + 显式条件前提"的诚实定位实现逻辑闭合，与物理学、逻辑学、系统动力学、控制论的九条被检规律零冲突，五条证伪条件预登记且无模糊化保护，公理化结构与奥卡姆剃刀检验在承诺层面通过。实证前逻辑准备度 7.5/10，位于科学史坐标的中等偏上档位——高于达尔文进化论实证前形态，低于牛顿力学、广义相对论与量子力学公理化形态，差距主要在数学形式化完成度而非逻辑结构。INTRE 已跨过高标准的"可被检验的科学候选者"门槛，具备进入实证检验阶段的完整逻辑资格；框架最重要的品格是主张强度的自我校准机制（v1.5.0 认识论修正），该机制应作为传播口径的下限予以保持。</p>
+<h2 id="sec-12"><a href="#sec-12">参考文献（APA 7）</a></h2>
+<p>项目文献按原审查所用版本列出。未公开资料仅保留书目信息，不能据此认为全文或原始数据已开放。</p>
+<ul>
+<li>01-M-00（核心纲要）v1.5.0. INTRE 核心纲要：公理集与管线总纲</li>
+<li>03-A-25（逻辑推导链证明专篇）. 逻辑推导链证明专篇：从存在公理到 G-M-A-R 操作集的完备性论证</li>
+<li>02-A-16（公理体系）v2.4. INTRE 公理体系与核心架构（规范版）</li>
+<li>02-A-18（内部架构完整论证）v2.4.3. M-R-D-S 内部架构完整论证（规范版）</li>
+<li>09-A-15（三段式综合判断）. INTRE 当前阶段的三段式综合判断：逻辑审查-实证预判-社会势能的闭环结构</li>
+<li>05-R-01（内部压力测试报告）. INTRE 内部理论压力测试报告 1-18</li>
+<li>05-R-02（外部兼容性报告）. INTRE 架构十论文外部兼容性压力测试报告</li>
+<li>05-R-04（实证准备度评估）v1.0.0. INTRE 框架进入实证检验的准备度评估</li>
+<li>05-R-06（R-D-S 边界测试）. R-D-S 完备性边界压力测试报告</li>
+<li>01-M-09（S-P 环境参照系）v1.0.3. L0 S-P 环境参照系</li>
+<li>05-V-14（流派兼容性测试）. G-M-A-R 流派兼容性替代测试方案</li>
+<li>06-S-02（术语对照表）v3.11.0. INTRE 术语对照表</li>
+</ul>
+<p>科学史参照（公开知识，无外查，基于审查者既有知识）：</p>
+<ul>
+<li>Darwin, C. (1859). <em>On the origin of species by means of natural selection</em>. John Murray.</li>
+<li>Einstein, A. (1915). Die Feldgleichungen der Gravitation. <em>Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften</em>, 844–847.</li>
+<li>Newton, I. (1687). <em>Philosophiæ naturalis principia mathematica</em>. Joseph Streater.</li>
+<li>von Neumann, J. (1932). <em>Mathematische Grundlagen der Quantenmechanik</em>. Springer.</li>
+<li>Wegener, A. (1912). Die Entstehung der Kontinente. <em>Geologische Rundschau</em>, 3(4), 276–292.</li>
+</ul>
+        </article>
+        <p class="source">引用时请附 05-R-07 v1.1.2、公开整理日期与章节链接。<a href="../../standards/iet/v4.0.0/#s12-1">核对数字口径</a>　<a href="../../standards/#corrections">提出质疑或勘误</a></p>
+        <a href="#main-content">回到页首 ↑</a>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>CC0 1.0</p>
+
+<p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="../../shared/domain-switch.js?v=11c6f749"></script>
+    <script src="../../shared/gate.js?v=1b9e8544" defer></script>
+    <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
+</body>
+</html>

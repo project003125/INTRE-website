@@ -1,0 +1,31 @@
+/* Research documents share the review reader and site colour tokens. */
+.report { max-width: 1060px; }
+.report > p, .report article > :is(p,ul,ol,blockquote) { max-width: 48rem; }
+.report :is(ol,ul) { padding-left: 1.6em; }
+.report li { margin: .5rem 0; }
+.report :is(blockquote,.takeaway) {
+    padding: .8rem 1rem;
+    margin: 1.2rem 0;
+    background: var(--bg-surface-2);
+    border-left: 3px solid var(--link);
+}
+.report blockquote p { margin: 0; }
+.report article h2 { margin: 2.2rem 0 .7rem; }
+.report h3 { font-size: 1.07rem; margin: 1.4rem 0 .5rem; }
+.report :is(h2,h3) a { text-decoration: none; color: inherit; }
+.report :is(h2,h3) a:hover { text-decoration: underline; }
+.report hr { border: 0; border-top: 1px solid var(--color-slate-200); margin: 1.8rem 0; }
+.report .sheet { overflow-x: auto; margin: 1rem 0; }
+.report table { width: 100%; font-size: .9rem; line-height: 1.65; border-collapse: collapse; }
+.report :is(th,td) { text-align: left; vertical-align: top; padding: .7rem; border-bottom: 1px solid var(--color-slate-200); min-width: 6rem; }
+.report :is(th,td):nth-child(2) { min-width: 10rem; }
+.report th { background: var(--bg-surface-2); }
+@media (max-width: 820px) {
+    .report :is(table,tbody,tr) { display: block; }
+    .report thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .report tr { margin-bottom: 1.25rem; }
+    .report td { display: block; padding: .55rem .4rem; }
+    .report td:first-child { background: var(--bg-surface-2); font-weight: 600; }
+    .report td:empty { display: none; }
+    .report td::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--color-slate-600); font-weight: 500; }
+}

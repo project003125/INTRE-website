@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>多模型盲评复现指南 · INTRE</title>
+    <meta name="description" content="复算来自作废第一轮的多模型盲评统计，区分整体一致性和逐模块一致性，说明独立重做的条件。">
+    <meta property="og:title" content="多模型盲评复现指南 · INTRE">
+    <meta property="og:description" content="复算来自作废第一轮的多模型盲评统计，区分整体一致性和逐模块一致性，说明独立重做的条件。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/review/replication/">
+    <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=f3dc1d39">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="../../shared/pages/research-local.css">
+    <link rel="stylesheet" href="../../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../../review/review.css">
+    <link rel="stylesheet" href="../reading.css">
+    <link rel="stylesheet" href="calc.css">
+    <script defer src="agreement.js"></script>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../../pmfs/">PMFS</a>
+            <a href="../../etfs/">ETFS</a>
+            <a href="../../pse/">PSCE</a>
+            <a href="../../uplp/">UPLP</a>
+            <a href="../../unip/">UNIP</a>
+            <a href="../../ubmp/">UBMP</a>
+            <a href="../../rever/">REVER</a>
+            <a href="../../textbook/">教材</a>
+            <a href="../../compare/">对比</a>
+            <a href="../../review/" class="active">复核</a>
+            <a href="../../downloads/">下载</a>
+            <a href="../../glossary/">术语</a>
+            <a href="../../statement/">自述</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="reader report">
+        <a href="../#replication">← 开放材料与复现</a>
+        <div class="page-header">
+            <h1>多模型盲评复现指南</h1>
+            <p>案例 01 · 2026-12-26 · 历史统计复算</p>
+        </div>
+        <p class="takeaway"><strong>本例来自作废的第一轮。</strong>2026-08-23，项目因数据与评估流程问题将该轮整体作废。以下计算只能核对旧报告的数字，不能用来证明模块有效或代替独立复现。<a href="../debate/#round-one">查看作废原因与影响 →</a></p>
+        <nav class="topics" aria-label="本页目录"><a href="#run">在线复算</a><a href="#input">数据口径</a><a href="#math">手算核对</a><a href="#repeat">独立重做</a></nav>
+        <section>
+            <h2 id="run">先复算一次</h2>
+            <p>本节使用已作废的第一轮历史计数。同一组评分可以回答两个问题。五个模型在七个类别之间的选择有多一致？只看某一个模块时，任意两个模型能否一致地判断一个词属于它？</p>
+            <div class="calculator">
+                <label for="metric">选择指标</label>
+                <select id="metric">
+                    <option value="all">整体 · 七分类 Fleiss κ</option>
+                    <option value="M1">M1 · 二分类平均 Cohen κ</option>
+                    <option value="M2">M2 · 二分类平均 Cohen κ</option>
+                    <option value="M3">M3 · 二分类平均 Cohen κ</option>
+                    <option value="M4">M4 · 二分类平均 Cohen κ</option>
+                    <option value="M5">M5 · 二分类平均 Cohen κ</option>
+                    <option value="M6">M6 · 二分类平均 Cohen κ</option>
+                </select>
+                <button type="button" id="compute" hidden>复算</button>
+                <output id="result" aria-live="polite"></output>
+            </div>
+            <noscript>在线复算需启用 JavaScript。也可按下方步骤手算或离线运行。</noscript>
+            <p><a href="pairs.csv" download>下载匿名计数 CSV</a>　<a href="agreement.js" download>下载复算脚本 JS</a></p>
+            <p>浏览器直接读取站内计数表，在本机计算。离线核对时，把两个文件放在同一目录，安装了 Node.js 的电脑可在该目录运行 <code>node agreement.js</code>，无需额外软件包。</p>
+        </section>
+        <section>
+            <h2 id="input">数据从哪里来？</h2>
+            <p>2026 年 7 月的首轮任务要求模型将同一批 200 条心理学术语各归入一个主模块 M1–M6 或域外（OUT）。六个模型参加。本例复算 05-R-05 §2 排除 MiniMax-M3 的五模型结果，不混入后续修订定义的复测。</p>
+            <p>原记录中的五个模型为 DeepSeek V4 Pro、GLM 5.2、Kimi 2.7、Qwen 3.8 和 Seed 2.1 Pro。汇总时按条目标识对齐 200 条共同记录，只取主分类，原记录明确的空主分类按域外计。缺失整条评分不能这样处理。</p>
+            <p>五个模型用 A–E 代号表示。每两个模型组成一对，共 10 对。每对有七行，分别列出类别、样本数、左侧选此类的次数、右侧选此类的次数、两边同时选此类的次数。最后一列 <code>superseded</code> 标志该轮已作废。</p>
+            <p>70 行反复使用同一批术语。原词条、个别评分和模型回答均未发布。汇总计数足以复算这里的指标，无法追溯哪个词发生了分歧。</p>
+        </section>
+        <section>
+            <h2 id="math">怎样手算核对？</h2>
+            <p>两种算法都先扣除机会一致率。κ =（实际一致率 − 机会一致率）÷（1 − 机会一致率）。差别在于怎样计算机会一致率，以及何时取平均。</p>
+            <h3 id="fleiss"><a href="#fleiss">整体七分类</a></h3>
+            <ol>
+                <li>将 70 行的共同选择数相加，得到 1,668。除以 200 × 10，实际一致率为 0.834。</li>
+                <li>每个模型各取一份类别计数，避免重复统计同一模型。按 M1–M6、OUT 排列，合计为 39、128、29、56、52、57、639，共 1,000 票。</li>
+                <li>把七个票数分别除以 1,000，平方后求和，机会一致率为 0.436156。代入公式得到已作废首轮的 Fleiss κ ≈ <b>0.7056</b>，保留两位小数为 0.71。</li>
+            </ol>
+            <h3 id="cohen"><a href="#cohen">单模块二分类</a></h3>
+            <p>只选 M1 的十行。以 A、B 为例，双方分别选 M1 共 8 次、4 次，其中共同选择 2 次，共同排除 200 − 8 − 4 + 2 = 190 次。实际一致率是 192 ÷ 200，机会一致率是 (8 × 4 + 192 × 196) ÷ 200²。</p>
+            <p>每一对单独计算 Cohen κ，再对十个未舍入的结果等权取平均。已作废首轮 M1 到 M6 的历史复算值依次为 <b>0.4601、0.6957、0.6410、0.7618、0.7481、0.6486</b>。若 M1 算出约 0.4797，检查是否误用了合并五个模型的二分类 Fleiss κ。</p>
+        </section>
+        <section>
+            <h2 id="repeat">若要独立重做，哪些步骤要重新设计？</h2>
+            <ol>
+                <li><b>先固定方案。</b>记录模块定义版本、域外边界、样本纳入条件、模型版本、提示词、参数、缺失值规则与主要指标。事先说明排除条件，报告所有参与者和排除理由。</li>
+                <li><b>另取新样本。</b>使用有权使用、来源可查的材料，检查重复项与类别失衡。若还要测准确率，另设独立参考标准，避免用同一来源生成题目和答案。</li>
+                <li><b>隔离评审。</b>每个模型用独立会话，只看统一定义与待评材料，看不到其他回答。记录随机顺序、批次与失败重试。调试过的题目不再充当留出样本。</li>
+                <li><b>分别报告。</b>先检查每个条目的有效票数，再报告类别分布、整体与逐模块一致性、域外分歧及敏感性分析。共享训练材料可能抬高一致性。</li>
+            </ol>
+            <p>复算工具仅接受本例的固定格式和人数。重新采样后，目标是解释分歧与不确定性，无需追求旧数字。<a href="../../standards/#corrections">反馈复算差异或提交独立研究链接 →</a></p>
+        </section>
+        <p class="source">来源　2026 年 7 月原始评分的匿名聚合、05-R-05 v1.0.2 §1–3、第一轮作废声明 v1.0.1。本页由 AI 按主理人选定的案例整理并复算。独立重做部分为方法建议。</p>
+        <a href="#main-content">回到页首 ↑</a>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>CC0 1.0</p>
+
+<p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="../../shared/domain-switch.js?v=11c6f749"></script>
+    <script src="../../shared/gate.js?v=1b9e8544" defer></script>
+    <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
+</body>
+</html>

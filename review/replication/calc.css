@@ -1,0 +1,25 @@
+.calculator {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .8rem;
+    background: var(--bg-surface-2);
+}
+.calculator :is(select,button) {
+    max-width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--link);
+    padding: .5rem .8rem;
+    font: inherit;
+    background: var(--bg-surface);
+    color: var(--link);
+    cursor: pointer;
+}
+.calculator button { background: var(--link); color: var(--bg-surface); }
+.calculator output { flex-basis: 100%; font-variant-numeric: tabular-nums; }
+.calculator output:empty { display: none; }
+.calculator :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+@media (max-width: 530px) {
+    .calculator :is(select,button) { width: 100%; }
+}

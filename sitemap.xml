@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/review/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/statement/</loc>
@@ -459,5 +459,25 @@
   <url>
     <loc>https://project003125.github.io/INTRE-website/3d-hero/pages/3d-hero.html</loc>
     <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/act/v1.3.1/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/iet/v4.0.0/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/materials/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/debate/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

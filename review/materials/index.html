@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>开放材料与复现 · INTRE</title>
+    <meta name="description" content="这里提供可查阅的汇总数据、模型结构与测试设计。逐条原始评分、可执行仿真代码和独立复现结果尚未在此提供。">
+    <meta property="og:title" content="开放材料与复现 · INTRE">
+    <meta property="og:description" content="这里提供可查阅的汇总数据、模型结构与测试设计。逐条原始评分、可执行仿真代码和独立复现结果尚未在此提供。">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/review/materials/">
+    <link rel="icon" href="../../assets/favicon-16.png?v=49f5d88e" sizes="16x16" type="image/png">
+    <link rel="icon" href="../../assets/favicon.png?v=f4b1406d" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=f3dc1d39">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="../../shared/pages/research-local.css">
+    <link rel="stylesheet" href="../../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../../review/review.css">
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../../pmfs/">PMFS</a>
+            <a href="../../etfs/">ETFS</a>
+            <a href="../../pse/">PSCE</a>
+            <a href="../../uplp/">UPLP</a>
+            <a href="../../unip/">UNIP</a>
+            <a href="../../ubmp/">UBMP</a>
+            <a href="../../rever/">REVER</a>
+            <a href="../../textbook/">教材</a>
+            <a href="../../compare/">对比</a>
+            <a href="../../review/" class="active">复核</a>
+            <a href="../../downloads/">下载</a>
+            <a href="../../glossary/">术语</a>
+            <a href="../../statement/">自述</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="reader">
+        <a href="../../review/#replication">← 返回复核</a>
+        <div class="page-header">
+            <h1>开放材料与复现</h1>
+            <p>研究材料 · 公开摘要</p>
+        </div>
+        <p>这里提供可查阅的汇总数据、模型结构与测试设计。逐条原始评分、可执行仿真代码和独立复现结果尚未在此提供。</p>
+        <nav class="topics" aria-label="本页目录"><a href="#data">研究数据</a><a href="#model">计算模型与代码</a><a href="#protocol">实验方案与工具</a></nav>
+        <section>
+            <h2 id="data">研究数据</h2>
+            <p><b>2026 年 7 月 · 六模块边界盲评。</b>六个大语言模型分别阅读同一套定义，将 200 条 APA 心理学术语归入 M1 至 M6 或域外。评审时看不到其他模型的回答。</p>
+            <p>整体七分类 Fleiss’ κ 为 <b>0.71</b>，统计采用排除 MiniMax-M3 后的五模型口径。逐模块改用“属于该模块／不属于”二分类，M1 的 κ 为 0.46，M2 至 M6 的 κ 在 0.64 至 0.76 之间。<a href="agreement.csv" download>下载汇总数据 CSV ↓</a></p>
+            <p>分歧既可能来自模块之间的选择，也可能来自术语是否应纳入。模型可能共享训练语料，一致性可能偏高。这组数值不能证明分类有效，也不能代表人类专家判断。汇总表不含逐条评分，无法据此重算 κ。</p>
+            <p class="source">来源　05-R-05 v1.0.2《M1–M6 模块边界多模型盲评信度测试结果摘要》§1–3。</p>
+        </section>
+        <section>
+            <h2 id="model">计算模型与代码</h2>
+            <p>PSCE 把“哪些量随时间变化”“参数从哪里来”“如何检查预测”分开处理。算法层列出 26 条动力学假设。参数层给出候选取值，数值演化按假设推进状态，再与观察结果比较。</p>
+            <p>例如，恢复过程可以假设为某一状态逐渐向基线靠近。检验这项假设，要分别考察起点、基线和恢复速度，再用不同时间点的观察检查偏差。公式给出的轨迹属于模型预测。</p>
+            <p><a href="../../pse/">浏览计算引擎 →</a>　<a href="../../downloads/files/psce.md" download>下载模型说明 Markdown ↓</a></p>
+            <p class="source">来源　01-X-03 v2.2.4 附录 B–D。说明文档含理论假设，未提供可执行仿真包。</p>
+        </section>
+        <section>
+            <h2 id="protocol">实验方案与工具</h2>
+            <p><b>如何公平比较两种架构？</b>先写明比较的是描述、解释、预测、控制、跨流派翻译、双向桥接还是研究规则管理。逐项比较，避免用某一方特有的术语或模块数量作为通用评分标准。</p>
+            <p>选定同一任务后，分别记录候选方案能做什么、需要哪些测量条件、哪些判断只靠理论推演、缺少什么依据。材料不足时保留缺口。逻辑上能承担某项功能，仍需另外检验实际效果。</p>
+            <p><a href="comparison.csv" download>下载七项职能对照空表 CSV ↓</a>　<a href="../../verify/01-substitution.html">查看替代测试 →</a></p>
+            <p class="source">依据　05-V-19 v1.9.5 草稿附录。空表据此整理，供记录比较依据，没有预设分数或合格线。</p>
+        </section>
+        <p class="source">本页由 AI 根据项目文献整理。主理人确定栏目结构和整理范围，未逐句签认。制度条款为节选释义，文章分工以各篇记录为准。</p>
+        <a href="#main-content">回到页首 ↑</a>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>CC0 1.0</p>
+
+<p class="footer-credit"><a href="../../credits/">字体与图标许可</a> · <a href="../../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
+        </div>
+    </footer>
+
+    <script src="../../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="../../shared/domain-switch.js?v=11c6f749"></script>
+    <script src="../../shared/gate.js?v=1b9e8544" defer></script>
+    <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
+    <script src="../../shared/glossary-dock.js?v=986e5cb1" defer></script>
+</body>
+</html>

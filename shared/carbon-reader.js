@@ -4,7 +4,7 @@
   const main = document.getElementById('main-content');
   const rail = main.querySelector('.chapter-line');
   const track = rail.querySelector('.chapter-track');
-  const links = Array.from(track.children);
+  const links = Array.from(track.children).filter(link => !link.hasAttribute('data-chapter-page'));
   const headings = links.map(link => document.getElementById(link.hash.slice(1)));
   const header = document.querySelector('.site-nav');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

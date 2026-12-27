@@ -1,3 +1,11 @@
+.etfs .agenda-map { border-block: 1px solid var(--border-subtle); padding-block: 1.2rem .45rem; }
+.agenda-map strong { display: block; color: var(--text-strong); font-size: 1.12rem; margin-bottom: .75rem; }
+.etfs .agenda-map a { display: grid; grid-template-columns: auto auto 1fr; gap: .8em; align-items: baseline; text-decoration: none; padding-block: .8rem; line-height: 1.65; border-top: 1px solid var(--border-subtle); }
+.agenda-map span, .etfs #routes h3 { color: var(--accent-text); }
+.agenda-map span { font: .82rem monospace; }
+.etfs #routes h3 { font-size: 1.08rem; margin: 1.6rem 0 .45rem; scroll-margin-top: 11rem; }
+.etfs #circumstance .river { max-width: 30rem; margin: 0 auto 1.6rem; }
+@media (max-width: 480px) { .etfs .agenda-map a { font-size: .92rem; gap: .55em; } }
 #main-content.etfs {
     max-width: 1136px;
     margin: auto;

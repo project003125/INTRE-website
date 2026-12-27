@@ -55,3 +55,42 @@
   nav.addEventListener('focusin', e => describe(e.target));
   nav.addEventListener('focusout', e => describe(e.relatedTarget && e.relatedTarget.closest('.jumpmap a')));
 })();
+
+(() => {
+  const all = Array.from(document.querySelectorAll('.evidence'));
+  const button = document.querySelector('.study-switch');
+  if (!button || !all.length) return;
+  button.hidden = false;
+  function update(){
+    const full = all.every(el => el.open);
+    button.textContent = full ? '收起全部' : '展开全部';
+  }
+  for(const el of all) el.addEventListener('toggle',update);
+  button.addEventListener('click',()=>{
+    const open = !all.every(el=>el.open);
+    all.forEach(el=>el.open=open);
+    update();
+  });
+  function reveal(){
+    const target = document.getElementById(location.hash.slice(1));
+    const block = target && target.closest('details.evidence');
+    if(!block) return;
+    block.open = true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  addEventListener('hashchange',reveal);
+  addEventListener('load',reveal);
+  let previous;
+  addEventListener('beforeprint',()=>{
+    if(previous) return;
+    previous = all.map(el=>el.open);
+    all.forEach(el=>el.open=true);
+  });
+  addEventListener('afterprint',()=>{
+    if(!previous) return;
+    all.forEach((el,i)=>el.open=previous[i]);
+    previous = undefined;
+  });
+  reveal();
+  update();
+})();

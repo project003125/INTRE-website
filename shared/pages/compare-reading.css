@@ -202,3 +202,20 @@ main#main-content.dual{padding-top:1rem}
 .dual .reading-menu .outline{scrollbar-gutter:stable}
 .dual .proof .topic+h2+p{padding:.9rem 1.1rem;background:var(--mist);border-radius:4px}
 @media(min-width:981px){.dual .reading-menu summary{min-height:48px}}
+
+.dual .reader-tools{display:flex;align-items:center;justify-content:space-between;gap:.8rem;color:var(--text-muted);font-size:.92rem;line-height:1.65;margin:-.65rem 0 1.4rem}
+.dual .study-switch{flex:none;background:var(--bg-surface);color:var(--ink);border:1px solid var(--fine);font:inherit;font-weight:600;cursor:pointer;padding:.35rem .85rem;border-radius:5px}
+.dual .study-switch:hover{border-color:var(--foil)}
+.dual .proof details.evidence{border:1px solid var(--fine);background:var(--bg-surface);margin:.85rem 0;border-radius:6px;scroll-margin-top:calc(var(--dual-top,98px) + 60px)}
+.dual .evidence>summary{display:flex;align-items:center;justify-content:space-between;gap:.9rem;list-style:none;cursor:pointer;padding:.82rem 1.05rem;line-height:1.65;font-size:.985rem;color:var(--ink);font-weight:600}
+.dual .evidence>summary::-webkit-details-marker{display:none}
+.dual .evidence>summary:after{content:'＋';flex:none;color:var(--ochre)}
+.dual .evidence[open]>summary:after{content:'−'}
+.dual .evidence[open]>summary,.dual .evidence>summary:hover{background:var(--mist)}
+.dual .study{padding:.25rem 1.2rem .65rem;font-size:1rem;overflow-wrap:anywhere}
+.dual .study h3{font-size:1.1rem;margin-top:1.25rem}
+.dual .proof>h3.research-q{margin:.9rem 0;font-size:1.24rem;color:var(--text-strong)}
+.dual .proof .topic+h2+.research-q{border:none}
+.dual .study :is(h3,h4)[id]{scroll-margin-top:calc(var(--dual-top,98px) + 60px)!important}
+@media(max-width:640px){.dual .reader-tools{margin-top:0;font-size:.85rem}.dual .study-switch{padding:.4rem .5rem}.dual .evidence>summary{font-size:.95rem;padding:.75rem}.dual .study{padding:0 .7rem .4rem}.dual .proof h3.research-q{font-size:1.12rem}}
+@media print{.dual .reader-tools{display:none}.dual .study{padding:0}.dual .evidence>summary:after{display:none}}

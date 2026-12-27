@@ -1351,3 +1351,11 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   body[data-domain] .site-nav .nav-toggle {margin-left:32px}
   body[data-domain]:has(.site-nav) .gx-dock[data-open=false] {top:8px;right:68px}
 }
+
+/* The phone header occupies two rows. Leave room above in-page targets. */
+@media screen and (max-width:679px) {
+  body[data-domain]:has(nav.site-nav) :is(#chapter, #preface),
+  body[data-domain]:has(nav.site-nav) :is(main, section, article, h1, h2, h3, h4, div)[id]:where(:not(.shell *, .slide, .home-section)) {
+    scroll-margin-top: max(7.5rem, 120px);
+  }
+}

@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../../shared/brand.css?v=9f32a19a">
     <link rel="stylesheet" href="../../shared/components.css?v=bcbff96c">
-    <link rel="stylesheet" href="../../shared/domain-switch.css?v=4f89f614">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=6de86910">
     <link rel="stylesheet" href="../../shared/pages/research-local.css">
     <link rel="stylesheet" href="../../shared/pages/page-header.css">
     <link rel="stylesheet" href="../../review/review.css">
@@ -46,9 +46,9 @@
             <a href="../../textbook/">教材</a>
             <a href="../../compare/">对比</a>
             <a href="../../review/" class="active">校核</a>
+            <a href="../../statement/">自述</a>
             <a href="../../downloads/">下载</a>
             <a href="../../glossary/">术语</a>
-            <a href="../../statement/">自述</a>
         </div>
     </div>
 </nav>
@@ -77,8 +77,8 @@
             <p><a href="dr2b.csv" download>下载匿名汇总 CSV ↓</a>　<a href="dr2b.js" download>下载复算脚本 JS ↓</a></p>
             <p>把两个文件放在同一目录，用 Node.js 运行 <code>node dr2b.js</code> 即可离线核对两组结果。</p>
             <h3>为什么主卷过了，工作定义仍未转正？</h3>
-            <p><b>主卷 R5（2026-09-20）。</b>1,065 题的 κ 为 0.704431，95% 置信区间为 [0.6796, 0.7285]。点估计达到 0.70，下界达到 0.65，但下界低于 0.70，点估计也未达到预注册原线 0.75。报告中 38.2% 的重抽样结果低于 0.70。</p>
-            <p>项目在看到前次 D-R2 结果后将点估计门槛从 0.75 调至 0.70，在 D-R2b 开始前冻结了修订判据。这里同时列出两条线，方便读者判断改动的影响。</p>
+            <p><b>主卷 R5（2026-09-20）。</b>1,065 题的 κ 为 0.704431，95% 置信区间为 [0.6796, 0.7285]。点估计达到 0.70，下界达到 0.65，但下界低于 0.70，点估计也未达到原内部规划线 0.75（未预注册）。报告中 38.2% 的重抽样结果低于 0.70。</p>
+            <p>项目在看到前次 D-R2 结果后，将内部点估计门槛从 0.75 调至 0.70，在 D-R2b 开始前冻结了修订判据。这里同时列出两条线，方便读者判断改动的影响。</p>
             <p><b>换位复测（门 A）。</b>合并 κ 为 0.752468，达到 0.68，A、B 两批覆盖率均为 100%，达到 95%。但同一模型换位后改变分类的比例超过上限。三项必须同时满足，合并 κ 再高也无法抵消这一项。</p>
         </section>
         <section>
@@ -128,6 +128,6 @@
     <script src="../../shared/domain-switch.js?v=11c6f749"></script>
     <script src="../../shared/gate.js?v=1b9e8544" defer></script>
     <script src="../../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../../shared/glossary-dock.js?v=f9f0d8b0" defer></script>
+    <script src="../../shared/glossary-dock.js?v=c8bcf29c" defer></script>
 </body>
 </html>

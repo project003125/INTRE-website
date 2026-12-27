@@ -167,9 +167,9 @@ def build(key, mod, prev_mod, next_mod):
             <a href="../../textbook/">教材</a>
             <a href="../../compare/">对比</a>
             <a href="../../review/">校核</a>
+            <a href="../../statement/">自述</a>
             <a href="../../downloads/">下载</a>
             <a href="../../glossary/">术语</a>
-            <a href="../../statement/">自述</a>
         </div>
     </div>
 </nav>

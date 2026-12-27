@@ -2,7 +2,7 @@
 """生成全站检索索引 shared/search-index.js
 
 用法：python tools/build-search-index.py [--check]
-  --check  只比对索引版本与页面 mtime，过期则退出码 1（用于提交前自检）
+  --check  比对索引与当日生成结果，过期则退出码 1（用于提交前自检）
 
 索引结构：
   window.INTRE_SEARCH = {
@@ -136,6 +136,30 @@ def is_prose(text: str) -> bool:
     return True
 
 
+def hub_sections(raw, title):
+    """Index routable panels, arguments, studies, case steps and lessons."""
+    desc = re.search(r'<meta name="description" content="([^"]+)"', raw)
+    cards = re.findall(r'<a [^>]*href="#(part-\d\d)"[^>]*>(.*?)</a>', raw, re.S)
+    panels = re.findall(r'class="hub-part" id="(part-\d\d)" data-name="([^"]+)"', raw)
+    sections = []
+    for anchor, name in panels:
+        candidates = [re.sub(r'<[^>]+>', ' ', body) for key, body in cards if key == anchor and name in body]
+        text = ' '.join(max(candidates, key=len, default=name).split())
+        sections.append(dict(u='compare/learn.html', t=title, h=name, a='#'+anchor, x=text))
+    chapter_sections = re.compile(
+        r'<(?:section|article)\b[^>]*\bid="((?:logic|basis|step|ch-[a-z]+)-\d{2})"[^>]*>'
+        r'(.*?)<h2[^>]*>(.*?)</h2>(.*?)</(?:section|article)>', re.S)
+    for anchor, label, heading, body in chapter_sections.findall(raw):
+        lead = re.search(r'<p\b[^>]*>(.*?)</p>', body, re.S)
+        excerpt = label + ' ' + (lead[1] if lead else '')
+        text = ' '.join(re.sub(r'<[^>]+>', ' ', excerpt).split())
+        sections.append(dict(u='compare/learn.html', t=title, h=heading,
+                             a='#'+anchor, x=anchor.upper() + ' ' + text[:230]))
+    if not panels:
+        raise ValueError('未识别学习台主题')
+    return dict(u='compare/learn.html', t=title, s=desc[1] if desc else ''), sections
+
+
 def build_page(path: Path, rel: str):
     raw = path.read_text(encoding='utf-8', errors='ignore')
     if re.search(r'http-equiv=["\']?refresh', raw, re.I):
@@ -143,7 +167,10 @@ def build_page(path: Path, rel: str):
     p = PageParser()
     p.feed(raw)
     p.close()
-    page_title = re.sub(r'\s+', ' ', p.title).split(' · ')[0].strip()
+    title = re.sub(r'\s+', ' ', p.title).strip().removeprefix('INTRE · ')
+    page_title = title.split(' · ')[0].strip()
+    if rel == 'compare/learn.html':
+        return hub_sections(raw, title)
     if not page_title:
         for tag, text, _ in p.blocks:
             if tag == 'h1':
@@ -200,7 +227,7 @@ def main():
         if not pg or not pg['t']:
             continue
         pages.append(pg)
-        for s in sc[:30]:
+        for s in (sc if rel == 'compare/learn.html' else sc[:30]):
             if s['x'] in seen:
                 continue
             seen.add(s['x'])

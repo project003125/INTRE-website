@@ -25,7 +25,8 @@
     <link rel="stylesheet" href="../shared/pages/page-header.css">
 <link rel="icon" href="../assets/favicon-16.png?v=49953c39" sizes="16x16" type="image/png">
 <link rel="icon" href="../assets/favicon.png?v=5c0d1eab" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="../shared/pages/compare-reading.css?v=27930548">
+<link rel="stylesheet" href="../shared/pages/compare-reading.css?v=40f0aed9">
+<script defer src="../shared/pages/compare-reading.js?v=7462523a"></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -51,8 +52,10 @@
         </div>
     </div>
 </nav>
-    <main id="main-content" class="container dual"><h1>理论生成力</h1><div class="subhead">从一道没做完的题开始</div><div class="tabs" role="navigation" aria-label="双范式对比"><a href="./">总导论</a><a href="discovery.html" aria-current="page">理论生成力</a><a href="argument.html">十步分论</a><a href="foundations.html">基础研究</a></div><article><div class="outline" id="contents"><a href="#idea0">01　统一转译</a><a href="#idea1">02　生成方案</a><a href="#idea2">03　寻找空位</a><a href="#idea3">04　反推外部接口</a><a href="#idea4">05　提出数量约束</a><a href="#idea5">研究者带走了什么</a></div><section id="s1"><h2>如果只能再问一个问题，你会问什么？</h2><p>请先替老师做一个决定。学生读完一段材料，能复述其中两句话，遇到需要合并两条前提的新推断题却答错了。下一轮，是让他多停几秒，还是提示他回想前文？如果只能问一个追加问题，你会问什么？</p>
-<p>下文沿用同一名假想学生。目标安排和阅读推断是他在课堂上遇到的两个问题。前者用来考察多项活动能否同时完成，后者用来比较两种帮助如何配合。两个情境的机制和参数分别提出。</p>
+    <main id="main-content" class="container dual"><h1>理论生成力</h1><div class="subhead">从一道没做完的题开始</div><div class="tabs" role="navigation" aria-label="双范式对比"><a href="./">总导论</a><a href="discovery.html" aria-current="page">理论生成力</a><a href="argument.html">十步分论</a><a href="foundations.html">基础研究</a></div><article><details class="reading-menu" id="contents" data-title="五个研究问题"><summary><b>目录</b><span class="place">五个研究问题</span></summary><div class="outline"><a href="#idea0">01　统一转译</a><a href="#idea1">02　生成方案</a><a href="#idea2">03　寻找空位</a><a href="#idea3">04　反推外部接口</a><a href="#idea4">05　提出数量约束</a><a href="#idea5">研究者带走了什么</a></div></details><section id="s1"><h2>给他一句提示，还是多等几秒？</h2>
+<p><a href="./">总导论</a>里，同样是定目标，排次序和加任务可能带来不同的结果。现在，同一名学生读完一段话，能分别复述两条线索，却没能把它们合起来答对一道题。</p>
+<p>他是想不起其中一条，还是想起第二条时，已经忘了第一条？两种困难都可能表现为答错。分清它们，才知道该怎样比较提示和停顿的作用。</p>
+<p>先看看他遇到难题时会怎么做，再回到这道阅读题。以下是用来提出假说的课堂情境，文中的数字均为算例。</p>
 <h3 id="idea0">01　统一转译：把看似相同的改变拆开</h3>
 <p>学生说：“这道题再错，就说明我根本学不会。”老师观察到，他一有这个念头就跳过难题。先把两个可能改变的地方分开。一是他多相信这句话，二是这句话一出现，他有多大可能立刻放弃作答。</p>
 <p>认知行为疗法中的认知重构可以着眼于评估规则。接纳与承诺疗法中的认知解离练习可以着眼于念头对行动的牵制。我们暂把前者写作规则校准，把后者写作减弱自动反应的控制。这两项候选解释对同一位学生提出了不同问题。</p>
@@ -73,7 +76,7 @@
 <h3 id="idea4">05　提出数量约束：先遮住合用的结果</h3>
 <p>把“可能缺少两个条件”写成一套足够明确、也可能被推翻的假说。假定短暂停顿只补足维持条件，不泄露答案的线索只补足取用条件。两种改变都及时发生并保持到测试，缺少任一条件时答对概率为 20%，两者兼备时为 80%。</p>
 <p>把维持与取用各分成足够、不足两档。假设在行动前，两项都够、仅维持够、仅取用够、两项都不够各占四分之一。下表每一列都针对这同一个假想总体。先看前三列，你会给第四列填多少？</p>
-<div class="scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<div class="scroll table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
 <thead>
 <tr>
 <th>等时对照</th>
@@ -92,10 +95,10 @@
 </tbody>
 </table></div>
 <p>如果把两种帮助单用时各增加的 15 个百分点直接相加，预报是 65%。按前述互补假说，两种帮助分别补齐达到高成功率所需的条件，合用后每一类都具备两个条件，预报是 <strong>80%</strong>。差出的 15 个百分点，恰好来自单用时都帮不上、合用时才获益的那一类。</p>
-<p>这两个答案给出了一项值得做的比较。前三格相同，第四格却不同。必须在揭开第四格之前说清为什么这样预报。即使最终观察到 80%，也要继续查有没有别的机制同样预报 80%。第八步说明为什么，第十步给出不限于这组数字的约束。</p>
+<p>这两个答案给出了一项值得做的比较。前三格相同，第四格却不同。必须在揭开第四格之前说清为什么这样预报。即使最终观察到 80%，也要继续查有没有别的机制同样预报 80%。<a href="argument.html#s10">第八步</a>说明为什么相同的结果可能来自不同机制，<a href="argument.html#s12">第十步</a>推导两种帮助合用时的效果。</p>
 <h3 id="idea5">研究者带走了什么</h3>
 <p>现在老师可以把“要不要再加目标”拆成任务量和次序清晰度，把“为什么提示没用”拆成维持与取用，把“有没有时间”拆成可用时长与控制权。三个区别都能改变下一轮记录什么、比较什么。</p>
-<p>发现遗漏问题，属于<strong>启发性生成力</strong>。依照明确规则形成可比较的方案，属于<strong>结构性生成力</strong>。从写明的前提推出不得违反的数量关系，属于<strong>演绎性生成力</strong>。三者可以同在一项研究中。哪项贡献来自 INTRE，哪项来自研究者另加的知识，要沿着推导逐项追查。</p></section><a class="jump" href="#contents">返回本页目录 ↑</a><div class="entry-grid"><a class="entry-card" href="argument.html"><span class="ec-code">60 分钟以上　·　十步分论</span><span class="ec-title">为什么需要研究整体功能状态？ →</span></a><a class="entry-card" href="./"><span class="ec-code">3 分钟　·　总导论</span><span class="ec-title">回到两条研究路线 →</span></a></div></article></main>
+<p>发现遗漏问题，属于<strong>启发性生成力</strong>。依照明确规则形成可比较的方案，属于<strong>结构性生成力</strong>。从写明的前提推出不得违反的数量关系，属于<strong>演绎性生成力</strong>。三者可以同在一项研究中。哪项贡献来自 INTRE，哪项来自研究者另加的知识，要沿着推导逐项追查。</p><p class="route">同样的三组数字，为什么有人预报 65%，有人预报 80%？下面从头审查两条路线的推理，也可以<a href="argument.html#s12">直接看两种预报的依据</a>。</p></section><a class="jump" href="#contents">查看本页目录</a><div class="entry-grid"><a class="entry-card" href="argument.html"><span class="ec-code">60 分钟以上　·　十步分论</span><span class="ec-title">从头阅读十步论证 →</span></a><a class="entry-card" href="./"><span class="ec-code">3 分钟　·　总导论</span><span class="ec-title">回到两条研究路线 →</span></a></div></article></main>
 
     <footer class="site-footer">
         <div class="footer-brand">INTRE</div>

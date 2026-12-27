@@ -22,28 +22,47 @@
 .etfs #routes h3 { color: var(--accent-text); }
 .etfs #routes h3 { font-size: 1.08rem; margin: 1.6rem 0 .45rem; scroll-margin-top: 11rem; }
 .etfs #circumstance .river { max-width: 30rem; margin: 0 auto 1.6rem; }
+.hero-editorial { display:grid; align-items:center; }
+.etfs-badge { background:var(--color-navy-600); color:white; }
+.hero-facts { display:flex; gap:clamp(1.2rem,3vw,2.5rem); flex-wrap:wrap; margin-bottom:1.4rem; }
+.fact-num { display:block; font:600 var(--text-xl)/1.1 var(--font-mono); color:var(--text-strong); }
+.fact-label { display:block; font-size:var(--text-2xs); color:var(--text-muted); margin-top:.2rem; }
+#main-content.etfs #etfs-matrix { display:grid; grid-template-columns:3rem repeat(3,minmax(0,1fr)); margin:0; border:1px solid var(--border-subtle); border-radius:var(--radius-md); }
+#etfs-matrix .mx-label { color:var(--text-muted); font:500 12px/1.6 var(--font-mono); white-space:nowrap; }
+#etfs-matrix .mx-label.marked { color:var(--brass); font-weight:700; }
+#etfs-matrix .mx-cell { display:grid; place-items:center; padding:0; cursor:pointer; height:36px; border:1px solid transparent; border-radius:4px; }
+#etfs-matrix .mx-cell::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--diagram); opacity:.4; }
+#etfs-matrix .mx-cell[aria-pressed=true]::before { background:var(--paper); opacity:1; box-shadow:0 0 0 4px var(--brass),0 0 0 5px var(--paper); }
+#etfs-matrix .mx-cell:focus-visible { outline:2px solid var(--diagram); }
+#etfs-matrix .mx-key { display:block; font-size:12px; color:var(--text-muted); padding:.5rem 0; border-bottom:1px solid var(--hair); }
+#etfs-matrix figcaption strong { font:600 13px/1.6 var(--font-mono); color:var(--brass); }
+#etfs-matrix .mx-label { align-self:center; text-align:center; }
+#etfs-matrix .mx-cell { background:color-mix(in srgb,var(--text-strong) 8%,transparent); }
+#etfs-matrix .mx-cell:hover { border-color:var(--brass); }
+#etfs-matrix .mx-cell[aria-pressed=true] { background:var(--brass); }
+#etfs-matrix figcaption { grid-column:1/-1; }
+#etfs-matrix figcaption p { font-size:.92rem; line-height:1.65; margin:.55rem 0 0; min-height:5em; }
+#etfs-matrix figcaption strong { display:block; margin-bottom:.2rem; }
+#programme { scroll-margin-top:11rem; }
+.etfs .section-label { font-size:var(--text-xl,1.5rem); font-weight:600; margin:2.5rem 0 1rem; border-bottom:1px solid var(--border-subtle); padding-bottom:.4rem; display:flex; align-items:center; gap:1rem; color:var(--text-strong); }
 #main-content.etfs {
     max-width: 1136px;
     margin: auto;
     padding: 0 clamp(1.2rem,4vw,3.3rem) 3rem;
     color: var(--text-body);
 }
-#main-content.etfs .etfs-lead { display: block; padding-block: 2rem 1.6rem; }
 .etfs .programme-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; margin-top: 1.5rem; scroll-margin-top: 10rem; }
 .etfs .programme-summary .etfs-manifesto { margin: 0; padding: 1.4rem 1.5rem; }
 .programme-summary .etfs-manifesto p { font-size: 1.04rem; margin: .5rem 0 0; }
-.etfs-overview small { display: block; font: 600 .8rem/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; margin-bottom: .5rem; }
 .etfs .etfs-overview { padding-top: 2rem; }
 @media (max-width: 900px) {
     .etfs .programme-summary { grid-template-columns: 1fr; gap: .8rem; margin-top: 1rem; }
     .etfs .programme-summary .etfs-manifesto { padding: .85rem 1.2rem; }
     .programme-summary .etfs-manifesto p { font-size: 1rem; line-height: 1.7; margin-top: .25rem; }
-    .etfs .etfs-lead { padding-block: 1.4rem 1rem; }
 }
 .etfs-part { display: grid; gap: clamp(1.6rem,4vw,4rem); }
 #main-content.etfs .mod-hero { margin: 0; padding: 0; border: 0; }
 #main-content.etfs .mod-name em { line-height: 1.6; }
-#main-content.etfs .mod-line { color: var(--text-body); font-size: 1.05rem; line-height: 1.9; margin-top: 1.1rem; }
 .etfs .river { margin: 0; color: var(--text-strong); }
 .river svg { width: 100%; display: block; background: color-mix(in srgb, currentColor 4%, transparent); }
 .river .boat, .etfs small, .etfs dt, .etfs #sailing { color: var(--accent-text); }

@@ -1,3 +1,26 @@
+.etfs .etfs-manifesto { max-width: none; padding: clamp(1rem,3vw,2rem) clamp(1.25rem,4vw,2.8rem); margin: 0 0 2rem; background: var(--color-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); font-style: normal; }
+.etfs-manifesto p { font-size: clamp(1rem,1.55vw,1.18rem); line-height: 1.85; margin: .6rem 0; color: var(--text-body); }
+.etfs-manifesto strong { color: var(--text-strong); }
+.etfs .etfs-manifesto a { font-size: .9rem; color: var(--accent-text); }
+.etfs .etfs-overview { scroll-margin-top: 11rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-subtle); }
+.etfs-overview h2 { font-size: 1.4rem; color: var(--text-strong); margin: 0 0 1rem; }
+.etfs-overview table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; margin: 0; }
+#overview table { display: table; }
+#overview col:first-child, #overview thead th:first-child { width: 22%; }
+#overview thead th:last-child { width: 78%; }
+@media(max-width:600px) {
+    #overview col:first-child, #overview thead th:first-child { width: 5.1rem; }
+    #overview thead th:last-child { width: auto; }
+    #overview th[scope=row] { text-wrap: balance; }
+}
+.etfs-overview :is(th,td) { padding: .7rem clamp(.5rem,2vw,1.2rem); text-align: left; vertical-align: top; font-size: 1rem; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; border-bottom: 1px solid var(--border-subtle); color: var(--text-body); }
+.etfs-overview th[scope=col] { color: white; background: #173758; }
+.etfs-overview th[scope=rowgroup] { color: var(--accent-text); background: color-mix(in srgb,var(--accent-text) 8%,transparent); }
+.etfs-overview th[scope=row] { color: var(--text-strong); }
+@media(max-width:600px) {
+    .etfs-overview :is(th,td) { font-size: .94rem; padding: .6rem .35rem; }
+    .etfs .etfs-lead .agenda-map { display: none; }
+}
 .etfs .agenda-map { border-block: 1px solid var(--border-subtle); padding-block: 1.2rem .45rem; }
 .agenda-map strong { display: block; color: var(--text-strong); font-size: 1.12rem; margin-bottom: .75rem; }
 .etfs .agenda-map a { display: grid; grid-template-columns: auto auto 1fr; gap: .8em; align-items: baseline; text-decoration: none; padding-block: .8rem; line-height: 1.65; border-top: 1px solid var(--border-subtle); }

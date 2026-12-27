@@ -41,3 +41,17 @@
   window.addEventListener('scroll',mark,{passive:true});
   measure();
 })();
+
+(() => {
+  const nav = document.querySelector('.jumpmap');
+  if (!nav) return;
+  const caption = nav.querySelector('.mapcaption');
+  const baseText = caption.textContent;
+  function describe(el) {
+    caption.textContent = el && el.matches('a') ? el.getAttribute('aria-label') : baseText;
+  }
+  nav.addEventListener('pointerover', e => describe(e.target));
+  nav.addEventListener('pointerleave', () => describe(document.activeElement.closest('.jumpmap a')));
+  nav.addEventListener('focusin', e => describe(e.target));
+  nav.addEventListener('focusout', e => describe(e.relatedTarget && e.relatedTarget.closest('.jumpmap a')));
+})();

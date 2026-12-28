@@ -168,7 +168,7 @@
 
 <p>采集规范决定数据能不能进入管线。N1 规定数据格式、同步等级与元数据标准；格式不统一、时间不同步、元数据缺失的数据集，在后续层无法被可靠比较。神经数据的个体差异大，设备与导联布局差异更大，采集层不统一，映射层就无法跨样本训练。</p>
 
-<p>同步等级影响我们能把相隔多久的信号当作同一次变化来分析。Tier-S 表示硬件级同步，Tier-A 表示按事件对齐，Tier-B 表示事后对齐。等级越低，时间误差越大，合并不同通道的数据时就要放宽时间窗口。高估同步精度，可能会把时间错位误判成状态变化。</p>
+<p>同步等级不是标签装饰。Tier-S 表示硬件级同步，Tier-A 表示事件级对齐，Tier-B 表示事后对齐；等级越低，时间误差越大，跨模态融合时的窗口就必须越宽。把低同步数据标成高等级，会让融合把时间错位当成状态变化。</p>
 
 <div class="table-wrap">
 <table>
@@ -413,6 +413,6 @@
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=6049707d" defer></script>
+    <script src="../shared/glossary-dock.js?v=08309a69" defer></script>
 </body>
 </html>

@@ -90,7 +90,7 @@
 
 <h2>18.1 输入与约束</h2>
 
-<p>L2 估计当前状态，L3 预测变化轨迹。到了 L4，问题是怎样在约束下选出一系列可执行的操作。状态估计或轨迹预测有误，要回到上游检查。方案违反语法、超出预算或绕过伦理要求，则要检查 L4 的决策。</p>
+<p>L4 做的是决策，不是估计，也不是预测。它收到的状态与轨迹已经由 L2、L3 算出，自己的任务是在约束下选出一串可执行的操作。状态估计错了、轨迹偏了，是上游的问题；方案违反语法、超出预算、绕过伦理，是本级的问题。</p>
 
 <div class="table-wrap">
 <table>
@@ -310,6 +310,6 @@ a_{1:n}\in\mathcal{A}_{\text{legal}},\quad
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=6049707d" defer></script>
+    <script src="../shared/glossary-dock.js?v=08309a69" defer></script>
 </body>
 </html>

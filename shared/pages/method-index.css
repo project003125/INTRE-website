@@ -92,8 +92,8 @@
   .chapter-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
   .chapter-nav::-webkit-scrollbar{display:none}
   .chapter-nav a{padding:6px 10px;border-radius:999px;font-size: var(--text-xs);color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
-  .chapter-nav a:hover{background:var(--surface);color:var(--ink)}
-  .chapter-nav a[aria-current="true"]{background:var(--ink);color:var(--surface)}
+  .chapter-nav a:hover { color:var(--ink);text-decoration:underline;text-underline-offset:.24em }
+  .chapter-nav a[aria-current="true"] { color:var(--ink);font-weight:700 }
 
   /* 窄屏：两条横条都保持单行可滑，边缘做渐隐，避免链接被切断得像坏掉 */
   @media (max-width:768px){

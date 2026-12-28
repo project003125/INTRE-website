@@ -44,9 +44,11 @@
               color var(--duration-normal) var(--ease-smooth);
 }
 .domain-switch a:hover { color: var(--color-white); }
-.domain-switch a[aria-current="page"] {
-  background: var(--color-white);
-  color: var(--color-navy-800);
+.domain-switch a[aria-current="page"] { color: #ffe4ad; font-weight: 700; }
+.domain-switch a + a { position: relative; }
+.domain-switch a + a::before {
+  content: ""; position: absolute; left: 0; top: 27%; height: 46%; width: 1px;
+  background: rgba(255,255,255,.24); pointer-events: none;
 }
 .domain-switch a:focus-visible {
   outline: 2px solid var(--color-navy-400);
@@ -104,7 +106,6 @@ body[data-domain="silicon"] {
   --bg-surface-2: #431410;
 }
 /* 胶囊当前项底色随域：碳基白底蓝字，硅基白底深绛字（只改颜色） */
-body[data-domain="silicon"] .domain-switch a[aria-current="page"] { color: #431410; }
 
 /* ---------- 域内色彩补正：品牌层绕过 token 表的三处硬编码 ------------------
    复核依据：06-S-05 §3.6 边界①（Crimson 400/500 禁作文字色）；本块只含颜色声明。 */
@@ -180,7 +181,6 @@ body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63
     letter-spacing: .05em;
     opacity: .86;
   }
-  .domain-switch a[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
   .domain-switch a[aria-current="page"] .ds-sub { opacity: .72; }
   /* 触控热区 ≥44px 高，靠 padding 撑起，不另加伪元素外扩（会盖住相邻栏） */
   .domain-switch a { min-height: 44px; justify-content: center; }
@@ -407,7 +407,6 @@ html[data-theme="dark"] body[data-domain="silicon"] .gx-head  { background: var(
 html[data-theme="dark"] body[data-domain="silicon"] .gx-more  { color: var(--link); }
 
 /* 导航条里那几处冷白（logo／菜单／当前项底） */
-html[data-theme="dark"] body[data-domain="silicon"] .nav-links a.active { background-color: rgba(255, 226, 216, 0.14); }
 html[data-theme="dark"] body[data-domain="silicon"] .site-nav,
 html[data-theme="dark"] body[data-domain="silicon"] .site-nav a { color: #FFF3EE; }
 
@@ -950,7 +949,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain] .site-nav {background:var(--book-dusk); box-shadow:none; border-bottom:1px solid #ffe3ae33}
   html[data-theme] body[data-domain] .site-nav .nav-logo {font-family:var(--wordmark);letter-spacing:0;color:var(--color-white)}
   html[data-theme] body[data-domain] .site-nav .nav-links a:is(.active,:hover,:focus-visible) {
-    background:#ffffff12; color:#ffe4ad; box-shadow:inset 0 -2px #efd396;
+    color:#ffe4ad;
   }
   html[data-theme] body[data-domain] :is(.site-footer,.identity-strip) {
     background:linear-gradient(132deg,var(--book-dusk),var(--book-ink)); border-top:1px solid #ad773c82;
@@ -1149,9 +1148,6 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme="light"] body[data-domain="carbon"] .def-hero .tech-label {color:var(--link)}
   html[data-theme="light"] body[data-domain="carbon"] .n em {color:#904408}
   html[data-theme="light"] body[data-domain="carbon"] .sketch-row {--gold:#87642d}
-  html[data-theme="dark"] body[data-domain="carbon"] .domain-switch [aria-current=page] {
-    background:#274b72; color:#f6fbff; box-shadow:inset 0 0 0 1px #95caff4a;
-  }
   html[data-theme="dark"] body[data-domain="carbon"] .risk-flag {
     color:#ffb9ac; border-color:#db786673; background:#c0422519;
   }
@@ -1226,9 +1222,6 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme="dark"] body[data-domain="silicon"] main table tbody tr:nth-child(even) {background:#ffb8b509}
   html[data-theme="dark"] body[data-domain="silicon"] main table tbody tr:hover {background:#ffb8b516}
   html[data-theme="dark"] body[data-domain="silicon"] #main-content .section-label {color:#ffb2ab; border-color:var(--border-subtle)}
-  html[data-theme="dark"] body[data-domain="silicon"] .site-nav .domain-switch [aria-current=page] {
-    background:#85273c; color:#fff5ee; box-shadow:inset 0 0 0 1px #ffb5af55;
-  }
   body[data-domain="silicon"] nav.site-nav .reading-mode[aria-checked=true] {
     background:#ffc3b812; color:#ffe8e0; border-color:#ffb6b363;
   }
@@ -1316,11 +1309,10 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module] {
     grid-column:span 3;gap:8px;font:500 14px var(--font-mono);
-    background-color:#ffffff0a;
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module]:nth-child(7) {grid-column:1/-1}
   .site-nav a[data-module]::after {content:attr(data-module);font:400 13px var(--font-body);color:#bed3ed}
-  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a:is(.active,:focus-visible,:hover) {background:#ffffff14;color:#ffdc99}
+  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a:is(.active,:focus-visible,:hover) {color:#ffdc99}
   body[data-domain] nav.site-nav .nav-toggle[aria-expanded=true] {font:300 28px/1 var(--font-body)}
   body[data-domain] nav.site-nav .nav-toggle {width:44px;height:44px;flex-shrink:0}
 }

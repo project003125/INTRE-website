@@ -15,7 +15,7 @@ main#main-content {scroll-margin-top:140px}
   background:var(--paper);border-block:1px solid var(--hair);
   margin:0 auto 24px;padding:0;
 }
-.chapter-line [aria-current] {box-shadow:inset 0 -2px var(--brass)}
+#main-content .chapter-line a[aria-current], #main-content .chapter-line a[aria-current] span {font-weight:700}
 .chapter-track.more-left {--edge-left:transparent}
 .chapter-track.more-right {--edge-right:transparent}
 .chapter-track {
@@ -27,10 +27,10 @@ main#main-content {scroll-margin-top:140px}
 #main-content .chapter-line a {
   display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
   text-decoration:none;font:600 14px/1.4 var(--font-body);min-height:46px;
-  padding:0 clamp(8px,1vw,14px);color:var(--text-muted);transition:background .16s,color .16s;
+  padding:0 clamp(8px,1vw,14px);color:var(--text-muted);transition:color .16s;
 }
 #main-content .chapter-line a span {font:500 11px/1 var(--font-mono);color:var(--brass)}
-#main-content .chapter-line a:is(:hover,:focus-visible,[aria-current]) {color:var(--text-strong);background:var(--bg-surface-2)}
+#main-content .chapter-line a:is(:hover,:focus-visible,[aria-current]) { color:var(--link) }
 #main-content .chapter-line a:focus-visible {outline-offset:-3px;outline:2px solid var(--brass)}
 #main-content .chapter-line .chapter-top {font:400 21px/1 var(--font-body);border-left:1px solid var(--hair);width:44px;padding:0}
 #main-content .section-label {line-height:1.5;text-wrap:pretty}
@@ -96,8 +96,7 @@ html[data-theme] body[data-domain] #matrix .mx-cell[aria-pressed=true] {backgrou
 #matrix figcaption a:hover span {text-decoration:underline;text-underline-offset:4px}
 #main-content:has(.mod-body) > .mod-hero {max-width:860px}
 #main-content .to-matrix {display:inline-block;font-size:14px;padding-block:6px;margin-bottom:12px;color:var(--diagram)}
-#main-content .mod-body tr:target td {background:color-mix(in srgb,var(--brass) 12%,var(--bg-surface))}
-#main-content .mod-body tr:target td:first-child {box-shadow:inset 3px 0 var(--brass)}
+#main-content .mod-body tr:target td { color:var(--link);font-weight:600 }
 #main-content .mod-body .risk-flag {color:var(--accent-text);border-color:currentColor}
 #main-content .stage-link {color:inherit;text-decoration:none}
 .stage-link::after {content:"";position:absolute;inset:0;border-radius:inherit}
@@ -108,7 +107,7 @@ html[data-theme] body[data-domain] #matrix .mx-cell[aria-pressed=true] {backgrou
 #main-content .step-btn {min-height:44px}
 #main-content .step-btn[aria-selected=true] {background:var(--diagram);border-color:var(--diagram);color:var(--paper);font-weight:600}
 #main-content .demo-nav button {min-height:44px}
-#main-content .table tr.chosen td:first-child {box-shadow:inset 4px 0 var(--brass)}
+#main-content .table tr.chosen td:first-child { color:var(--link);font-weight:700 }
 @media (max-width:800px) {
   #main-content :is(.port-lead,.hero-editorial,.etfs-lead) {grid-template-columns:minmax(0,1fr);padding:.65rem 0 1.3rem;gap:1.25rem}
   #main-content.etfs .etfs-lead {padding-top:1.5rem}

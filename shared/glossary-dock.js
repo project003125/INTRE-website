@@ -8,7 +8,7 @@
   var base = self.src.replace(/[^/]*$/, '');          // …/shared/
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
 
-  var CSS_V = '6b4c6826';
+  var CSS_V = 'b306e2c3';
   var INDEX_V = 'abdb0245';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];

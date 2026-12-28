@@ -219,7 +219,7 @@
         .table th { background: var(--color-navy-600); color: var(--color-white); font-weight: 600; padding: .7rem .8rem; text-align: left; }
         .table td { padding: .65rem .8rem; border-bottom: var(--stroke-hairline) solid var(--color-slate-200); background: var(--color-white); color: var(--color-slate-700); vertical-align: top; }
         .table tr:last-child td { border-bottom: none; }
-        .table tr.chosen td { background: color-mix(in srgb, var(--color-navy-600) 7%, var(--color-white)); font-weight: 600; }
+        .table tr.chosen td { color:var(--link);font-weight:600; }
 
         .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin: 1.2rem 0; }
         .card { background: var(--color-white); border: var(--stroke-hairline) solid var(--color-slate-200); border-radius: var(--radius-sm); padding: 1.1rem 1.1rem; }
@@ -296,9 +296,6 @@
         html[data-theme="dark"] .chart .axis { fill: var(--text-muted); }
         html[data-theme="dark"] .chart .plan { stroke: var(--link); }
         html[data-theme="dark"] .meter-fill { background: var(--link); }
-        html[data-theme="dark"] .table tr.chosen td {
-            background: color-mix(in srgb, var(--color-navy-500) 22%, var(--bg-surface));
-        }
         html[data-theme="dark"] .boundary {
             background: var(--bg-surface);
             border-color: var(--border-subtle);

@@ -42,7 +42,7 @@ html { scroll-behavior: smooth; }
         .essay .act-no { font-family:var(--font-mono,'JetBrains Mono',monospace); font-size: var(--text-2xs); color:var(--link,#3B5B8C); background:var(--color-navy-600-bg,rgba(59,91,140,.08)); border-radius:4px; padding:.18rem .55rem; margin-right:.55rem; white-space:nowrap; vertical-align:.12em; }
         details.refs { margin:1.6rem 0; border:1px solid var(--border-subtle); border-radius:12px; padding:.7rem 1rem; background:var(--bg-surface); }
         details.refs summary { cursor:pointer; font-weight:600; color:var(--link,#3B5B8C); }
-        .toc-item.active { background:var(--color-navy-600-bg,rgba(59,91,140,.1)); }
+        .toc-item.active { color: var(--link); font-weight: 700; }
         @media (min-width:1200px) and (max-width:1455px) { .container { padding-right: calc(728px - 50vw); } }
         /* 目录栏可见性修复：教材基态 visibility:hidden 未在桌面档解除（其桌面走左侧章节栏），本页右栏需常显 */
         @media (min-width:960px) {
@@ -53,7 +53,7 @@ html { scroll-behavior: smooth; }
         @media (min-width:960px) and (max-width:1199px) {
             .container { padding-right:232px; }
         }
-        .toc-item.active .title-text { color:var(--color-navy-600); font-weight:600; }
+        .toc-item.active .title-text { color: inherit; font-weight: inherit; }
         .about-note { margin:2.2rem 0 0; padding:1rem 1.2rem; border:1px dashed var(--border-subtle); border-radius:12px; font-size: var(--text-xs); color:var(--color-slate-500); }
 
 .refs li { overflow-wrap:anywhere; }

@@ -83,7 +83,6 @@ nav.site-nav {
 
 .nav-links a:hover {
   color: var(--color-white);
-  background-color: rgba(255,255,255,0.08);
 }
 
 .nav-links a:focus-visible,
@@ -92,12 +91,7 @@ nav.site-nav {
   outline-offset: 3px;
 }
 
-.nav-links a.active {
-  color: var(--color-navy-600);
-  background-color: var(--color-white);
-  /* 与非 active 项同字重：active 加粗会改变自身宽度，右对齐排列下逐页横移 */
-  font-weight: 500;
-}
+.nav-links a.active { color: #ffe4ad; text-decoration: underline; text-underline-offset: .32em; }
 
 /* 移动端汉堡菜单 — 桌面端隐藏，≤1080px 显示（与 nav-toggle.js MOBILE_MQ 对齐；
    768–1080 区间横排导航会折行并被导航高度裁掉，故一并折叠） */
@@ -1859,14 +1853,9 @@ body.sidebar-open { overflow: hidden; }
 
 .textbook-sidebar-link:hover {
   color: var(--color-navy-600);
-  background: var(--color-slate-200);
 }
 
-.textbook-sidebar-link.active {
-  color: var(--color-navy-600);
-  font-weight: 500;
-  background: var(--color-navy-600-bg);
-}
+.textbook-sidebar-link.active { color: var(--link); font-weight: 700; }
 
 /* --- Mobile Drawer (bottom sheet) --- */
 .textbook-sidebar-drawer {
@@ -1975,21 +1964,13 @@ body.sidebar-open { overflow: hidden; }
 
 .textbook-sidebar-drawer-link:hover {
   color: var(--color-navy-700);
-  background: var(--color-white);
-  border-color: var(--color-slate-200);
 }
 
 .textbook-sidebar-drawer-link:active {
   color: var(--color-navy-700);
-  background: var(--color-navy-50);
 }
 
-.textbook-sidebar-drawer-link.active {
-  color: var(--color-navy-700);
-  font-weight: 600;
-  background: var(--color-navy-600-bg);
-  border-color: var(--color-navy-600-border);
-}
+.textbook-sidebar-drawer-link.active { color: var(--link); font-weight: 700; }
 
 /* --- Mobile FAB Toggle Button --- */
 .textbook-sidebar-toggle {
@@ -2782,21 +2763,10 @@ html[data-theme="dark"] .loop-return-tag {
   color: var(--text-muted);
 }
 
-html[data-theme="dark"] .nav-links a.active {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: var(--color-white);
-}
+html[data-theme="dark"] .nav-links a.active { color: #ffe4ad; }
 
 /* 域名切换器 active 胶囊（domain-switch.css 的白底）夜间改半透明 */
-html[data-theme="dark"] .domain-switch a[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--color-white);
-}
 
-html[data-theme="dark"] body[data-domain="silicon"] .domain-switch a[aria-current="page"] {
-  background: rgba(166, 58, 46, 0.35);
-  color: var(--color-white);
-}
 
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
@@ -2914,12 +2884,10 @@ html[data-theme="dark"] .breadcrumb-item a:hover {
 /* 教材章节：桌面左栏 active 与移动端章节抽屉（<960px 使用） */
 html[data-theme="dark"] .textbook-sidebar-link:hover {
   color: var(--link);
-  background: rgba(255, 255, 255, 0.06);
 }
 
 html[data-theme="dark"] .textbook-sidebar-link.active {
   color: var(--link);
-  background: rgba(143, 183, 232, 0.14);
 }
 
 html[data-theme="dark"] .textbook-sidebar-drawer,
@@ -2938,19 +2906,14 @@ html[data-theme="dark"] .textbook-sidebar-drawer-link {
 
 html[data-theme="dark"] .textbook-sidebar-drawer-link:hover {
   color: var(--link);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--border-subtle);
 }
 
 html[data-theme="dark"] .textbook-sidebar-drawer-link:active {
   color: var(--link);
-  background: rgba(143, 183, 232, 0.20);
 }
 
 html[data-theme="dark"] .textbook-sidebar-drawer-link.active {
   color: var(--link);
-  background: rgba(143, 183, 232, 0.14);
-  border-color: rgba(143, 183, 232, 0.24);
 }
 
 html[data-theme="dark"] .textbook-sidebar-close {

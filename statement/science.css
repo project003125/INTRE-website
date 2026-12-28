@@ -20,7 +20,7 @@
 .series-jump {display:block;font-size:.95rem;margin-bottom:1.4rem}
 .series-intro {line-height:1.9;color:var(--text-muted)}
 .related-science {margin-block:2.5rem}
-body:has(#topic-6:target) .rail a[href="#topic-6"] {font-weight:700;background:var(--bg-surface-2);color:var(--link);box-shadow:inset 3px 0 var(--color-amber-500)}
+body:has(#topic-6:target) .rail a[href="#topic-6"] { font-weight:700;color:var(--link) }
 html:has(.science-essay) {scroll-behavior:auto}
 .science-essay .principal-wrap :target {scroll-margin-top:7.5rem}
 .science-essay .folio a {color:inherit}
@@ -47,7 +47,7 @@ html:has(.science-essay) {scroll-behavior:auto}
 .science-essay .research-sources {margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--border-subtle)}
 .science-essay article .research-sources h2 {margin:1.3rem 0;font-size:1.18rem}
 .science-essay article .research-sources p {overflow-wrap:anywhere;font-size:.91rem;line-height:1.85;color:var(--text-muted)}
-.research-sources p:target {background:var(--bg-surface-2);outline:4px solid var(--bg-surface-2);box-shadow:-7px 0 var(--color-amber-500)}
+.research-sources p:target { color:var(--link);font-weight:600 }
 .research-sources a[href^="#cite"] {white-space:nowrap;margin-left:.35em}
 .science-essay .lit:target {outline:2px solid var(--color-amber-500)}
 .series-end {display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-subtle);font-size:.9rem}

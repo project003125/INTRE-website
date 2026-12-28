@@ -2,7 +2,6 @@
 .dual .subhead{font-size:1.12rem;margin: .75rem 0 1.4rem;color:var(--text-muted)}
 .dual .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--color-slate-300);margin:1rem 0 2rem}
 .dual .tabs a{text-align:center;padding:.75rem 0;text-decoration:none;border-bottom:3px solid transparent;font-weight:600;color:inherit}
-.dual .tabs a:is(:hover,[aria-current]){border-color:var(--color-amber-500);background:var(--bg-surface)}
 .dual article{max-width:52rem;margin:auto;font-size:1.06rem;overflow-wrap:anywhere}
 .dual section,.dual h3,.dual #contents{scroll-margin-top:100px}
 .dual section+section{margin-top:2rem;border-top:1px solid var(--color-slate-300);padding-top:1.6rem}
@@ -45,7 +44,7 @@
 .dual .place{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-muted)}
 .dual .reading-menu .outline{margin:0;position:absolute;top:100%;width:100%;overflow:auto;overscroll-behavior:contain;max-height:min(58vh,calc(100dvh - var(--dual-top,98px) - 90px));box-shadow:0 12px 25px #071d3620;gap:.15rem .8rem}
 .dual .outline a{padding:.56rem .4rem}
-.dual .outline a[aria-current]{font-weight:bold;background:var(--bg-surface-2);text-decoration:underline;text-underline-offset:4px}
+.dual .outline a[aria-current] { font-weight:700;color:var(--ink) }
 .dual article :is(section,h3),.dual #contents{scroll-margin-top:calc(var(--dual-top,98px) + 55px)}
 .dual .jump{padding:.6rem 0;width:fit-content;margin-left:auto}
 .dual .route{font-size:.97rem;line-height:1.8}
@@ -123,9 +122,9 @@ main#main-content.dual{padding-top:1rem}
 .dual .tabs a{display:flex;align-items:center;justify-content:center;gap:.75rem;line-height:1.65;padding:.88rem 0;border:0;border-right:1px solid var(--fine)}
 .dual .tabs a:last-child{border:0}
 .dual .tabs a:before{content:attr(data-index);font:500 .83rem var(--font-mono,monospace);color:var(--text-muted)}
-.dual .tabs a:hover{background:var(--mist)}
-.dual .tabs a[aria-current]{background:var(--color-navy-800,#153965);color:white;box-shadow:inset 0 -3px var(--foil)}
-.dual .tabs a[aria-current]:before{color:#ffd288}
+.dual .tabs a:hover { color:var(--ochre);text-decoration:underline;text-underline-offset:.24em }
+.dual .tabs a[aria-current] { color:var(--ochre);font-weight:700 }
+.dual .tabs a[aria-current]:before { color:var(--ochre);font-weight:700 }
 .dual .tabs a:focus-visible{outline-offset:-4px}
 .dual .reading-menu{margin-bottom:1.75rem;background:var(--bg-surface);box-shadow:0 3px 10px #0f2c4c08;border-color:var(--fine)}
 .dual .reading-menu summary{border-left:0;padding:.65rem 1.1rem}

@@ -4,7 +4,7 @@
   --quiet: #4d647e;
   --accent: #205799;
   --rule: #cfdbeb;
-  --wash: #e2edf9;
+
   --gold: #955915;
   --page: #f5f8fc;
   --nav-offset: 62px;
@@ -13,7 +13,7 @@
 }
 html[data-theme=dark] #main-content.book-index {
   --ink: #e2efff; --quiet: #a8bdd5; --accent: #9dc9ff; --rule: #314863;
-  --wash: #1c3653; --page: #0c192a; --gold: #f2bb6d;
+  --page: #0c192a; --gold: #f2bb6d;
 }
 .book-index .book-width { width: min(1120px, 89%); margin-inline: auto }
 .book-index .book-cover {
@@ -62,8 +62,10 @@ html[data-theme=dark] #main-content.book-index {
   border: none; border-radius: 5px; white-space: nowrap;
 }
 .book-parts a span, .book-number { font: 500 14px/1.5 var(--font-mono); color: var(--accent); width: 34px }
-#main-content .book-parts a:hover, #main-content .book-parts a[aria-current] { background: var(--wash); color: var(--ink) }
-#main-content .book-parts a[aria-current] { font-weight: 600; box-shadow: inset 3px 0 #e5a241 }
+#main-content .book-parts a:hover, #main-content .book-parts a[aria-current] { color: var(--accent) }
+#main-content .book-parts a[aria-current], #main-content .book-parts a[aria-current] span { font-weight: 700 }
+#main-content .book-parts a:hover, #main-content .book-entry:hover .ch-title,
+#main-content .book-appendices a:hover span:last-child { text-decoration: underline; text-underline-offset: .24em }
 .book-contents { min-width: 0; position: relative }
 .book-intro { margin: 16px 12px 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 14px }
 .book-intro summary { width: fit-content; cursor: pointer; padding: 6px 0; color: var(--accent); font-weight: 500 }
@@ -80,12 +82,12 @@ html[data-theme=dark] #main-content.book-index {
 #main-content .book-entry {
   display: grid; grid-template-columns: 46px 1fr 22px; gap: 16px; align-items: center;
   padding: 18px 14px 18px 4px; color: var(--ink); border: none; border-bottom: 1px solid var(--rule);
-  font-size: 18px; font-weight: 600; text-decoration: none; line-height: 1.5; transition: background-color .15s;
+  font-size: 18px; font-weight: 600; text-decoration: none; line-height: 1.5; transition: color .15s;
 }
 .book-entry .book-number { align-self: start; font-size: 16px; line-height: 1.7 }
 .book-entry .ch-desc { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--quiet); line-height: 1.6 }
 #main-content .book-entry::after { content: "→"; font: 400 20px/1 var(--font-body); color: var(--accent) }
-#main-content .book-entry:is(:hover,:focus-visible) { background-color: var(--wash); color: var(--accent) }
+#main-content .book-entry:is(:hover,:focus-visible) { color: var(--accent) }
 #main-content.book-index :is(a,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
 .book-appendices { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px }
 #main-content .book-appendices a { grid-template-columns: 28px 1fr 22px; font-size: 16px; font-weight: 500; padding-block: 14px }
@@ -102,9 +104,10 @@ html[data-theme=dark] #main-content.book-index {
   #main-content .book-parts { flex-direction: row; overflow: auto; scrollbar-width: thin }
   #main-content .book-parts:has(select) a { display: none }
   .book-directory select {
-    min-width: 0; max-width: 100%; padding: 0 6px; height: 44px; color: var(--ink);
-    font: 500 15px var(--font-body); background: var(--wash); border: 0; border-radius: 5px;
+    min-width: 0; max-width: 100%; padding: 0 4px 0 0; height: 44px; color: var(--accent);
+    font: 700 15px var(--font-body); background: transparent; border: 0;
   }
+  .book-directory option { background: var(--page); color: var(--ink) }
   .book-intro { margin: 0; padding: 0; flex: none; border: none }
   .book-intro summary { min-height: 44px; padding: 10px 0; line-height: 24px }
   .book-intro[open] p { width: 91vw; margin: 6px 0 12px; margin-left: calc(100% - 91vw) }
@@ -112,7 +115,6 @@ html[data-theme=dark] #main-content.book-index {
   .book-intro[open] { width: 78px }
   .book-label { display: none }
   #main-content .book-parts a { font-size: 14px; padding: 12px; gap: 7px }
-  #main-content .book-parts a[aria-current] { box-shadow: inset 0 -2px #e5a241 }
   .book-parts a span { width: auto; font-size: 13px }
   #main-content .book-part { scroll-margin-top: calc(var(--nav-offset) + 85px) }
 }

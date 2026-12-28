@@ -146,7 +146,7 @@ def build(key, mod, prev_mod, next_mod):
     <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
     <link rel="stylesheet" href="../../shared/components.css?v=fe2e8fa6">
-    <link rel="stylesheet" href="../../shared/domain-switch.css?v=71e4848d">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=94c54ed8">
     <style>%(css)s    </style>
     <link rel="stylesheet" href="../../shared/folio.css?v=8a36af88">
 </head>

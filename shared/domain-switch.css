@@ -993,7 +993,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 /* Shared header: one line from tablet width, full domain labels on phones. */
 @media screen {
   body[data-domain] nav.site-nav .nav-container {
-    --nav-size: 16px;
+    --nav-size:16px;
     min-height: 60px;
   }
   body[data-domain] nav.site-nav .nav-logo {font-size:22px; line-height:1; gap:0; padding-block:5px 0; min-height:44px; white-space:nowrap}
@@ -1029,13 +1029,13 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 }
 @media screen and (min-width:1081px) {
   html[data-theme] body[data-domain] nav.site-nav .nav-container {
-    max-width:1400px; gap:clamp(18px,2vw,30px); min-height:60px; height:auto; overflow:visible;
+    max-width:1400px; min-height:60px; height:auto; overflow:visible;
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links {
     display:flex; align-items:center; flex-wrap:nowrap; justify-content:flex-end;
-    gap:clamp(8px,calc(3.2vw - 26px),22px); overflow:visible;
+    overflow:visible;
   }
-  html[data-theme] body[data-domain] nav.site-nav .nav-links > a {padding:9px 5px; min-width:0}
+  html[data-theme] body[data-domain] nav.site-nav .nav-links > a {min-width:0}
   html[data-theme] body[data-domain] nav.site-nav .domain-switch {margin:0 auto 0 0}
 }
 @media screen and (max-width:1080px) {
@@ -1276,24 +1276,37 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain="silicon"] #main-content .cover {min-height:calc(100svh - 97px)}
 }
 
-/* 碳基域的两种理论语言并列，给域切换与日夜按钮保留空间。 */
+/* 两域共用首页的导航尺寸，按中英入口分组。竖线始终居于组间空白的中点。 */
 @media screen and (min-width:1081px) {
-  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-container {
-    --nav-size:clamp(14px,1.17vw,16px);
+  html[data-theme] body[data-domain] nav.site-nav .nav-container {
+    --nav-size:clamp(14px,1.2vw,15px);
     gap:clamp(10px,calc(4vw - 33px),22px);
     padding-inline:clamp(16px,calc(6vw - 48px),32px);
   }
-  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-links {
-    gap:clamp(5px,calc(3.2vw - 30px),16px);
+  html[data-theme] body[data-domain] nav.site-nav .nav-links {
+    --nav-gap:clamp(5px,calc(4vw - 39px),min(1vw,18px));
+    --nav-group-gap:clamp(14px,calc(6vw - 51px),24px);
+    gap:var(--nav-gap);
   }
-  html[data-theme] body[data-domain="carbon"] nav.site-nav .domain-switch a {
+  html[data-theme] body[data-domain] nav.site-nav .nav-links > a {
+    padding:10px clamp(3px,calc(1vw - 8px),4px);
+  }
+  html[data-theme] body[data-domain] nav.site-nav .domain-switch a {
     font-size:var(--nav-size); padding-inline:clamp(7px,calc(2vw - 15px),14px);
   }
+  /* 碳基 REVER / 教材，硅基 核心理论 / AOSE。 */
+  html[data-theme] body[data-domain=carbon] nav.site-nav .nav-links > a:nth-child(8),
+  html[data-theme] body[data-domain=silicon] nav.site-nav .nav-links > a:nth-child(2) {
+    position:relative;
+    margin-left:var(--nav-group-gap);
+  }
+  html[data-theme] body[data-domain=carbon] nav.site-nav .nav-links > a:nth-child(8)::before,
+  html[data-theme] body[data-domain=silicon] nav.site-nav .nav-links > a:nth-child(2)::before {
+    content:""; position:absolute; pointer-events:none;
+    left:calc((0px - var(--nav-gap) - var(--nav-group-gap) - 1px) / 2);
+    top:27%; height:46%; width:1px; background:#ffffff45;
+  }
 }
-@media screen and (min-width:1081px) and (max-width:1180px) {
-  html[data-theme] body[data-domain="carbon"] nav.site-nav .nav-links > a { padding-inline: 3px; }
-}
-
 
 /* Direct links in a compact drawer, with the two domain palettes unchanged. */
 @media screen and (max-width:1080px) {
@@ -1310,7 +1323,13 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module] {
     grid-column:span 3;gap:8px;font:500 14px var(--font-mono);
   }
-  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module]:nth-child(7) {grid-column:1/-1}
+  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module]:nth-child(7) {
+    grid-column:1/-1; position:relative; margin-bottom:12px;
+  }
+  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module]:nth-child(7)::before {
+    content:""; position:absolute; pointer-events:none; inset:auto 0 -9px;
+    height:1px; background:#ffffff45;
+  }
   .site-nav a[data-module]::after {content:attr(data-module);font:400 13px var(--font-body);color:#bed3ed}
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a:is(.active,:focus-visible,:hover) {color:#ffdc99}
   body[data-domain] nav.site-nav .nav-toggle[aria-expanded=true] {font:300 28px/1 var(--font-body)}

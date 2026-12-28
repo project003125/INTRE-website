@@ -88,7 +88,7 @@ section{padding:3.4rem 0;border-top:1px solid var(--rule)}
 .sec-no{font-family:var(--font-m);font-size:.82rem;color:var(--accent);letter-spacing:.1em}
 h2{font-family:var(--font-h);font-weight:700;font-size:clamp(1.55rem,3.6vw,2.3rem);letter-spacing:-.01em;line-height:1.1}
 .sec-sub{color:var(--muted);max-width:62ch;margin:.5rem 0 2rem;font-size:1rem}
-h3{font-family:var(--font-h);font-weight:700;font-size:1.18rem;margin:1.6rem 0 .6rem;color:var(--ink)}
+h3:not(.card h3,.cause h3,.rx h3,.phase h3){font-family:var(--font-h);font-weight:700;font-size:1.18rem;margin:1.6rem 0 .6rem;color:var(--ink)}
 p{margin:.7rem 0;color:#c0cce0}
 p strong,.key{color:var(--ink);font-weight:700}
 mark.key{background:none;color:var(--accent);font-weight:700}
@@ -104,7 +104,7 @@ a.lnk:hover{color:var(--cyan);border-color:var(--cyan)}
 .card{background:linear-gradient(180deg,var(--bg2),var(--bg3));border:1px solid var(--rule);border-radius:var(--r);padding:1.3rem 1.3rem 1.4rem;position:relative;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--rule2);box-shadow:0 14px 40px -18px rgba(91,141,239,.5)}
 .card .n{font-family:var(--font-m);font-size:.72rem;color:var(--faint);letter-spacing:.1em}
-.card h4{font-family:var(--font-h);font-weight:700;font-size:1.06rem;margin:.35rem 0 .5rem}
+.card h3{font-family:var(--font-h);font-weight:700;font-size:1.06rem;margin:.35rem 0 .5rem}
 .card p{font-size:.93rem;margin:.3rem 0;color:var(--muted)}
 .card .ic{font-size:1.3rem;line-height:1;margin-bottom:.4rem;display:block}
 
@@ -156,7 +156,7 @@ a.lnk:hover{color:var(--cyan);border-color:var(--cyan)}
 @media(max-width:620px){.cause{grid-template-columns:1fr;gap:.5rem}}
 .cause .loc{font-family:var(--font-m);font-size:.72rem;color:var(--faint);line-height:1.5;padding-top:.15rem}
 .cause .loc code{display:inline-block;margin-top:.3rem;white-space:normal}
-.cause .body h4{font-family:var(--font-h);font-weight:700;font-size:1.02rem;margin-bottom:.25rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.cause .body h3{font-family:var(--font-h);font-weight:700;font-size:1.02rem;margin-bottom:.25rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .cause .body p{font-size:.92rem;margin:.2rem 0}
 .cause .body .why{color:var(--fatal);font-size:.86rem}
 .cause .body .why::before{content:"↳ 为什么丑  ";font-family:var(--font-m);font-size:.66rem;letter-spacing:.08em;opacity:.8}
@@ -166,7 +166,7 @@ a.lnk:hover{color:var(--cyan);border-color:var(--cyan)}
 .rx:hover{box-shadow:0 14px 40px -20px rgba(245,158,11,.45);transform:translateX(2px)}
 .rx .top{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.5rem}
 .rx .id{font-family:var(--font-m);font-weight:700;color:var(--accent);font-size:.82rem;letter-spacing:.06em}
-.rx h4{font-family:var(--font-h);font-weight:700;font-size:1.08rem;margin:0}
+.rx h3{font-family:var(--font-h);font-weight:700;font-size:1.08rem;margin:0}
 .rx .row{display:grid;grid-template-columns:64px 1fr;gap:.2rem .8rem;margin-top:.5rem;font-size:.92rem}
 .rx .row .k{font-family:var(--font-m);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:.28rem}
 .rx .row .v{color:#c4d0e2}
@@ -199,7 +199,7 @@ a.lnk:hover{color:var(--cyan);border-color:var(--cyan)}
 .phase::before{content:"";position:absolute;left:-1.6rem;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
 .phase.a::before{border-color:var(--fatal)}.phase.b::before{border-color:var(--accent)}.phase.c::before{border-color:var(--blue)}
 .phase .ph{font-family:var(--font-m);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.phase h4{font-family:var(--font-h);font-weight:700;font-size:1.12rem;margin:.2rem 0 .4rem}
+.phase h3{font-family:var(--font-h);font-weight:700;font-size:1.12rem;margin:.2rem 0 .4rem}
 .phase .stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
 .stat{font-family:var(--font-m);font-size:.68rem;color:var(--muted);border:1px solid var(--rule);border-radius:6px;padding:.2rem .55rem}
 .stat b{color:var(--ink);font-weight:400}
@@ -268,9 +268,9 @@ sup a:hover{text-decoration:underline}
   <div class="sec-head"><span class="sec-no">01</span><h2>先对齐：我们在看什么</h2></div>
   <p class="sec-sub">三句话定位，确保后面的「丑」与「美」都落在同一坐标系上。</p>
   <div class="grid g3">
-    <div class="card"><span class="n">INTRE</span><h4 role="heading" aria-level="3">功能状态心理学框架</h4><p>在「神经层」与「现象层」之间建一个可计算的功能层，用 42 维状态向量 Ψ(t) 描述心理系统。网站是它的学院派知识入口，不是 SaaS 落地页。</p></div>
-    <div class="card"><span class="n">intre-3d-hero</span><h4>1170vh 滚动叙事首页</h4><p>Three.js r160 单文件应用，四幕结构对应 INTRE 三层架构。负责用 2–3 分钟建立心智模型，与 2D 静态官网并列。</p></div>
-    <div class="card"><span class="n">RCT4 = 第四幕</span><h4>「神经层」· 终幕永驻</h4><p>进度 p∈[0.80,1.0]，永不淡出。视觉主体 = 程序化脑 + 42 条纤维束 + 三通道粒子，叙事是「42 维状态向下扎根进神经回路」。</p></div>
+    <div class="card"><span class="n">INTRE</span><h3 role="heading" aria-level="3">功能状态心理学框架</h3><p>在「神经层」与「现象层」之间建一个可计算的功能层，用 42 维状态向量 Ψ(t) 描述心理系统。网站是它的学院派知识入口，不是 SaaS 落地页。</p></div>
+    <div class="card"><span class="n">intre-3d-hero</span><h3>1170vh 滚动叙事首页</h3><p>Three.js r160 单文件应用，四幕结构对应 INTRE 三层架构。负责用 2–3 分钟建立心智模型，与 2D 静态官网并列。</p></div>
+    <div class="card"><span class="n">RCT4 = 第四幕</span><h3>「神经层」· 终幕永驻</h3><p>进度 p∈[0.80,1.0]，永不淡出。视觉主体 = 程序化脑 + 42 条纤维束 + 三通道粒子，叙事是「42 维状态向下扎根进神经回路」。</p></div>
   </div>
   <div class="callout blue">
     <span class="tag">诊断前提</span>
@@ -321,9 +321,9 @@ sup a:hover{text-decoration:underline}
   <div class="sec-head"><span class="sec-no">03</span><h2>顶级 DTI 的视觉语法</h2></div>
   <p class="sec-sub">从 Wedeen 2012 在 <em>Science</em> 上那张「纤维几何网格」，到 Human Connectome Project / Van Essen 2013 在 <em>Nature</em> 的 glass-brain tractography，顶尖期刊封面收敛出三条铁律。</p>
   <div class="grid g3">
-    <div class="card"><span class="ic">◐</span><span class="n">RULE 01</span><h4 role="heading" aria-level="3">纯黑场 + 体积辉光</h4><p>背景必须近纯黑，让纤维<strong>自发光</strong>。辉光不是装饰，是让「神经放电」可读的唯一手段——没有 Bloom，再亮的纤维也只是灰线。</p></div>
-    <div class="card"><span class="ic">≋</span><span class="n">RULE 02</span><h4>真 3D 丝状纤维</h4><p>美来自<strong>成千上万条有体积、有锥度、沿程发光的细丝</strong>，而非一张 2D 贴图。密度与方向编码色共同构成「织物质感」。</p></div>
-    <div class="card"><span class="ic">○</span><span class="n">RULE 03</span><h4>幽灵壳只勾轮廓</h4><p>皮层/外壳是<strong>极淡的半透明冷烟</strong>，只做空气透视与边界，绝不抢戏。主角永远是壳内的纤维。</p></div>
+    <div class="card"><span class="ic">◐</span><span class="n">RULE 01</span><h3 role="heading" aria-level="3">纯黑场 + 体积辉光</h3><p>背景必须近纯黑，让纤维<strong>自发光</strong>。辉光不是装饰，是让「神经放电」可读的唯一手段——没有 Bloom，再亮的纤维也只是灰线。</p></div>
+    <div class="card"><span class="ic">≋</span><span class="n">RULE 02</span><h3>真 3D 丝状纤维</h3><p>美来自<strong>成千上万条有体积、有锥度、沿程发光的细丝</strong>，而非一张 2D 贴图。密度与方向编码色共同构成「织物质感」。</p></div>
+    <div class="card"><span class="ic">○</span><span class="n">RULE 03</span><h3>幽灵壳只勾轮廓</h3><p>皮层/外壳是<strong>极淡的半透明冷烟</strong>，只做空气透视与边界，绝不抢戏。主角永远是壳内的纤维。</p></div>
   </div>
 
   <h3>理想态愿景（矢量示意 · 含动效）</h3>
@@ -397,75 +397,75 @@ sup a:hover{text-decoration:underline}
 
   <div class="cause">
     <div class="loc">致命 · 辉光<br><code>L1123–1164</code></div>
-    <div class="body"><h4 role="heading" aria-level="3"><span class="lvl lvl-fatal">致命</span>Bloom 后处理被整体禁用归档</h4>
+    <div class="body"><h3 role="heading" aria-level="3"><span class="lvl lvl-fatal">致命</span>Bloom 后处理被整体禁用归档</h3>
       <p>EffectComposer / UnrealBloomPass 因「白色蒙皮」根因被注释并归档，场景无任何后期与色调映射。</p>
       <p class="why">所有发光感只能靠 AdditiveBlending 伪造，高亮区（电流、注光、接驳闪光）无法溢出辉光，终幕彻底失去「神经放电」的张力——这是「丑」的头号元凶。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">致命 · 光照<br><code>brainMat3D</code><br><code>L1586–1695</code></div>
-    <div class="body"><h4><span class="lvl lvl-fatal">致命</span>全场景零 Light，脑是 unlit 伪光照</h4>
+    <div class="body"><h3><span class="lvl lvl-fatal">致命</span>全场景零 Light，脑是 unlit 伪光照</h3>
       <p>「光照」是 fragment shader 里写死的两路 diffuse（暖白主光 + 冷蓝填充），无高光、无阴影、无 AO、无环境反射。</p>
       <p class="why">材质本质是贴了图的发光球，体积感弱、塑料感强，跟参考图那种「光从纤维内部透出来」完全两回事。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">致命 · 几何<br><code>L1697–1799</code></div>
-    <div class="body"><h4><span class="lvl lvl-fatal">致命</span>脑是噪声变形的二十面体，非解剖模型</h4>
+    <div class="body"><h3><span class="lvl lvl-fatal">致命</span>脑是噪声变形的二十面体，非解剖模型</h3>
       <p>D33 计划要求 5k–20k 面 GLB 扫描脑，实际落地是 <code>IcosahedronGeometry(1,6)</code> + ridge noise 捏出的「似脑非脑」轮廓。</p>
       <p class="why">脑回是噪声脊线而非真实沟回，近看就是一颗凹凸不平的球，配肉粉贴图后「内脏感」拉满。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">致命 · 纹理<br><code>L1629–1638</code></div>
-    <div class="body"><h4><span class="lvl lvl-fatal">致命</span>2D 矢状面 DTI 被球面投影「贴」满整颗脑</h4>
+    <div class="body"><h3><span class="lvl lvl-fatal">致命</span>2D 矢状面 DTI 被球面投影「贴」满整颗脑</h3>
       <p>一张冠状/矢状 DTI PNG 经 <code>atan/asin</code> 球面投影包裹 3D 脑，皮层 JPG 再 ×2.5 平铺。</p>
       <p class="why">极点挤压畸变、projU 接缝、同一纤维图出现在所有朝向表面——解剖学无意义，近看纹理错乱，且把纤维降级成了「印花」。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">主要 · 纤维<br><code>L1849–1955</code></div>
-    <div class="body"><h4><span class="lvl lvl-major">主要</span>42 条纤维是 WebGL 1px 细线</h4>
+    <div class="body"><h3><span class="lvl lvl-major">主要</span>42 条纤维是 WebGL 1px 细线</h3>
       <p><code>LineBasicMaterial</code> 受 WebGL 限制无法设线宽，无锥度、无体积、无沿程发光梯度。</p>
       <p class="why">在 2× 放大的脑旁，42 条线纤细单薄，撑不起「白质纤维束」的叙事（项目自己已把体积替代列为 P2 待办）。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">主要 · 粒子<br><code>L1957–2062</code></div>
-    <div class="body"><h4><span class="lvl lvl-major">主要</span>三通道粒子与 3D 脑坐标系脱节</h4>
+    <div class="body"><h3><span class="lvl lvl-major">主要</span>三通道粒子与 3D 脑坐标系脱节</h3>
       <p>120 条粒子曲线采样自已废弃的 2D <code>brainSDF</code> 三椭圆（z 仅 0.5–2.0），而脑 SX=8.5 且 scale 达 2.0。</p>
       <p class="why">粒子大概率悬浮在脑体之外或穿模，「三通道绕脑流动」在视觉上落空；叠加大地色 + 0.4 透明度，在深 Navy 上几乎看不见。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">主要 · 电流<br><code>L1554, 1671</code></div>
-    <div class="body"><h4><span class="lvl lvl-major">主要</span>电流/脉冲基于 UV 空间，与纤维无几何关联</h4>
+    <div class="body"><h3><span class="lvl lvl-major">主要</span>电流/脉冲基于 UV 空间，与纤维无几何关联</h3>
       <p>电流是横扫脑面的水平亮带，脉冲环是 UV 平面圆（极点与接缝处畸变）。</p>
       <p class="why">「电流沿纤维传导」只是错觉，亮带和 42 条纤维各跑各的，叙事与画面脱钩。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">主要 · 配色<br><code>L2333–2335</code></div>
-    <div class="body"><h4><span class="lvl lvl-major">主要</span>配色克制到发闷，色温单一</h4>
+    <div class="body"><h3><span class="lvl lvl-major">主要</span>配色克制到发闷，色温单一</h3>
       <p>三通道大地色低饱和、粒子上限透明度 0.4；脑主体由灰蓝皮层纹理主导。</p>
       <p class="why">整幕偏冷灰、缺层次与焦点色，压轴幕没有「视觉高潮」。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">次要 · 纵深<br><code>scene</code></div>
-    <div class="body"><h4><span class="lvl lvl-minor">次要</span>无雾、无大气纵深</h4>
+    <div class="body"><h3><span class="lvl lvl-minor">次要</span>无雾、无大气纵深</h3>
       <p>纵深仅靠 depthTint 暖冷微调，脑远侧与背景缺乏空气透视融合，画面「贴」在屏幕上。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">次要 · 动效<br><code>applyScene</code></div>
-    <div class="body"><h4><span class="lvl lvl-minor">次要</span>终幕主体静态 + 光晕廉价 + 配置遗留</h4>
+    <div class="body"><h3><span class="lvl lvl-minor">次要</span>终幕主体静态 + 光晕廉价 + 配置遗留</h3>
       <p>脑稳态后无自转/呼吸（仅相机视差 ±12°）；aura 是单色 Navy400 菲涅尔壳（opacity .35）作 Bloom 平替，生硬；<code>preserveDrawingBuffer:true</code> 仍在，白耗显存带宽。</p></div>
   </div>
 
   <div class="cause">
     <div class="loc">次要 · 确定性<br><code>L1902–1905</code></div>
-    <div class="body"><h4><span class="lvl lvl-minor">次要</span>纤维靶点用了 Math.random()</h4>
+    <div class="body"><h3><span class="lvl lvl-minor">次要</span>纤维靶点用了 Math.random()</h3>
       <p>与紧邻注释「确定性 PRNG 避免逐帧抖动」矛盾，每次刷新纤维布局不同，构图不可控、不可复现。</p></div>
   </div>
 
@@ -482,7 +482,7 @@ sup a:hover{text-decoration:underline}
   <p class="sec-sub">每条都给到 shader 片段 / 参数 / 行号定位，按「先救命、再提质、后打磨」排序。</p>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-01</span><h4 role="heading" aria-level="3">把 Bloom 救回来（修根因，不要绕过）</h4><span class="lvl lvl-fatal">致命</span></div>
+    <div class="top"><span class="id">RX-01</span><h3 role="heading" aria-level="3">把 Bloom 救回来（修根因，不要绕过）</h3><span class="lvl lvl-fatal">致命</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>L1123–1164</code> + <code>archive/2026-07-24/bloom-disabled/</code></span></div>
     <div class="row"><span class="k">根因</span><span class="v">「白色蒙皮」= 脑/aura 的 alpha 与 emissive 一起被 Bloom 阈值吃满，整屏泛白。</span></div>
     <div class="row"><span class="k">改法</span><span class="v">恢复 EffectComposer + UnrealBloomPass，但 <strong>只对纤维/信号/电流做选择性辉光</strong>：用 layers 或 emissive map 把脑皮层与 aura 排除在 bloom 输入之外；阈值 <code>threshold≈0.85</code>、<code>strength≈0.6</code>、<code>radius≈0.4</code>，并加 ACESFilmic 色调映射 + <code>outputColorSpace=SRGB</code>。</span></div>
@@ -490,49 +490,49 @@ sup a:hover{text-decoration:underline}
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-02</span><h4>翻转主角：纤维做主体，皮层降为幽灵壳</h4><span class="lvl lvl-fatal">致命</span></div>
+    <div class="top"><span class="id">RX-02</span><h3>翻转主角：纤维做主体，皮层降为幽灵壳</h3><span class="lvl lvl-fatal">致命</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>brainMat3D</code> 中 DTI 权重 0.35 / 皮层 ×2.5 平铺</span></div>
     <div class="row"><span class="k">改法</span><span class="v">把皮层纹理从「漫反射主色」改为<strong>极低透明的轮廓壳</strong>（alpha 0.08–0.15、去平铺、仅边缘菲涅尔处显形）；把 DTI/纤维提为视觉主角。脑表面不再贴肉色 JPG，而是「黑透壳 + 内部纤维透出」。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">直接对齐参考图构图，消除「内脏球」观感。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-03</span><h4>用 DEC 方向编码色重染脑内纤维</h4><span class="lvl lvl-fatal">致命</span></div>
+    <div class="top"><span class="id">RX-03</span><h3>用 DEC 方向编码色重染脑内纤维</h3><span class="lvl lvl-fatal">致命</span></div>
     <div class="row"><span class="k">定位</span><span class="v">纤维/电流着色逻辑</span></div>
     <div class="row"><span class="k">改法</span><span class="v">纤维颜色 = <code>abs(normalize(tangent))</code> 映射到 RGB（红=左右、绿=前后、蓝=上下），脑干束强制橙红；保留 INTRE 三通道色仅用于「接驳/注光」叙事瞬间，二者分时不混色。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">让颜色承载信息，高级感与科学可信度同时到位。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-04</span><h4>给纤维真体积：管状/带状几何 + 沿程发光</h4><span class="lvl lvl-major">主要</span></div>
+    <div class="top"><span class="id">RX-04</span><h3>给纤维真体积：管状/带状几何 + 沿程发光</h3><span class="lvl lvl-major">主要</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>L1849–1955</code> 的 <code>THREE.Line</code></span></div>
     <div class="row"><span class="k">改法</span><span class="v">用 <code>TubeGeometry</code>/<code>MeshLine</code> 或 instanced 带状 quad 替代 1px 线，加锥度（脑端细、节点端略粗）与沿程 alpha 梯度；条数从 42 提到 200–600 并用 instancing 控性能。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">纤维从「线框」变「织物」，密度感是 DTI 美学的核心。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-05</span><h4>换真解剖脑模型（或至少修投影）</h4><span class="lvl lvl-major">主要</span></div>
+    <div class="top"><span class="id">RX-05</span><h3>换真解剖脑模型（或至少修投影）</h3><span class="lvl lvl-major">主要</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>L1697–1799</code> 程序化几何 + <code>L1629</code> 球面投影</span></div>
     <div class="row"><span class="k">改法</span><span class="v">优先：导入 5k–20k 面 GLB 扫描脑（落实 D33 计划），纤维在模型内部按真实白质走向生成。退而求其次：停用球面投影贴 DTI，改为体积/壳内纤维，避免极点畸变与接缝。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">轮廓从「似脑非脑」变「就是脑」，近看不再穿帮。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-06</span><h4>把电流/脉冲绑到纤维几何上</h4><span class="lvl lvl-major">主要</span></div>
+    <div class="top"><span class="id">RX-06</span><h3>把电流/脉冲绑到纤维几何上</h3><span class="lvl lvl-major">主要</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>L1554, 1671</code> UV 横带 / UV 圆</span></div>
     <div class="row"><span class="k">改法</span><span class="v">电流改为沿纤维曲线的行进高光（curve 参数 t 驱动），脉冲改为以接驳点为中心、沿相连纤维扩散，而非 UV 平面圆。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">「信号沿回路传导」从错觉变真实，叙事与画面合一。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-07</span><h4>修粒子坐标系 + 提对比</h4><span class="lvl lvl-major">主要</span></div>
+    <div class="top"><span class="id">RX-07</span><h3>修粒子坐标系 + 提对比</h3><span class="lvl lvl-major">主要</span></div>
     <div class="row"><span class="k">定位</span><span class="v"><code>L1957–2062</code> 采样自 2D brainSDF</span></div>
     <div class="row"><span class="k">改法</span><span class="v">粒子曲线改在 3D 脑空间内、贴真实纤维/壳面生成；透明度上限从 0.4 提到 0.7–0.9，并给三通道各加一点饱和与辉光，使其在深 Navy 上可读。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">三通道叙事真正「绕脑流动」，不再悬浮穿模。</span></div>
   </div>
 
   <div class="rx">
-    <div class="top"><span class="id">RX-08</span><h4>加空气纵深 + 终幕呼吸 + 收尾配置</h4><span class="lvl lvl-minor">次要</span></div>
+    <div class="top"><span class="id">RX-08</span><h3>加空气纵深 + 终幕呼吸 + 收尾配置</h3><span class="lvl lvl-minor">次要</span></div>
     <div class="row"><span class="k">定位</span><span class="v">scene / applyScene / <code>L1129</code></span></div>
     <div class="row"><span class="k">改法</span><span class="v">加 <code>FogExp2</code> 让脑远侧融入黑场；稳态后给脑 4–6s 极慢呼吸 + 微自转；aura 改多层渐变壳；移除 <code>preserveDrawingBuffer:true</code>；纤维靶点 <code>Math.random()</code> 换确定性 PRNG。</span></div>
     <div class="row"><span class="k">收益</span><span class="v">压轴幕从「呆板贴图球」变「活的、有呼吸的神经体」。</span></div>
@@ -552,19 +552,19 @@ sup a:hover{text-decoration:underline}
   <div class="timeline">
     <div class="phase a">
       <div class="ph">PHASE A · 救命（1–2 天）</div>
-      <h4 role="heading" aria-level="3">选择性 Bloom + 翻转主角 + DEC 重染</h4>
+      <h3 role="heading" aria-level="3">选择性 Bloom + 翻转主角 + DEC 重染</h3>
       <p>对应 RX-01 / 02 / 03。不动几何、不换模型，纯材质与后期调整，即可把「灰内脏球」变成「黑场里透光的纤维脑」。</p>
       <div class="stats"><span class="stat">成本 <b>低</b></span><span class="stat">收益 <b>极高</b></span><span class="stat">风险 <b>低</b></span></div>
     </div>
     <div class="phase b">
       <div class="ph">PHASE B · 提质（3–5 天）</div>
-      <h4>纤维体积化 + 信号绑几何 + 粒子归位</h4>
+      <h3>纤维体积化 + 信号绑几何 + 粒子归位</h3>
       <p>对应 RX-04 / 06 / 07。让纤维有织物感、信号真沿回路走、三通道真绕脑流。叙事与画面彻底合一。</p>
       <div class="stats"><span class="stat">成本 <b>中</b></span><span class="stat">收益 <b>高</b></span><span class="stat">需 <b>性能回归</b></span></div>
     </div>
     <div class="phase c">
       <div class="ph">PHASE C · 打磨（视排期）</div>
-      <h4>真解剖模型 + 纵深呼吸 + 配置收尾</h4>
+      <h3>真解剖模型 + 纵深呼吸 + 配置收尾</h3>
       <p>对应 RX-05 / 08。导入扫描脑、加雾与呼吸、清掉遗留配置，达到可上期刊封面的完成度。</p>
       <div class="stats"><span class="stat">成本 <b>中高</b></span><span class="stat">收益 <b>封顶</b></span><span class="stat">资产 <b>需 GLB</b></span></div>
     </div>

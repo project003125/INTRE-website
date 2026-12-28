@@ -8,7 +8,7 @@
     --paper2:#eae4d6;
     --ink:#111214;
     --ink2:#4c5259;
-    --ink3:#6f7681;
+    --ink3:#616875;
     --rule:#d9d2c2;
     --rule2:#bfb6a1;
     --ember:#bf5b21;
@@ -170,11 +170,11 @@
     font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.5vw,44px);
     line-height:1.28;letter-spacing:.02em;margin:0 0 22px;
   }
-  h3{
+  h3:not(:where(.card h3)){
     font-family:var(--serif);font-weight:700;font-size: var(--text-lg);line-height:1.45;
     letter-spacing:.015em;margin:52px 0 14px;
   }
-  h3:before{
+  h3:not(:where(.card h3)):before{
     content:"";display:inline-block;width:14px;height:1px;background:var(--ember);
     vertical-align:middle;margin-right:12px;transform:translateY(-4px);
   }
@@ -254,7 +254,7 @@
   /* ---------------- 双栏 / 卡 ---------------- */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
   .card{border-top:1px solid var(--rule2);padding:18px 0 0;background:transparent}
-  .card h4{margin:0 0 8px;font-size: var(--text-base);font-weight:600;letter-spacing:.04em;color:var(--ink)}
+  .card h3{margin:0 0 8px;font-size: var(--text-base);font-weight:600;letter-spacing:.04em;color:var(--ink)}
   .card p{margin:0;font-size: var(--text-sm);line-height:1.8;color:var(--ink2)}
 
   /* ---------------- 八条理据 ---------------- */
@@ -425,7 +425,7 @@
     h1{font-size:clamp(46px,13vw,64px)}
     h1 span{font-size: var(--text-sm)}
     h2{font-size: var(--text-xl)}
-    h3{font-size: var(--text-lg);margin-top:38px}
+    h3:not(:where(.card h3)){font-size: var(--text-lg);margin-top:38px}
     .lead{font-size: var(--text-md)}
     .quote p{font-size: var(--text-md)}
     table{font-size: var(--text-sm)}

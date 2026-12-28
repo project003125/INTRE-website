@@ -248,3 +248,38 @@ html { scroll-behavior: smooth; }
             text-decoration-thickness: 1px;
             text-underline-offset: 2px;
         }
+
+/* 按术语、全称与定义分行 */
+#main-content .glossary-note{padding:12px 0;margin:0 0 18px;background:none;border:none;color:#4c6079;line-height:1.8;font-size:14px}
+#main-content .glossary-content{padding-top:14px}
+#main-content .glossary-content .section-heading{margin:24px 0 0;padding-bottom:14px;border-bottom:2px solid #214f85;font-size:21px}
+#main-content .glossary-content .term-grid{gap:0;margin-bottom:28px;border-bottom:1px solid #c8d7ea;background:white}
+#main-content .term-item{border:none;border-radius:0;border-bottom:1px solid #dae4f0;padding:18px 22px;line-height:1.55;background:transparent;font-size:15px;overflow-wrap:anywhere}
+#main-content .term-item:hover{background:#eff6ff}
+#main-content .term-item strong{color:#143968;font-size:17px;display:block;line-height:1.35}
+#main-content .term-item .sep{display:none}
+#main-content .term-item .def{display:block;color:#293e59;margin-top:6px;font-size:15px}
+.term-en{display:block;color:#536b86;font:400 13px/1.5 var(--font-body);margin-top:4px}
+#main-content .glossary-search{max-width:590px;width:100%}
+#main-content .glossary-search input{min-height:47px;font-size:16px;min-width:0}
+#main-content:has(.glossary-content) .page-header-inner{padding-bottom:24px;padding-top:30px}
+#main-content .glossary-search input::placeholder{color:#536985}
+@media(min-width:1060px){
+ #main-content .term-grid{grid-template-columns:repeat(3, minmax(0,1fr))}
+ #main-content .term-grid .term-item{box-shadow:inset -1px 0 #e0e8f3}
+}
+@media(max-width:600px){#main-content .term-item{padding:15px 13px} #main-content .glossary-note{font-size:13px;margin:0} #main-content .glossary-content{padding-top:4px} #main-content .glossary-content .section-heading{margin-top:10px}}
+#main-content .glossary-search{padding:0 16px;gap:12px;border:1px solid #acc3db;border-radius:8px}
+#main-content .glossary-search input{border:0;background:transparent;padding:0;box-shadow:none}
+#main-content .glossary-search:focus-within{box-shadow:0 0 0 3px #2980ed30;border-color:#2762aa}
+#main-content .term-item:hover{transform:none}
+#main-content .glossary-content .term-grid{overflow:hidden;border-radius:0 0 6px 6px}
+#main-content .glossary-note code{padding:0;background:none;font:inherit}
+
+html[data-theme=dark] #main-content .glossary-content .term-grid{background:#13253b;border-color:#344c68}
+html[data-theme=dark] #main-content .term-grid .term-item{border-color:#344c68;box-shadow:inset -1px 0 #344c68}
+html[data-theme=dark] #main-content .term-item:hover{background:#203954}
+html[data-theme=dark] #main-content .term-item strong{color:#acd2ff}
+html[data-theme=dark] #main-content .term-item .def{color:#e4eef9}
+html[data-theme=dark] #main-content :is(.term-en,.glossary-note),html[data-theme=dark] #main-content .glossary-search input::placeholder{color:#b5c9df}
+html[data-theme=dark] #main-content .glossary-search{border-color:#587495}

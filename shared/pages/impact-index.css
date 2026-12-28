@@ -55,7 +55,8 @@
             color: var(--color-amber-700);
             text-transform: uppercase;
         }
-        .method-card h3 {
+        .method-card :is(h2,h3) {
+            line-height: 1.4;
             margin: 0.5rem 0 0.45rem;
             font-size: var(--text-base);
             color: var(--color-navy-600);
@@ -175,7 +176,7 @@
             border-color: var(--border-subtle);
             box-shadow: var(--shadow-raise);
         }
-        html[data-theme="dark"] .method-card h3 { color: #8FB7E8; }
+        html[data-theme="dark"] .method-card :is(h2,h3) { color: #8FB7E8; }
         html[data-theme="dark"] .method-card p { color: var(--text-body); }
         html[data-theme="dark"] .method-card .mc-code { color: var(--color-amber-500); }
         html[data-theme="dark"] .impact-example {

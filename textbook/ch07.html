@@ -11,17 +11,17 @@
     <meta property="og:description" content="S-P 六层环境、E(t) 驱动项、资源-调度-结构三轴方程与级联拓扑。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://project003125.github.io/INTRE-website/textbook/ch07.html">
-    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=719d5c03">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/textbook/ch07.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="第7章 环境与动力学总览">
     <meta name="twitter:description" content="S-P 六层环境、E(t) 驱动项、资源-调度-结构三轴方程与级联拓扑。">
-    <link rel="stylesheet" href="textbook.css?v=15">
-<link rel="stylesheet" href="../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="textbook.css?v=eae62eb7">
+<link rel="stylesheet" href="../shared/fonts.css?v=f79250ba">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=6de86910">
-    <link rel="stylesheet" href="../shared/components.css?v=bcbff96c">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=8d0941e6">
+    <link rel="stylesheet" href="../shared/components.css?v=f860d2f9">
     <link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
     <link rel="icon" href="../assets/favicon-16.png?v=49953c39" sizes="16x16" type="image/png">
     <link rel="icon" href="../assets/favicon.png?v=5c0d1eab" sizes="32x32" type="image/png">
@@ -77,18 +77,20 @@
     <main class="textbook-content" id="main-content">
 <h1 class="chapter-title">第7章 环境与动力学总览</h1>
 
-<blockquote>
-<p><strong>学习目标</strong>：</p>
-<p>1. 说出 S-P 六层环境来源及其划分依据。</p>
-<p>2. 区分 E(t) 的慢变、中变、快变分量。</p>
-<p>3. 理解资源、调度、结构三轴方程的基本形式。</p>
-<p>4. 描述依赖矩阵与典型级联路径。</p>
-<p>5. 分清环境参照系与动力学层各自负责的内容。</p>
-</blockquote>
+<div class="studygoals">
+<p><strong>学习目标</strong></p>
+<ol>
+<li>说出 S-P 六层环境来源及其划分依据。</li>
+<li>区分 E(t) 的慢变、中变、快变分量。</li>
+<li>理解资源、调度、结构三轴方程的基本形式。</li>
+<li>描述依赖矩阵与典型级联路径。</li>
+<li>分清环境参照系与动力学层各自负责的内容。</li>
+</ol>
+</div>
 
 <p>状态坐标描述系统内部，环境参照系描述系统外部，动力学描述两者如何随时间共同演化。三者缺一不可：只看内部状态会忽略情境驱动，只看环境会失去内部中介，只看静态坐标则无法回答“下一步会怎样”。本章给出环境与动力学的总览，把方程形式、驱动项与级联结构放在同一张图上。</p>
 
-<h2>7.1 S-P 五层环境：微、中、外、宏、时序，另加数字系统</h2>
+<h2 data-toc="环境来源">7.1 S-P 五层环境：微、中、外、宏、时序，另加数字系统</h2>
 
 <p>S-P 外部架构分两层。S 层识别环境影响从哪来，P 层描述环境作用于哪个模块、哪个维度、往哪个方向。S 层沿用生态系统理论的五个层次，并增加数字系统作为第六层。六层是六种不同的环境作用方式，并非六个并列的实体。</p>
 
@@ -123,7 +125,7 @@ P\{M1\text{-RES-D}:-\, M3\text{-RES-D}:-\, M6\text{-STR-S}:+\}
 
 <p>环境负荷指数 ELI 把来源、模式与净负荷聚合成一个可比较的量度。它区分净消耗与净补充，保留短期资源与长期资本的分层，并且不脱离具体作用面。ELI 的语义与结构性质属于环境参照系，数值、阈值与分布属于动力学参数。环境改善但内部结构仍在旧模式中运行的情况，需要单独判定内化边界，该边界的时间窗口仍是开放问题。</p>
 
-<h2>7.2 E(t) 驱动项：慢变、中变、快变</h2>
+<h2 data-toc="环境驱动项">7.2 E(t) 驱动项：慢变、中变、快变</h2>
 
 <p>环境不进入 42 维状态本身，而作为动力学方程的外部驱动项 \(E(t)\) 进入。核心方程写成：</p>
 
@@ -150,7 +152,7 @@ P\{M1\text{-RES-D}:-\, M3\text{-RES-D}:-\, M6\text{-STR-S}:+\}
 
 <p>环境驱动的一个关键约束是：动力学从状态变化模式反推环境，而不是从观测层直接接收“环境读数”。这保持了观测层的三端口结构，不需要为环境增设第四个端口。代价是环境识别带有反演误差，反演误差与状态估计误差会耦合。处理方式是显式标注环境分量的来源与不确定性，不把反推结果当作直接观测。</p>
 
-<h2>7.3 三轴方程：资源耗竭—恢复、调度阈值、结构塑性</h2>
+<h2 data-toc="三轴方程">7.3 三轴方程：资源耗竭—恢复、调度阈值、结构塑性</h2>
 
 <p>三轴方程对应三种时间尺度。资源方程描述存量如何被消耗与补充，调度方程描述前台与后台过程如何竞争切换，结构方程描述规则、连接与序列如何缓慢改变。三条方程不是三个独立系统，它们通过参数与状态耦合。</p>
 
@@ -195,7 +197,7 @@ F_{\text{active}}=\mathbf{1}\left[(\text{Novelty}+\text{Conflict}>\theta_{\text{
 
 <p>方程形式本身也有不确定性。资源方程可以是指数衰减，也可以是幂律、双指数或带记忆项；调度方程可以是阈值模型，也可以是竞争模型；结构方程可以是赫布式，也可以是预测误差驱动。模型选择子层用贝叶斯模型平均把多个候选方程按后验权重加权，避免把单一函数形式当作唯一真理。</p>
 
-<h2>7.4 级联与拓扑：D 矩阵、级联路径</h2>
+<h2 data-toc="级联与拓扑">7.4 级联与拓扑：D 矩阵、级联路径</h2>
 
 <p>模块之间不是孤岛。依赖矩阵 \(D\) 是 6×6 有向加权方阵，行表示影响源，列表示受影响模块，元素 \(D[i][j]\) 表示模块 i 对模块 j 的影响强度。矩阵的结构性质属于坐标系：它存在、有向、加权、带枢纽。边强度的具体数值属于动力学参数，由结构机制库持有与校准。</p>
 
@@ -223,7 +225,7 @@ F_{\text{active}}=\mathbf{1}\left[(\text{Novelty}+\text{Conflict}>\theta_{\text{
 
 <p>级联分析依赖拓扑，但拓扑不是命运。同一张依赖矩阵在不同参数、不同环境、不同初始状态下会产生不同路径。高枢纽节点在一种状态下是杠杆点，在另一种状态下可能已经被代偿机制绕过。级联路径必须与状态估计和参数校准一起使用，不能只看矩阵结构就下结论。</p>
 
-<h2>7.5 与 L3 的分工</h2>
+<h2 data-toc="与 L3 的分工">7.5 与 L3 的分工</h2>
 
 <p>环境参照系与动力学层分工明确。环境参照系定义“环境长什么样”：六层来源、P 层命名、作用方向、负荷指数的语义与结构性质。动力学层定义“环境如何进入方程”：驱动项的分量分解、方程形式、参数取值、模型选择与预测轨迹。前者是命名空间，后者是计算实现。</p>
 
@@ -274,7 +276,7 @@ F_{\text{active}}=\mathbf{1}\left[(\text{Novelty}+\text{Conflict}>\theta_{\text{
 <script defer src="../shared/katex-init.js?v=9e17ed0d"></script>
 
     <script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
-    <script src="../shared/sidebar.js?v=1fa9c81a"></script>
+    <script src="../shared/sidebar.js?v=7f945f6b"></script>
     <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>

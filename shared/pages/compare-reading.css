@@ -96,7 +96,7 @@ main.dual{max-width:1220px}
 .dual .proof>h3:first-child{margin-top:0}
 .dual .student{position:sticky;top:calc(var(--dual-top,98px) + 68px);background:var(--bg-surface);padding:1.3rem 1.45rem;border-top:3px solid var(--color-amber-500);color:var(--text-strong)}
 .dual .student small{font-size:.8rem;letter-spacing:.11em;color:var(--text-muted)}
-.dual .student h4{font-size:1.07rem;line-height:1.5;margin:.65rem 0}
+.dual .student :is(h3,h4){font-size:1.07rem;line-height:1.5;margin:.65rem 0}
 .dual .student p{font-size:.96rem;line-height:1.85;margin:.4rem 0}
 .dual h1{text-wrap:balance}
 @media(max-width:900px){.duet{display:block}.dual .student{position:static;border-top:0;border-left:3px solid var(--color-amber-500);margin:1.25rem 0}.dual .proof .jump{display:none}}
@@ -143,7 +143,7 @@ main#main-content.dual{padding-top:1rem}
 .dual .student small{font-size:.78rem;letter-spacing:.06em;gap:.5rem;padding-bottom:.9rem;border-bottom:1px dashed color-mix(in srgb,var(--foil) 45%,transparent)}
 .dual .student small svg{width:21px;height:21px}
 .dual .student small span{margin-left:auto;font-family:var(--font-mono,monospace)}
-.dual .student h4{margin:1.05rem 0 .5rem;font-size:1.15rem;color:var(--text-strong);text-wrap:pretty}
+.dual .student :is(h3,h4){margin:1.05rem 0 .5rem;font-size:1.15rem;color:var(--text-strong);text-wrap:pretty}
 .dual .student p{font-size:.965rem;line-height:1.92;margin:.45rem 0}
 .dual .refs,.dual .math{border-radius:0 6px 6px 0;background:var(--mist);border-color:var(--bar)}
 .dual .math{padding:1.4rem;text-align:center}
@@ -183,7 +183,7 @@ main#main-content.dual{padding-top:1rem}
 .dual #s0>p:first-child{font-size:1.05rem}
 .dual .student{border:1px solid var(--fine);border-left:3px solid var(--foil)}
 .dual .student small{padding-bottom:.6rem}
-.dual .student h4{margin-top:.7rem}
+.dual .student :is(h3,h4){margin-top:.7rem}
 .dual .math{padding:1rem .35rem}
 .dual .proof>h3:first-child{font-size:1.12rem}
 .dual section+section,.duet+.duet{margin-top:1.5rem;padding-top:1.5rem}

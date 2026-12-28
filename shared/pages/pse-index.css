@@ -74,7 +74,8 @@
             color: var(--color-navy-600);
             text-align: center;
         }
-        .node h3 {
+        .node :is(h2,h3) {
+            line-height: 1.4;
             font-size: var(--text-sm);
             text-align: center;
             margin: .15rem 0 .4rem;
@@ -267,7 +268,7 @@
         html[data-theme="dark"] .node.core { border-color: var(--link); }
         html[data-theme="dark"] .node .dot { box-shadow: 0 0 0 4px var(--bg-surface); }
         html[data-theme="dark"] .node .lvl { color: var(--link); }
-        html[data-theme="dark"] .node h3 { color: var(--text-strong); }
+        html[data-theme="dark"] .node :is(h2,h3) { color: var(--text-strong); }
         html[data-theme="dark"] .node p { color: var(--text-muted); }
         html[data-theme="dark"] .node .out {
             color: var(--text-body);

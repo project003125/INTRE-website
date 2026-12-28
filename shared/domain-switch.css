@@ -126,7 +126,7 @@ body[data-domain="silicon"] *::selection { background: rgba(166, 58, 46, 0.15); 
    复合后 5.75:1 过线；硅基底换成 Crimson 800 #7A2A21（亮得多），同一档只剩 4.49:1。
    实测（WCAG，前景按 alpha 复合后再算）：白 .60/于 #7A2A21 = 4.49；.65 = 5.00。
    ⇒ 域内把这两处升到 .65 档；不改公共件，碳基观感零变化。 */
-body[data-domain="silicon"] .footer-sitemap .fs-col h4 { color: rgba(255, 255, 255, 0.65); }
+body[data-domain="silicon"] .footer-sitemap .fs-col :is(h2,h4) { color: rgba(255, 255, 255, 0.65); }
 body[data-domain="silicon"] .footer-desc { color: rgba(255, 255, 255, 0.65); opacity: 1; }
 /* 胶囊未选中项：白 .65 落在导航深红底上实测 4.50（贴线），域内升到 .72 留出余量 */
 body[data-domain="silicon"] .domain-switch a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.86); }
@@ -1169,7 +1169,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 
 /* Night reading: keep fine print legible against the lighter end of the navy gradients. */
 @media screen {
-  html[data-theme="dark"] body[data-domain="carbon"] .site-footer :is(.footer-desc,.footer-watermark,.footer-meta,.brand-sub,.footer-links a,.fs-col h4) {
+  html[data-theme="dark"] body[data-domain="carbon"] .site-footer :is(.footer-desc,.footer-watermark,.footer-meta,.brand-sub,.footer-links a,.fs-col :is(h2,h4)) {
     color:#c4d5e9; opacity:1;
   }
   html[data-theme="dark"] body[data-domain="carbon"] .site-footer :is(.footer-meta a,.footer-links a:hover) {color:#eef6ff}

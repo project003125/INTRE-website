@@ -1,51 +1,145 @@
-/* textbook/index.html · 页面专属样式
-   来源：该页 <style> 内联块，2026-12-09 迁出；改动请只在此文件内进行。
-   规范：本文件只放这一页（或这一组页）独有的规则，通用件请回 shared/components.css。 */
+/* 导论教材 · 全书目录 */
+#main-content.book-index {
+  --ink: #133860;
+  --quiet: #4d647e;
+  --accent: #205799;
+  --rule: #cfdbeb;
+  --wash: #e2edf9;
+  --gold: #955915;
+  --page: #f5f8fc;
+  --nav-offset: 62px;
+  margin: 0; padding: 0; max-width: none; width: 100%;
+  color: var(--ink); background: var(--page);
+}
+html[data-theme=dark] #main-content.book-index {
+  --ink: #e2efff; --quiet: #a8bdd5; --accent: #9dc9ff; --rule: #314863;
+  --wash: #1c3653; --page: #0c192a; --gold: #f2bb6d;
+}
+.book-index .book-width { width: min(1120px, 89%); margin-inline: auto }
+.book-index .book-cover {
+  overflow: hidden; background: linear-gradient(105deg,#091c36,#102e51 66%,#0a203e);
+}
+.book-cover .book-width { position: relative; padding: 43px 0 46px; isolation: isolate }
+.book-cover .book-width::before {
+  content: ""; position: absolute; inset: 0 -8% 0 44%; z-index: -1;
+  background: radial-gradient(ellipse at center,#4075ad42,transparent 65%),
+              radial-gradient(#a0d2ff65 .8px,transparent 1px) center / 20px 20px;
+  mask-image: linear-gradient(90deg,transparent,#000 50%,transparent);
+}
+.book-cover .book-width::after {
+  content: ""; position: absolute; right: 4%; top: 50%; width: 31%; aspect-ratio: 1;
+  z-index: -1; transform: translateY(-50%); background: url("../../assets/mesh-0-800.webp") center/contain no-repeat;
+  mix-blend-mode: screen; opacity: .78;
+}
+#main-content .book-count {
+  display: flex; align-items: center; gap: 12px;
+  font: 500 14px/1.5 var(--font-body); letter-spacing: .06em; color: #cee2fc;
+}
+.book-count::before { content: ""; width: 30px; height: 2px; background: #efb45a }
+.book-count span { color: #f3b95d }
+#main-content .book-cover h1 {
+  font-size: clamp(36px,4vw,52px); font-weight: 700; letter-spacing: .04em;
+  line-height: 1.2; margin: 14px 0 12px; padding: 0; color: white; border: 0;
+}
+#main-content .book-cover h1::after, #main-content .book-part h2::before,
+#main-content .book-part h2::after { content: none }
+#main-content .book-cover p {
+  font-size: clamp(16px,1.38vw,19px); color: #c8ddf6; margin: 0; line-height: 1.65;
+  max-width: 64%; text-wrap: balance;
+}
+.book-subtitle::before { content: "：" }
+.book-directory { position: sticky; top: calc(var(--nav-offset) + 28px); align-self: start; max-height: calc(100svh - var(--nav-offset) - 50px); overflow: auto; z-index: 4 }
+.book-layout { display: grid; grid-template-columns: 244px minmax(0,1fr); gap: clamp(32px,5vw,76px); padding: 46px 0 96px }
+#main-content .book-parts {
+  display: flex; flex-direction: column; position: static;
+  gap: 3px;
+  border: 0; padding: 0; box-shadow: none; background: var(--page); z-index: 4;
+}
+.book-label { font-size: 16px; color: var(--ink); font-weight: 650; padding: 5px 12px 17px }
+#main-content .book-parts a {
+  display: flex; align-items: center; flex: none; gap: 8px; padding: 12px 13px;
+  font-size: 15px; line-height: 1.5; text-decoration: none; color: var(--quiet);
+  border: none; border-radius: 5px; white-space: nowrap;
+}
+.book-parts a span, .book-number { font: 500 14px/1.5 var(--font-mono); color: var(--accent); width: 34px }
+#main-content .book-parts a:hover, #main-content .book-parts a[aria-current] { background: var(--wash); color: var(--ink) }
+#main-content .book-parts a[aria-current] { font-weight: 600; box-shadow: inset 3px 0 #e5a241 }
+.book-contents { min-width: 0; position: relative }
+.book-intro { margin: 16px 12px 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--quiet); font-size: 14px }
+.book-intro summary { width: fit-content; cursor: pointer; padding: 6px 0; color: var(--accent); font-weight: 500 }
+.book-intro p { margin: 8px 0 24px; line-height: 1.85 }
+.book-part { scroll-margin-top: calc(var(--nav-offset) + 28px); margin: 0; padding: 0 }
+.book-part + .book-part { margin-top: 50px }
+#main-content .book-part h2 {
+  display: flex; align-items: baseline; gap: 18px; color: var(--ink);
+  font-size: clamp(21px,1.85vw,25px); font-weight: 650; line-height: 1.45; letter-spacing: .015em;
+  border: none; border-bottom: 2px solid var(--accent); padding: 0 0 15px; margin: 0;
+}
+.book-part h2 span { flex: none; color: var(--gold); font-size: 15px; font-weight: 600 }
+#main-content .book-part h2 small { margin-left: auto; font: 400 14px var(--font-body); color: var(--quiet); white-space: nowrap }
+#main-content .book-entry {
+  display: grid; grid-template-columns: 46px 1fr 22px; gap: 16px; align-items: center;
+  padding: 18px 14px 18px 4px; color: var(--ink); border: none; border-bottom: 1px solid var(--rule);
+  font-size: 18px; font-weight: 600; text-decoration: none; line-height: 1.5; transition: background-color .15s;
+}
+.book-entry .book-number { align-self: start; font-size: 16px; line-height: 1.7 }
+.book-entry .ch-desc { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--quiet); line-height: 1.6 }
+#main-content .book-entry::after { content: "→"; font: 400 20px/1 var(--font-body); color: var(--accent) }
+#main-content .book-entry:is(:hover,:focus-visible) { background-color: var(--wash); color: var(--accent) }
+#main-content.book-index :is(a,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.book-appendices { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px }
+#main-content .book-appendices a { grid-template-columns: 28px 1fr 22px; font-size: 16px; font-weight: 500; padding-block: 14px }
+.book-appendices .book-number { align-self: center }
+@media (max-width: 960px) {
+  #main-content .book-width { width: 91% }
+  .book-layout { display: block; padding: 0 0 64px }
+  .book-directory {
+    display: flex; justify-content: space-between; align-items: center; background: var(--page);
+    max-height: none; overflow: visible; top: var(--nav-offset); border-bottom: 1px solid var(--rule);
+    padding: 8px 0; margin-bottom: 28px; gap: 12px;
+  }
+  .book-directory:has(.book-intro[open]) { align-items: start; max-height: calc(100svh - var(--nav-offset)); overflow: auto }
+  #main-content .book-parts { flex-direction: row; overflow: auto; scrollbar-width: thin }
+  #main-content .book-parts:has(select) a { display: none }
+  .book-directory select {
+    min-width: 0; max-width: 100%; padding: 0 6px; height: 44px; color: var(--ink);
+    font: 500 15px var(--font-body); background: var(--wash); border: 0; border-radius: 5px;
+  }
+  .book-intro { margin: 0; padding: 0; flex: none; border: none }
+  .book-intro summary { min-height: 44px; padding: 10px 0; line-height: 24px }
+  .book-intro[open] p { width: 91vw; margin: 6px 0 12px; margin-left: calc(100% - 91vw) }
+  .book-intro[open] summary { margin-left: auto }
+  .book-intro[open] { width: 78px }
+  .book-label { display: none }
+  #main-content .book-parts a { font-size: 14px; padding: 12px; gap: 7px }
+  #main-content .book-parts a[aria-current] { box-shadow: inset 0 -2px #e5a241 }
+  .book-parts a span { width: auto; font-size: 13px }
+  #main-content .book-part { scroll-margin-top: calc(var(--nav-offset) + 85px) }
+}
+@media (max-width: 760px) {
+  .book-cover .book-width { padding: 30px 0 26px }
+  .book-subtitle { display: block }
+  .book-subtitle::before { content: none }
+  .book-cover .book-width::after { width: min(44%,215px); right: -4%; top: 34%; opacity: .56 }
+  #main-content .book-cover p { max-width: 100%; font-size: 15px; text-wrap: initial }
+  #main-content .book-count { gap: 7px; font-size: 13px; letter-spacing: 0 }
+  .book-count::before { width: 19px }
+  #main-content .book-cover h1 { font-size: 33px; margin: 12px 0 }
+  .book-part + .book-part { margin-top: 36px }
+  #main-content .book-part h2 { font-size: 19px; gap: 10px; padding-bottom: 12px }
+  #main-content .book-part h2 small { display: none }
+  .book-part h2 span { font-size: 14px }
+  #main-content .book-entry { grid-template-columns: 24px 1fr 16px; font-size: 16px; gap: 10px; padding: 16px 2px }
+  .book-entry .book-number { font-size: 14px }
+  .book-entry .ch-desc { font-size: 14px }
+  .book-appendices { grid-template-columns: 1fr }
+  .book-directory select { font-size: 14px }
+}
 
-/* ===== 教材目录页专有样式 ===== */
-        .container { max-width:780px; margin:0 auto; padding:2.5rem 1.5rem; }
-        h1 { font-family: var(--font-logo); font-size: var(--text-2xl); font-weight:700; color:var(--color-slate-900); margin:1.5rem 0 .4rem; letter-spacing:-0.02em; position:relative; padding-bottom:0.5rem; }
-        h1::after { content:''; position:absolute; bottom:0; left:0; width:50px; height:2.5px; background-color:var(--color-navy-600); border-radius:2px; }
-        .subhead { font-size: var(--text-base); font-weight:400; color:var(--color-slate-500); margin-bottom:2rem; }
-        .intro-box { background:var(--color-slate-100); border-radius:var(--radius-sharp); padding:1.5rem; border:var(--stroke-hairline) solid var(--color-slate-200); margin:1.5rem 0; }
-        .intro-box p { color:var(--color-slate-700); }
-        /* 区块主标题：div 承担 h2 角色，非 eyebrow，须 ≥ 卡内文字 */
-        .section-label { font-size:var(--text-xl,1.5rem); font-weight:600; color:var(--color-slate-700); margin:2.5rem 0 0.8rem; padding-bottom:0.4rem; border-bottom:var(--stroke-hairline) solid var(--color-slate-200); display:flex; align-items:center; gap:.5rem; }
-        .section-label i { color:var(--color-navy-600); font-size:var(--text-md,1.125rem); width:1.2rem; }
-        .chapter-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:.5rem; margin:1rem 0; }
-        .chapter-card { background:var(--color-white); border-radius:var(--radius-sharp); border:var(--stroke-hairline) solid var(--color-slate-200); padding:.8rem 1rem; transition:all .2s var(--ease-smooth); cursor:pointer; text-decoration:none; color:inherit; display:block; position:relative; overflow:hidden; }
-        .chapter-card:hover { background:var(--color-slate-100); border-color:rgba(31,72,128,0.2); box-shadow:0 2px 12px rgba(31,72,128,0.06); }
-        .chapter-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background-color:var(--color-navy-600); transform:scaleX(0); transition:transform .3s var(--ease-smooth); transform-origin:left; }
-        .chapter-card:hover::after { transform:scaleX(1); }
-        .chapter-card .ch-num { display:inline-block; background:var(--color-navy-50); color:var(--color-navy-600); padding:.12rem .45rem; border-radius:4px; font-size: var(--text-2xs); font-weight:600; margin-right:.35rem; }
-        .chapter-card .ch-title { font-weight:500; color:var(--color-slate-900); font-size: var(--text-sm); }
-        .chapter-card .ch-desc { color:var(--color-slate-500); font-size: var(--text-xs); margin-top:.25rem; line-height:1.4; }
-        .card-link-icon { color:var(--color-navy-600); font-size: var(--text-2xs); margin-left:.35rem; opacity:0; transition:opacity .12s; }
-        .chapter-card:hover .card-link-icon { opacity:1; }
-        @media (hover:none) { .chapter-card .card-link-icon { opacity:1; } }
-        .phase-tag { display:inline-block; background:var(--color-navy-600); color:var(--color-white); padding:.15rem .7rem; border-radius:4px; font-size: var(--text-xs); margin-bottom:.4rem; }
-        .appendices { background:var(--color-slate-100); border-radius:var(--radius-sharp); padding:1.2rem 1.5rem; margin:1.5rem 0; border:var(--stroke-hairline) solid var(--color-slate-200); }
-        .appendix-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr)); gap:.3rem; margin-top:.5rem; }
-        .appendix-item { font-size: var(--text-xs); color:var(--color-slate-700); padding:.45rem .7rem; border-radius:4px; transition:all .15s ease; text-decoration:none; display:block; }
-        .appendix-item:hover { padding-left:1rem; background:rgba(31,72,128,.06); color:var(--color-navy-600); }
-        .appendix-item strong { color:var(--color-navy-600); }
+@media (min-width: 961px) { .book-directory select { display: none } }
 
-        @media (max-width:768px) { .chapter-grid{grid-template-columns:1fr} .container{padding:1.5rem} h1{font-size: var(--text-2xl)} .subhead{font-size: var(--text-sm)} .section-label{font-size:var(--text-lg,1.25rem)} }
-        @media (max-width:480px) { h1{font-size: var(--text-lg)} .container{padding:1.2rem} .chapter-card{padding:.65rem .8rem} .chapter-card .ch-title{font-size: var(--text-xs)} }
-
-        /* ---------- 夜间覆盖（章节卡） ---------- */
-        html[data-theme="dark"] .chapter-card:hover {
-            background: var(--bg-surface-2);
-            border-color: var(--border-subtle);
-        }
-        html[data-theme="dark"] .chapter-card .ch-num {
-            background: rgba(143, 183, 232, 0.14);
-            color: var(--link);
-        }
-        html[data-theme="dark"] .card-link-icon { color: var(--link); }
-        html[data-theme="dark"] .chapter-card::after { background-color: var(--link); }
-        html[data-theme="dark"] .appendix-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--link);
-        }
-        html[data-theme="dark"] .appendix-item strong { color: var(--link); }
+@media (max-width: 679px) { #main-content.book-index { --nav-offset: 97px } }
+@media (max-width: 360px) {
+  #main-content .book-count { font-size: 12px; gap: 5px }
+  .book-cover .book-width::after { opacity: .38; right: -9% }
+}

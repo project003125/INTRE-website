@@ -11,17 +11,17 @@
     <meta property="og:description" content="L2 把语义、行为、神经三路观测与动力学转移先验合成为 Ψ_t 后验，输出 42 维均值与 42×42 协方差，并给出无地面真值条件下的三条间接验证路径。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://project003125.github.io/INTRE-website/textbook/ch16.html">
-    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=719d5c03">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/textbook/ch16.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="第16章 L2 状态估计">
     <meta name="twitter:description" content="L2 把语义、行为、神经三路观测与动力学转移先验合成为 Ψ_t 后验，输出 42 维均值与 42×42 协方差，并给出无地面真值条件下的三条间接验证路径。">
-    <link rel="stylesheet" href="textbook.css?v=15">
-<link rel="stylesheet" href="../shared/fonts.css?v=5a80545d">
+    <link rel="stylesheet" href="textbook.css?v=eae62eb7">
+<link rel="stylesheet" href="../shared/fonts.css?v=f79250ba">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=6de86910">
-    <link rel="stylesheet" href="../shared/components.css?v=bcbff96c">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=8d0941e6">
+    <link rel="stylesheet" href="../shared/components.css?v=f860d2f9">
     <link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
     <link rel="icon" href="../assets/favicon-16.png?v=49953c39" sizes="16x16" type="image/png">
     <link rel="icon" href="../assets/favicon.png?v=5c0d1eab" sizes="32x32" type="image/png">
@@ -77,7 +77,16 @@
     <main class="textbook-content" id="main-content">
         <h1 class="chapter-title">第16章 L2 状态估计</h1>
 
-<blockquote><p><strong>学习目标</strong>：(1) 说明 L2 如何把三模态观测融成 Ψ_t 后验；(2) 列出 F1–F5 的职能与验证对象；(3) 解释 42×42 协方差为何不能截断为对角阵；(4) 区分运行时迭代滤波与校准期联合推断；(5) 判断三条间接验证路径各自能证明什么。</p></blockquote>
+<div class="studygoals">
+<p><strong>学习目标</strong></p>
+<ol>
+<li>说明 L2 如何把三模态观测融成 Ψ_t 后验；</li>
+<li>列出 F1–F5 的职能与验证对象；</li>
+<li>解释 42×42 协方差为何不能截断为对角阵；</li>
+<li>区分运行时迭代滤波与校准期联合推断；</li>
+<li>判断三条间接验证路径各自能证明什么。</li>
+</ol>
+</div>
 
 <h2>16.1 L2 的任务：从三模态观测到 Ψ_t 后验</h2>
 
@@ -291,7 +300,7 @@ p(\Psi_t\mid\Psi_{t-1})=\sum_k w_k\,p_k(\Psi_t\mid\Psi_{t-1},\theta_k),\qquad \s
 <script defer src="../shared/katex-init.js?v=9e17ed0d"></script>
 
     <script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
-    <script src="../shared/sidebar.js?v=1fa9c81a"></script>
+    <script src="../shared/sidebar.js?v=7f945f6b"></script>
     <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>

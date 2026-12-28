@@ -93,3 +93,29 @@
 
 .info-box ul{margin:.6rem 0 0;padding-left:1.2rem;}
 .info-box li{margin:.35rem 0;line-height:1.7;}
+
+/* Research module index */
+html[data-theme] body[data-domain] #main-content .grid-3:has(.module-card){gap:18px}
+html[data-theme] body[data-domain] #main-content .grid-3 a.module-card{box-shadow:0 2px 4px #19385705;background:white;border:1px solid #cddbeb;border-radius:11px;padding:23px 24px 18px;min-height:192px;display:flex;flex-direction:column;gap:0;position:relative;align-items:stretch}
+html[data-theme] body[data-domain] #main-content .grid-3 a.module-card:hover{border-color:#6795c6}
+#main-content a.module-card .module-code{padding:0;font:500 13px/1.5 var(--font-mono);letter-spacing:.035em;background:none;color:#49668c;border:0;align-self:flex-start}
+#main-content a.module-card h4{margin:8px 0 10px;font-size:22px;line-height:1.3;color:#153b6c}
+#main-content a.module-card .module-detail{margin:0 0 15px;font-size:15px;line-height:1.7;color:#2a4567}
+#main-content a.module-card .module-more{align-self:flex-start;margin:auto 0 0;font:500 14px/1.7 var(--font-body);letter-spacing:0;color:#245b9c;opacity:1}
+
+/* 每个模块占 6 × 7 矩阵的一行。 */
+.mod-glyph,.mod-glyph::after{background:radial-gradient(circle at 3px 3px,currentColor 2px,transparent 2.3px) 0 0/6px 6px}
+.mod-glyph{position:absolute;right:22px;top:22px;width:42px;height:36px;color:#d3e1ef}
+.mod-glyph::after{content:"";position:absolute;inset:calc(var(--row)*6px) 0 auto;height:6px;color:#1c5897}
+html[data-theme=dark] body[data-domain] #main-content .grid-3 a.module-card{background:#13253b;border-color:#375273}
+html[data-theme=dark] #main-content a.module-card :is(.module-code,.module-detail){color:#bdd0e5}
+html[data-theme=dark] #main-content a.module-card h4{color:#e3effe}
+html[data-theme=dark] #main-content a.module-card .module-more{color:#96c7ff}
+html[data-theme=dark] .mod-glyph{color:#3a5571}
+html[data-theme=dark] .mod-glyph::after{color:#9bc8ff}
+.module-card[href="m1/"] .mod-glyph{--row:0}
+.module-card[href="m2/"] .mod-glyph{--row:1}
+.module-card[href="m3/"] .mod-glyph{--row:2}
+.module-card[href="m4/"] .mod-glyph{--row:3}
+.module-card[href="m5/"] .mod-glyph{--row:4}
+.module-card[href="m6/"] .mod-glyph{--row:5}

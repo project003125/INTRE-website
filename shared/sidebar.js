@@ -31,11 +31,11 @@
     ['第四篇 计算引擎', 'ch18.html', '18 L4 规划'],
     ['第四篇 计算引擎', 'ch19.html', '19 L5 执行'],
     ['第四篇 计算引擎', 'ch20.html', '20 临床走查'],
-    ['第五篇 对接与伦理', 'ch21.html', '21 神经对接'],
-    ['第五篇 对接与伦理', 'ch22.html', '22 REVER'],
-    ['第五篇 对接与伦理', 'ch23.html', '23 心理 AI 与学科'],
-    ['第六篇 方法与未来', 'ch24.html', '24 研究方法'],
-    ['第六篇 方法与未来', 'ch25.html', '25 未来方向'],
+    ['第五篇 对接、伦理与跨学科', 'ch21.html', '21 神经对接'],
+    ['第五篇 对接、伦理与跨学科', 'ch22.html', '22 REVER'],
+    ['第五篇 对接、伦理与跨学科', 'ch23.html', '23 心理 AI 与学科'],
+    ['第六篇 方法学与未来', 'ch24.html', '24 研究方法'],
+    ['第六篇 方法学与未来', 'ch25.html', '25 未来方向'],
     ['附录', 'app-a.html', 'A 42子维度'],
     ['附录', 'app-b.html', 'B G-M-A-R速查'],
     ['附录', 'app-c.html', 'C PSCE 六级速查'],
@@ -130,12 +130,11 @@
     head.className = 'textbook-sidebar-head';
     head.innerHTML = '<div class="ts-eyebrow">INTRE · 导论教材</div>' +
       '<div class="ts-title">功能状态心理学</div>' +
-      '<div class="ts-sub">' + chapterCount + ' 章正文 · ' + appendixCount + ' 则附录</div>';
+      '<div class="ts-sub">' + chapterCount + ' 章正文 · ' + appendixCount + ' 篇附录</div>';
     nav.appendChild(head);
 
     var list = document.createElement('div');
     list.className = 'chapter-nav-list';
-    list.setAttribute('role', 'list');
 
     var lastSection = '';
     CHAPTERS.forEach(function (ch) {
@@ -152,7 +151,6 @@
       // Chapter link
       var a = document.createElement('a');
       a.className = 'chapter-nav-link';
-      a.setAttribute('role', 'listitem');
       if (ch[1] === currentPage) {
         a.classList.add('active');
         a.setAttribute('aria-current', 'page');
@@ -165,11 +163,21 @@
 
     nav.appendChild(list);
     document.body.insertBefore(nav, document.body.firstChild);
+    function revealChapter() {
+      var current = nav.querySelector('[aria-current="page"]');
+      if (!current || !nav.clientHeight) return;
+      var top = current.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      if (top < 0 || top + current.offsetHeight > nav.clientHeight) {
+        nav.scrollTop += top - nav.clientHeight / 2;
+      }
+    }
+    revealChapter();
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', revealChapter);
   }
 
   /* ================================================================
      Mobile Drawer (bottom sheet)
-     Floating action button (bottom-right) to open.
+     Open from the chapter header.
      Bottom sheet with chapter list.
      Closes on selection or outside click.
      ================================================================ */
@@ -182,7 +190,10 @@
     overlay.id = 'sidebarOverlay';
 
     // Drawer
-    var drawer = document.createElement('nav');
+    var drawer = document.createElement('div');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.inert = true;
     drawer.className = 'textbook-sidebar-drawer';
     drawer.id = 'sidebarDrawer';
     drawer.setAttribute('aria-label', '章节目录');
@@ -235,40 +246,61 @@
 
     drawer.appendChild(list);
 
-    // FAB toggle button
+    // Chapter picker
     var fab = document.createElement('button');
     fab.className = 'textbook-sidebar-toggle';
     fab.id = 'sidebarToggle';
     fab.setAttribute('aria-label', '打开章节目录');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('aria-controls', 'sidebarDrawer');
-    fab.innerHTML = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.6C8.6 3.6 6.8 3.1 5 3.1H3.4v12.2H5c1.8 0 3.6.5 5 1.5 1.4-1 3.2-1.5 5-1.5h1.6V3.1H15c-1.8 0-3.6.5-5 1.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10 4.6v12.2" stroke="currentColor" stroke-width="1.25"/></svg><span class="textbook-sidebar-toggle-label">章节</span>';
+    fab.innerHTML = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4.6C8.6 3.6 6.8 3.1 5 3.1H3.4v12.2H5c1.8 0 3.6.5 5 1.5 1.4-1 3.2-1.5 5-1.5h1.6V3.1H15c-1.8 0-3.6.5-5 1.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10 4.6v12.2" stroke="currentColor" stroke-width="1.25"/></svg><span class="textbook-sidebar-toggle-label">全书章节</span>';
 
     // Append to body
     document.body.appendChild(overlay);
     document.body.appendChild(drawer);
-    document.body.appendChild(fab);
+    var bar = document.querySelector('.page-header-inner');
+    (bar || document.body).appendChild(fab);
 
     // Event handlers
     function openDrawer() {
+      drawer.inert = false;
       drawer.classList.add('open');
       overlay.classList.add('show');
       fab.setAttribute('aria-expanded', 'true');
       document.body.classList.add('sidebar-open');
 
-      // Scroll active link into view
-      var activeLink = drawer.querySelector('.textbook-sidebar-drawer-link.active');
-      if (activeLink) {
-        activeLink.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      }
+      var activeLink = drawer.querySelector('[aria-current="page"]');
+      if (activeLink) drawer.scrollTop = activeLink.offsetTop - drawer.clientHeight / 2;
+      (activeLink || closeBtn).focus({ preventScroll: true });
     }
 
     function closeDrawer() {
+      drawer.inert = true;
       drawer.classList.remove('open');
       overlay.classList.remove('show');
       fab.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('sidebar-open');
+      fab.focus({ preventScroll: true });
     }
+
+    drawer.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDrawer();
+      }
+      if (e.key !== 'Tab') return;
+      var last = list.lastElementChild;
+      if (e.shiftKey && e.target === closeBtn) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && e.target === last) {
+        e.preventDefault();
+        closeBtn.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) {
+      if (e.matches && drawer.classList.contains('open')) closeDrawer();
+    });
 
     fab.addEventListener('click', function () {
       if (drawer.classList.contains('open')) {
@@ -281,16 +313,6 @@
     closeBtn.addEventListener('click', closeDrawer);
     overlay.addEventListener('click', closeDrawer);
 
-    // Keyboard: Escape to close
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) {
-        closeDrawer();
-        fab.focus();
-      }
-    });
-
-    // Auto-hide FAB on scroll
-    autoHideOnScroll(fab);
   }
 
   /* ================================================================
@@ -371,7 +393,7 @@
 
     if (!sidebar || !list) return;
 
-    function isDesktop() { return window.innerWidth >= 1200; }
+    function isDesktop() { return window.innerWidth >= 960; }
 
     var headings = document.querySelectorAll('.textbook-content h2, .textbook-content h3');
 
@@ -380,7 +402,7 @@
     var head = document.createElement('div');
     head.className = 'toc-side-head';
     head.innerHTML = '<div class="toc-eyebrow">本页</div>' +
-      '<div class="toc-side-title">本章目录</div>' +
+      '<div class="toc-side-title">' + (getCurrentPage().startsWith('app-') ? '附录目录' : '本章目录') + '</div>' +
       '<div class="toc-side-sub">' + (pageLabel ? pageLabel.textContent.trim() + ' · ' : '') +
       headings.length + ' 节</div>';
     sidebar.insertBefore(head, list);
@@ -392,7 +414,28 @@
       link.href = '#' + h.id;
       link.className = 'toc-item';
       if (h.tagName === 'H2') link.classList.add('toc-h2');
-      link.textContent = h.textContent;
+      var full = h.textContent.trim();
+      var numbered = full.match(/^((?:\d+|[A-Q])\.\d+(?:\.\d+)*)\s+(.+)$/);
+      link.title = full;
+      link.setAttribute('aria-label', full);
+      if (numbered) {
+        var code = document.createElement('b');
+        code.textContent = numbered[1];
+        link.appendChild(code);
+        var label = document.createElement('span');
+        var shortName = numbered[2].split('：')[0];
+        label.textContent = h.dataset.toc || (shortName.length >= 3 ? shortName : numbered[2]);
+        link.appendChild(label);
+        if (h.firstChild.nodeType === Node.TEXT_NODE && h.firstChild.data.startsWith(numbered[1])) {
+          var number = document.createElement('span');
+          number.className = 'section-no';
+          number.textContent = numbered[1];
+          h.firstChild.deleteData(0, numbered[1].length);
+          h.prepend(number);
+        }
+      } else {
+        link.textContent = full;
+      }
       link.onclick = function (e) {
         e.preventDefault();
         document.getElementById(h.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -403,6 +446,7 @@
 
     function openToc() {
       sidebar.classList.add('open');
+      if (isDesktop()) return;
       if (overlay) overlay.classList.add('show');
       document.body.classList.add('toc-open');
       if (toggleBtn) {
@@ -443,12 +487,14 @@
     }, { passive: true });
     sidebar.addEventListener('touchmove', function(e) {
       touchCurrentY = e.touches[0].clientY;
+      if (isDesktop()) return;
       var diff = touchCurrentY - touchStartY;
       if (diff > 0) {
         sidebar.style.transform = 'translateY(' + diff + 'px)';
       }
     }, { passive: true });
     sidebar.addEventListener('touchend', function() {
+      if (isDesktop()) return;
       var diff = touchCurrentY - touchStartY;
       if (diff > 80) {
         closeToc();
@@ -460,45 +506,55 @@
 
     // Escape key to close
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      if (!isDesktop() && e.key === 'Escape' && sidebar.classList.contains('open')) {
         closeToc();
         if (toggleBtn) toggleBtn.focus();
       }
     });
 
-    // Auto-open on desktop (toggle button is hidden at ≥1200px)
+    // Auto-open on desktop (toggle button is hidden at ≥960px)
     if (isDesktop()) openToc();
 
-    // React to viewport resize across the 1200px breakpoint
+    // React to viewport resize across the 960px breakpoint
     var wasDesktop = isDesktop();
     window.addEventListener('resize', function () {
       var nowDesktop = isDesktop();
-      if (nowDesktop && !wasDesktop) { openToc(); wasDesktop = true; }
+      if (nowDesktop && !wasDesktop) { closeToc(); openToc(); wasDesktop = true; }
       else if (!nowDesktop && wasDesktop) { closeToc(); wasDesktop = false; }
     });
 
-    // Scroll spy
-    if (headings.length > 0) {
-      var firstItem = list.querySelector('.toc-item');
-      if (firstItem) firstItem.classList.add('active');
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            list.querySelectorAll('.toc-item').forEach(function (el) { el.classList.remove('active'); });
-            var active = list.querySelector('.toc-item[href="#' + entry.target.id + '"]');
-            if (active) active.classList.add('active');
-          }
-        });
-      }, { rootMargin: '-80px 0px -60% 0px' });
-      headings.forEach(function (h) { observer.observe(h); });
+    // A heading above the viewport is still current until the next section begins.
+    var current, pending;
+    function updateSection() {
+      pending = false;
+      var index = 0;
+      headings.forEach(function (h, i) {
+        if (h.getBoundingClientRect().top <= 120) index = i;
+      });
+      var next = list.children[index];
+      if (!next || next === current) return;
+      if (current) {
+        current.classList.remove('active');
+        current.removeAttribute('aria-current');
+      }
+      current = next;
+      current.classList.add('active');
+      current.setAttribute('aria-current', 'location');
     }
+    function scheduleUpdate() {
+      if (!pending) requestAnimationFrame(updateSection);
+      pending = true;
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    updateSection();
   }
 
   /* ================================================================
      Init
      ================================================================ */
   function init() {
+    document.body.classList.add('book-reader');
     buildChapterSidebar();
     buildMobileDrawer();
     buildBreadcrumb();

@@ -112,7 +112,8 @@
             padding: 1.2rem 1.25rem;
             box-shadow: var(--shadow-xs);
         }
-        .usage-card h3 {
+        .usage-card :is(h2,h3) {
+            line-height: 1.4;
             margin: 0 0 0.7rem;
             font-size: var(--text-base);
             color: var(--color-navy-700);
@@ -170,7 +171,7 @@
         html[data-theme="dark"] .name-table td { border-bottom-color: var(--border-subtle); }
         html[data-theme="dark"] .nt-name,
         html[data-theme="dark"] .why strong,
-        html[data-theme="dark"] .usage-card h3,
+        html[data-theme="dark"] .usage-card :is(h2,h3),
         html[data-theme="dark"] .usage-list strong { color: #8FB7E8; }
         html[data-theme="dark"] .nt-en { color: rgba(220,230,242,0.72); }
         html[data-theme="dark"] .usage-code {

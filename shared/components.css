@@ -1701,7 +1701,8 @@ footer { position: relative; }
   margin: 0 auto 3rem;
   text-align: left;
 }
-.footer-sitemap .fs-col h4 {
+.footer-sitemap .fs-col :is(h2,h4) {
+  line-height: inherit;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-tech);

@@ -14,7 +14,7 @@
   --band:#E9ECE6;
   --ink:#16191B;
   --ink-2:#3F474B;
-  --muted:#6B747A;
+  --muted:#5E676D;
   --rule:#D3D8D2;
   --accent:#1D4A63;
   --accent-soft:#E4EBEF;
@@ -269,3 +269,20 @@ details[open] summary::before{transform:rotate(45deg);margin-top:-1px}
   a{color:#000;text-decoration:none}
   .catalog{page-break-before:always}
 }
+
+/* Offline reading */
+html[data-theme=dark] .paper>p:first-child{background:#1a2125;color:#d0dce0;border:1px solid #344249;border-radius:6px;font-family:var(--sans);padding:18px 21px;line-height:1.8;font-size:16px}
+html[data-theme=dark] .paper>p:first-child strong{display:block;color:#e6f2f8;margin-bottom:6px;letter-spacing:.04em}
+html[data-theme=dark] .paper>p:first-child a{color:#9ad7f4;text-decoration:underline;text-underline-offset:5px;display:block;width:fit-content;padding-block:6px 1px}
+html[data-theme=dark] .paper>p:first-child a:focus-visible{outline:2px solid #b9deef;outline-offset:3px}
+html[data-theme=dark] .rail a{line-height:1.65}
+html[data-theme=dark] .rail .toc .toc-item .toc-t{color:#b7c6cd}
+html[data-theme=dark] .masthead .byline{color:#afc0c9}
+html[data-theme=dark] .masthead .sub{color:#cedde4}
+html[data-theme=dark] .masthead h1{margin-bottom:14px}
+html[data-theme=dark] .dock{background:#1b2329;border:1px solid #3d505a}
+html[data-theme=dark] .dock button{min-height:38px;min-width:40px}
+html[data-theme=dark] .paper>p:first-child{ text-indent:0;text-align:left}
+html[data-theme=dark] .paper>p:first-child a,html[data-theme=dark] .paper>p:first-child strong,html[data-theme=dark] .masthead .sub{text-indent:0}
+html[data-theme=dark] .masthead .byline{font-size:15px}
+html[data-theme=dark] .masthead .mast-top{font-size:14px}

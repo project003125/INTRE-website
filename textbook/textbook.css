@@ -1034,3 +1034,86 @@ html[data-theme="dark"] .toc-toggle-btn.is-open {
 
 /* 第 05 章表格：编号列之后不折行（2026-12-09 由此页 <style> 并入） */
 .t-codes td:nth-child(n+3){white-space:nowrap}
+
+/* Chapter navigation. Other publications also import textbook.css. */
+body.book-reader {
+  --reader-title: #183963; --book-copy: #364f70; --book-code: #45658e;
+  --book-bg: #f5f8fc; --book-line: #d6e1ef; --book-selected: #e2edfa; --book-link: #154a8f;
+}
+html[data-theme=dark] body.book-reader {
+  --reader-title: #e4efff; --book-copy: #c6d7eb; --book-code: #94b9e4;
+  --book-bg: #102139; --book-line: #314967; --book-selected: #213e61; --book-link: #a6d1ff;
+}
+.book-reader .textbook-content :is(h2,h3) { scroll-margin-top: 100px; text-wrap: balance }
+.book-reader .textbook-content h1.chapter-title { font-size: clamp(25px,2.65vw,38px); line-height: 1.32 }
+.book-reader .section-no { font-family: var(--font-mono); color: var(--book-code); font-size: .86em; margin-right: .35em }
+#main-content .studygoals {
+  color: var(--book-copy); background: var(--book-bg,#f5f8fc); border: 1px solid var(--book-line,#d2dfea);
+  border-radius: 9px; padding: 20px 24px; margin: 20px 0 26px;
+}
+#main-content .studygoals p {
+  margin: 0 0 12px; color: var(--reader-title); font: 500 16px/1.5 var(--font-body); text-indent: 0; text-align: left;
+}
+#main-content .studygoals p::before {
+  content: ""; display: inline-block; width: 19px; height: 2px; margin-right: 12px; vertical-align: middle; background: #b78230;
+}
+#main-content .studygoals ol { margin: 0; padding: 0; list-style: none; counter-reset: goal }
+#main-content .studygoals li {
+  position: relative; padding-left: 32px; margin: 6px 0 0; color: var(--book-copy); text-align: left;
+  font: 400 16px/1.65 var(--font-body); text-wrap: pretty; counter-increment: goal;
+}
+#main-content .studygoals li::before {
+  content: counter(goal,decimal-leading-zero); position: absolute; left: 0; top: .18em;
+  color: var(--book-code); font: 500 14px/1.5 var(--font-mono);
+}
+@media (max-width: 650px) {
+  #main-content .studygoals { padding: 16px }
+  #main-content .studygoals li { font-size: 15px; padding-left: 28px }
+}
+.book-reader :is(#chapterNav,#sidebarDrawer) :is(.chapter-nav-section,.textbook-sidebar-drawer-section) {
+  font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--reader-title); letter-spacing: 0;
+  border-top: 1px solid var(--book-line); padding: 18px 10px 8px; margin: 12px 0 0;
+}
+.book-reader #sidebarDrawer .textbook-sidebar-drawer-section:first-child { border: 0; margin-top: 0 }
+.book-reader :is(#chapterNav,#sidebarDrawer) a {
+  display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 14px; font-weight: 400;
+  color: var(--book-copy); border: none; border-radius: 5px; padding: 9px 10px; line-height: 1.5;
+}
+.book-reader :is(#chapterNav,#sidebarDrawer) .chapter-nav-code { font-size: 13px; color: var(--book-code) }
+.book-reader :is(#chapterNav,#sidebarDrawer) a:hover { background: var(--book-selected) }
+.book-reader :is(#chapterNav,#sidebarDrawer) a.active {
+  box-shadow: inset 3px 0 #dea041; background: var(--book-selected); color: var(--book-link); font-weight: 600;
+}
+.book-reader #sidebarDrawer a { min-height: 46px; font-size: 15px }
+.book-reader #sidebarDrawer { overscroll-behavior: contain }
+.book-reader #sidebarDrawer a:focus-visible { outline-offset: -2px }
+@media (min-width: 960px) {
+  .book-reader :is(#chapterNav,#tocSidebar) {
+    top: 61px; height: calc(100dvh - 61px); box-shadow: none; background: var(--book-bg); border-color: var(--book-line);
+  }
+  .book-reader #chapterNav .textbook-sidebar-head { padding: 3px 10px 6px }
+  .book-reader #tocSidebar { padding: 26px 15px; visibility: visible }
+  .book-reader #tocSidebar .toc-side-head { padding: 0 6px 16px; margin-bottom: 9px; border-bottom: 1px solid var(--book-line) }
+  .book-reader #tocSidebar .toc-eyebrow { display: none }
+  .book-reader #tocSidebar .toc-side-title { color: var(--reader-title); font-size: 17px; display: inline }
+  .book-reader #tocSidebar .toc-side-sub { display: inline; font-size: 13px; margin-left: 13px; color: var(--book-copy) }
+  .book-reader #tocSidebar .toc-item {
+    font-weight: 500; line-height: 1.55; display: flex; align-items: baseline; gap: 12px; font-size: 14px;
+    padding: 12px 8px; color: var(--book-copy); border-radius: 6px; border: 0; margin: 0; overflow-wrap: anywhere;
+  }
+  .book-reader #tocSidebar b { flex: none; font: 500 13px var(--font-mono); color: var(--book-code) }
+  .book-reader #tocSidebar .toc-item:hover { background: var(--book-selected) }
+  .book-reader #tocSidebar .toc-item.active { color: var(--book-link); background: var(--book-selected); font-weight: 600 }
+  .book-reader #tocSidebar .toc-item.active b { color: inherit; font-weight: 600 }
+}
+@media (max-width: 1199px) {
+  .book-reader .page-header-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 4px }
+  .book-reader #sidebarDrawer { display: block !important }
+  .book-reader #sidebarOverlay.show { display: block !important }
+  .book-reader #sidebarToggle {
+    display: flex !important; position: static; transform: none; border-radius: 6px; box-shadow: none;
+    background: transparent; color: var(--book-link); border: 0; width: auto; height: 44px;
+    padding: 0 6px; gap: 8px;
+  }
+  .book-reader #sidebarToggle span { font-size: 14px }
+}

@@ -136,7 +136,7 @@ def build(key, mod, prev_mod, next_mod):
     <meta property="og:title" content="%(key)s %(name)s · 模块定义 · INTRE">
     <meta property="og:description" content="%(name)s模块的完整定义与七格状态层（Preview v0.10.4）。">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=9ccb8f82">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=719d5c03">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/pmfs/%(key_l)s/">
     <link rel="icon" href="../../assets/favicon-16.png?v=49953c39" sizes="16x16" type="image/png">
@@ -145,8 +145,8 @@ def build(key, mod, prev_mod, next_mod):
     <link rel="stylesheet" href="../../shared/fonts.css?v=4ddc95af">
     <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
-    <link rel="stylesheet" href="../../shared/components.css?v=842e8f70">
-    <link rel="stylesheet" href="../../shared/domain-switch.css?v=7c30520d">
+    <link rel="stylesheet" href="../../shared/components.css?v=f860d2f9">
+    <link rel="stylesheet" href="../../shared/domain-switch.css?v=8d0941e6">
     <style>%(css)s    </style>
 </head>
 <body data-domain="carbon" lang="zh">

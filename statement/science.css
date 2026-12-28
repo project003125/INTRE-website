@@ -38,7 +38,9 @@ html:has(.science-essay) {scroll-behavior:auto}
 .essay-lead {margin-bottom:1.8rem;padding:.8rem 1rem;background:var(--bg-surface-2);border-left:3px solid var(--color-amber-500);line-height:1.9}
 .essay-lead summary {cursor:pointer;font-size:.92rem;font-weight:600;color:var(--link)}
 .science-essay article .essay-lead p {font-size:.97rem}
-.science-essay h3 {font-size:1.13rem;margin:2rem 0 .5rem;line-height:1.7;color:var(--text-strong)}
+.science-essay article .intro-heading {padding:0}
+.science-essay article .intro-heading::before {content:none}
+.science-essay :is(h3, .intro-heading) {font-size:1.13rem;margin:2rem 0 .5rem;line-height:1.7;color:var(--text-strong)}
 .science-essay article strong {color:var(--text-strong)}
 .science-essay article blockquote p {margin-block:.55rem;font-size:1.1rem;line-height:1.85}
 .science-essay .subtitle {font-weight:600;color:var(--accent-text)}

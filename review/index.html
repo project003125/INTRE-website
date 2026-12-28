@@ -24,8 +24,9 @@
     <link rel="stylesheet" href="../shared/pages/research-local.css">
     <link rel="stylesheet" href="../shared/pages/page-header.css">
     <link rel="stylesheet" href="review.css?v=31603b21">
+    <link rel="stylesheet" href="overview.css?v=9787260b">
 </head>
-<body data-domain="carbon" lang="zh">
+<body class="rv" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
     <nav class="site-nav">
     <div class="nav-container">
@@ -51,70 +52,89 @@
 </nav>
 
     <main id="main-content">
-        <div class="page-header">
-            <div class="page-header-inner">
-                <h1>校核</h1>
-                <p class="sub">查阅研究原则、检验依据与修正记录。</p>
-                <div class="stats">
-                    <span><i class="fas fa-file-lines" aria-hidden="true"></i> 4 份研究文档</span>
-                    <span><i class="fas fa-route" aria-hidden="true"></i> 4 条检验路径</span>
-                    <span><i class="fas fa-flask" aria-hidden="true"></i> 尚待实证</span>
-                </div>
-            </div>
-        </div>
-
-        <section class="pledge" aria-labelledby="principles">
-            <h2 id="principles">科学研究与范式建设基本原则</h2>
-            <p class="pledge-limit">不得以维护和谐为由降低科学标准，也不得以追求科学真理为由制造可以避免的伤害。</p>
-            <dl>
-                <div><dt>尊重已有知识</dt><dd>讲清对方最有力的解释和成果。</dd></div>
-                <div><dt>坚持理论创新</dt><dd>有依据，就可以质疑根本前提。</dd></div>
-                <div><dt>坚持公平检验</dt><dd>同等条件，接受平局或失败。</dd></div>
-                <div><dt>主动接受纠错</dt><dd>事先说清什么证据能推翻主张。</dd></div>
-                <div><dt>维护研究者尊严</dt><dd>批评论点，尊重异议者。</dd></div>
-                <div><dt>降低转型代价</dt><dd>讲清旧成果如何继续用。</dd></div>
-                <div><dt>增进共同福祉</dt><dd>看谁受益、谁担风险，尊重选择。</dd></div>
-            </dl>
-            <p class="pledge-text"><strong>公开承诺</strong>以上原则同样适用于 INTRE 自身。任何人均可依据这些原则，审查我们的理论、研究方法、学术批评与公开行为，并对违反原则之处提出异议。</p>
-            <div class="pledge-links">
+<header class="rv-mast">
+<svg class="sky" viewBox="0 0 1600 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="#c4e1ff"><circle cx="1340" cy="314" r="1.3" opacity="0.32"/><circle cx="1011" cy="340" r="1" opacity="0.33"/><circle cx="1080" cy="229" r="1" opacity="0.54"/><circle cx="772" cy="273" r="0.5" opacity="0.33"/><circle cx="1481" cy="13" r="0.7" opacity="0.66"/><circle cx="1284" cy="95" r="1" opacity="0.49"/><circle cx="910" cy="160" r="0.7" opacity="0.57"/><circle cx="26" cy="129" r="1" opacity="0.48"/><circle cx="418" cy="99" r="0.5" opacity="0.48"/><circle cx="169" cy="278" r="0.6" opacity="0.73"/><circle cx="750" cy="208" r="0.6" opacity="0.47"/><circle cx="401" cy="237" r="0.7" opacity="0.58"/><circle cx="1203" cy="277" r="0.5" opacity="0.36"/><circle cx="620" cy="87" r="0.6" opacity="0.27"/><circle cx="233" cy="146" r="0.6" opacity="0.54"/><circle cx="1363" cy="34" r="1" opacity="0.49"/><circle cx="200" cy="278" r="0.7" opacity="0.38"/><circle cx="1046" cy="218" r="0.5" opacity="0.31"/><circle cx="932" cy="88" r="0.6" opacity="0.22"/><circle cx="1511" cy="335" r="0.5" opacity="0.35"/><circle cx="1383" cy="398" r="0.6" opacity="0.57"/><circle cx="325" cy="4" r="1.3" opacity="0.27"/><circle cx="536" cy="84" r="0.7" opacity="0.20"/><circle cx="438" cy="34" r="0.7" opacity="0.20"/><circle cx="418" cy="186" r="1.3" opacity="0.44"/><circle cx="476" cy="65" r="0.5" opacity="0.71"/><circle cx="618" cy="33" r="0.6" opacity="0.76"/><circle cx="1576" cy="225" r="1" opacity="0.29"/><circle cx="1583" cy="349" r="1" opacity="0.35"/><circle cx="381" cy="213" r="0.6" opacity="0.24"/><circle cx="451" cy="234" r="1" opacity="0.39"/><circle cx="4" cy="361" r="0.6" opacity="0.25"/><circle cx="1299" cy="304" r="0.7" opacity="0.80"/><circle cx="968" cy="308" r="0.7" opacity="0.16"/><circle cx="88" cy="315" r="0.5" opacity="0.47"/><circle cx="225" cy="137" r="1" opacity="0.30"/><circle cx="1030" cy="388" r="1" opacity="0.33"/><circle cx="108" cy="90" r="0.7" opacity="0.22"/><circle cx="985" cy="181" r="1" opacity="0.29"/><circle cx="601" cy="300" r="0.7" opacity="0.68"/><circle cx="1492" cy="235" r="1.3" opacity="0.65"/><circle cx="1575" cy="46" r="0.6" opacity="0.30"/><circle cx="1389" cy="242" r="0.7" opacity="0.36"/><circle cx="970" cy="174" r="0.6" opacity="0.22"/><circle cx="1143" cy="278" r="0.7" opacity="0.75"/><circle cx="893" cy="331" r="0.5" opacity="0.20"/><circle cx="442" cy="254" r="0.6" opacity="0.38"/><circle cx="1176" cy="380" r="0.7" opacity="0.37"/><circle cx="1341" cy="57" r="1.3" opacity="0.32"/><circle cx="591" cy="204" r="1.3" opacity="0.76"/><circle cx="1536" cy="137" r="1.3" opacity="0.18"/><circle cx="820" cy="104" r="0.6" opacity="0.31"/><circle cx="1473" cy="185" r="1.3" opacity="0.53"/><circle cx="1243" cy="226" r="1" opacity="0.24"/><circle cx="947" cy="83" r="0.7" opacity="0.36"/><circle cx="771" cy="47" r="1" opacity="0.53"/><circle cx="1447" cy="121" r="0.7" opacity="0.41"/><circle cx="1086" cy="69" r="0.6" opacity="0.58"/><circle cx="369" cy="180" r="1.3" opacity="0.23"/><circle cx="112" cy="228" r="1.3" opacity="0.19"/><circle cx="707" cy="229" r="0.5" opacity="0.15"/><circle cx="1398" cy="273" r="1" opacity="0.67"/><circle cx="969" cy="166" r="0.7" opacity="0.48"/><circle cx="515" cy="250" r="0.5" opacity="0.32"/><circle cx="1404" cy="66" r="0.5" opacity="0.57"/><circle cx="1326" cy="116" r="0.6" opacity="0.72"/><circle cx="498" cy="392" r="0.7" opacity="0.38"/><circle cx="1259" cy="89" r="0.5" opacity="0.51"/><circle cx="318" cy="31" r="1.3" opacity="0.53"/><circle cx="1272" cy="147" r="1.3" opacity="0.32"/><circle cx="1175" cy="262" r="0.6" opacity="0.76"/><circle cx="905" cy="218" r="0.6" opacity="0.27"/><circle cx="1510" cy="284" r="1" opacity="0.47"/><circle cx="1052" cy="122" r="0.6" opacity="0.55"/><circle cx="1285" cy="241" r="0.5" opacity="0.56"/><circle cx="1080" cy="319" r="0.6" opacity="0.27"/><circle cx="43" cy="375" r="0.7" opacity="0.15"/><circle cx="491" cy="364" r="0.7" opacity="0.60"/><circle cx="1351" cy="257" r="0.6" opacity="0.71"/><circle cx="630" cy="389" r="0.5" opacity="0.32"/><circle cx="841" cy="159" r="0.5" opacity="0.16"/><circle cx="782" cy="254" r="1.3" opacity="0.65"/><circle cx="394" cy="286" r="1.3" opacity="0.54"/><circle cx="568" cy="208" r="0.7" opacity="0.65"/><circle cx="263" cy="83" r="0.5" opacity="0.79"/><circle cx="1509" cy="262" r="0.7" opacity="0.33"/><circle cx="703" cy="343" r="0.6" opacity="0.22"/><circle cx="762" cy="104" r="0.5" opacity="0.57"/><circle cx="1008" cy="139" r="1.3" opacity="0.15"/><circle cx="191" cy="285" r="0.7" opacity="0.24"/><circle cx="1539" cy="253" r="0.6" opacity="0.80"/><circle cx="1355" cy="326" r="1" opacity="0.18"/><circle cx="161" cy="168" r="1.3" opacity="0.24"/><circle cx="359" cy="344" r="0.7" opacity="0.44"/><circle cx="1207" cy="175" r="1" opacity="0.35"/><circle cx="820" cy="328" r="0.6" opacity="0.22"/><circle cx="445" cy="202" r="0.6" opacity="0.30"/><circle cx="502" cy="12" r="0.6" opacity="0.21"/><circle cx="23" cy="222" r="0.6" opacity="0.35"/><circle cx="420" cy="303" r="1" opacity="0.47"/><circle cx="870" cy="106" r="0.6" opacity="0.16"/><circle cx="941" cy="312" r="1.3" opacity="0.26"/><circle cx="1576" cy="163" r="1.3" opacity="0.71"/><circle cx="863" cy="18" r="0.6" opacity="0.40"/><circle cx="1133" cy="234" r="1.3" opacity="0.44"/><circle cx="1250" cy="111" r="0.6" opacity="0.34"/><circle cx="1191" cy="270" r="1" opacity="0.20"/><circle cx="722" cy="13" r="0.6" opacity="0.23"/><circle cx="15" cy="161" r="1" opacity="0.77"/><circle cx="147" cy="228" r="0.7" opacity="0.25"/><circle cx="1131" cy="326" r="0.5" opacity="0.35"/><circle cx="515" cy="214" r="0.5" opacity="0.46"/><circle cx="922" cy="33" r="0.7" opacity="0.16"/><circle cx="493" cy="106" r="0.5" opacity="0.57"/><circle cx="136" cy="24" r="1.3" opacity="0.23"/><circle cx="21" cy="15" r="0.6" opacity="0.46"/><circle cx="1456" cy="201" r="0.6" opacity="0.52"/><circle cx="661" cy="124" r="0.6" opacity="0.16"/><circle cx="1175" cy="238" r="1" opacity="0.35"/><circle cx="695" cy="287" r="0.5" opacity="0.56"/><circle cx="1436" cy="228" r="1.3" opacity="0.32"/><circle cx="1191" cy="212" r="1" opacity="0.37"/><circle cx="480" cy="130" r="0.6" opacity="0.68"/><circle cx="142" cy="270" r="0.7" opacity="0.52"/><circle cx="1152" cy="165" r="0.7" opacity="0.19"/><circle cx="125" cy="56" r="1.3" opacity="0.78"/><circle cx="754" cy="297" r="1.3" opacity="0.15"/><circle cx="224" cy="202" r="1.3" opacity="0.29"/><circle cx="141" cy="140" r="1" opacity="0.39"/><circle cx="710" cy="332" r="1" opacity="0.20"/><circle cx="554" cy="73" r="1" opacity="0.23"/><circle cx="1470" cy="188" r="0.7" opacity="0.49"/><circle cx="224" cy="278" r="1.3" opacity="0.67"/><circle cx="171" cy="171" r="0.6" opacity="0.57"/><circle cx="628" cy="392" r="0.7" opacity="0.45"/><circle cx="1569" cy="337" r="0.7" opacity="0.80"/><circle cx="697" cy="346" r="0.7" opacity="0.58"/><circle cx="1481" cy="49" r="1" opacity="0.21"/><circle cx="388" cy="111" r="1" opacity="0.56"/><circle cx="1471" cy="124" r="1" opacity="0.68"/><circle cx="462" cy="69" r="0.5" opacity="0.41"/><circle cx="943" cy="340" r="0.6" opacity="0.58"/><circle cx="293" cy="125" r="0.7" opacity="0.69"/><circle cx="808" cy="231" r="0.5" opacity="0.68"/><circle cx="409" cy="230" r="0.6" opacity="0.69"/><circle cx="211" cy="232" r="0.5" opacity="0.20"/><circle cx="141" cy="297" r="1" opacity="0.17"/><circle cx="707" cy="107" r="0.6" opacity="0.61"/><circle cx="420" cy="288" r="0.6" opacity="0.68"/><circle cx="520" cy="351" r="0.6" opacity="0.74"/><circle cx="27" cy="30" r="0.7" opacity="0.29"/><circle cx="363" cy="213" r="0.6" opacity="0.25"/><circle cx="804" cy="364" r="0.6" opacity="0.75"/><circle cx="1150" cy="355" r="0.5" opacity="0.58"/><circle cx="347" cy="105" r="0.6" opacity="0.69"/><circle cx="397" cy="82" r="1" opacity="0.45"/><circle cx="1443" cy="172" r="1" opacity="0.70"/><circle cx="1568" cy="362" r="0.5" opacity="0.63"/><circle cx="632" cy="80" r="1" opacity="0.51"/><circle cx="853" cy="222" r="1" opacity="0.49"/><circle cx="1392" cy="254" r="0.7" opacity="0.22"/><circle cx="1412" cy="318" r="0.6" opacity="0.63"/><circle cx="641" cy="101" r="1" opacity="0.74"/><circle cx="775" cy="96" r="1" opacity="0.65"/><circle cx="905" cy="236" r="0.5" opacity="0.79"/><circle cx="1379" cy="70" r="1" opacity="0.38"/><circle cx="1590" cy="170" r="0.5" opacity="0.53"/><circle cx="651" cy="279" r="0.6" opacity="0.50"/><circle cx="1439" cy="177" r="0.5" opacity="0.32"/><circle cx="803" cy="386" r="0.5" opacity="0.36"/><circle cx="803" cy="383" r="1" opacity="0.74"/><circle cx="1486" cy="63" r="0.5" opacity="0.23"/><circle cx="1274" cy="223" r="0.6" opacity="0.35"/><circle cx="501" cy="313" r="0.7" opacity="0.62"/><circle cx="1530" cy="138" r="0.7" opacity="0.16"/><circle cx="360" cy="132" r="1.3" opacity="0.25"/><circle cx="1426" cy="235" r="0.5" opacity="0.32"/><circle cx="1354" cy="30" r="1.3" opacity="0.26"/><circle cx="1474" cy="136" r="0.6" opacity="0.29"/><circle cx="76" cy="320" r="0.7" opacity="0.59"/><circle cx="481" cy="357" r="0.7" opacity="0.75"/><circle cx="1386" cy="272" r="1" opacity="0.57"/><circle cx="1158" cy="69" r="0.5" opacity="0.33"/><circle cx="585" cy="365" r="0.5" opacity="0.38"/><circle cx="144" cy="317" r="0.5" opacity="0.22"/><circle cx="804" cy="227" r="0.7" opacity="0.36"/><circle cx="700" cy="95" r="1" opacity="0.34"/><circle cx="1302" cy="172" r="0.6" opacity="0.46"/><circle cx="1564" cy="94" r="1.3" opacity="0.78"/><circle cx="1042" cy="37" r="1.3" opacity="0.54"/><circle cx="400" cy="199" r="1" opacity="0.33"/><circle cx="89" cy="108" r="0.5" opacity="0.46"/><circle cx="1509" cy="359" r="0.6" opacity="0.27"/><circle cx="1161" cy="340" r="0.5" opacity="0.27"/><circle cx="980" cy="29" r="1.3" opacity="0.53"/><circle cx="1368" cy="289" r="0.6" opacity="0.41"/><circle cx="157" cy="336" r="0.5" opacity="0.73"/><circle cx="800" cy="140" r="1.3" opacity="0.41"/><circle cx="1181" cy="28" r="0.7" opacity="0.74"/><circle cx="161" cy="240" r="1.3" opacity="0.17"/><circle cx="1046" cy="92" r="0.5" opacity="0.59"/><circle cx="896" cy="246" r="0.6" opacity="0.60"/><circle cx="253" cy="320" r="1" opacity="0.69"/><circle cx="80" cy="345" r="0.7" opacity="0.74"/><circle cx="53" cy="333" r="0.5" opacity="0.72"/><circle cx="138" cy="391" r="0.7" opacity="0.58"/><circle cx="1569" cy="98" r="0.5" opacity="0.63"/><circle cx="1525" cy="371" r="0.6" opacity="0.43"/><circle cx="758" cy="288" r="0.5" opacity="0.43"/><circle cx="1265" cy="226" r="0.6" opacity="0.21"/><circle cx="1592" cy="187" r="0.5" opacity="0.71"/><circle cx="1169" cy="362" r="0.5" opacity="0.27"/><circle cx="331" cy="159" r="0.5" opacity="0.48"/><circle cx="303" cy="318" r="1.3" opacity="0.28"/><circle cx="1246" cy="274" r="0.7" opacity="0.57"/><circle cx="527" cy="101" r="0.6" opacity="0.27"/><circle cx="65" cy="47" r="0.5" opacity="0.63"/><circle cx="319" cy="238" r="1.3" opacity="0.24"/><circle cx="812" cy="4" r="1.3" opacity="0.40"/><circle cx="858" cy="202" r="0.6" opacity="0.63"/><circle cx="321" cy="333" r="0.5" opacity="0.43"/><circle cx="1590" cy="133" r="0.5" opacity="0.42"/><circle cx="1365" cy="284" r="0.5" opacity="0.73"/><circle cx="1316" cy="217" r="0.7" opacity="0.46"/><circle cx="545" cy="335" r="0.6" opacity="0.59"/><circle cx="422" cy="280" r="0.5" opacity="0.17"/><circle cx="199" cy="180" r="0.5" opacity="0.47"/><circle cx="965" cy="303" r="0.5" opacity="0.71"/><circle cx="275" cy="225" r="0.5" opacity="0.16"/><circle cx="30" cy="333" r="0.7" opacity="0.32"/><circle cx="287" cy="366" r="0.7" opacity="0.55"/><circle cx="536" cy="202" r="0.6" opacity="0.30"/><circle cx="572" cy="254" r="1" opacity="0.67"/><circle cx="409" cy="188" r="1.3" opacity="0.80"/><circle cx="327" cy="262" r="0.6" opacity="0.23"/><circle cx="580" cy="243" r="0.7" opacity="0.37"/><circle cx="1392" cy="334" r="0.5" opacity="0.31"/><circle cx="221" cy="334" r="0.6" opacity="0.72"/><circle cx="729" cy="363" r="0.5" opacity="0.36"/><circle cx="75" cy="324" r="0.6" opacity="0.40"/><circle cx="709" cy="32" r="0.6" opacity="0.31"/><circle cx="1312" cy="181" r="0.5" opacity="0.67"/><circle cx="861" cy="254" r="1.3" opacity="0.75"/><circle cx="937" cy="71" r="0.7" opacity="0.24"/><circle cx="584" cy="294" r="0.5" opacity="0.68"/></g></svg>
+<div class="rv-wide">
+<div class="rv-slogan"><div class="rv-kicker">INTRE <em>/</em> RESEARCH REVIEW</div>
+<h1>校核</h1><p>什么证据能推翻我们的主张？</p>
+<div class="rv-stats"><a href="#g-agenda">4 份研究文档</a><a href="#g-paths">4 条检验路径</a><span>尚待实证</span></div></div>
+<div class="rv-art">
+<svg id="specimen" viewBox="0 0 700 380" role="img" aria-label="脑模型示意，移动透镜可从网格查看脑表面">
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="none" stroke="#b5d8fc" stroke-opacity=".12" stroke-width=".7" d="M28 0H0V28"/></pattern>
+<radialGradient id="fog"><stop stop-color="#265781" stop-opacity=".7"/><stop offset="1" stop-color="#11335b" stop-opacity="0"/></radialGradient>
+<radialGradient id="vignette"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset=".96" stop-color="#01162e" stop-opacity=".39"/><stop offset="1" stop-color="#81ccff" stop-opacity=".53"/></radialGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8de"/><stop offset=".25" stop-color="#e9bd72"/><stop offset=".5" stop-color="#a96d27"/><stop offset=".77" stop-color="#f7d799"/><stop offset="1" stop-color="#ffe9b7"/></linearGradient>
+<linearGradient id="reflection" x2=".35" y2="1"><stop stop-color="white" stop-opacity=".32"/><stop offset=".45" stop-color="#c7e5ff" stop-opacity=".025"/><stop offset="1" stop-color="#b9daff" stop-opacity="0"/></linearGradient>
+<clipPath id="iris"><circle r="104"/></clipPath>
+<path id="cross" d="M-5 0H5M0-5V5" stroke="#b6dfff" />
+</defs>
+<ellipse cx="330" cy="194" rx="335" ry="249" fill="url(#fog)"/>
+<path d="M21 190H677M311 0V380" stroke="#83bee9" stroke-opacity=".31" stroke-dasharray="4 4"/>
+<rect x="62" y="20" width="553" height="351" fill="url(#grid)" opacity=".68"/>
+<g opacity=".52" stroke="#76b3e2" fill="none" stroke-width=".8">
+<circle cx="310" cy="189" r="171"/><circle cx="310" cy="189" r="200" stroke-dasharray="2 7"/>
+<circle cx="310" cy="189" r="258" opacity=".58"/>
+<ellipse cx="310" cy="189" rx="304" ry="105" transform="rotate(-17 310 189)" opacity=".55"/>
+<path d="M0 187v7M10 187v3M20 187v3M30 187v3M40 187v7M50 187v3M60 187v3M70 187v3M80 187v7M90 187v3M100 187v3M110 187v3M120 187v7M130 187v3M140 187v3M150 187v3M160 187v7M170 187v3M180 187v3M190 187v3M200 187v7M210 187v3M220 187v3M230 187v3M240 187v7M250 187v3M260 187v3M270 187v3M280 187v7M290 187v3M300 187v3M310 187v3M320 187v7M330 187v3M340 187v3M350 187v3M360 187v7M370 187v3M380 187v3M390 187v3M400 187v7M410 187v3M420 187v3M430 187v3M440 187v7M450 187v3M460 187v3M470 187v3M480 187v7M490 187v3M500 187v3M510 187v3M520 187v7M530 187v3M540 187v3M550 187v3M560 187v7M570 187v3M580 187v3M590 187v3M600 187v7M610 187v3M620 187v3M630 187v3M640 187v7M650 187v3M660 187v3M670 187v3M680 187v7M690 187v3M700 187v3" opacity=".54"/>
+<path d="M110 63H149M110 63v39M546 275v39h-39M110 278v36h39M507 63h39v39"/>
+</g>
+<g opacity=".74"><use href="#cross" x="110" y="190"/><use href="#cross" x="310" y="18"/><use href="#cross" x="310" y="360"/><use href="#cross" x="604" y="190"/></g>
+<image href="../assets/mesh-0-800.webp" x="107" y="-7" width="398" height="398" opacity=".95"/>
+<g id="lens" transform="translate(393 158)">
+<circle r="111" fill="#071830" stroke="#bcdffa" stroke-width="1" stroke-opacity=".5"/>
+<path d="M114.00 0.00l10.00 0.00M113.84 5.97l2.70 0.14M113.38 11.92l2.69 0.28M112.60 17.83l2.67 0.42M111.51 23.70l2.64 0.56M110.12 29.51l5.02 1.35M108.42 35.23l2.57 0.83M106.43 40.85l2.52 0.97M104.14 46.37l2.47 1.10M101.57 51.75l2.41 1.23M98.73 57.00l8.66 5.00M95.61 62.09l2.26 1.47M92.23 67.01l2.18 1.59M88.59 71.74l2.10 1.70M84.72 76.28l2.01 1.81M80.61 80.61l3.68 3.68M76.28 84.72l1.81 2.01M71.74 88.59l1.70 2.10M67.01 92.23l1.59 2.18M62.09 95.61l1.47 2.26M57.00 98.73l5.00 8.66M51.75 101.57l1.23 2.41M46.37 104.14l1.10 2.47M40.85 106.43l0.97 2.52M35.23 108.42l0.83 2.57M29.51 110.12l1.35 5.02M23.70 111.51l0.56 2.64M17.83 112.60l0.42 2.67M11.92 113.38l0.28 2.69M5.97 113.84l0.14 2.70M0.00 114.00l0.00 10.00M-5.97 113.84l-0.14 2.70M-11.92 113.38l-0.28 2.69M-17.83 112.60l-0.42 2.67M-23.70 111.51l-0.56 2.64M-29.51 110.12l-1.35 5.02M-35.23 108.42l-0.83 2.57M-40.85 106.43l-0.97 2.52M-46.37 104.14l-1.10 2.47M-51.75 101.57l-1.23 2.41M-57.00 98.73l-5.00 8.66M-62.09 95.61l-1.47 2.26M-67.01 92.23l-1.59 2.18M-71.74 88.59l-1.70 2.10M-76.28 84.72l-1.81 2.01M-80.61 80.61l-3.68 3.68M-84.72 76.28l-2.01 1.81M-88.59 71.74l-2.10 1.70M-92.23 67.01l-2.18 1.59M-95.61 62.09l-2.26 1.47M-98.73 57.00l-8.66 5.00M-101.57 51.75l-2.41 1.23M-104.14 46.37l-2.47 1.10M-106.43 40.85l-2.52 0.97M-108.42 35.23l-2.57 0.83M-110.12 29.51l-5.02 1.35M-111.51 23.70l-2.64 0.56M-112.60 17.83l-2.67 0.42M-113.38 11.92l-2.69 0.28M-113.84 5.97l-2.70 0.14M-114.00 0.00l-10.00 0.00M-113.84 -5.97l-2.70 -0.14M-113.38 -11.92l-2.69 -0.28M-112.60 -17.83l-2.67 -0.42M-111.51 -23.70l-2.64 -0.56M-110.12 -29.51l-5.02 -1.35M-108.42 -35.23l-2.57 -0.83M-106.43 -40.85l-2.52 -0.97M-104.14 -46.37l-2.47 -1.10M-101.57 -51.75l-2.41 -1.23M-98.73 -57.00l-8.66 -5.00M-95.61 -62.09l-2.26 -1.47M-92.23 -67.01l-2.18 -1.59M-88.59 -71.74l-2.10 -1.70M-84.72 -76.28l-2.01 -1.81M-80.61 -80.61l-3.68 -3.68M-76.28 -84.72l-1.81 -2.01M-71.74 -88.59l-1.70 -2.10M-67.01 -92.23l-1.59 -2.18M-62.09 -95.61l-1.47 -2.26M-57.00 -98.73l-5.00 -8.66M-51.75 -101.57l-1.23 -2.41M-46.37 -104.14l-1.10 -2.47M-40.85 -106.43l-0.97 -2.52M-35.23 -108.42l-0.83 -2.57M-29.51 -110.12l-1.35 -5.02M-23.70 -111.51l-0.56 -2.64M-17.83 -112.60l-0.42 -2.67M-11.92 -113.38l-0.28 -2.69M-5.97 -113.84l-0.14 -2.70M-0.00 -114.00l-0.00 -10.00M5.97 -113.84l0.14 -2.70M11.92 -113.38l0.28 -2.69M17.83 -112.60l0.42 -2.67M23.70 -111.51l0.56 -2.64M29.51 -110.12l1.35 -5.02M35.23 -108.42l0.83 -2.57M40.85 -106.43l0.97 -2.52M46.37 -104.14l1.10 -2.47M51.75 -101.57l1.23 -2.41M57.00 -98.73l5.00 -8.66M62.09 -95.61l1.47 -2.26M67.01 -92.23l1.59 -2.18M71.74 -88.59l1.70 -2.10M76.28 -84.72l1.81 -2.01M80.61 -80.61l3.68 -3.68M84.72 -76.28l2.01 -1.81M88.59 -71.74l2.10 -1.70M92.23 -67.01l2.18 -1.59M95.61 -62.09l2.26 -1.47M98.73 -57.00l8.66 -5.00M101.57 -51.75l2.41 -1.23M104.14 -46.37l2.47 -1.10M106.43 -40.85l2.52 -0.97M108.42 -35.23l2.57 -0.83M110.12 -29.51l5.02 -1.35M111.51 -23.70l2.64 -0.56M112.60 -17.83l2.67 -0.42M113.38 -11.92l2.69 -0.28M113.84 -5.97l2.70 -0.14" stroke="#9ccfff" stroke-width="1.1" opacity=".78"/>
+<circle r="106.5" fill="none" stroke="url(#brass)" stroke-width="2.6"/>
+<g clip-path="url(#iris)"><circle r="104" fill="#09284a"/>
+<image id="innerBrain" href="../assets/cortex-0-800.webp" x="-387.6" y="-237.6" width="557.2" height="557.2"/>
+<circle r="104" fill="url(#vignette)"/><circle r="104" fill="url(#reflection)"/><path d="M-92 -41 A101 101 0 0 1 -38 -94" fill="none" stroke="#e5f5ff" stroke-width="1.8" opacity=".62"/>
+<path d="M-104 0H104 M0-104V104" stroke="#a2d3ff" stroke-opacity=".48" stroke-width=".85" stroke-dasharray="3 5"/>
+<path d="M-21 0h14M7 0H21M0 -21v14M0 7v14" stroke="#ffe6a8" stroke-width="1.4"/>
+<circle r="3" fill="#ffe6a8"/>
+</g>
+<path d="M-99 -64 A118 118 0 0 1 -31 -114M99 64 A118 118 0 0 1 31 114" fill="none" stroke="url(#brass)" stroke-width="2"/>
+</g>
+</svg>
+<small>脑模型示意</small><button type="button" id="lensHome" aria-controls="specimen" title="点击切换位置，也可以拖动透镜或用方向键移动">移动透镜 <span>↔</span></button>
+</div>
+</div></header>
+<nav class="rv-toc" aria-label="校核目录"><div class="rv-wide"><a href="#research"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 34H4V4H26L33 11V17M26 4V11H33M10 12H19M10 18H16M10 24H13"/><circle cx="25" cy="26" r="8"/><path d="M31 32l6 6"/><path class="accent" d="M21.6 26l2.3 2.3 4.6-5"/></svg><span>研究校核</span><i aria-hidden="true">↘</i></a><a href="#standards"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 3v31M9 36h22M14 33h12M4 11L35 7M9 11L2 24h14L9 11M31 8l-7 14h14L31 8M2 24q7 10 14 0M24 22q7 10 14 0"/><circle cx="20" cy="9" r="2.5" class="seal"/><path class="accent" d="M5 27h8M27 25h8"/></svg><span>制度与透明度</span><i aria-hidden="true">↘</i></a><a href="#replication"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4h14M15 4v12L5 32Q3 36 8 36h24q5 0 3-4L25 16V4M15 10h5M15 14h3"/><path class="accent" d="M11 23c6-4 11 4 18 0M13 30h2M21 26v.4M24 31h1"/></svg><span>开放材料与复现</span><i aria-hidden="true">↘</i></a><a href="#debate"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 29H13l-8 6v-9a5 5 0 0 1-2-4V10a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v3M10 13h14M10 19h8"/><path class="accent" d="M23 29l11-12 4 4-11 12-6 2 2-6zm9-9 4 4"/></svg><span>争鸣与修正</span><i aria-hidden="true">↘</i></a></div></nav>
+<div class="rv-paper">
+<section class="rv-wide rv-principles" aria-labelledby="principles">
+<div class="rv-editorial">
+<h2 id="principles">科学研究与范式建设基本原则</h2>
+<p class="rv-quote">不得以维护和谐为由降低科学标准，也不得以追求科学真理为由制造可以避免的伤害。</p>
+<div class="rv-commit"><h3>公开承诺</h3><p>以上原则同样适用于 INTRE 自身。任何人均可依据这些原则，审查我们的理论、研究方法、学术批评与公开行为，并对违反原则之处提出异议。</p></div>
+<div class="rv-tools">
                 <a href="../standards/#principles">查看完整准则</a>
                 <a href="../standards/#corrections">提出异议</a>
                 <a href="debate/#changes">查阅修正记录</a>
             </div>
-        </section>
-
-        <div class="review-layout">
-            <nav class="review-nav" aria-label="校核目录">
-                <a href="#research"><span>01</span>研究校核</a>
-                <a href="#standards"><span>02</span>制度与透明度</a>
-                <a href="#replication"><span>03</span>开放材料与复现</a>
-                <a href="#debate"><span>04</span>争鸣与修正</a>
-            </nav>
-            <div class="review-body">
+</div>
+<dl><div><dt><span aria-hidden="true">01</span>尊重已有知识</dt><dd>讲清对方最有力的解释和成果。</dd></div><div><dt><span aria-hidden="true">02</span>坚持理论创新</dt><dd>有依据，就可以质疑根本前提。</dd></div><div><dt><span aria-hidden="true">03</span>坚持公平检验</dt><dd>同等条件，接受平局或失败。</dd></div><div><dt><span aria-hidden="true">04</span>主动接受纠错</dt><dd>事先说清什么证据能推翻主张。</dd></div><div><dt><span aria-hidden="true">05</span>维护研究者尊严</dt><dd>批评论点，尊重异议者。</dd></div><div><dt><span aria-hidden="true">06</span>降低转型代价</dt><dd>讲清旧成果如何继续用。</dd></div><div><dt><span aria-hidden="true">07</span>增进共同福祉</dt><dd>看谁受益、谁担风险，尊重选择。</dd></div></dl></section></div>
+<div class="rv-wide rv-lower"><div class="review-body">
             <section aria-labelledby="research">
-                <h2 id="research"><span>01</span>研究校核</h2>
-                <p>研究提出了哪些预测？什么结果会推翻它们？四份文件均可在线阅读或下载。下列版本与日期对应原稿，公开整理于 2026-12-26。</p>
-                <h3 id="counts">预测有多少条？</h3>
-                <div class="scope">
-                    <p><strong>17 条</strong>是核心预测清单按理论建构过程登记的检验点，分为 2 条核心、8 条应用、7 条工程与探索。</p>
-                    <p><strong>12 条</strong>是验证路线图的主清单，含 5 条核心和 7 条应用。另有 21 项附录，合计 <strong>33 项</strong>。准备度评估沿用这个总数。旧评估的 36 项是删并前的路线图口径。两份文件各自计数，不相加。</p>
-                    <p>引用时请附文档和版本。例如 <a href="validation-roadmap/#sec-2">路线图 C5</a> 讨论环境调制，<a href="logic-review/#sub-5-1">逻辑审查 C5</a> 讨论干预顺序。</p>
-                </div>
-                <h3 id="g-agenda">议程与路线</h3>
+                <h2 id="research"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 34H4V4H26L33 11V17M26 4V11H33M10 12H19M10 18H16M10 24H13"/><circle cx="25" cy="26" r="8"/><path d="M31 32l6 6"/><path class="accent" d="M21.6 26l2.3 2.3 4.6-5"/></svg><span>01</span>研究校核</h2>
+                <p>研究提出了哪些预测？什么结果会推翻它们？四份文件均可在线阅读或下载。<span class="rv-stamp">下列版本与日期对应原稿，公开整理于 <time>2026-12-26</time>。</span></p>
+                <div class="rv-evidence">
+<h3 id="counts">预测有多少条？</h3><p>两份文件分别计数，不能相加。</p>
+<div class="rv-comparison"><div><strong>核心预测清单</strong><div class="rv-number">17<small> 条</small></div><div class="rv-bar" aria-hidden="true"><i class="rv-s0"></i><i class="rv-s0"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s2"></i><i class="rv-s2"></i><i class="rv-s2"></i><i class="rv-s2"></i><i class="rv-s2"></i><i class="rv-s2"></i><i class="rv-s2"></i></div><div class="rv-key"><span class="rv-s0">核心 2</span><span class="rv-s1">应用 8</span><span class="rv-s2">工程与探索 7</span></div><p>按理论建构过程登记的检验点</p></div><div><strong>验证路线图主清单</strong><div class="rv-number">12<small> 条</small></div><div class="rv-bar" aria-hidden="true"><i class="rv-s0"></i><i class="rv-s0"></i><i class="rv-s0"></i><i class="rv-s0"></i><i class="rv-s0"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i><i class="rv-s1"></i></div><div class="rv-key"><span class="rv-s0">核心 5</span><span class="rv-s1">应用 7</span></div><p>主清单之外另有 21 项附录</p></div></div>
+<p>准备度评估按验证路线图的主清单和附录合计 <strong>33 项</strong>。旧评估的 36 项是删并前的数量。</p><p>引用时请附文档和版本。例如 <a href="validation-roadmap/#sec-2">路线图 C5</a> 讨论环境调制，<a href="logic-review/#sub-5-1">逻辑审查 C5</a> 讨论干预顺序。</p></div>
+<h3 id="g-agenda">议程与路线</h3>
                 <ul>
-                    <li class="entry"><div><strong>核心预测</strong><p>按三层查看预测、检验方法和失效条件。</p><small>正式稿 · v4.1.4 · 2026-11-10 · 18 KB</small></div>
+                    <li class="entry document"><svg aria-hidden="true" viewBox="0 0 38 46" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M5 2h18l10 10v31H5zM23 2v10h10M11 19h16M11 25h16M11 31h9"/><path stroke="#b47a32" d="M10 9h8"/></svg><div><strong>核心预测</strong><p>按三层查看预测、检验方法和失效条件。</p><small>正式稿 · v4.1.4 · 2026-11-10 · 18 KB</small></div>
                         <div class="actions"><a href="predictions-v4/" aria-label="在线阅读核心预测">在线阅读 →</a><a href="files/predictions-v4.md" download aria-label="下载核心预测 Markdown">下载 Markdown ↓</a></div>
                     </li>
-                    <li class="entry"><div><strong>验证路线</strong><p>主清单与四份附录列出检验方法、优先级和修订条件。</p><small>草稿 · v4.4.1 · 2026-11-10 · 13 KB</small></div>
+                    <li class="entry document"><svg aria-hidden="true" viewBox="0 0 38 46" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M5 2h18l10 10v31H5zM23 2v10h10M11 19h16M11 25h16M11 31h9"/><path stroke="#b47a32" d="M10 9h8"/></svg><div><strong>验证路线</strong><p>主清单与四份附录列出检验方法、优先级和修订条件。</p><small>草稿 · v4.4.1 · 2026-11-10 · 13 KB</small></div>
                         <div class="actions"><a href="validation-roadmap/" aria-label="在线阅读验证路线">在线阅读 →</a><a href="files/validation-roadmap.md" download aria-label="下载验证路线 Markdown">下载 Markdown ↓</a></div>
                     </li>
                 </ul>
                 <h3 id="g-review">检验与审查</h3>
                 <ul>
-                    <li class="entry"><div><strong>实证准备度</strong><p>原稿自评十项条件均满足。61% 是旧主清单的专家预估，删并后未重算，并非实测。</p><small>草稿 · v1.1.3 · 2026-11-09 · 9 KB</small></div>
+                    <li class="entry document"><svg aria-hidden="true" viewBox="0 0 38 46" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M5 2h18l10 10v31H5zM23 2v10h10M11 19h16M11 25h16M11 31h9"/><path stroke="#b47a32" d="M10 9h8"/></svg><div><strong>实证准备度</strong><p>原稿自评十项条件均满足。61% 是旧主清单的专家预估，删并后未重算，并非实测。</p><small>草稿 · v1.1.3 · 2026-11-09 · 9 KB</small></div>
                         <div class="actions"><a href="readiness/" aria-label="在线阅读实证准备度">在线阅读 →</a><a href="files/readiness.md" download aria-label="下载实证准备度 Markdown">下载 Markdown ↓</a></div>
                     </li>
-                    <li class="entry"><div><strong>逻辑审查</strong><p>查看项目内 AI 对推导、反例条件与科学候选资格的审查。</p><small>正式稿 · v1.1.2 · 2026-12-07 · 27 KB</small></div>
+                    <li class="entry document"><svg aria-hidden="true" viewBox="0 0 38 46" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M5 2h18l10 10v31H5zM23 2v10h10M11 19h16M11 25h16M11 31h9"/><path stroke="#b47a32" d="M10 9h8"/></svg><div><strong>逻辑审查</strong><p>查看项目内 AI 对推导、反例条件与科学候选资格的审查。</p><small>正式稿 · v1.1.2 · 2026-12-07 · 27 KB</small></div>
                         <div class="actions"><a href="logic-review/" aria-label="在线阅读逻辑审查">在线阅读 →</a><a href="files/logic-review.md" download aria-label="下载逻辑审查 Markdown">下载 Markdown ↓</a></div>
                     </li>
                 </ul>
@@ -131,7 +151,7 @@
                 </ul>
             </section>
             <section aria-labelledby="standards">
-                <h2 id="standards"><span>02</span>制度与透明度</h2>
+                <h2 id="standards"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 3v31M9 36h22M14 33h12M4 11L35 7M9 11L2 24h14L9 11M31 8l-7 14h14L31 8M2 24q7 10 14 0M24 22q7 10 14 0"/><circle cx="20" cy="9" r="2.5" class="seal"/><path class="accent" d="M5 27h8M27 25h8"/></svg><span>02</span>制度与透明度</h2>
                 <p><a href="#principles">七项原则与公开承诺</a> · 观点和文字由谁形成？证据如何标注？ <a href="../standards/">制度导读 →</a></p>
                 <ul>
                     <li class="resource"><a href="../standards/act/v1.3.1/"><strong>作者身份与协作 · ACT</strong><span>ACT v1.3.1 · 读者版 →</span></a></li>
@@ -144,7 +164,7 @@
                 </ul>
             </section>
             <section aria-labelledby="replication">
-                <h2 id="replication"><span>03</span>开放材料与复现</h2>
+                <h2 id="replication"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4h14M15 4v12L5 32Q3 36 8 36h24q5 0 3-4L25 16V4M15 10h5M15 14h3"/><path class="accent" d="M11 23c6-4 11 4 18 0M13 30h2M21 26v.4M24 31h1"/></svg><span>03</span>开放材料与复现</h2>
                 <p>复现研究需要哪些数据、工具和步骤？</p>
                 <ul>
                     <li class="resource"><a href="../review/materials/#data"><strong>研究数据</strong><span>D-R2b · 匿名汇总 CSV →</span></a></li>
@@ -155,7 +175,7 @@
                 </ul>
             </section>
             <section aria-labelledby="debate">
-                <h2 id="debate"><span>04</span>争鸣与修正</h2>
+                <h2 id="debate"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 29H13l-8 6v-9a5 5 0 0 1-2-4V10a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v3M10 13h14M10 19h8"/><path class="accent" d="M23 29l11-12 4 4-11 12-6 2 2-6zm9-9 4 4"/></svg><span>04</span>争鸣与修正</h2>
                 <p>哪些问题还没有解决？哪些判断需要修正？</p>
                 <ul>
                     <li class="empty"><span>外部批评与回应</span><small>暂无公开材料</small></li>
@@ -198,7 +218,7 @@
     <script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
     <script src="../shared/domain-switch.js?v=11c6f749"></script>
     <script src="../shared/gate.js?v=1b9e8544" defer></script>
-    <script src="review.js" defer></script>
+    <script src="review.js?v=6dd201c3" defer></script>
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
     <script src="../shared/glossary-dock.js?v=f1a5069b" defer></script>
 </body>

@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="../reading.css">
     <link rel="stylesheet" href="calc.css">
     <script defer src="dr2b.js"></script>
+    <link rel="stylesheet" href="../../shared/folio.css?v=8a36af88">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -55,12 +56,12 @@
 
     <main id="main-content" class="reader report">
         <a href="../#replication">← 开放材料与复现</a>
-        <div class="page-header">
+        <header class="report-heading"><div>
             <h1>多模型盲评复现指南</h1>
             <p>D-R2b · 2026-12-26 · 多模型分类一致性</p>
-        </div>
+        </div><img class="etch" src="../../assets/folio/report-replication.svg" alt="" decoding="async"></header>
         <p class="takeaway"><strong>模型之间常常同意，换个位置后，同一模型还会坚持原判断吗？</strong>主卷满足修订后的判据，但换位后有 28 对判断改变，占 12.79%，超过 5% 上限。2026-09-27，项目据此确认换位复测未通过。M1–M6 工作定义 v0.10.4 仍为预览版（Preview）。</p>
-        <nav class="topics" aria-label="本页目录"><a href="#run">在线复算</a><a href="#input">数据口径</a><a href="#math">手算核对</a><a href="#repeat">独立重做</a></nav>
+        <nav class="topics" aria-label="本页目录"><a href="#run"><span class="topic-id" aria-hidden="true">01</span>在线复算</a><a href="#input"><span class="topic-id" aria-hidden="true">02</span>数据口径</a><a href="#math"><span class="topic-id" aria-hidden="true">03</span>手算核对</a><a href="#repeat"><span class="topic-id" aria-hidden="true">04</span>独立重做</a></nav>
         <section>
             <h2 id="run">复算两项检验</h2>
             <p>先看三个模型给同一道题的分类有多一致，再看同一模型在 A、B 两批中是否改变分类。κ 衡量扣除随机一致后的一致性，不能当作答对的比例。</p>

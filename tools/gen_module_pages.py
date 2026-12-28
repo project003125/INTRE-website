@@ -148,6 +148,7 @@ def build(key, mod, prev_mod, next_mod):
     <link rel="stylesheet" href="../../shared/components.css?v=fe2e8fa6">
     <link rel="stylesheet" href="../../shared/domain-switch.css?v=71e4848d">
     <style>%(css)s    </style>
+    <link rel="stylesheet" href="../../shared/folio.css?v=8a36af88">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -175,11 +176,12 @@ def build(key, mod, prev_mod, next_mod):
 </nav>
 
     <main id="main-content">
-        <div class="mod-hero">
+        <div class="mod-hero folio-figure"><div class="folio-copy">
             <p class="mod-eyebrow">%(key)s · %(code)s ｜ 模块 %(ord)s / 06</p>
             <h1>%(name)s</h1>
             <p class="mod-lead">%(lead)s</p>
             <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
+        </div><img class="etch" src="../../assets/folio/module-%(module_number)s.svg" alt="%(key)s 位于状态矩阵第 %(module_number)s 行，资源 2 格、调度 2 格、结构 3 格" decoding="async">
         </div>
 
         <div class="mod-body">
@@ -251,7 +253,7 @@ def build(key, mod, prev_mod, next_mod):
     <script src="../../shared/table-scroll.js?v=23702c25" defer></script>
 </body>
 </html>
-""" % dict(key=key, key_l=key.lower(), name=name, code=code, ord=ORD[key], css=CSS,
+""" % dict(key=key, module_number=ORD[key].lstrip('0'), key_l=key.lower(), name=name, code=code, ord=ORD[key], css=CSS,
            lead='M1–M6 六模块中的第 %s 个：一句话定义、完整四分句、七格状态层与边界调控。' % ORD[key].lstrip('0'),
            defn=def_text, four=four, hint='七格提示：' + hint, state_rows=state_html, cell_rows=cell_html,
            bd=md_bold(bd['text'].strip()), bdbrief=md_bold(bd['brief'].strip()), rg=md_bold(rg['text'].strip()),

@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../shared/domain-switch.css?v=71e4848d">
     <link rel="stylesheet" href="../shared/pages/downloads-local.css?v=8a8a0089">
     <link rel="stylesheet" href="../shared/pages/page-header.css">
+    <link rel="stylesheet" href="../shared/folio.css?v=8a36af88">
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -50,8 +51,9 @@
 </nav>
 
     <main id="main-content">
-        <div class="page-header">
-            <div class="page-header-inner">
+        <header class="folio-library folio-library">
+            <div class="folio-band">
+                <div class="folio-copy"><div class="folio-label">INTRE &nbsp; / &nbsp; DOWNLOADS</div>
                 <h1>资料下载</h1>
                 <p class="sub">按读者需要取用：一份通读概要，三份理论骨架，一套范式对照，两份检验与教学样本</p>
                 <div class="stats">
@@ -59,10 +61,12 @@
                     <span><i class="fas fa-download" aria-hidden="true"></i> PDF · Markdown · 离线 HTML</span>
                     <span><i class="fas fa-box-archive" aria-hidden="true"></i> 整包 693 KB</span>
                 </div>
+                </div>
+                <img class="folio-art" src="../assets/folio/library.svg" alt="" decoding="async">
             </div>
-        </div>
-
+        </header>
         <div class="dl-wrap">
+            <nav class="folio-jumps" aria-label="下载分类"><a href="#g-start"><span>01</span>通读概要</a><a href="#g-core"><span>02</span>理论骨架</a><a href="#g-compare"><span>03</span>范式对照</a><a href="#g-check"><span>04</span>检验与教学</a></nav>
             <p class="dl-lede">
                 想先看两种研究路线有什么不同，可以从<a href="#g-compare">双范式总对比表</a>开始。PDF 适合打印，Markdown 可以直接编辑。离线学习台保存到电脑后，用浏览器打开就能学习和自测。
             </p>
@@ -88,7 +92,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span class="dl-name">INTRE 全局最小集 · 思想晶核</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>INTRE 全局最小集 · 思想晶核</span>
                                     <span class="dl-desc">从研究背景、范式转移、PMFS 与 PSCE 一直写到判据与施工顺序，附术语、坐标全格与源件索引。当前为概要稿，随源件更新。</span>
                                 </td>
                                 <td class="dl-meta">v1.14 · 2026-12-11</td>
@@ -111,7 +115,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span class="dl-name">INTRE 核心纲要</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>INTRE 核心纲要</span>
                                     <span class="dl-desc">描述层级定位、N-S-R 与 M-R-P 的推导位置、六级管线总览，以及框架边界的集中陈述。</span>
                                 </td>
                                 <td class="dl-meta">v1.9.9 · 2026-12-07</td>
@@ -120,7 +124,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="dl-name">PSCE · 心理系统计算引擎</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>PSCE · 心理系统计算引擎</span>
                                     <span class="dl-desc">L1–L5 六级管线：三端口似然输入、L2 状态估计、L3 动力学、L4 规划、L5 执行，以及它与 L0 本体、操作语法的接口。</span>
                                 </td>
                                 <td class="dl-meta">v3.8.4 · 2026-11-27</td>
@@ -129,7 +133,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="dl-name">PMFS · 心理元语言</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>PMFS · 心理元语言</span>
                                     <span class="dl-desc">L0 本体：42 维状态坐标系、R-D-S 三层结构、心理专项词汇库与结构约束。静态定义，无运行时。</span>
                                 </td>
                                 <td class="dl-meta">v3.5.0 · 2026-12-04</td>
@@ -152,7 +156,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span class="dl-name">双范式总对比表 · 打印版</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>双范式总对比表 · 打印版</span>
                                     <span class="dl-desc">一页 A4，对照变量范式、状态范式和两者的关系。</span>
                                 </td>
                                 <td class="dl-meta">2026-12-27</td>
@@ -161,7 +165,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="dl-name">双范式总对比表 · 可编辑版</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>双范式总对比表 · 可编辑版</span>
                                     <span class="dl-desc">与打印版逐项一致，适合摘录、批注或提出不同判断。</span>
                                 </td>
                                 <td class="dl-meta">2026-12-27</td>
@@ -170,7 +174,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="dl-name">双范式对比学习台 · 离线版</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>双范式对比学习台 · 离线版</span>
                                     <span class="dl-desc">含九个主题、十步论证、十二项基础研究、41 篇分课与 25 道自测。查阅外部文献需联网。</span>
                                 </td>
                                 <td class="dl-meta">2026-12-28</td>
@@ -193,7 +197,7 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span class="dl-name">十六项核心组件替代测试结果总表</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>十六项核心组件替代测试结果总表</span>
                                     <span class="dl-desc">对 16 项核心组件遍历 320 个替代方案的结果汇总：0 个完全等价，逐项列出替代对象与失效原因。</span>
                                 </td>
                                 <td class="dl-meta">v1.2.0 · 2026-11-11</td>
@@ -202,7 +206,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="dl-name">导论教材 · 第 1 章 双范式总览</span>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>导论教材 · 第 1 章 双范式总览</span>
                                     <span class="dl-desc">K3 分岔与两套纲领的对照，是教材全 25 章的入口章，可据此判断是否继续读下去。</span>
                                 </td>
                                 <td class="dl-meta">v3.0.3 · 2026-12-04</td>

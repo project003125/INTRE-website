@@ -254,7 +254,14 @@ def build(key, mod, prev_mod, next_mod):
 </body>
 </html>
 """ % dict(key=key, module_number=ORD[key].lstrip('0'), key_l=key.lower(), name=name, code=code, ord=ORD[key], css=CSS,
-           lead='M1–M6 六模块中的第 %s 个：一句话定义、完整四分句、七格状态层与边界调控。' % ORD[key].lstrip('0'),
+           lead={
+               'M1': '身体怎样调节生理过程，为心理活动提供能量？',
+               'M2': '我们怎样判断眼前的情况，推测不同选择会有什么后果？',
+               'M3': '几个目标彼此冲突时，我们怎样决定先做哪一件事？',
+               'M4': '同一件事，有人期待，有人担心。情绪怎样反映一件事对我们的意义？',
+               'M5': '怎样把自己的感受和想法说出来，让别人听懂？',
+               'M6': '有了打算以后，我们怎样一步步去做，又怎样根据反馈调整行动？',
+           }[key],
            defn=def_text, four=four, hint='七格提示：' + hint, state_rows=state_html, cell_rows=cell_html,
            bd=md_bold(bd['text'].strip()), bdbrief=md_bold(bd['brief'].strip()), rg=md_bold(rg['text'].strip()),
            prev=prev_html, next=next_html)

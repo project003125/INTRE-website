@@ -196,8 +196,10 @@ def build_page(path: Path, rel: str):
     for tag, text, cid in p.blocks:
         if tag in ('h1', 'h2', 'h3', 'h4'):
             push()
-            cur_h = text[:80]
-            cur_a = ('#' + cid) if cid else ''
+            # 短段与下文合并时，保留已有的章节锚点，避免被无锚点的小标题覆盖。
+            if not (cur_parts and cur_a and not cid):
+                cur_h = text[:80]
+                cur_a = ('#' + cid) if cid else ''
             if tag in ('h2', 'h3'):
                 continue
         if not summary and is_prose(text):

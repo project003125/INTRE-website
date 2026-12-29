@@ -253,3 +253,16 @@
 @media print {
   #cross .study-orbit { display: none; }
 }
+
+/* Keep all three layer captions on one line on narrow instruments. */
+@container (max-width:395px) {
+  .atlas .strata .plane-name {left:69%;width:31%}
+  .atlas .strata .plane-name::before {right:107%;width:13%}
+  .atlas .strata .plane-name::after {right:107%}
+  .atlas .strata .plane-name > span:last-child {text-wrap:balance}
+}
+@container (max-width:320px) {
+  .atlas .strata .plane-name {left:68%;width:33%}
+  .atlas .strata .plane-name > span:last-child {letter-spacing:-.03em}
+  .atlas .strata :is(.plane-art,.plan-art) {left:31%;width:62%}
+}

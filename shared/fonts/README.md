@@ -4,8 +4,8 @@
 
 | 文件 | 字族 | 覆盖 | 体积 |
 |---|---|---|---|
-| `intre-signature.woff2` | INTRE Signature Text（导航与页脚） | I、N、T、R、E 五个字形 | 600 B |
-| `intre-display.woff2` | INTRE Signature Display（大标题） | I、N、T、R、E 五个字形 | 612 B |
+| `intre-signature.woff2` | INTRE Signature Text（导航与页脚） | I、N、T、R、E 五个字形 | 596 B |
+| `intre-display.woff2` | INTRE Signature Display（大标题） | I、N、T、R、E 五个字形 | 604 B |
 | `inter-var.woff2` | Inter（可变） | latin，wght 400–700 | 71 KB |
 | `jetbrains-mono-var.woff2` | JetBrains Mono（可变） | latin，wght 400–600 | 31 KB |
 | `josefin-sans-var.woff2` | Josefin Sans（可变） | latin，wght 400–600 | 28 KB |
@@ -59,7 +59,7 @@ python tools/sync_shared.py
 
 ## 许可（重要）
 
-`INTRE Signature Display` 与 `assets/logo.svg` 使用同一组自绘轮廓。`INTRE Signature Text` 与大标题采用相同的字形和间距。字高为 100 时总宽 448，R 右腿与 E 底横相隔 25.7。两者仅用于 INTRE 字标。
+`INTRE Signature Display` 与 `assets/logo.svg` 使用同一组自绘轮廓。`INTRE Signature Text` 与大标题采用相同的字形和间距。字高为 100 时总宽 448，R 上肩右缘位于 331.3，右腿与 E 底横相隔 25.7。两者仅用于 INTRE 字标。
 
 其余四个字族都是 SIL OFL 1.1。全文见仓库根目录 `licenses/` 下的
 `Inter.txt`、`JetBrainsMono.txt`、`JosefinSans.txt`、`NotoSerifSC.txt`。

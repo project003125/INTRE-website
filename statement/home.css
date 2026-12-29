@@ -213,3 +213,13 @@ html[data-theme=dark] #main-content .topic-links a[aria-current] {background:#1e
   #main-content .essay-link .entry-art {top:45px;width:49px}
   #main-content .collection .entry-summary {clear:both}
 }
+
+/* Settle native fragment jumps before the directory restores its reading position. */
+html:has(.statement-library) {scroll-behavior:auto}
+#main-content.statement-library #contents {scroll-margin-top:calc(var(--nav-edge) + 22px)}
+#main-content.statement-library .collection .topic-note[id] {scroll-margin-top:calc(var(--nav-edge) + 130px)}
+@media (max-width:760px) {
+  #main-content.statement-library .collection .topic-note[id] {scroll-margin-top:calc(var(--nav-edge) + 162px)}
+  #main-content.statement-library #contents {scroll-margin-top:calc(var(--nav-edge) + 69px)}
+  #main-content.statement-library #questions {scroll-margin-top:calc(var(--nav-edge) + 80px)}
+}

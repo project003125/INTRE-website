@@ -142,6 +142,21 @@ def hub_sections(raw, title):
     cards = re.findall(r'<a [^>]*href="#(part-\d\d)"[^>]*>(.*?)</a>', raw, re.S)
     panels = re.findall(r'class="hub-part" id="(part-\d\d)" data-name="([^"]+)"', raw)
     sections = []
+    if 'class="page-wrap" data-page="index"' in raw:
+        chapters = re.findall(r'<article class="chapter" id="(ch-[^"]+)"[^>]*>(.*?)</article>', raw, re.S)
+        for anchor, chapter in chapters:
+            if anchor.endswith('-quiz'):
+                continue
+            heading = re.search(r'<h1[^>]*>(.*?)</h1>', chapter, re.S)
+            if not heading:
+                continue
+            label = re.sub(r'<[^>]+>', '', heading[1]).strip()
+            plain = ' '.join(re.sub(r'<[^>]+>', ' ', chapter).split())
+            sections.append(dict(u='compare/learn.html', t=title, h=label,
+                                 a='#'+anchor, x=anchor[3:].upper()+' '+plain[:230]))
+        if len(sections) != 41:
+            raise ValueError('学习台章节缺失')
+        return dict(u='compare/learn.html', t=title, s=desc[1] if desc else ''), sections
     for anchor, name in panels:
         candidates = [re.sub(r'<[^>]+>', ' ', body) for key, body in cards if key == anchor and name in body]
         text = ' '.join(max(candidates, key=len, default=name).split())

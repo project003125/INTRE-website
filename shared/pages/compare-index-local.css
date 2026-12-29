@@ -33,15 +33,3 @@
 }
 .intro-box p { margin: 0 0 0.55rem; line-height: 1.75; }
 .intro-box p:last-child { margin-bottom: 0; }
-/* 九主题目录 */
-.learn-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem}
-.learn-cta a:not(.btn),.compare-access a{text-decoration:underline;text-underline-offset:.25em;color:inherit}
-.entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.entry-card{padding:1.2rem;min-width:0}
-.entry-card .ec-title{font-size:1.1rem}
-.entry-card .ec-desc{font-size:.92rem;line-height:1.75}
-.entry-card .ec-code{font-size:.83rem;font-variant-numeric:tabular-nums}
-.entry-card:nth-child(2){border-color:var(--color-amber-500,#b8860b);box-shadow:inset 0 3px 0 var(--color-amber-500,#b8860b)}
-.compare-access{font-size:1rem;line-height:1.85}
-@media(max-width:780px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.entry-grid{grid-template-columns:1fr}.entry-card{padding:1rem}.learn-cta{gap:.75rem}}

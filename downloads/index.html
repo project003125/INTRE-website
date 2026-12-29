@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f7fb">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
     <title>INTRE · 资料下载</title>
-    <meta name="description" content="INTRE 对外资料下载：全局最小集概要、核心纲要、PMFS、PSCE 计算引擎、替代测试总表与导论教材样章，可单件下载或整包取用。">
+    <meta name="description" content="INTRE 对外资料下载：全局最小集概要、核心纲要、PMFS、PSCE 计算引擎、架构论证概要、公理体系与核心架构、替代测试总表与导论教材样章，可单件下载或整包取用。">
     <meta property="og:title" content="资料下载 · INTRE">
-    <meta property="og:description" content="下载六份理论和教学材料。">
+    <meta property="og:description" content="八份理论与教学资料，可单独下载 Markdown 或取用 ZIP 整包。">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=eabab045">
     <meta name="twitter:card" content="summary_large_image">
@@ -55,11 +55,11 @@
             <div class="folio-band">
                 <div class="folio-copy"><div class="folio-label">INTRE &nbsp; / &nbsp; DOWNLOADS</div>
                 <h1>资料下载</h1>
-                <p class="sub">按读者需要取用：一份通读概要，三份理论骨架，两份检验与教学样本</p>
+                <p class="sub">按读者需要取用：一份通读概要，五份理论骨架，两份检验与教学样本</p>
                 <div class="stats">
-                    <span><i class="fas fa-file-lines" aria-hidden="true"></i> 6 份文件</span>
+                    <span><i class="fas fa-file-lines" aria-hidden="true"></i> 8 份文件</span>
                     <span><i class="fas fa-download" aria-hidden="true"></i> Markdown · ZIP</span>
-                    <span><i class="fas fa-box-archive" aria-hidden="true"></i> 整包 132 KB</span>
+                    <span><i class="fas fa-box-archive" aria-hidden="true"></i> 整包 154 KB</span>
                 </div>
                 </div>
                 <img class="folio-art" src="../assets/folio/library.svg" alt="" decoding="async">
@@ -68,15 +68,15 @@
         <div class="dl-wrap">
             <nav class="folio-jumps" aria-label="下载分类"><a href="#g-start"><span>01</span>通读概要</a><a href="#g-core"><span>02</span>理论骨架</a><a href="#g-check"><span>03</span>检验与教学</a></nav>
             <p class="dl-lede">
-                两种研究路线的比较见<a href="../compare/">双范式对比</a>。教材第 1 章和其余五份材料可在本页单独下载。
+                可先看 <a href="../pmfs/#deduce">PMFS 架构推导图</a>，再读<a href="#a17">架构论证概要</a>，或查<a href="#a16">公理体系与核心架构</a>。两种研究路线的比较见<a href="../compare/">双范式对比</a>。
             </p>
 
             <div class="dl-bundle" id="bundle">
                 <div>
-                    <h2>整包下载 · 全部六件</h2>
-                    <p>含最小集、核心纲要、PMFS、PSCE、替代测试总表和教材第 1 章。</p>
+                    <h2>整包下载 · 全部八件</h2>
+                    <p>含最小集、核心纲要、PMFS、PSCE、架构论证概要、公理体系与核心架构、替代测试总表和教材第 1 章。</p>
                 </div>
-                <a class="btn btn-primary" href="intre-starter-pack-20261229.zip?v=3b0ab44c" download>
+                <a class="btn btn-primary" href="intre-starter-pack-20261230.zip?v=084a1432" download>
                     下载整包 <i class="fas fa-download" aria-hidden="true"></i>
                 </a>
             </div>
@@ -96,7 +96,7 @@
                                     <span class="dl-desc">从研究背景、范式转移、PMFS 与 PSCE 一直写到判据与施工顺序，附术语、坐标全格与源件索引。当前为概要稿，随源件更新。</span>
                                 </td>
                                 <td class="dl-meta">v1.14 · 2026-12-11</td>
-                                <td class="dl-meta">124 KB</td>
+                                <td class="dl-meta">123 KB</td>
                                 <td><a href="files/intre-minimal-set-100k.md" download>Markdown</a></td>
                             </tr>
                         </tbody>
@@ -106,7 +106,7 @@
 
             <section class="dl-group" aria-labelledby="g-core">
                 <h2 id="g-core">二、理论骨架</h2>
-                <p class="dl-group-sub">三份文件合起来是框架的最小自洽面：纲要给定位，地图给系统关系，PMFS 给 L0 定义。</p>
+                <p class="dl-group-sub">核心纲要介绍框架，PSCE 说明计算过程，PMFS 定义状态与操作语法。最后两份材料给出推导过程与检验条件。</p>
                 <div class="table-responsive">
                     <table class="dl-table">
                         <thead>
@@ -125,7 +125,7 @@
                             <tr>
                                 <td>
                                     <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>PSCE · 心理系统计算引擎</span>
-                                    <span class="dl-desc">L1–L5 六级管线：三端口似然输入、L2 状态估计、L3 动力学、L4 规划、L5 执行，以及它与 L0 本体、操作语法的接口。</span>
+                                    <span class="dl-desc">L1–L5 计算与执行：三端口似然输入、L2 状态估计、L3 动力学、L4 规划、L5 执行，以及它与 L0 本体、操作语法的接口。</span>
                                 </td>
                                 <td class="dl-meta">v3.8.4 · 2026-11-27</td>
                                 <td class="dl-meta">66 KB</td>
@@ -139,6 +139,24 @@
                                 <td class="dl-meta">v3.5.0 · 2026-12-04</td>
                                 <td class="dl-meta">39 KB</td>
                                 <td><a href="files/pmfs.md" download>Markdown</a></td>
+                            </tr>
+                            <tr id="a17" tabindex="-1" style="scroll-margin-top: 7rem">
+                                <td>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>INTRE 架构论证概要 · 02-A-17</span>
+                                    <span class="dl-desc">从需要、结构、实现读到状态与操作。第 5 章说明 42 个功能位置，第 7 章列出四类算子的直接靶点。</span>
+                                </td>
+                                <td class="dl-meta">v2.7.3 · 2026-12-27</td>
+                                <td class="dl-meta">33 KB</td>
+                                <td><a href="files/02-a-17-architecture-overview.md" download aria-label="下载 INTRE 架构论证概要（Markdown）">Markdown</a></td>
+                            </tr>
+                            <tr id="a16" tabindex="-1" style="scroll-margin-top: 7rem">
+                                <td>
+                                    <span class="dl-name"><svg class="folio-file" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h12l6 6v18H3zM15 2v6h6M7 13h10M7 17h10M7 21h6"/></svg>INTRE 公理体系与核心架构 · 02-A-16</span>
+                                    <span class="dl-desc">第 4 章说明六个模块和七类属性的划分依据，§5.2 列出操作靶点，第 6 章说明强反例的触发条件。</span>
+                                </td>
+                                <td class="dl-meta">v2.8.1 · 2026-12-07</td>
+                                <td class="dl-meta">28 KB</td>
+                                <td><a href="files/02-a-16-axioms-core-architecture.md" download aria-label="下载 INTRE 公理体系与核心架构（Markdown）">Markdown</a></td>
                             </tr>
                         </tbody>
                     </table>

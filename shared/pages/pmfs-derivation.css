@@ -1,0 +1,338 @@
+/* PMFS 推导图。状态列和操作列共用 264px 高度，与 SVG 的纵坐标一致。 */
+
+#main-content #deduce * {box-sizing: border-box}
+#main-content #deduce {display: block; --ink: var(--text-strong,#102743); --muted: var(--text-muted,#475e77); --blue: var(--diagram,#214e83); --gold: var(--accent-text,#884512); --p: var(--bg-surface,#fff); --border: color-mix(in srgb,var(--ink) 18%,transparent); --soft: color-mix(in srgb,var(--blue) 5%,var(--p)); --glow: color-mix(in srgb,var(--gold) 9%,var(--p)); --mono: var(--font-mono,Consolas,monospace); color: var(--ink); font: 15px/1.6 var(--font-body,Inter,"Microsoft YaHei",sans-serif); container-type: inline-size; margin-bottom: 26px}
+#main-content #deduce button,
+#main-content #deduce a {font: inherit; color: inherit; cursor: pointer}
+#main-content #deduce button {appearance: none; background: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; letter-spacing: normal}
+#main-content #deduce button:focus-visible,
+#main-content #deduce a:focus-visible {outline: 3px solid var(--gold); outline-offset: 2px}
+#main-content #deduce a {color: var(--blue); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border)}
+#main-content #deduce a:hover,
+#main-content #deduce button:hover {color: var(--gold); text-decoration-color: currentColor}
+#main-content #deduce small {font-size: 13px; color: var(--muted)}
+#main-content #deduce code,
+#main-content #deduce .ref,
+#main-content #deduce .kicker {font-family: var(--mono); font-weight: 500}
+#main-content #deduce .ref {white-space: nowrap; font-size: 12px; color: var(--muted)}
+#main-content #deduce header,
+#main-content #deduce nav,
+#main-content #deduce .sources,
+#main-content #deduce .heading,
+#main-content #deduce .note,
+#main-content #deduce .links,
+#main-content #deduce .formula,
+#main-content #deduce .result {display: flex; align-items: center}
+#main-content #deduce header,
+#main-content #deduce .heading,
+#main-content #deduce .sources {justify-content: space-between; gap: 18px}
+#main-content #deduce header {margin: 0 0 16px; font-size: 14px}
+#main-content #deduce header span {color: var(--muted)}
+#main-content #deduce nav {gap: 22px}
+#main-content #deduce nav button {min-height: 42px; padding: 7px 3px; color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent}
+#main-content #deduce nav button[aria-pressed=true] {color: var(--blue); border-bottom-color: var(--gold)}
+#main-content #deduce article {background: var(--p); border: 1px solid var(--border); border-top: 2px solid var(--blue); padding: 23px 32px 18px; border-radius: 3px 3px 9px 9px}
+#main-content #deduce .heading {margin-bottom: 25px}
+#main-content #deduce .kicker {font-size: 12px; letter-spacing:.12em; color: var(--gold); text-transform: uppercase}
+#main-content #deduce h2 {font-size: clamp(21px,2.7cqw,30px); line-height: 1.36; font-weight: 650; margin: 7px 0 0; letter-spacing: -.02em}
+#main-content #deduce b {font-weight: 650}
+#main-content #deduce .note {background: var(--soft); padding: 14px 18px; gap: 16px; font-size: 14px; margin: 20px 0 0}
+#main-content #deduce .note b {color: var(--blue); white-space: nowrap}
+#main-content #deduce .note .ref {margin-left: auto}
+#main-content #deduce .sources {border-top: 1px solid var(--border); margin-top: 22px; padding-top: 15px; font-size: 13px; flex-wrap: wrap; color: var(--muted)}
+#main-content #deduce .links {flex-wrap: wrap; gap: 16px}
+#main-content #deduce .links a {font-weight: 600}
+#main-content #deduce svg {fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round}
+#main-content #deduce .fill {fill: var(--blue); stroke: none}
+#main-content #deduce .accent {fill: var(--gold); stroke: none}
+#main-content #deduce .paper {fill: var(--p)}
+#main-content #deduce .formula {gap: 9px; color: var(--muted); font: 500 20px var(--mono)}
+#main-content #deduce .formula b {font-size: 28px; color: var(--blue)}
+#main-content #deduce .formula b:last-child {color: var(--gold); font-size: 36px}
+#main-content #deduce .build {display: grid; grid-template-columns: .92fr 1.25fr; gap: 5%}
+#main-content #deduce .logic {display: grid; align-content: space-between}
+#main-content #deduce .logic>div {padding: 13px 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: 50px 1fr; gap: 6px 12px; align-items: center}
+#main-content #deduce .logic strong {grid-row: span 2; font: 500 27px var(--mono); text-align: center; color: var(--blue)}
+#main-content #deduce .logic b {font-size: 16px}
+#main-content #deduce .logic span {font-size: 14px; color: var(--muted)}
+#main-content #deduce .grid {display: grid; grid-template-columns: 1.8fr repeat(7,1fr); gap: 4px; align-content: center}
+#main-content #deduce .grid .band {padding: 4px 0; font-size: 13px; color: var(--blue); border-bottom: 2px solid currentColor; text-align: center}
+#main-content #deduce .grid button {min-height: 33px; border-radius: 3px; font-size: 14px}
+#main-content #deduce .grid .r {text-align: left; padding-left: 6px; white-space: nowrap}
+#main-content #deduce .grid .pt {display: grid; place-items: center; background: var(--soft); color: color-mix(in srgb,var(--blue) 50%,var(--p))}
+#main-content #deduce .pt:before {content:''; display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor}
+#main-content #deduce .grid .pt.cross {color: var(--blue); background: color-mix(in srgb,var(--blue) 14%,var(--p))}
+#main-content #deduce .grid button[aria-pressed=true] {color: var(--gold); background: var(--glow); font-weight: 700}
+#main-content #deduce .grid .pt[aria-pressed=true] {background: var(--gold); color: var(--p)}
+#main-content #deduce .grid .pt[aria-pressed=true]:before {outline: 1px solid currentColor; outline-offset: 3px}
+#main-content #deduce .grid .pt:hover {outline: 1px solid var(--gold)}
+#main-content #deduce .result {padding: 11px 14px; margin-top: 12px; background: var(--glow); gap: 16px; font-size: 14px}
+#main-content #deduce .result code {color: var(--gold); font-weight: bold; white-space: nowrap}
+#main-content #deduce .case {display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: center; border-block: 1px solid var(--border); padding: 16px 0}
+#main-content #deduce .case div {display: grid; grid-template-columns: 64px 1fr; gap: 3px 15px; align-items: center}
+#main-content #deduce .case svg {width: 64px; grid-row: span 2; color: var(--blue)}
+#main-content #deduce .case b {color: var(--blue)}
+#main-content #deduce .case i {font: 24px var(--mono); color: var(--gold)}
+#main-content #deduce .case span {font-size: 14px}
+#main-content #deduce table {border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; margin-top: 18px}
+#main-content #deduce th,
+#main-content #deduce td {padding: 12px 14px; border-bottom: 1px solid var(--border)}
+#main-content #deduce th {color: var(--blue); background: var(--soft); font-size: 13px}
+#main-content #deduce td code {color: var(--blue); font-weight: 600}
+#main-content #deduce td:last-child {color: var(--gold); font-weight: 600}
+#main-content #deduce .premise,
+#main-content #deduce .modules,
+#main-content #deduce .readout,
+#main-content #deduce .boundary {display: flex; align-items: center; gap: 16px}
+#main-content #deduce .premise {font-size: 14px; padding-bottom: 17px; border-bottom: 1px solid var(--border); gap: 22px; flex-wrap: wrap}
+#main-content #deduce .premise em {color: var(--muted); font-size: 13px; font-style: normal; margin-right: 8px}
+#main-content #deduce .premise strong {font-size: 15px; margin-left: auto; color: var(--blue)}
+@container(max-width:965px) {
+#main-content #deduce .premise {gap: 10px}
+#main-content #deduce .premise strong {margin-left: 0}
+}
+@container(max-width:755px) {
+#main-content #deduce .premise b {margin-bottom: 4px}
+#main-content #deduce .premise strong {margin-top: 4px}
+}
+#main-content #deduce .premise b,
+#main-content #deduce .boundary b,
+#main-content #deduce .readout b {color: var(--gold); white-space: nowrap}
+#main-content #deduce .premise b {font-size: 13px; letter-spacing:.1em; border: 1px solid currentColor; padding: 2px 7px}
+#main-content #deduce .duet {display: grid; grid-template-columns: 50% 16% 34%; grid-template-rows: auto auto 264px; align-items: stretch}
+#main-content #deduce .voice {padding: 17px 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; color: var(--blue)}
+#main-content #deduce .voice:first-child {grid-column: 1/3}
+#main-content #deduce .voice:nth-child(2) {grid-column: 3}
+#main-content #deduce .voice > span {font-size: 14px; font-weight: 600; letter-spacing:.06em}
+#main-content #deduce .voice h2 {font: 600 clamp(26px,3.5cqw,38px)/1.25 var(--mono); margin: 0; letter-spacing:.01em; order: -1}
+#main-content #deduce .voice b {width: 100%; font-weight: 500; color: var(--ink); margin-top: 4px}
+#main-content #deduce .modules,
+#main-content #deduce .hint {background: var(--soft); font-size: 14px; display: flex; align-items: center}
+#main-content #deduce .modules {grid-column: 1/3; padding: 10px 14px; gap: 24px}
+#main-content #deduce .modules strong,
+#main-content #deduce .family strong {color: var(--blue); font-size: 15px}
+#main-content #deduce .hint {font-size: 13px; color: var(--muted)}
+#main-content #deduce .state {display: grid; grid-template-columns: 46% 54%; grid-template-rows: repeat(7,1fr)}
+#main-content #deduce .family {grid-row: span 2; position: relative; display: flex; align-items: flex-start; justify-content: center; flex-direction: column; padding-left: 14px; border-bottom: 1px solid var(--border)}
+#main-content #deduce .family span {font-size: 13px; color: var(--muted)}
+#main-content #deduce .family:after {content:''; position: absolute; right: 14px; top: 20%; height: 60%; width: 7px; border: 1px solid var(--border); border-right: none}
+#main-content #deduce .dispatch {grid-row: span 2}
+#main-content #deduce .structure {grid-row: span 3; border-bottom: 0}
+#main-content #deduce .state button,
+#main-content #deduce .ops button {position: relative; display: flex; gap: 12px; align-items: center; justify-content: flex-start; text-align: left; font-size: 14px; border-block: 1px solid transparent}
+#main-content #deduce .state button {padding: 0 12px}
+#main-content #deduce .state button:after,
+#main-content #deduce .ops button:before {content:''; position: absolute; width: 7px; height: 7px; background: var(--p); border: 1.6px solid var(--blue); border-radius: 50%; top: 50%; transform: translateY(-50%); z-index: 1}
+#main-content #deduce .state button:after {right: -4px}
+#main-content #deduce .ops button:before {left: -4px}
+#main-content #deduce .state code {font-size: 14px; min-width: 75px; color: var(--blue)}
+#main-content #deduce .routes {height: 264px; width: 100%; color: color-mix(in srgb,var(--blue) 62%,var(--p))}
+#main-content #deduce .routes path {vector-effect: non-scaling-stroke}
+#main-content #deduce .routes .traced {color: var(--gold); stroke-width: 2.6}
+#main-content #deduce .ops {display: grid; grid-template-rows: repeat(4,1fr)}
+#main-content #deduce .ops button {gap: 10px; padding: 0 12px 0 18px}
+#main-content #deduce .ops svg {width: 36px; height: 36px; flex-shrink: 0; color: var(--blue)}
+#main-content #deduce .ops code {font-size: 17px; color: var(--blue); font-weight: 600; min-width: 88px}
+#main-content #deduce .ops span {color: var(--muted); font-size: 13px}
+#main-content #deduce .duet button:hover {background: var(--soft)}
+#main-content #deduce .duet button[aria-pressed=true] {background: var(--glow); color: var(--gold)}
+#main-content #deduce .duet button[aria-pressed=true] :is(code,svg,span) {color: var(--gold)}
+#main-content #deduce .state button[aria-pressed=true]:after,
+#main-content #deduce .ops button[aria-pressed=true]:before {border-color: var(--gold); background: var(--gold)}
+#main-content #deduce .readout {border-left: 3px solid var(--gold); padding: 12px 16px; background: var(--glow); font-size: 14px; margin: 8px 0 13px}
+#main-content #deduce .boundary {font-size: 14px; color: var(--muted)}
+#main-content #deduce .boundary b {color: var(--blue)}
+#main-content #deduce details {font-size: 14px; margin-top: 17px; border-top: 1px solid var(--border); padding-top: 14px; color: var(--muted)}
+#main-content #deduce summary {color: var(--blue); cursor: pointer; width: fit-content}
+#main-content #deduce details p {margin: 10px 0}
+#main-content #deduce .sources {margin-top: 14px; padding-top: 12px}
+@container(max-width:1050px) {
+#main-content #deduce .duet {grid-template-columns: 51% 13% 36%}
+#main-content #deduce .dispatch {flex-direction: column; align-items: start; gap: 0; justify-content: center}
+#main-content #deduce .modules {gap: 12px}
+#main-content #deduce .state {grid-template-columns: 43% 57%}
+#main-content #deduce .ops button {gap: 7px; padding: 0 5px 0 12px}
+#main-content #deduce .ops code {min-width: 81px; font-size: 16px}
+#main-content #deduce .ops svg {width: 29px}
+#main-content #deduce .state button {padding: 0 6px; gap: 5px}
+#main-content #deduce .family {padding-left: 6px}
+}
+@container(max-width:935px) {
+#main-content #deduce .modules small {display: none}
+#main-content #deduce .ops span {display: none}
+#main-content #deduce .voice h2 {font-size: 25px}
+#main-content #deduce .voice {gap: 5px 12px}
+#main-content #deduce .voice b {font-size: 14px; margin: 0}
+#main-content #deduce .family span {font-size: 12px}
+#main-content #deduce .family:after {right: 4px}
+#main-content #deduce .family {padding-right: 9px}
+#main-content #deduce .modules {font-size: 13px}
+#main-content #deduce .state button,
+#main-content #deduce .state code {font-size: 13px}
+#main-content #deduce .state code {min-width: 72px}
+#main-content #deduce article {padding: 22px}
+#main-content #deduce .case {grid-template-columns: 1fr 30px 1fr 30px 1fr}
+#main-content #deduce .case div {grid-template-columns: 42px 1fr; gap: 3px 8px}
+#main-content #deduce .case svg {width: 42px}
+#main-content #deduce .build {gap: 3%; grid-template-columns: .92fr 1.25fr}
+#main-content #deduce .logic>div {grid-template-columns: 34px 1fr; gap: 5px}
+#main-content #deduce .logic b {font-size: 14px}
+#main-content #deduce .grid button {font-size: 13px}
+}
+@container(max-width:755px) {
+#main-content #deduce article {padding: 18px 15px}
+#main-content #deduce .heading,
+#main-content #deduce header,
+#main-content #deduce .sources {flex-direction: column; align-items: start; gap: 10px}
+#main-content #deduce .heading {margin-bottom: 16px}
+#main-content #deduce header {margin-bottom: 12px}
+#main-content #deduce nav {width: 100%; gap: 6px}
+#main-content #deduce nav button {padding: 8px 0; flex: 1; font-size: 13px}
+#main-content #deduce .note {align-items: start; gap: 4px; flex-direction: column; padding: 12px; margin-top: 14px}
+#main-content #deduce .note .ref {margin: 0}
+#main-content #deduce .duet {display: flex; flex-direction: column}
+#main-content #deduce .premise,
+#main-content #deduce .readout,
+#main-content #deduce .boundary {flex-direction: column; align-items: flex-start; gap: 5px; font-size: 14px}
+#main-content #deduce .premise {padding-bottom: 13px}
+#main-content #deduce .premise b {font-size: 12px}
+#main-content #deduce .voice:first-child {order: 1}
+#main-content #deduce .voice:nth-child(2) {order: 4; border-top: 1px solid var(--border)}
+#main-content #deduce .voice {padding: 12px 0 10px; gap: 3px 12px}
+#main-content #deduce .modules {order: 2; flex-wrap: wrap; padding: 8px; gap: 4px 10px}
+#main-content #deduce .modules span {font-size: 12px}
+#main-content #deduce .modules strong {font-size: 14px}
+#main-content #deduce .state {order: 3; grid-template-columns: 41% 59%; grid-template-rows: repeat(7,39px)}
+#main-content #deduce .family {padding-left: 3px}
+#main-content #deduce .family strong {font-size: 14px}
+#main-content #deduce .family:after {display: none}
+#main-content #deduce .state button {flex-wrap: wrap; align-content: center; gap: 0 6px; padding: 0 4px; font-size: 12px}
+#main-content #deduce .state code {min-width: 0; font-size: 12px}
+#main-content #deduce .hint {order: 5; font-size: 12px; padding: 5px; margin-bottom: 4px; background: transparent}
+#main-content #deduce .ops {order: 6}
+#main-content #deduce .routes,
+#main-content #deduce .state button:after,
+#main-content #deduce .ops button:before {display: none}
+#main-content #deduce .ops {order: 5; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2,54px); gap: 4px}
+#main-content #deduce .ops button {padding: 4px 7px; gap: 0 6px; display: grid; grid-template-columns: 25px auto; grid-template-rows: repeat(2,1fr); justify-content: start; background: var(--soft)}
+#main-content #deduce .ops svg {grid-row: span 2; width: 24px}
+#main-content #deduce .ops code {font-size: 14px; min-width: 0}
+#main-content #deduce .ops b {font-size: 13px}
+#main-content #deduce .readout {padding: 8px; gap: 2px}
+#main-content #deduce .readout b {white-space: normal}
+#main-content #deduce details {font-size: 13px}
+#main-content #deduce .build {grid-template-columns: 1fr; gap: 16px}
+#main-content #deduce .logic>div {padding: 9px 0}
+#main-content #deduce .logic strong {font-size: 21px}
+#main-content #deduce .logic span {font-size: 13px}
+#main-content #deduce .grid {gap: 3px}
+#main-content #deduce .grid .r {padding: 0}
+#main-content #deduce .grid button {font-size: 12px; min-height: 32px}
+#main-content #deduce .result {gap: 8px; flex-wrap: wrap; padding: 9px}
+#main-content #deduce .formula {gap: 6px; font-size: 16px}
+#main-content #deduce .formula b,
+#main-content #deduce .formula b:last-child {font-size: 21px}
+#main-content #deduce .case {grid-template-columns: 1fr; gap: 5px; padding: 12px 0}
+#main-content #deduce .case div {grid-template-columns: 40px 1fr; gap: 0 10px}
+#main-content #deduce .case i {display: none}
+#main-content #deduce thead {display: none}
+#main-content #deduce table,
+#main-content #deduce tbody,
+#main-content #deduce tr,
+#main-content #deduce td {display: block}
+#main-content #deduce tr {border-bottom: 1px solid var(--border); padding: 10px 0}
+#main-content #deduce td {padding: 2px 0; border: none; display: flex; gap: 8px}
+#main-content #deduce td:before {content: attr(data-label); color: var(--muted); font-weight: 400; flex: 0 0 62px; font-size: 13px}
+#main-content #deduce table {margin-top: 0}
+#main-content #deduce .links {gap: 10px}
+#main-content #deduce .sources {margin-top: 16px}
+}
+@container(max-width:355px) {
+#main-content #deduce nav button {font-size: 12px}
+#main-content #deduce .grid {gap: 2px}
+#main-content #deduce .grid button {font-size: 12px}
+#main-content #deduce .case span {font-size: 12px}
+#main-content #deduce .result {font-size: 13px}
+#main-content #deduce .links {font-size: 12px}
+}
+#main-content #deduce [hidden] {display: none}
+#main-content #deduce header .download-jump {display: inline-flex; align-items: center; gap: 7px; min-height: 38px; text-decoration: none; font-weight: 600}
+#main-content #deduce .download-jump svg {width: 18px; height: 18px}
+#main-content #deduce .download-jump:hover {text-decoration: underline}
+#main-content #deduce .grid .band {grid-column: span 2}
+#main-content #deduce .grid .band:nth-child(4) {grid-column: span 3}
+#main-content #deduce strong,
+#main-content #deduce b,
+#main-content #deduce h2,
+#main-content #deduce small,
+#main-content #deduce code {color: inherit}
+#main-content #deduce code {padding: 0; background: transparent; white-space: nowrap}
+#main-content #deduce header,
+#main-content #deduce nav,
+#main-content #deduce section,
+#main-content #deduce article,
+#main-content #deduce table {position: static; width: auto; max-width:none; box-shadow: none}
+#main-content #deduce header,
+#main-content #deduce nav,
+#main-content #deduce section {background: transparent; border: none; padding: 0}
+#main-content #deduce section {margin: 0}
+#main-content #deduce table {width: 100%; background: none; min-width: 0}
+#main-content #deduce h2:before {content: none}
+#main-content #deduce h2 {border: 0; padding: 0; letter-spacing: 0}
+#main-content #deduce .voice h2,
+#main-content #deduce .voice b,
+#main-content #deduce .family strong,
+#main-content #deduce .modules strong {color: var(--blue)}
+#main-content #deduce .voice b {color: var(--ink)}
+#main-content #deduce small {color: var(--muted)}
+#main-content #deduce .readout {min-height: 54px}
+#main-content #deduce summary:focus-visible {outline: 2px solid var(--gold); outline-offset: 3px}
+#main-content #deduce .duet button[aria-pressed=true] {font-weight: 600}
+#main-content #deduce .duet button:focus-visible {z-index: 2}
+#main-content #deduce .sources a span {color: var(--gold)}
+#main-content #deduce .duet .family {padding-right: 23px}
+@container(max-width:935px) {
+#main-content #deduce .duet .family {padding-right: 12px}
+#main-content #deduce .state button {flex-wrap: wrap; align-content: center; row-gap: 0; font-size: 13px}
+}
+@container(max-width:755px) {
+#main-content #deduce header {gap: 4px}
+#main-content #deduce header .download-jump {font-size: 13px; align-self: flex-end; min-height: 34px}
+#main-content #deduce nav {width: 100%}
+#main-content #deduce .state button {font-size: 12px}
+#main-content #deduce .duet .family {padding-right: 5px}
+#main-content #deduce .duet .family span {line-height: 1.45}
+#main-content #deduce .readout {min-height: 0}
+}
+@media (prefers-reduced-motion:no-preference) {
+#main-content #deduce .duet button,
+#main-content #deduce nav button {transition: background-color .15s,color .15s}
+}
+@media print {
+#main-content #deduce header {display: none}
+#main-content #deduce article {padding: 0; border: none; break-inside: avoid}
+}
+
+#main-content #deduce .voice h2 .nw {font: inherit; letter-spacing: inherit}
+#main-content #deduce .readout span {text-wrap: pretty}
+#main-content #deduce .boundary span {text-wrap: pretty}
+#main-content #deduce .ops button {white-space: nowrap}
+#main-content #deduce .state button, #main-content #deduce .ops button {scroll-margin-block: 155px 80px}
+#main-content #deduce .state button[aria-pressed=true]:after, #main-content #deduce .ops button[aria-pressed=true]:before {outline: 2px solid var(--p); outline-offset: 0}
+#main-content #deduce .voice h2 {white-space: nowrap}
+@container (max-width: 935px) {
+  #main-content #deduce .voice {column-gap: 9px}
+  #main-content #deduce .voice > span {font-size: 13px}
+}
+@container (max-width: 755px) {
+  #main-content #deduce .premise {display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; align-items: start}
+  #main-content #deduce .premise b {grid-row: span 3; padding: 1px 5px}
+  #main-content #deduce .premise strong {grid-column: 1 / -1}
+  #main-content #deduce .voice h2 {font-size: 27px}
+  #main-content #deduce .state button {min-height: 42px}
+  #main-content #deduce .state {grid-template-rows: repeat(7, minmax(42px, auto))}
+  #main-content #deduce .family {border-right: 1px solid var(--border)}
+  #main-content #deduce .state button {padding-left: 8px}
+  #main-content #deduce .duet button[aria-pressed=true] {box-shadow: inset 3px 0 var(--gold)}
+  #main-content #deduce .readout {padding: 10px 12px}
+}

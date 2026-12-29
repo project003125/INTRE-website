@@ -44,6 +44,8 @@
 
     <link rel="stylesheet" href="../shared/carbon-reader.css?v=6d9e85c0">
     <script src="../shared/carbon-reader.js?v=fac46df9" defer></script>
+    <link rel="stylesheet" href="../shared/pages/pmfs-derivation.css?v=2814afb4">
+    <script src="../shared/pmfs-derivation.js?v=0e7e5544" defer></script>
 </head>
 <body data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -102,6 +104,7 @@
 
         <nav class="chapter-line" aria-label="本页章节">
             <div class="chapter-track">
+                <a href="#deduce"><span aria-hidden="true">◇</span>架构推导</a>
                 <a href="#mrds"><span aria-hidden="true">01</span>状态坐标</a>
                 <a href="#gmar"><span aria-hidden="true">02</span>操作语法</a>
                 <a href="#constraints"><span aria-hidden="true">03</span>结构约束</a>
@@ -113,11 +116,94 @@
             <a class="chapter-top" href="#main-content" aria-label="回到页首">↑</a>
         </nav>
 
+        <section id="deduce" aria-label="PMFS 架构推导">
+            <header><nav aria-label="选择推导视图">
+                    <button type="button" data-tab="A" aria-controls="derive-A" aria-pressed="true">状态与操作</button><button type="button" data-tab="B" aria-controls="derive-B" aria-pressed="false">42 个坐标</button><button type="button" data-tab="C" aria-controls="derive-C" aria-pressed="false">案例对照</button></nav>
+                <a class="download-jump" href="../downloads/#a17"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>论证原文下载</a></header>
+            <article>
+                <section id="derive-A">
+                    <div class="premise"><b>N-S-R</b><span><em>需要</em>按时交稿</span><span><em>结构</em>先通读，再逐字复核</span><span><em>实现</em>同一人两次准时交稿，漏字数相同</span><strong>再加一页，表现还会一样吗？</strong></div>
+                    <div class="duet">
+                        <div class="voice"><span>状态语法</span><h2>M-R-D-S</h2><b>结果相同，状态可能差在哪里？</b></div>
+                        <div class="voice"><span>操作语法</span><h2>G-M-A-R</h2><b>每类算子能直接改变什么？</b></div>
+                        <div class="modules"><strong>M　模块</strong><span>具身　认知　意志　情绪　言语　行为</span><small>6 个模块 × 7 类属性</small></div>
+                        <div class="hint">选择算子或属性，查看校对示例</div>
+                        <div class="state">
+                            <div class="family"><strong>R　资源</strong><span>还剩多少精力？</span></div>
+                            <button type="button" data-point="b"><code>RES-B</code> 基底资源</button>
+                            <button type="button" data-point="m"><code>RES-D</code> 调度资源</button>
+                            <div class="family dispatch"><strong>D　调度</strong><span>逐字核对，还是自动扫读？</span></div>
+                            <button type="button" data-point="d"><code>DSP-F</code> 前台调度</button>
+                            <button type="button" data-point="f"><code>DSP-B</code> 后台调度</button>
+                            <div class="family structure"><strong>S　结构</strong><span>遇疑先标还是先查？</span></div>
+                            <button type="button" data-point="s"><code>STR-S</code> 序列结构 · 激活面</button>
+                            <button type="button" data-point="a"><code>STR-R</code> 规则结构</button>
+                            <button type="button" data-point="r"><code>STR-C</code> 连接结构</button>
+                        </div>
+                        <svg class="routes" viewBox="0 0 180 264" preserveAspectRatio="none" aria-hidden="true">
+                            <g data-wire="b"><path stroke-dasharray="3 5" d="M0 19H34M34 14V24"/></g>
+                            <g data-wire="m"><path d="M0 57C85 57 95 99 180 99"/></g>
+                            <g data-wire="d"><path d="M0 94C84 94 94 33 180 33"/></g>
+                            <g data-wire="f"><path d="M0 132C84 132 94 33 180 33"/></g>
+                            <g data-wire="s"><path d="M0 170C100 170 81 33 180 33"/></g>
+                            <g data-wire="a"><path d="M0 207C85 207 95 165 180 165"/></g>
+                            <g data-wire="r"><path d="M0 245C85 245 95 231 180 231"/></g>
+                        </svg>
+                        <div class="ops">
+                            <button type="button" data-op="g"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M3 20H13M27 20H37M14 19L25 7"/><circle cx="12" cy="20" r="2"/><circle cx="28" cy="20" r="2"/></svg><code>GATE</code><b>门控</b><span>启停进程</span></button>
+                            <button type="button" data-op="m"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 12H19M25 12H35M5 27H11M17 27H35"/><circle cx="22" cy="12" r="3"/><circle cx="14" cy="27" r="3"/></svg><code>MODULATE</code><b>调制</b><span>调节资源水平</span></button>
+                            <button type="button" data-op="a"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 3V13M20 27V37M3 20H13M27 20H37"/><circle cx="20" cy="20" r="2"/></svg><code>ALIGN</code><b>校准</b><span>修正规则</span></button>
+                            <button type="button" data-op="r"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M10 22L22 10M12 27L26 29M29 24L27 13"/><circle cx="8" cy="26" r="4"/><circle cx="26" cy="8" r="4"/><circle cx="30" cy="29" r="4"/></svg><code>RELINK</code><b>重联</b><span>重塑连接</span></button>
+                        </div></div>
+                    <div class="readout" aria-live="polite" aria-atomic="true"><b>RES-D　↔　MODULATE</b><span>调制只直接作用于调度资源。若加页后漏字增多，先排除文本更难等解释。</span></div>
+                    <div class="boundary"><b>S-P　环境参照系</b><span>若“先标后查”是编辑的临时要求，应先记为外部指令。一次照做不足以说明个人有这条稳定规则。</span></div>
+                </section>
+                <section id="derive-B" hidden>
+                    <div class="heading"><div><div class="kicker">M-R-D-S　/　状态坐标</div><h2>为什么是 42 个坐标？</h2></div><div class="formula"><b>6</b> × ( 2 + 2 + 3 ) = <b>42</b></div></div>
+                    <div class="build">
+                        <div class="logic">
+                            <div><strong>M</strong><b>涉及哪些功能？</b><span>按功能分工，区分六个模块。每个模块都问以下三个问题。</span></div>
+                            <div><strong>R</strong><b>有什么可用？</b><span>调度资源当下可用，基底资源反映长期储备。</span></div>
+                            <div><strong>D</strong><b>进程怎样运行？</b><span>按是否需要意识参与，分为前台与后台。</span></div>
+                            <div><strong>S</strong><b>为何这样运行？</b><span>看遵循什么规则、激活哪些连接、按什么序列执行。</span></div>
+                        </div>
+                        <div><div class="grid" role="group" aria-label="选择行、列或交叉位置，查看对应坐标"><span></span><span class="band">R 资源</span><span class="band">D 调度</span><span class="band">S 结构</span><span></span></div>
+                            <div class="result" aria-live="polite"><code></code><span></span></div></div>
+                    </div>
+                    <div class="note"><b>试选行和列</b><span>每个交点是一个功能位置。测量精度、有效自由度与合并后的损失仍需分别检验。</span><span class="ref">02-A-17 §5.5</span></div>
+                </section>
+                <section id="derive-C" hidden>
+                    <div class="heading"><div><div class="kicker">G-M-A-R　/　操作靶点</div><h2>只看停笔，能选定操作吗？</h2></div><small>示例 · 写报告时听到提示音</small></div>
+                    <div class="case">
+                        <div><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M12 5H39L51 17V55H12ZM39 5V17H51M20 24H43M20 32H38M20 40H32"/><circle class="accent" cx="48" cy="44" r="10"/><path d="m43 44 4 4 6-8" stroke="white"/></svg><b>写作目标</b><span>要交稿 → 按提纲写 → 完成初稿</span></div><i>→</i>
+                        <div><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M2 30H10L13 20L17 40L21 7L25 54L29 12L33 39L37 22L40 30H45"/><path d="M50 19V41M58 19V41" style="stroke:var(--gold);stroke-width:4"/></svg><b>观察到的变化</b><span>原计划继续写，提示音响后停笔</span></div><i>→</i>
+                        <div><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M8 30H28V8H50M28 30H50M28 30V52H50"/><circle cx="8" cy="30" r="5" class="accent"/><circle cx="54" cy="8" r="4"/><circle cx="54" cy="30" r="4"/><circle cx="54" cy="52" r="4"/></svg><b>M-R-D-S → G-M-A-R</b><span>比较候选解释，再查操作靶点</span></div>
+                    </div>
+                    <table><thead><tr><th>待核实的解释</th><th>怎样区分？</th><th>候选坐标</th><th>对应算子</th></tr></thead>
+                        <tbody>
+                            <tr><td>习惯性地查看消息</td><td>还没决定看消息，就伸手拿手机了吗？</td><td><code>M6-DSP-B</code></td><td>GATE　门控</td></tr>
+                            <tr><td>眼下可用的注意力不足</td><td>关掉提示音后，仍难以专注写作？</td><td><code>M2-RES-D</code></td><td>MODULATE　调制</td></tr>
+                            <tr><td>认为每条消息都得立即回</td><td>知道可以晚回，仍坚持这条规则？</td><td><code>M2-STR-R</code></td><td>ALIGN　校准</td></tr>
+                            <tr><td>提示音与紧张形成联结</td><td>还没看到内容，听到声音就紧张？</td><td><code>M4-STR-C</code></td><td>RELINK　重联</td></tr>
+                        </tbody></table>
+                    <div class="note"><b>先查处境 · S-P</b><span>岗位是否要求即时回复？这些问题帮助区分假设，单凭停笔无法确定原因。</span><span class="ref">02-A-16 §5.2</span></div>
+                </section>
+                <details>
+                    <summary>建构沿革与原文导读</summary>
+                    <p>两份原文从 N-S-R（需要、结构、实现）出发，经 M-R-P（模块、控制环、剧本）引出状态与操作语法。这里把 M-R-P 作为早期建构的脚手架，直接从任务差异讨论状态和操作。</p>
+                    <p>仅凭 N-S-R 推不出六个模块和七类属性。怎样划分功能、怎样描述状态、两者能否交叉使用，都需分别论证。控制环和剧本能否帮助预测纠错与策略切换，仍待检验。</p>
+                </details>
+                <div class="sources">
+                    <div class="links"><a href="../downloads/#a17">架构论证概要 <span aria-hidden="true">↗</span></a><a href="../downloads/#a16">公理体系与核心架构 <span aria-hidden="true">↗</span></a></div>
+                    <span>仅示直接靶点，操作效果待检验。</span>
+                </div></article>
+        </section>
+
         <p class="section-intro">与 PMFS 并列的 <a href="../etfs/">ETFS · 环境转译语言</a> 描述外部处境。以过河为例，游泳能力属于个体状态，能否获得渡船服务取决于外部条件。<a href="../etfs/#fit">查看处境与状态如何适配</a>。</p>
 
         <!-- 一、M-R-D-S 内感架构 -->
         <h2 class="section-label" id="mrds"><i class="fas fa-cube" aria-hidden="true"></i> M-R-D-S 内感架构（状态坐标系）</h2>
-        <p class="section-intro">M-R-D-S 是 INTRE 描述心理系统<strong>内部状态</strong>的诊断语法。完整 42 维坐标系：<strong>6 模块（M） × 7 维度（R-D-S）</strong>，状态向量 Ψ ∈ ℝ⁴²。</p>
+        <p class="section-intro">M-R-D-S 描述心理系统的<strong>内部状态</strong>。<strong>6 个模块（M）与 7 类属性（R-D-S）</strong>交叉形成 42 个功能位置。每个坐标用一个实数表示时，状态向量 Ψ ∈ ℝ⁴²。</p>
 
         <h3>1.1 六功能模块（M1-M6）</h3>
         <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
@@ -206,18 +292,18 @@
 
         <!-- 二、G-M-A-R 操作架构 -->
         <h2 class="section-label" id="gmar"><i class="fas fa-sliders-h" aria-hidden="true"></i> G-M-A-R 操作架构</h2>
-        <p class="section-intro">G-M-A-R 是 INTRE 的<strong>操作语法</strong>——四类算子（GATE / MODULATE / ALIGN / RELINK）回答"针对这个状态，能做什么"。各操作有严格的<strong>靶点合法性矩阵</strong>，非任意对应。完整定义、靶点矩阵、D→R→S 干预序列、组合规则见专项文档 <strong>01-M-08 L0-G-M-A-R 操作语法</strong>。</p>
+        <p class="section-intro">G-M-A-R 规定四类算子可以直接改变哪些属性。<a href="../downloads/#a16">下载《公理体系与核心架构》</a>，见 §5.2 靶点合法性矩阵。组合规则与干预序列见 <strong>01-M-08 L0-G-M-A-R 操作语法</strong>。</p>
 
         <div class="grid-4">
             <div class="op-card">
                 <h3><i class="fas fa-door-open" aria-hidden="true"></i> GATE · 门控</h3>
                 <p class="op-detail">通道开关：启动、抑制或重定向目标进程。调节激活阈值，不改变进程内容。</p>
-                <p class="op-target">直接合法靶点：DSP-F / DSP-B / 运行中的 STR-S 序列</p>
+                <p class="op-target">直接合法靶点：DSP-F / DSP-B / 既有序列 STR-S 的激活面</p>
             </div>
             <div class="op-card">
-                <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> MODULATE · 调节</h3>
+                <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> MODULATE · 调制</h3>
                 <p class="op-detail">数量调节：注入或节约能量，改变资源存量水平与可用性。</p>
-                <p class="op-target">直接合法靶点：RES-D（唯一直接合法）</p>
+                <p class="op-target">直接合法靶点：RES-D（调度资源）</p>
             </div>
             <div class="op-card">
                 <h3><i class="fas fa-arrows-spin" aria-hidden="true"></i> ALIGN · 校准</h3>

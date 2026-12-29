@@ -59,7 +59,7 @@ python tools/sync_shared.py
 
 ## 许可（重要）
 
-`INTRE Signature Display` 与 `assets/logo.svg` 使用同一组自绘轮廓。`INTRE Signature Text` 调整了小尺寸下的笔画粗细与间距。两者仅用于 INTRE 字标。
+`INTRE Signature Display` 与 `assets/logo.svg` 使用同一组自绘轮廓。`INTRE Signature Text` 与大标题采用相同的字形和间距。R 右侧转折点与 E 中横中心均位于字高的 51%。两者仅用于 INTRE 字标。
 
 其余四个字族都是 SIL OFL 1.1。全文见仓库根目录 `licenses/` 下的
 `Inter.txt`、`JetBrainsMono.txt`、`JosefinSans.txt`、`NotoSerifSC.txt`。

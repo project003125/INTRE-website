@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Small plates for the ten essays. Use the paper and ink of the reading theme. -->
+  <symbol id="journey" viewBox="0 0 158 102">
+    <circle cx="104" cy="34" r="22" stroke="var(--ochre)" opacity=".5"/>
+    <circle cx="104" cy="34" r="11" fill="var(--sun)" stroke="var(--ochre)"/>
+    <path d="M9 62 43 31 61 48 84 24 117 56 129 45 151 66" opacity=".5"/>
+    <path d="M8 70 49 43 66 57 95 37 124 58 139 57 153 66M32 55l18-5 5 6 7-2M75 51l19-6 3 7 6-3 9 1"/>
+    <path d="M3 77 37 62 54 67 71 62 87 67 113 55 129 68 151 66 154 77" fill="currentColor" fill-opacity=".09"/>
+    <path d="M104 63c-12 5-45 7-43 10s47 1 47 6-29 7-35 14M100 63c-13 5-48 6-47 11s39 3 38 6-32 5-44 12" stroke="var(--ochre)" stroke-width="1.8"/>
+    <path d="M8 80h33m-20 5h28m76-6h19m-41 7h28M19 36h17m-8-5h14m82-1h11" opacity=".6"/>
+  </symbol>
+  <symbol id="balance" viewBox="0 0 158 102">
+    <g transform="translate(79 51)">
+      <circle r="43" stroke-dasharray="1 5" opacity=".7"/><circle r="34" opacity=".6"/>
+      <path d="M-62 0H62M0-47V47" opacity=".7"/>
+      <path d="M-27-21 26 19M-26 21 27-20" stroke-dasharray="2 4"/>
+      <ellipse rx="55" ry="17" transform="rotate(-18)" stroke="var(--ochre)"/>
+      <path d="M-41 26-8-7 41-26 9 7Z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M-41 26 0 0 41-26 9 7Z" fill="currentColor" fill-opacity=".3"/>
+      <circle r="6" fill="var(--sun)" stroke="var(--ochre)"/><circle cx="33" cy="-24" r="3.7" fill="var(--ochre)" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="growth" viewBox="0 0 158 102">
+    <circle cx="80" cy="48" r="38" stroke-dasharray="1 4" opacity=".5"/>
+    <circle cx="99" cy="25" r="15" fill="var(--sun)" stroke="var(--ochre)"/>
+    <path d="M80 84Q83 48 67 21M78 68Q62 53 39 45M79 55Q90 41 104 35M80 74Q97 61 122 53"/>
+    <path d="M77 55Q92 27 56 10Q50 38 77 55ZM74 65Q72 36 28 41Q44 69 74 65ZM81 73Q95 43 133 50Q109 77 81 73Z" fill="currentColor" fill-opacity=".1"/>
+    <path d="M46 81Q79 75 111 81M26 85H132M47 90H93M100 90h10" opacity=".65"/>
+  </symbol>
+  <symbol id="city" viewBox="0 0 158 102">
+    <circle cx="80" cy="42" r="32" stroke-dasharray="2 4" opacity=".6"/>
+    <path d="M9 81h140M19 80V56l17-7v32m0-27V35l19-9v55m0-23 18-8v31m12 0V21l18 9v50m0-23 15-13v37m0-20 19-6v26"/>
+    <path d="M44 44v29m5-36v36m43-41v41m5-38v38M24 61h6m-6 7h6m93-2h8m-8 6h8M31 88h90" opacity=".6"/>
+    <path d="M18 40Q72-8 138 38" stroke="var(--ochre)"/><circle cx="68" cy="19" r="6" fill="var(--sun)" stroke="var(--ochre)"/>
+  </symbol>
+  <symbol id="horizon" viewBox="0 0 158 102">
+    <path d="M15 61h128M38 60a41 41 0 0 1 82 0M48 60a31 31 0 0 1 62 0" stroke-dasharray="2 4"/>
+    <path d="M61 60a18 18 0 0 1 36 0Z" fill="var(--sun)" stroke="var(--ochre)"/>
+    <path d="M10 68h138M23 74h106M37 80h79M57 86h42M18 47l40-15 11-18 5 18 52 15" opacity=".55"/>
+    <path d="M79 12v33M68 67h21m-25 7h24m-17 6h23m-18 6h6" stroke="var(--ochre)" stroke-width="2"/>
+  </symbol>
+  <symbol id="book" viewBox="0 0 158 102">
+    <path d="M12 36v43q36-9 67 7 31-16 67-7V36M18 30v43q34-6 61 13 27-19 61-13V30"/>
+    <path d="M24 66V23q29-1 55 17 26-18 55-17v43q-32 0-55 20-23-20-55-20ZM79 40v46" fill="currentColor" fill-opacity=".07"/>
+    <path d="M33 34q20 1 36 11M33 43q20 1 36 11M33 52q20 1 27 7" opacity=".65"/>
+    <circle cx="111" cy="41" r="22" fill="var(--sun)" fill-opacity=".4" stroke="var(--ochre)"/>
+    <path d="m126 57 19 19m-16-22 19 19M94 44l10-7 8 8 13-14" stroke="var(--ochre)" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="polygon" viewBox="0 0 158 102">
+    <circle cx="79" cy="51" r="42" opacity=".6"/>
+    <path d="M79 9 115 30V72L79 93 43 72V30ZM43 30h72L79 93Z" fill="currentColor" fill-opacity=".06"/>
+    <path d="M79 9 115 72H43Z" stroke="var(--ochre)" stroke-width="1.8"/>
+    <path d="M13 51h132m-66-42v84" stroke-dasharray="1 4"/>
+    <circle cx="79" cy="9" r="4" fill="var(--sun)" stroke="var(--ochre)"/>
+  </symbol>
+  <symbol id="curves" viewBox="0 0 158 102">
+    <path d="M21 10v73h121M26 77Q42 28 120 24" stroke-width="1.9"/>
+    <path d="M26 77Q43 22 128 66" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M42 14v68m21-68v68m21-68v68m21-68v68m21-68v68M21 25h112M21 44h112M21 63h112" opacity=".25"/>
+    <circle cx="120" cy="24" r="6" fill="var(--sun)" stroke="var(--ochre)"/>
+  </symbol>
+  <symbol id="fork" viewBox="0 0 158 102">
+    <path d="M16 50h38c20 0 12-27 32-27h46M16 50h38c20 0 12 27 32 27h46M54 50h76" stroke-width="1.8"/>
+    <circle cx="54" cy="50" r="30" stroke-dasharray="2 4" opacity=".55"/>
+    <g fill="var(--paper)"><circle cx="16" cy="50" r="5"/><circle cx="132" cy="23" r="6"/><circle cx="132" cy="50" r="6"/><circle cx="132" cy="77" r="6"/></g>
+    <circle cx="54" cy="50" r="6" fill="var(--sun)" stroke="var(--ochre)"/>
+  </symbol>
+  <symbol id="mountain" viewBox="0 0 158 102">
+    <circle cx="75" cy="49" r="40" stroke-dasharray="1 4" opacity=".6"/>
+    <circle cx="55" cy="33" r="14" stroke="var(--ochre)" fill="var(--sun)"/>
+    <path d="M7 79 48 45 69 63M94 64 114 40 151 79H7M30 79 84 20 128 79Z" fill="currentColor" fill-opacity=".06"/>
+    <path d="m30 79 40-25 14-34-5 31 19 17 8-15M23 86h112m-99 6h62"/>
+    <path d="m66 40 11 3 11-6 14 8" stroke="var(--ochre)"/>
+  </symbol>
+</svg>

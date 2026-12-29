@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="422" height="100" viewBox="0 0 422 100" role="img" aria-label="INTRE">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="100" viewBox="0 0 448 100" role="img" aria-label="INTRE">
   <title>INTRE</title>
   <g fill="#091d48" fill-rule="evenodd">
-    <path d="M0 0H12V100H0Z"/>
-    <path d="M37 100V0H49L107 77V0H119V100H107L49 23V100Z"/>
-    <path d="M138 0H220V12H138Z M173 18H185V100H173Z"/>
-    <path d="M239 100V0H274C292 0 305 8.68 305 23.45C305 32.175 299 38.9 289 44.4L277 51L321 100H305L267 56.5L251 65.3V100Z M251 12V51.6L283.2 33.9C289.7 30.3 293 28.175 293 23.45C293 16.38 285 12 274 12Z"/>
-    <path d="M348 0H422V12H348Z M348 45H411V57H348Z M348 88H422V100H348Z"/>
+    <path transform="translate(0 0)" d="M0 0H12V100H0Z"/>
+    <path transform="translate(40 0)" d="M0 100V0H12.3L75.5 78.6V0H88V100H75.5L13 23V100Z"/>
+    <path transform="translate(149.5 0)" d="M0 0H93.5V12.2H0Z M42 19.6H54.6V100H42Z"/>
+    <path transform="translate(264.5 0)" d="M0 100V0H39C60 0 73.5 9.5 73.5 24.4C73.5 38.8 61.5 45 41.5 55.2L73.3 100H58.4L30 61L13 70.2V100Z M13 12.2V55.9L54.5 34.2C58.4 32.1 60.5 29 60.5 24.4C60.5 16.9 52.3 12.2 39 12.2Z"/>
+    <path transform="translate(363 0)" d="M0 0H84.4V12.1H0Z M.5 43.5H77.4V55.4H.5Z M.5 87.8H85V100H.5Z"/>
   </g>
 </svg>

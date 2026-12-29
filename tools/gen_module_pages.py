@@ -136,13 +136,13 @@ def build(key, mod, prev_mod, next_mod):
     <meta property="og:title" content="%(key)s %(name)s · 模块定义 · INTRE">
     <meta property="og:description" content="%(name)s模块的完整定义与七格状态层（Preview v0.10.4）。">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=05a1dacc">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=d0323510">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/pmfs/%(key_l)s/">
-    <link rel="icon" href="../../assets/favicon-16.png?v=cffba59f" sizes="16x16" type="image/png">
-    <link rel="icon" href="../../assets/favicon.png?v=2930fccf" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=9b4d1290">
-    <link rel="stylesheet" href="../../shared/fonts.css?v=cbc59a2c">
+    <link rel="icon" href="../../assets/favicon-16.png?v=4b27a8dd" sizes="16x16" type="image/png">
+    <link rel="icon" href="../../assets/favicon.png?v=7ca6f3ec" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=fad09997">
+    <link rel="stylesheet" href="../../shared/fonts.css?v=4ae5db61">
     <link rel="stylesheet" href="../../shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="../../shared/brand.css?v=2dd1a888">
     <link rel="stylesheet" href="../../shared/components.css?v=fe2e8fa6">

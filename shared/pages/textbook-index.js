@@ -3,20 +3,19 @@
   const links = Array.from(document.querySelectorAll('.book-parts a'));
   const parts = links.map(link => document.getElementById(link.hash.slice(1)));
   const rail = document.querySelector('.book-parts');
-  const picker = document.createElement('select');
-  picker.setAttribute('aria-label', '跳转到篇或附录');
-  parts.forEach((part, i) => {
-    const heading = part.querySelector('h2').cloneNode(true);
+  const directory = rail.closest('.book-directory');
+  const items = links.map((a,i) => {
+    const heading = parts[i].querySelector('h2').cloneNode(true);
     heading.querySelector('small').remove();
-    const title = Array.from(heading.childNodes, node => node.textContent).join(' · ');
-    picker.add(new Option(title, links[i].hash));
+    const code = heading.querySelector('span')?.textContent || a.querySelector('span').textContent;
+    const title = a.textContent.replace(a.querySelector('span').textContent, '').trim();
+    return {href:a.hash, code, title};
   });
-  picker.addEventListener('change', () => {
-    document.querySelector('.book-intro').open = false;
-    if (location.hash !== picker.value) location.hash = picker.value;
-    else document.querySelector(picker.value).scrollIntoView();
+  const picker = window.IntreIndex({
+    host:directory, name:'全书目录', kind:'parts', items,
+    beforeOpen:() => { directory.querySelector('.book-intro').open = false; }
   });
-  rail.append(picker);
+  rail.after(picker.trigger);
   let current, pending;
   function update() {
     pending = false;
@@ -27,7 +26,8 @@
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = parts.length - 1;
     if (current === links[active]) return;
-    picker.selectedIndex = active;
+    const item = items[active];
+    picker.update(active, item.code + ' · ' + item.title);
     if (current) current.removeAttribute('aria-current');
     current = links[active];
     current.setAttribute('aria-current', 'location');

@@ -32,22 +32,22 @@
     placeTrail();
     wide.addEventListener('change', placeTrail);
 
-    // Narrow screens keep both the chapter drawer and a native section index.
+    // Reuse the complete section names; the narrow header only abbreviates the trigger.
     const links = [...document.querySelectorAll('#tocSidebarList a')];
     if (!links.length) return;
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-    const picker = document.createElement('select');
-    picker.className = 'folio-picker';
-    picker.setAttribute('aria-label', '跳转到本页小节');
-    picker.add(new Option('本页目录', ''));
-    picker.options[0].disabled = true;
-    links.forEach(link => picker.add(new Option(link.title, link.hash)));
-    bar.querySelector('.back-link').after(picker);
-    picker.addEventListener('change', () => {
-      if (location.hash === picker.value) sections[picker.selectedIndex - 1].scrollIntoView();
-      else location.hash = picker.value;
+    const picker = window.IntreIndex({
+      host:bar, name:'本页目录', kind:'sections',
+      items:links.map(a => {
+        const label = a.title || a.textContent.trim();
+        const parts = label.match(/^((?:[A-Q]|\d+)(?:\.\d+)+)\s+(.+)$/);
+        return {href:a.hash, code:parts ? parts[1] : '·',
+          title:parts ? parts[2] : label};
+      })
     });
-
+    bar.querySelector('.back-link').after(picker.trigger);
+    picker.update(-1, '本页目录');
+    let current = 0;
     let pending = false;
     function sync() {
       pending = false;
@@ -57,7 +57,10 @@
       sections.forEach((heading, i) => {
         if (heading.getBoundingClientRect().top <= limit) active = i + 1;
       });
-      if (picker.selectedIndex !== active) picker.selectedIndex = active;
+      if (active !== current) {
+        current = active;
+        picker.update(active - 1, active ? links[active-1].title : '本页目录');
+      }
     }
     function schedule() {
       if (!pending) requestAnimationFrame(sync);

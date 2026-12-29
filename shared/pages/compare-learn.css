@@ -1414,3 +1414,19 @@ button.meta-pill:hover { border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion:reduce) {
   .chapter.active {animation:none}
 }
+
+@media screen and (max-width:760px) {
+  .topbar .top-actions {gap:0}
+  .top-actions .icon-btn,.drawer-head .icon-btn {min-width:42px;height:44px;padding:0;border:0;background:none}
+  .top-actions .icon-btn svg,.drawer-head .icon-btn svg {width:18px;height:18px}
+  .top-actions .progress-ring {margin-inline:4px}
+}
+@media screen and (max-width:374px) {
+  .topbar {gap:4px;padding-inline:8px}
+  .topbar .brand {gap:6px;flex-shrink:0}
+  .topbar .brand-mark {width:24px;height:24px}
+  .topbar .brand-text b {font-size:14px}
+}
+@media screen and (max-width:339px) {
+  .topbar .brand-mark {display:none}
+}

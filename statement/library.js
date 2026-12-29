@@ -5,7 +5,6 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const entries = all('#essay-list li');
   const topics = all('.topic-links a');
-  const picker = one('#topic-select');
   const headings = all('.topic-note');
   const questions = one('#questions');
   const preface = one('#preface');
@@ -32,11 +31,19 @@
     total.textContent = count;
     total.setAttribute('aria-label', count + ' 篇');
     a.append(total);
-    const label = a.querySelector('span').textContent;
-    picker.add(new Option((id === '0' ? '' : a.querySelector('em').textContent + '　') + label, id));
   }
-  one('.topic-mobile').hidden = false;
-  collection.classList.add('has-picker');
+  const picker = window.IntreIndex?.({
+    host:one('.collection-heading'), kind:'topics', name:'选择主题',
+    items:topics.map(a => ({
+      title:a.querySelector('span').textContent,
+      code:a.querySelector('em')?.textContent || '', href:a.hash
+    })),
+    choose:index => choose(topics[index].dataset.topic)
+  });
+  if (picker) {
+    one('#collection-name').append(picker.trigger);
+    collection.classList.add('has-picker');
+  }
   function compact(on) {
     collection.classList.toggle('compact', on);
     toggle.setAttribute('aria-expanded', String(!on));
@@ -55,8 +62,8 @@
       if (a === selected) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     }
-    picker.value = id;
-    one('#collection-name').textContent = label;
+    picker?.update(topics.indexOf(selected), label);
+    one('#collection-name strong').textContent = label;
     one('#collection-size').textContent = counts.get(id) + ' 篇';
     for (const note of headings) note.hidden = note.id !== route(id).slice(1);
     for (const entry of entries) {
@@ -111,7 +118,6 @@
   function normalClick(e) {
     return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
   }
-  picker.addEventListener('change', () => choose(picker.value));
   collection.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a || !normalClick(e)) return;
@@ -127,6 +133,7 @@
     const topic = topics.find(a => a.hash === location.hash);
     const anchor = document.getElementById(location.hash.slice(1));
     const id = topic ? topic.dataset.topic : '0';
+    picker?.close(false);
     if (current !== id) render(id);
     if (saved && saved.id === id) {
       preface.open = saved.intro;

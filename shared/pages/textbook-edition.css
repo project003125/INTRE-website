@@ -71,7 +71,6 @@
 @media screen and (max-width:960px) {
   #main-content .book-directory { gap:8px; }
   #main-content .book-parts { min-width:0; }
-  #main-content .book-directory select { width:100%; font-size:var(--text-sm); }
   #main-content .book-part h2 { font-size:var(--text-lg); padding-inline:0; }
   #main-content .book-entry { padding:16px 2px; }
 }
@@ -120,7 +119,6 @@
     flex:none; display:inline-flex; align-items:center; min-height:44px; color:var(--link);
   }
   .book-reader .page-header a:hover { text-decoration:underline; text-underline-offset:.2em; }
-  .book-reader .folio-picker { display:none; }
   .book-reader #main-content h1.chapter-title {
     position:relative; isolation:isolate; margin:0 calc(-1 * var(--measure)) 32px; padding:36px var(--measure) 40px;
     color:white; background:linear-gradient(112deg,var(--edition-navy),var(--book-dusk) 70%,var(--color-navy-700));
@@ -211,12 +209,6 @@
   .book-reader .page-header .breadcrumb { display:none; }
   .book-reader .breadcrumb-list { min-height:40px; padding:6px var(--measure); }
   .book-reader .page-header-inner { min-height:46px; padding:0; gap:8px; }
-  .book-reader .folio-picker {
-    display:block; width:min(50%,20rem); min-width:0; min-height:44px;
-    background:transparent; color:var(--link); font:600 var(--text-sm)/1.5 var(--font-body);
-    border:none; padding-inline:0; text-overflow:ellipsis;
-  }
-  .book-reader .folio-picker option { background:var(--sheet); color:var(--ink); }
   .book-reader #main-content :is(h2,h3) { scroll-margin-top:calc(var(--nav-edge) + 68px); }
   .book-reader #main-content h1.chapter-title { font-size:var(--text-xl); padding-block:24px 28px; margin-bottom:24px; }
   .book-reader #main-content h2 { font-size:var(--text-lg); }
@@ -229,11 +221,9 @@
   body.book-reader { --nav-edge:97px; }
   .book-reader #sidebarToggle { padding:0; gap:5px; min-width:0; }
   .book-reader #main-content h1.chapter-title::after { opacity:.10; }
-  .book-reader .folio-picker { max-width:calc(100% - 174px); }
 }
 @media screen and (max-width:360px) {
   .book-reader #sidebarToggle svg { display:none; }
-  .book-reader .folio-picker { max-width:calc(100% - 150px); }
 }
 @media (prefers-reduced-motion:reduce) {
   #main-content .book-entry, #main-content .book-entry::after, .book-reader #sidebarDrawer { transition:none; }

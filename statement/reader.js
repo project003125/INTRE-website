@@ -17,6 +17,15 @@ function mode(off){document.body.classList.toggle('hide',off);$('#mode').textCon
 try{mode(sessionStorage.getItem('intreStatementHide')==='1')}catch{}
 $('#mode').onclick=()=>{let off=!document.body.classList.contains('hide');mode(off);try{sessionStorage.setItem('intreStatementHide',off?'1':'0')}catch{}};
 const menu=$('#statement-menu');
+menu.addEventListener('click', e => {
+ if(e.target.closest('a') && !e.ctrlKey && !e.metaKey && !e.shiftKey) menu.open=false;
+});
+menu.addEventListener('toggle', () => {
+ if(!menu.open || innerWidth>760) return;
+ const panel=menu.querySelector('.statement-list');
+ const room=innerHeight-panel.getBoundingClientRect().bottom-14;
+ if(room<0) window.scrollBy({top:-room,behavior:'instant'});
+});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}

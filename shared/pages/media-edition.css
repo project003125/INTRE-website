@@ -120,3 +120,41 @@
   #main-content.mm-main .folio-cave {margin-inline:0}
   #main-content.mm-main .folio-cave .mm-eyebrow {max-width:65%;letter-spacing:.03em}
 }
+
+@media screen and (max-width:760px) {
+  [data-edition="script"] summary {min-height:44px;padding-block:11px;line-height:1.6}
+  [data-edition="cinema"] #hud {
+    display:grid;grid-template-columns:repeat(5,44px) minmax(0,1fr);
+    grid-template-rows:44px 44px;gap:0;box-sizing:border-box;
+    height:calc(100px + env(safe-area-inset-bottom));
+    padding:4px 12px calc(8px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,#070b10 40%);
+  }
+  [data-edition="cinema"]:has(#start:not(.gone)) #hud {visibility:hidden}
+  [data-edition="cinema"] #hud button {
+    width:44px;height:44px;border:0;background:none;font-size:18px;
+  }
+  [data-edition="cinema"] #hud button:is(:active,:focus-visible) {background:#ffffff14}
+  [data-edition="cinema"] #hud #btnPlay {color:var(--amber2);font-size:16px}
+  [data-edition="cinema"] #track {grid-row:1;grid-column:1/6;height:44px;justify-content:center;margin:0 8px 0 3px}
+  [data-edition="cinema"] #parts .part {font-size:11px;letter-spacing:0}
+  [data-edition="cinema"] #parts .part b {letter-spacing:0;margin:0}
+  [data-edition="cinema"] #chap {
+    grid-area:1/6;min-width:0;font-size:12px;letter-spacing:.01em;
+    text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  }
+  [data-edition="cinema"] #time {grid-area:2/6;min-width:0;font-size:clamp(10px,3vw,13px);letter-spacing:0;white-space:nowrap}
+  [data-edition="cinema"] #subs {bottom:calc(110px + env(safe-area-inset-bottom))}
+  [data-edition="cinema"] #subs span {font-size:15px;letter-spacing:.015em}
+  [data-edition="cinema"] #tip {bottom:calc(104px + env(safe-area-inset-bottom));max-width:85vw}
+  [data-edition="cinema"] #start {padding-bottom:12svh;gap:12px}
+  [data-edition="cinema"] #startAsset {min-height:44px;background:none;border:0}
+  [data-edition="cinema"] #asset {padding:14px}
+  [data-edition="cinema"] #asset .acard {padding:22px 18px;border-radius:14px}
+  [data-edition="cinema"] #assetClose {width:44px;height:44px;top:8px;right:8px;border:0;background:none;font-size:20px}
+  [data-edition="cinema"] #asset .acard h2 {padding-right:30px}
+  [data-edition="cinema"] .gx-dock[data-open=false] {top:53px;right:12px;bottom:auto}
+}
+@media screen and (max-width:344px) {
+  [data-edition="cinema"] #hud {padding-inline:6px}
+}

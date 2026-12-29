@@ -23,3 +23,32 @@
 @media (max-width: 530px) {
     .calculator :is(select,button) { width: 100%; }
 }
+
+.calculator {border-radius:14px}
+.calculator button {border-radius:8px;min-width:6rem}
+.calculator [hidden] {display:none}
+.metric-options {
+    flex:1 1 18rem;
+    min-width:0;
+    margin:0;
+    border:0;
+    padding:0;
+}
+.metric-options legend {padding:0;margin-bottom:.5rem;font-weight:600}
+.metric-options label {
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    padding:.5rem .7rem;
+    line-height:1.6;
+    font-size:.9375rem;
+    border-radius:8px;
+    min-height:44px;
+    cursor:pointer;
+}
+.metric-options label:has(:checked) {background:var(--paper-chip,var(--bg-surface));color:var(--link);font-weight:550}
+.metric-options input {flex:none;margin:0;width:16px;height:16px;accent-color:var(--link)}
+@media (max-width:530px) {
+    .calculator {padding:.8rem}
+    .metric-options label {padding-inline:.4rem;font-size:14px}
+}

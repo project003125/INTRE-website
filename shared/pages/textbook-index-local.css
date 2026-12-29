@@ -102,12 +102,15 @@ html[data-theme=dark] #main-content.book-index {
   }
   .book-directory:has(.book-intro[open]) { align-items: start; max-height: calc(100svh - var(--nav-offset)); overflow: auto }
   #main-content .book-parts { flex-direction: row; overflow: auto; scrollbar-width: thin }
-  #main-content .book-parts:has(select) a { display: none }
-  .book-directory select {
-    min-width: 0; max-width: 100%; padding: 0 4px 0 0; height: 44px; color: var(--accent);
-    font: 700 15px var(--font-body); background: transparent; border: 0;
+  .book-intro summary {
+    display:flex;align-items:center;gap:8px;list-style:none;
   }
-  .book-directory option { background: var(--page); color: var(--ink) }
+  .book-intro summary::-webkit-details-marker {display:none}
+  .book-intro summary::after {
+    content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .book-intro[open] summary::after {transform:translateY(2px) rotate(225deg)}
   .book-intro { margin: 0; padding: 0; flex: none; border: none }
   .book-intro summary { min-height: 44px; padding: 10px 0; line-height: 24px }
   .book-intro[open] p { width: 91vw; margin: 6px 0 12px; margin-left: calc(100% - 91vw) }
@@ -135,10 +138,8 @@ html[data-theme=dark] #main-content.book-index {
   .book-entry .book-number { font-size: 14px }
   .book-entry .ch-desc { font-size: 14px }
   .book-appendices { grid-template-columns: 1fr }
-  .book-directory select { font-size: 14px }
 }
 
-@media (min-width: 961px) { .book-directory select { display: none } }
 
 @media (max-width: 679px) { #main-content.book-index { --nav-offset: 97px } }
 @media (max-width: 360px) {

@@ -85,3 +85,6 @@ table.gd-index th:nth-child(2),table.gd-index td:nth-child(2){width:52%;}
 .ds-li { margin: 0 0 6px; }
 .ds-li--end { margin: 0; }
 .ds-pre { margin: 0; }
+@media screen and (max-width:760px) {
+  .gd-bar button {min-height:44px;border-radius:9px;font-size:13px;letter-spacing:0}
+}

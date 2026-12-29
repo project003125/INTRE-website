@@ -68,7 +68,6 @@ html[data-theme=dark] #main-content .topic-links a[aria-current] {background:#1e
 #main-content .topic-links a:focus-visible {outline-offset:-2px;outline-color:var(--ochre)}
 .collection-rail .full-guide {display:flex;justify-content:space-between;gap:8px;margin-top:20px;padding:18px 14px 8px;
   font-size:14px;color:var(--link);border-top:1px solid var(--border-subtle)}
-.topic-mobile {display:none}
 .collection-main {min-width:0}
 #main-content .collection-heading {
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -148,20 +147,17 @@ html[data-theme=dark] #main-content .topic-links a[aria-current] {background:#1e
   .collection-rail {position:static;border:0;padding:0;margin-bottom:20px;max-height:none}
   .topic-links {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
   .topic-links a:first-child {margin:0}
-  .topic-mobile {
-    display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--paper);
-    position:sticky;top:var(--nav-edge);z-index:6;padding-block:12px;border-bottom:1px solid var(--border-subtle);
+  #main-content .collection-heading {
+    position:sticky;top:var(--nav-edge);z-index:8;
+    background:var(--paper);padding:8px 0;
+    border-bottom:1px solid var(--border-subtle);gap:8px;
   }
-  .topic-mobile label {font-size:14px;color:var(--ink-muted);white-space:nowrap}
-  .topic-picker {position:relative;width:clamp(185px,58%,260px);min-width:0}
-  .topic-picker svg {position:absolute;right:10px;top:calc(50% - 10px);color:var(--link);pointer-events:none}
-  #topic-select {appearance:none;width:100%;font:550 16px/1.5 var(--font-body);padding:9px 32px 9px 12px;
-    color:var(--ink-strong);background:var(--paper-card);border:1px solid var(--border-subtle);border-radius:9px;min-height:44px}
-  .collection-main {padding-top:21px}
-  #main-content .collection-heading {padding-bottom:8px;gap:8px}
-  .collection-title {gap:4px 10px}
-  #main-content #collection-name {font-size:23px}
+  #main-content .has-picker #collection-name strong {display:none}
+  .collection-title {gap:4px 10px;align-items:center}
+  #main-content #collection-name {display:flex;align-items:center;font-size:21px}
   #collection-size,#summary-switch {font-size:13px}
+  #summary-switch {min-height:44px;gap:5px}
+  #summary-switch svg {display:inline-block;width:16px}
   #main-content .collection .topic-note {padding:2px 0 2px 15px;margin-block:22px 8px}
   #main-content .collection .topic-note p {font-size:15px}
   #main-content .essay-link {padding-block:22px}
@@ -189,7 +185,7 @@ html[data-theme=dark] #main-content .topic-links a[aria-current] {background:#1e
   .collection .entry-arrow {display:none}
   .compact .entry-meta {padding-right:4px}
   #main-content .compact .essay-link h3 {max-width:none}
-  #summary-switch svg {display:none}
+  #summary-switch svg {width:15px}
 }
 @media (max-width:386px) {
   .entry-meta {font-size:11.5px;column-gap:7px;padding-right:56px}
@@ -200,7 +196,7 @@ html[data-theme=dark] #main-content .topic-links a[aria-current] {background:#1e
   #main-content #collection-name {font-size:21px}
 }
 @media print {
-  .collection-rail,.topic-mobile,#summary-switch,#preface:not([open]),.entry-arrow {display:none!important}
+  .collection-rail,#summary-switch,#preface:not([open]),.entry-arrow {display:none!important}
   #main-content .collection {display:block}
   #essay-list li {break-inside:avoid}
 }
@@ -219,7 +215,7 @@ html:has(.statement-library) {scroll-behavior:auto}
 #main-content.statement-library #contents {scroll-margin-top:calc(var(--nav-edge) + 22px)}
 #main-content.statement-library .collection .topic-note[id] {scroll-margin-top:calc(var(--nav-edge) + 130px)}
 @media (max-width:760px) {
-  #main-content.statement-library .collection .topic-note[id] {scroll-margin-top:calc(var(--nav-edge) + 162px)}
-  #main-content.statement-library #contents {scroll-margin-top:calc(var(--nav-edge) + 69px)}
+  #main-content.statement-library .collection .topic-note[id] {scroll-margin-top:calc(var(--nav-edge) + 82px)}
+  #main-content.statement-library #contents {scroll-margin-top:calc(var(--nav-edge) + 4px)}
   #main-content.statement-library #questions {scroll-margin-top:calc(var(--nav-edge) + 80px)}
 }

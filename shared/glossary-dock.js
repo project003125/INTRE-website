@@ -8,7 +8,7 @@
   var base = self.src.replace(/[^/]*$/, '');          // …/shared/
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
 
-  var CSS_V = 'b306e2c3';
+  var CSS_V = 'b6b67738';
   var INDEX_V = '161dd521';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
@@ -111,7 +111,7 @@
     '</button>' +
     '<div class="gx-panel" id="gxPanel" role="region" aria-label="全站检索面板">' +
       '<div class="gx-head">' +
-        '<span class="gx-title">全站检索 · 可拖动</span>' +
+        '<span class="gx-title">全站检索<span class="gx-move-note"> · 可拖动</span></span>' +
         '<kbd class="gx-kbd">⌘K</kbd>' +
         '<button class="gx-close" type="button" aria-label="收起">×</button>' +
       '</div>' +
@@ -134,7 +134,7 @@
   var hint = dock.querySelector('.gx-hint');
   var KEY = 'intre-gx-dock';
   var TOUCH = !!(window.matchMedia && (matchMedia('(hover:none)').matches || matchMedia('(max-width:560px)').matches));
-  var HINT_IDLE = TOUCH ? '点按结果打开 · 拖动标题条可移位' : '↑↓ 选择 · ↵ 打开 · Esc 关闭';
+  var HINT_IDLE = TOUCH ? '拖动标题可移位' : '↑↓ 选择 · ↵ 打开 · Esc 关闭';
 
   function load() {
     try {
@@ -474,7 +474,7 @@
       ['left','right','top','bottom'].forEach(function (key) { dock.style[key] = ''; });
     }
     if (on && focus) search.focus({ preventScroll: true });
-    save({ open: on });
+    if (window.innerWidth > 760) save({ open: on });
   }
   var viewport = window.visualViewport;
   function syncViewport() {
@@ -532,9 +532,15 @@
   dock.style.visibility = 'hidden';
   whenCssReady(function () {
     applySaved();
-    setOpen(s.open === true, false);
-
+    setOpen(window.innerWidth > 760 && s.open === true, false);
   });
+  function dismissNarrowSearch() {
+    if (window.innerWidth <= 760 && dock.getAttribute('data-open') === 'true') setOpen(false, false);
+  }
+  document.addEventListener('pointerdown', function (event) {
+    if (!dock.contains(event.target)) dismissNarrowSearch();
+  }, true);
+  window.addEventListener('pagehide', dismissNarrowSearch);
   window.addEventListener('load', applySaved);
 
   var shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" fill="none">
+  <title>书页与观测轨迹</title>
+  <defs>
+    <g id="leaf">
+      <path d="M340 210Q255 149 148 190L31 287Q191 259 340 335Z" fill="#0c2849" stroke="#8eb5dc" stroke-width="2"/>
+      <path d="M340 325Q212 242 39 278L150 178Q253 145 340 207Z" fill="#0a1e3d" stroke="#dfb57c" stroke-width="1.5"/>
+      <path d="M340 317C250 251 171 226 53 259L155 165C236 147 300 179 340 206Z" fill="#122f5c" stroke="#b5daff"/>
+      <g stroke="#99c9f6" stroke-width=".9">
+        <path d="M340 223C284 174 227 156 140 179M340 238C271 178 196 177 123 195M340 254C267 190 191 184 109 208M340 270C269 206 175 195 96 220M340 286C260 222 172 205 80 234M340 302C253 237 181 215 67 247"/>
+        <path d="M340 321Q212 237 46 269M340 325Q205 246 40 274M340 328Q197 250 39 279M340 331Q194 255 34 283"/>
+      </g>
+      <g stroke="#91c5f9" stroke-opacity=".45">
+        <path d="M172 162 79 252M193 161 106 248M211 162 132 246M230 164 157 246M248 168 183 249M267 173 211 256M285 180 239 264M304 188 269 278M321 197 302 295"/>
+      </g>
+      <path d="M340 311C264 221 216 205 88 191L188 131Q265 128 340 203Z" fill="#1f4880" fill-opacity=".4" stroke="#84bcfb"/>
+      <path d="M340 311C270 226 210 189 126 110L213 85Q277 127 340 203Z" fill="#1f4880" fill-opacity=".2" stroke="#74b6ff" stroke-opacity=".7"/>
+      <path d="M340 311Q304 175 175 59M340 311Q296 178 100 149M340 311Q238 221 48 214" stroke="#9ad4ff" stroke-opacity=".5" stroke-dasharray="2 5"/>
+      <g fill="#f1c689"><circle cx="175" cy="59" r="2"/><circle cx="100" cy="149" r="2.7"/><circle cx="48" cy="214" r="2"/><circle cx="213" cy="85" r="2"/></g>
+    </g>
+  </defs>
+  <g stroke="#99ccff" stroke-opacity=".4">
+    <ellipse cx="340" cy="156" rx="239" ry="109" transform="rotate(-12 340 156)"/>
+    <ellipse cx="340" cy="156" rx="270" ry="91" transform="rotate(15 340 156)" stroke-dasharray="2 5"/>
+    <ellipse cx="340" cy="156" rx="149" ry="135"/>
+    <ellipse cx="340" cy="156" rx="156" ry="142" stroke-dasharray="1 6"/>
+  </g>
+  <use href="#leaf"/>
+  <use href="#leaf" transform="translate(680 0) scale(-1 1)"/>
+  <path d="M340 311V335" stroke="#eabe82" stroke-width="3"/>
+  <path d="M266 273 230 311 251 306 256 321 280 280" fill="#eabe82"/>
+</svg>

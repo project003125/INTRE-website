@@ -144,8 +144,7 @@
 
   select(0);
 
-  // A static, seeded field. The streamlines are decorative, not measured data.
-  // Only redraw after a change of size, never while the reader is scrolling.
+  // Separate the fixed sky from the moving current. Both are decorative.
   function drawSky(host) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -158,6 +157,54 @@
     const light = red ? '#fff1e7' : '#e4f4ff';
     const beam = red ? '#ff4060' : '#379bff';
     const main = host.querySelector('.atlas-main');
+
+    const river = canvas.cloneNode();
+    const flow = river.getContext('2d');
+    if (!flow) return;
+    canvas.after(river);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'sky-toggle';
+    toggle.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="rest" d="M5 4h3v12H5zM12 4h3v12h-3z"/><path class="play" d="M6 3 17 10 6 17Z"/></svg>';
+    host.prepend(toggle);
+    let frame = 0, previous = 0, time = 0, visible = true, draw;
+    let stopped = false;
+    try { stopped = localStorage.getItem('intre-sky') === 'paused'; } catch {}
+    function tick(now) {
+      const dt = now - previous;
+      if (dt >= 1000/60 - 1) {
+        time += Math.min(dt, 65)/1000;
+        previous = now;
+        draw(time);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      const paused = stopped || reduced.matches;
+      toggle.hidden = reduced.matches;
+      toggle.title = paused ? '播放星河' : '暂停星河';
+      toggle.setAttribute('aria-label', toggle.title);
+      toggle.classList.toggle('is-paused', paused);
+      host.classList.toggle('sky-paused', paused);
+      if (!paused && visible && !document.hidden && draw) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    toggle.addEventListener('click', () => {
+      stopped = !stopped;
+      try { localStorage.setItem('intre-sky', stopped ? 'paused' : 'flow'); } catch {}
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(main);
+    }
 
     function paint() {
       const w = host.clientWidth, h = main.offsetHeight;
@@ -213,7 +260,7 @@
         ctx.globalAlpha = (i%7 ? .13 : .31) * (1-.62*Math.abs(offset));
         ctx.stroke();
       }
-      const grains = Math.min(18000,w*11);
+      const grains = Math.min(10000,w*6);
       for (let i=0; i<grains; i++) {
         const t = rand();
         const spread = (rand()+rand()+rand()-1.5);
@@ -223,8 +270,55 @@
         ctx.globalAlpha = (.18+.67*r)*(1-Math.min(1,Math.abs(spread)));
         ctx.fillRect(w*t,y,.45+r,.45+r);
       }
+      // The same curve carries dust, travelling highlights and short, tangent trails.
+      // Speeds are in CSS pixels per second, independent of refresh rate.
+      const density = Math.min(1.5,ratio);
+      river.width = Math.round(w*density);
+      river.height = Math.round(h*density);
+      flow.setTransform(density,0,0,density,0,0);
+      const stars = Array.from({length:Math.min(2200,Math.round(w*2.15))}, (_,i) => {
+        const near = rand(), depth = near*near;
+        return { start:rand(), speed:(narrow ? 24 : 36) + (narrow ? 60 : 105)*depth,
+          lane:(rand()+rand()+rand()-1.5)*.84, size:.55+depth*1.35,
+          alpha:.26+.54*near, bright:i%39===0 };
+      });
+      const glow = document.createElement('canvas');
+      glow.width=glow.height=36;
+      const brush=glow.getContext('2d');
+      const halo=brush.createRadialGradient(18,18,0,18,18,18);
+      halo.addColorStop(0,light);
+      halo.addColorStop(.14,ice+'ce');
+      halo.addColorStop(.48,beam+'44');
+      halo.addColorStop(1,beam+'00');
+      brush.fillStyle=halo;
+      brush.fillRect(0,0,36,36);
+      draw = seconds => {
+        flow.clearRect(0,0,w,h);
+        flow.lineCap='round';
+        flow.strokeStyle=ice;
+        flow.fillStyle=light;
+        for (const s of stars) {
+          const t=(s.start+seconds*s.speed/w)%1;
+          const x=t*w, y=point(t,s.lane);
+          flow.globalAlpha=s.alpha;
+          if (s.bright) {
+            const tail=15*s.size/w;
+            flow.globalAlpha=.43;
+            flow.lineWidth=1;
+            flow.beginPath();
+            flow.moveTo(x,y);
+            flow.lineTo(x-tail*w,point(t-tail,s.lane));
+            flow.stroke();
+            flow.globalAlpha=.93;
+            flow.drawImage(glow,x-9,y-9,18,18);
+          }
+          flow.fillRect(x-s.size/2,y-s.size/2,s.size,s.size);
+        }
+      };
+      draw(time);
     }
     paint();
+    sync();
     if ('ResizeObserver' in window) new ResizeObserver(paint).observe(main);
     else window.addEventListener('resize', paint);
   }

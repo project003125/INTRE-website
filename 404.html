@@ -20,8 +20,9 @@
     <link rel="stylesheet" href="/INTRE-website/shared/components.css?v=f860d2f9">
         <link rel="stylesheet" href="/INTRE-website/shared/pages/404-local.css">
     <link rel="stylesheet" href="/INTRE-website/shared/folio.css?v=8a36af88">
+    <link rel="stylesheet" href="/INTRE-website/shared/pages/library-edition.css?v=3e6b169f">
 </head>
-<body>
+<body data-edition="missing">
     <main class="nf-main">
         <div class="nf-card">
             <img class="nf-art" src="/INTRE-website/assets/folio/missing.svg" alt="" decoding="async">
@@ -40,7 +41,8 @@
     </footer>
     <script>
         (function () {
-            var p = decodeURI(location.pathname).replace(/\/$/, '');
+            var p = location.pathname.replace(/\/$/, '');
+            try { p = decodeURI(p); } catch (err) { /* Keep the raw path. */ }
             document.getElementById('nf-path').textContent = p || '/';
             document.getElementById('nf-coord-path').textContent = p || '/';
         })();

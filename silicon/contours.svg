@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 400" preserveAspectRatio="none" fill="none" stroke="#ff9c9f">
+  <defs>
+    <path id="contour" d="M-100 238C158 -42 350 466 758 242S1256 82 1600 225"/>
+    <g id="bundle">
+      <use href="#contour"/>
+      <use href="#contour" transform="matrix(1 .008 0 1 0 -6)"/>
+      <use href="#contour" transform="matrix(1 .016 0 1 0 -12)"/>
+      <use href="#contour" transform="matrix(1 .024 0 1 0 -18)"/>
+    </g>
+  </defs>
+  <g stroke-width=".8" opacity=".52">
+    <use href="#bundle"/>
+    <use href="#bundle" transform="matrix(1 .032 0 1 0 -24)"/>
+    <use href="#bundle" transform="matrix(1 .064 0 1 0 -48)"/>
+    <use href="#bundle" transform="matrix(1 .096 0 1 0 -72)"/>
+    <use href="#bundle" transform="matrix(1 .128 0 1 0 -96)"/>
+    <use href="#bundle" transform="matrix(1 .16 0 1 0 -120)"/>
+  </g>
+  <use href="#contour" transform="matrix(1 .192 0 1 0 -144)" stroke="#ffd6a7" stroke-width="1.2"/>
+  <path d="M-35 353C430 111 850 430 1420 97T1650 82" stroke="#ffce93" stroke-width="1.8" stroke-dasharray="1 8"/>
+</svg>

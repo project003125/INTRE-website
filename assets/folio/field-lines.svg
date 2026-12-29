@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="stars" width="209" height="117" patternUnits="userSpaceOnUse" fill="#c1e4ff">
+      <circle cx="9" cy="82" r=".8"/><circle cx="96" cy="49" r=".9"/><circle cx="176" cy="11" r=".65"/>
+    </pattern>
+    <linearGradient id="ink"><stop stop-color="#74bcff" stop-opacity="0"/><stop offset=".42" stop-color="#74bcff"/><stop offset=".85" stop-color="#74bcff" stop-opacity=".55"/><stop offset="1" stop-color="#74bcff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="440" fill="url(#stars)" opacity=".36"/>
+  <g stroke="url(#ink)" opacity=".23" stroke-width=".75">
+    <path d="M0 420 C420 610 590 -215 1200 -70"/>
+    <path d="M0 416 C420 601 590 -194 1200 -67"/>
+    <path d="M0 412 C420 592 590 -173 1200 -64"/>
+    <path d="M0 408 C420 583 590 -152 1200 -61"/>
+    <path d="M0 404 C420 574 590 -131 1200 -58"/>
+    <path d="M0 400 C420 565 590 -110 1200 -55"/>
+    <path d="M0 396 C420 556 590 -89 1200 -52"/>
+    <path d="M0 392 C420 547 590 -68 1200 -49"/>
+    <path d="M0 388 C420 538 590 -47 1200 -46"/>
+    <path d="M0 384 C420 529 590 -26 1200 -43"/>
+    <path d="M0 380 C420 520 590 -5 1200 -40"/>
+    <path d="M0 376 C420 511 590 16 1200 -37"/>
+    <path d="M0 372 C420 502 590 37 1200 -34"/>
+    <path d="M0 368 C420 493 590 58 1200 -31"/>
+    <path d="M0 364 C420 484 590 79 1200 -28"/>
+    <path d="M0 360 C420 475 590 100 1200 -25"/>
+    <path d="M0 356 C420 466 590 121 1200 -22"/>
+    <path d="M0 352 C420 457 590 142 1200 -19"/>
+    <path d="M0 348 C420 448 590 163 1200 -16"/>
+    <path d="M0 344 C420 439 590 184 1200 -13"/>
+    <path d="M0 340 C420 430 590 205 1200 -10"/>
+  </g>
+</svg>

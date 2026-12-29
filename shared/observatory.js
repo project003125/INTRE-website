@@ -8,7 +8,7 @@
   const layers = [...panel.querySelectorAll('img')];
   const sources = layers.map(layer => layer.src);
   const range = panel.querySelector('input');
-  const controls = [...figure.querySelectorAll('figcaption button')];
+  const controls = [...figure.querySelectorAll('figcaption [role=group] button')];
   const caption = figure.querySelector('.compare-hint');
   const original = caption.textContent;
   const label = layers[0].alt.split(' · ')[0];
@@ -63,7 +63,7 @@
   function sharpen(index, current) {
     if (navigator.connection?.saveData || !figure.getClientRects().length) return;
     const pixels = panel.clientWidth * devicePixelRatio;
-    const width = pixels > 800 ? 1440 : 800;
+    const width = viewer?.open || pixels > 800 ? 1440 : 800;
     if (best.get(index)?.width >= width) return;
     projection(index, width).then(pair => {
       if (current === request) paintPair(index, pair);
@@ -103,7 +103,6 @@
     button.addEventListener('click', () => select(index));
     if (index) projection(index, 384);
   });
-  select(0);
   window.addEventListener('resize', () => {
     clearTimeout(upgradeTimer);
     if (!figure.hasAttribute('aria-busy')) {
@@ -111,7 +110,42 @@
     }
   }, {passive:true});
 
-  // A quiet background behind the plate. Positions are decorative, not data.
+  // Move the live comparison into the dialog so angle, split and decoded
+  // images stay identical. Keep the original caption's space while open.
+  const viewer = figure.querySelector('.plate-viewer');
+  const expand = figure.querySelector('.plate-open');
+  if (viewer?.showModal && expand) {
+    const bar = expand.parentElement;
+    const stage = viewer.querySelector('.plate-stage');
+    const tools = viewer.querySelector('.plate-tools');
+    const scene = panel.parentElement;
+    expand.hidden = false;
+    expand.addEventListener('click', () => {
+      bar.style.minHeight = bar.offsetHeight + 'px';
+      stage.append(panel);
+      tools.append(controls[0].parentElement, caption);
+      viewer.showModal();
+      sharpen(Number(figure.dataset.view), request);
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      scene.prepend(panel);
+      expand.before(controls[0].parentElement, caption);
+      bar.style.removeProperty('min-height');
+      expand.focus({ preventScroll: true });
+    });
+  }
+
+  select(0);
+
+  // A static, seeded field. The streamlines are decorative, not measured data.
+  // Only redraw after a change of size, never while the reader is scrolling.
   function drawSky(host) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -120,106 +154,78 @@
     canvas.className = 'atlas-sky';
     host.prepend(canvas);
     const red = document.body.dataset.domain === 'silicon';
-    const tint = red ? '#ff9fa7' : '#84bcff';
-    const pearl = red ? '#ffe9e7' : '#ddecff';
-    // Reuse one soft halo across the brighter stars.
-    const halo = document.createElement('canvas');
-    halo.width = halo.height = 32;
-    const glow = halo.getContext('2d');
-    const gradient = glow.createRadialGradient(16,16,0,16,16,16);
-    gradient.addColorStop(0, pearl);
-    gradient.addColorStop(.25, tint + '80');
-    gradient.addColorStop(1, tint + '00');
-    glow.fillStyle = gradient;
-    glow.fillRect(0,0,32,32);
-    let stars, pairs, width, height, visible = true, frame = 0, last = 0, elapsed = 0;
-
-    function size() {
-      width = host.clientWidth;
-      height = host.clientHeight;
-      const ratio = Math.min(2, devicePixelRatio || 1);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      let seed = 4206;
-      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-      const count = Math.min(780, Math.max(145, Math.round(width * height / 2300)));
-      stars = Array.from({length:count}, (_,i) => {
-        const u = random(), v = random();
-        const clear = width <= 800 ? v < .45 : u < .44 && v > .1 && v < .7;
-        return {
-          x: u * width, y: v * height, phase: 6.28 * random(),
-          period: .44 + random() * .8, bright: i % 13 === 0,
-          r: .48 + random() ** 3 * .86, strength: clear ? .36 : 1
-        };
-      });
-      // Max displacement is bounded. Only test nearby pairs on each frame.
-      pairs = [];
-      for (let i = 0; i < stars.length; i += 5) {
-        for (let j = 0; j < i; j += 5) {
-          const a = stars[i], b = stars[j];
-          if ((a.x-b.x)**2 + (a.y-b.y)**2 < 185**2) pairs.push([a,b]);
-        }
-      }
-      paint();
-    }
+    const ice = red ? '#ff9d9e' : '#90cfff';
+    const light = red ? '#fff1e7' : '#e4f4ff';
+    const beam = red ? '#ff4060' : '#379bff';
+    const main = host.querySelector('.atlas-main');
 
     function paint() {
-      ctx.clearRect(0, 0, width, height);
-      for (const star of stars) {
-        const {x, y, phase, period, r, bright, strength} = star;
-        const a = phase + elapsed * period;
-        star.u = x + (12 + 5 * r) * Math.sin(.19 * a);
-        star.v = y + (8 + 4 * r) * Math.cos(.29 * a);
-        const alpha = (.46 + .29 * Math.sin(a)) * strength;
-        if (bright) {
-          const radius = 4 + r * 2 + 2 * alpha;
-          ctx.globalAlpha = alpha * .65;
-          ctx.drawImage(halo, star.u-radius, star.v-radius, 2*radius, 2*radius);
+      const w = host.clientWidth, h = main.offsetHeight;
+      if (!w || !h) return;
+      const ratio = Math.min(devicePixelRatio || 1, 2, 3200/w);
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      let seed = 4206;
+      const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const narrow = w <= 800;
+      const count = Math.min(2100, Math.round(w * h / 720));
+      function star(x, y, r, strength) {
+        ctx.globalAlpha = strength;
+        if (r > 1.47 && strength > .42) {
+          const flare = ctx.createRadialGradient(x,y,0,x,y,6*r);
+          flare.addColorStop(0,light);
+          flare.addColorStop(.10,ice + '77');
+          flare.addColorStop(1,beam + '00');
+          ctx.fillStyle = flare;
+          ctx.fillRect(x-6*r,y-6*r,12*r,12*r);
+          ctx.fillStyle = light;
+          ctx.fillRect(x-.35,y-3*r,.7,6*r);
+          ctx.fillRect(x-3*r,y-.35,6*r,.7);
         }
-        ctx.fillStyle = bright || r > .9 ? pearl : tint;
-        ctx.globalAlpha = alpha;
+        ctx.fillStyle = r > .85 ? light : ice;
         ctx.beginPath();
-        ctx.arc(star.u,star.v,bright ? 1.35 : r,0,Math.PI*2);
+        ctx.arc(x,y,r,0,Math.PI*2);
         ctx.fill();
       }
-      // Sparse, very faint links echo the earlier constellation without crossing the model.
-      ctx.strokeStyle = tint;
-      ctx.lineWidth = .7;
-      for (const [a,b] of pairs) {
-        const d = (a.u-b.u)**2 + (a.v-b.v)**2;
-        if (d>135**2) continue;
-        ctx.globalAlpha = .18*(1-d/135**2)*a.strength*b.strength;
+      for (let i=0; i<count; i++) {
+        const u = rand(), v = rand();
+        const clear = narrow ? v < .43 : u < .44 && u > .05 && v > .1 && v < .84;
+        star(u*w,v*h,.25 + 1.3*rand()**9,(.22+.66*rand()) * (clear ? .27 : 1));
+      }
+
+      // A family of tangent curves passes behind the two instruments.
+      function point(t, offset) {
+        const y = narrow
+          ? .59 + .18*Math.cos(t*3.6) + offset*(.045 + .14*t)
+          : 1.02 - .92*t + .17*Math.sin(5.7*t) + offset*(.04 + .17*t);
+        return y*h;
+      }
+      ctx.lineWidth = .72;
+      for (let i=0; i<32; i++) {
+        const offset = (i-15)/14;
         ctx.beginPath();
-        ctx.moveTo(a.u,a.v);
-        ctx.lineTo(b.u,b.v);
+        for (let j=0; j<=160; j++) {
+          const t = j/160;
+          ctx.lineTo(t*w,point(t,offset));
+        }
+        ctx.strokeStyle = i%7 ? beam : ice;
+        ctx.globalAlpha = (i%7 ? .13 : .31) * (1-.62*Math.abs(offset));
         ctx.stroke();
       }
-    }
-    function animate(now) {
-      if (now - last >= 32) {
-        elapsed += Math.min(100, now-last) / 1000;
-        last = now;
-        paint();
+      const grains = Math.min(18000,w*11);
+      for (let i=0; i<grains; i++) {
+        const t = rand();
+        const spread = (rand()+rand()+rand()-1.5);
+        const y = point(t,spread*.85)+spread*rand()*h*.13;
+        const r = rand()**4;
+        ctx.fillStyle = i%4 ? ice : light;
+        ctx.globalAlpha = (.18+.67*r)*(1-Math.min(1,Math.abs(spread)));
+        ctx.fillRect(w*t,y,.45+r,.45+r);
       }
-      frame = requestAnimationFrame(animate);
     }
-    function sync() {
-      cancelAnimationFrame(frame);
-      host.classList.toggle('sky-paused', !visible || document.hidden);
-      if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(animate);
-    }
-    size();
-    if ('ResizeObserver' in window) new ResizeObserver(size).observe(host);
-    else window.addEventListener('resize', size);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      }).observe(host);
-    }
-    document.addEventListener('visibilitychange', sync);
-    reduced.addEventListener('change', sync);
-    sync();
+    paint();
+    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(main);
+    else window.addEventListener('resize', paint);
   }
 })();

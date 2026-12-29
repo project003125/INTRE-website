@@ -20,7 +20,7 @@
   padding: 3px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(0 0 0 / .16);
   flex: 0 0 auto;
 }
 .domain-switch a {
@@ -32,7 +32,7 @@
   white-space: nowrap;
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   /* 未选中一栏落在半透明胶囊上：0.65 再叠 ds-sub 的 .6 只剩约 0.39（≈1.9:1），
      手机端「智能科学域」几乎看不见。提到 0.86，副行 opacity 见 ≤560 块。 */
@@ -43,16 +43,13 @@
   transition: background-color var(--duration-normal) var(--ease-smooth),
               color var(--duration-normal) var(--ease-smooth);
 }
-.domain-switch a:hover { color: var(--color-white); }
-.domain-switch a[aria-current="page"] { color: #ffe4ad; font-weight: 700; }
-.domain-switch a + a { position: relative; }
-.domain-switch a + a::before {
-  content: ""; position: absolute; left: 0; top: 27%; height: 46%; width: 1px;
-  background: rgba(255,255,255,.24); pointer-events: none;
+.site-nav .domain-switch a:not([aria-current]):hover {
+  color: var(--color-white); background: rgb(255 255 255 / .07);
 }
-.domain-switch a:focus-visible {
-  outline: 2px solid var(--color-navy-400);
-  outline-offset: 2px;
+.site-nav .domain-switch a[aria-current="page"] {
+  color: #ffe4ad; font-weight: 600;
+  background: var(--book-ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18);
 }
 /* 两套标：宽屏整名、窄屏两行（见文件末 ≤560 块） */
 .domain-switch .ds-short { display: none; }
@@ -131,7 +128,6 @@ body[data-domain="silicon"] .footer-sitemap .fs-col :is(h2,h4) { color: rgba(255
 body[data-domain="silicon"] .footer-desc { color: rgba(255, 255, 255, 0.65); opacity: 1; }
 /* 胶囊未选中项：白 .65 落在导航深红底上实测 4.50（贴线），域内升到 .72 留出余量 */
 body[data-domain="silicon"] .domain-switch a:not([aria-current="page"]) { color: rgba(255, 255, 255, 0.86); }
-body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63A2E; }
 
 /* ---------- ≤560px 重构（2026-11-29 主理令「不够美观」批） --------------
    旧版在 390px 上把整名压到 .64rem、单行硬塞，字号过小且选中块边缘贴字，
@@ -151,8 +147,6 @@ body[data-domain="silicon"] .domain-switch a:focus-visible { outline-color: #A63
     padding: 4px;
     gap: 4px;
     border-radius: var(--radius-control);
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.13);
     justify-content: stretch;
     min-width: 0;
   }
@@ -946,7 +940,19 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   }
   body[data-domain] {--book-ink:#163d70; --book-dusk:#102e56; --book-muted:#72502d}
   body[data-domain="silicon"] {--book-ink:#852034; --book-dusk:#511324; --book-muted:#7f4032}
-  html[data-theme] body[data-domain] .site-nav {background:var(--book-dusk); box-shadow:none; border-bottom:1px solid #ffe3ae33}
+  @supports (color:color-mix(in srgb, black, white)) {
+    body[data-domain] .site-nav {
+      --nav-sky:color-mix(in srgb, var(--book-dusk) 42%, var(--color-navy-950));
+    }
+  }
+  html[data-theme] body[data-domain] .site-nav {
+    background:var(--nav-sky, var(--book-dusk));
+    border-bottom:1px solid rgb(255 255 255 / .14); box-shadow:none;
+    backdrop-filter:none; -webkit-backdrop-filter:none; transition-property:none;
+  }
+  html[data-theme] body[data-domain] nav.site-nav :is(a,button):focus-visible {
+    outline:2px solid #ffda9a; outline-offset:2px;
+  }
   html[data-theme] body[data-domain] .site-nav .nav-logo {font-family:var(--wordmark);letter-spacing:0;color:var(--color-white)}
   html[data-theme] body[data-domain] .site-nav .nav-links a:is(.active,:hover,:focus-visible) {
     color:#ffe4ad;
@@ -1025,7 +1031,11 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   .research-menu a span {font:400 14px var(--font-body); color:#bed2e9}
   html[data-theme] body[data-domain] nav.site-nav .domain-switch .ds-full {display:inline; font-size:15px}
   html[data-theme] body[data-domain] nav.site-nav .domain-switch .ds-short {display:none}
-  html[data-theme] body[data-domain] nav.site-nav .domain-switch a {padding:6px 14px}
+  html[data-theme] body[data-domain] nav.site-nav .domain-switch a {
+    position:relative; padding:7px 14px;
+  }
+  /* Keep the whole 44px band tappable without changing the header height. */
+  body[data-domain] nav.site-nav .domain-switch a::after {content:""; position:absolute; inset:-6px 0}
 }
 @media screen and (min-width:1081px) {
   html[data-theme] body[data-domain] nav.site-nav .nav-container {
@@ -1039,7 +1049,10 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   html[data-theme] body[data-domain] nav.site-nav .domain-switch {margin:0 auto 0 0}
 }
 @media screen and (max-width:1080px) {
-  body[data-domain] nav.site-nav .nav-links {max-height:calc(100dvh - 70px); overflow:auto; background:var(--book-dusk)}
+  body[data-domain] nav.site-nav .nav-links {
+    max-height:calc(100dvh - 70px); overflow:auto;
+    background:var(--nav-sky, var(--book-dusk));
+  }
   body[data-domain] .home-section {scroll-margin-top:76px}
   .research-menu {text-align:center; width:100%}
   .research-menu summary {padding-block:10px}
@@ -1056,19 +1069,18 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 @media screen and (max-width:679px) {
   body[data-domain] nav.site-nav {padding-inline:16px}
   body[data-domain] nav.site-nav .nav-container {padding-block:3px 6px; row-gap:3px}
-  body[data-domain] nav.site-nav .nav-logo {font-size:clamp(27px,7.2vw,29px); padding-block:6px 0}
+  body[data-domain] nav.site-nav .nav-logo {font-size:clamp(27px,7.2vw,29px); padding:6px 0 0 8px}
   body[data-domain] nav.site-nav .nav-toggle {
-    display:grid; place-items:center; padding:0; width:44px; height:44px; margin-right:-8px;
+    margin-right:-8px;
   }
   body[data-domain] nav.site-nav .domain-switch {
     box-sizing:border-box; width:100%; min-width:0; padding:2px; gap:2px; border-radius:10px;
   }
   html[data-theme] body[data-domain] nav.site-nav .domain-switch a {
-    position:relative; flex:1 1 0; min-width:0; min-height:34px; justify-content:center; padding:0 2px;
+    flex:1 1 0; min-width:0; min-height:34px; justify-content:center; padding:0 2px;
     border-radius:8px; letter-spacing:0;
   }
-  /* Extend the touch area to 44px without adding visual weight to the second row. */
-  body[data-domain] nav.site-nav .domain-switch a::after {content:""; position:absolute; inset:-5px 0}
+  body[data-domain] nav.site-nav .domain-switch a::after {inset:-5px 0}
   html[data-theme] body[data-domain] nav.site-nav .domain-switch .ds-full {font-size:clamp(13px,3.8vw,14px)}
   body[data-domain] nav.site-nav .nav-links {max-height:calc(100dvh - 108px)}
   body[data-domain] .home-section {scroll-margin-top:114px}
@@ -1132,7 +1144,7 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 }
 @media screen and (max-width:1080px) {
   body[data-domain] nav.site-nav .reading-mode {width:34px; height:34px; margin-inline:5px}
-  body[data-domain] nav.site-nav .reading-mode::after {inset:-6px}
+  body[data-domain] nav.site-nav .reading-mode::after {inset:-5px}
 }
 @media (prefers-reduced-motion:reduce) {
   body[data-domain] nav.site-nav .reading-mode,.reading-mode g {transition:none}
@@ -1226,7 +1238,6 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
     background:#ffc3b812; color:#ffe8e0; border-color:#ffb6b363;
   }
   body[data-domain="silicon"] nav.site-nav .reading-mode[aria-checked=true] svg {color:#ffd1bf}
-  html[data-theme] body[data-domain="silicon"] .site-nav :is(a,button):focus-visible {outline-color:#ffda9a}
   html[data-theme] body[data-domain="silicon"] .site-nav .nav-links a {color:#ffedea}
   html[data-theme] body[data-domain="silicon"] .site-nav .nav-links a:is(.active,:hover,:focus-visible) {color:#ffe4ad}
   html[data-theme] body[data-domain="silicon"] #main-content .hero-domain-kicker {opacity:.88}
@@ -1289,7 +1300,15 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
     gap:var(--nav-gap);
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links > a {
-    padding:10px clamp(3px,calc(1vw - 8px),4px);
+    padding:12px clamp(3px,calc(1vw - 8px),4px);
+    text-decoration:none; position:relative;
+  }
+  html[data-theme] body[data-domain] nav.site-nav .nav-links > a::after {
+    content:""; position:absolute; height:2px; bottom:2px; inset-inline:4px;
+    background:currentColor; transform:scaleX(0);
+  }
+  html[data-theme] body[data-domain] nav.site-nav .nav-links > a:is(.active,:hover,:focus-visible)::after {
+    transform:scaleX(1);
   }
   html[data-theme] body[data-domain] nav.site-nav .domain-switch a {
     font-size:var(--nav-size); padding-inline:clamp(7px,calc(2vw - 15px),14px);
@@ -1297,7 +1316,6 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
   /* 碳基 REVER / 教材，硅基 核心理论 / AOSE。 */
   html[data-theme] body[data-domain=carbon] nav.site-nav .nav-links > a:nth-child(8),
   html[data-theme] body[data-domain=silicon] nav.site-nav .nav-links > a:nth-child(2) {
-    position:relative;
     margin-left:var(--nav-group-gap);
   }
   html[data-theme] body[data-domain=carbon] nav.site-nav .nav-links > a:nth-child(8)::before,
@@ -1310,15 +1328,18 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 
 /* Direct links in a compact drawer, with the two domain palettes unchanged. */
 @media screen and (max-width:1080px) {
+  /* Raised while open so a pinned textbook outline cannot cover the links. */
+  body[data-domain] nav.site-nav:has(.nav-links.open) {z-index:210}
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open {
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;
-    padding:12px 14px 16px;align-items:stretch;overscroll-behavior:contain;
-    border-top:1px solid #ffffff18;box-shadow:0 18px 28px #02091533;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
+    padding:14px 16px 18px;align-items:stretch;overscroll-behavior:contain;
+    border-top:1px solid #ffffff24;box-shadow:0 18px 28px rgb(0 0 0 / .2);
     border-radius:0 0 16px 16px;
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a {
     grid-column:span 2;min-width:0;justify-content:center;
     min-height:44px;padding:9px 4px;border-radius:8px;font-size:15px;
+    background:rgb(255 255 255 / .055);
   }
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module] {
     grid-column:span 3;gap:8px;font:500 14px var(--font-mono);
@@ -1331,9 +1352,39 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
     height:1px; background:#ffffff45;
   }
   .site-nav a[data-module]::after {content:attr(data-module);font:400 13px var(--font-body);color:#bed3ed}
-  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a:is(.active,:focus-visible,:hover) {color:#ffdc99}
-  body[data-domain] nav.site-nav .nav-toggle[aria-expanded=true] {font:300 28px/1 var(--font-body)}
-  body[data-domain] nav.site-nav .nav-toggle {width:44px;height:44px;flex-shrink:0}
+  html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a:is(.active,:focus-visible,:hover) {
+    color:#ffdc99; background:var(--book-ink);
+  }
+  body[data-domain] nav.site-nav .nav-toggle {
+    display:flex; position:relative; padding:0; width:44px; height:44px; flex-shrink:0;
+    font-size:0; border-radius:8px;
+  }
+  html[data-theme] body[data-domain] nav.site-nav .nav-toggle:focus-visible {outline-offset:-3px}
+  body[data-domain] nav.site-nav .nav-toggle::before,
+  body[data-domain] nav.site-nav .nav-toggle::after {
+    content:""; position:absolute; background:currentColor;
+    width:20px; height:2px; border-radius:2px; transform:translateY(-4px);
+  }
+  body[data-domain] nav.site-nav .nav-toggle::after {transform:translateY(4px)}
+  body[data-domain] nav.site-nav .nav-toggle[aria-expanded=true]::before {transform:rotate(45deg)}
+  body[data-domain] nav.site-nav .nav-toggle[aria-expanded=true]::after {transform:rotate(-45deg)}
+}
+/* On short tablets search floats over content instead of staying in the bar. */
+@media screen and (min-width:761px) and (max-width:1080px) {
+  body[data-domain] nav.site-nav:has(.nav-links.open) {z-index:910}
+}
+/* Without scripting the index is part of the document, never a closed drawer. */
+@media screen and (max-width:1080px) and (scripting:none) {
+  body[data-domain] nav.site-nav {position:relative}
+  body[data-domain] nav.site-nav .nav-container {flex-wrap:wrap; padding-block:8px}
+  body[data-domain] nav.site-nav .nav-toggle {display:none}
+  body[data-domain] nav.site-nav .nav-links {
+    position:static; display:flex; flex-flow:row wrap; justify-content:center; order:5;
+    flex:1 1 100%; padding:8px 0 0; max-height:none; overflow:visible; border:0;
+  }
+  html[data-theme] body[data-domain] nav.site-nav .nav-links > a {
+    justify-content:center; padding:8px; font-size:14px;
+  }
 }
 @media screen and (max-width:360px) {
   html[data-theme] body[data-domain] nav.site-nav .nav-links.open > a[data-module] {gap:5px;font-size:13px}
@@ -1341,11 +1392,19 @@ html[data-theme="light"] body[data-domain="carbon"] .demo-panel .tech-label {
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   .site-nav .nav-links > a,.site-nav .domain-switch a {transition:background-color .18s,color .18s,box-shadow .18s}
+  .site-nav .nav-links > a::after,.site-nav .nav-toggle::before,.site-nav .nav-toggle::after {transition:transform .18s}
   .site-nav .nav-links.open {animation:intre-drawer .2s cubic-bezier(.2,.7,.3,1)}
   @keyframes intre-drawer {from {opacity:0;transform:translateY(-6px)}}
 }
 @media screen and (prefers-reduced-motion:reduce) {
+  body[data-domain] .site-nav :is(a,button) {transition:none}
   html:has(body[data-domain]) {scroll-behavior:auto}
+}
+@media screen and (forced-colors:active) {
+  body[data-domain] nav.site-nav .nav-toggle::before,
+  body[data-domain] nav.site-nav .nav-toggle::after {background:ButtonText}
+  html[data-theme] body[data-domain] nav.site-nav .reading-mode svg {color:ButtonText}
+  html[data-theme] body[data-domain] nav.site-nav a:is(.active,[aria-current]) {text-decoration:underline}
 }
 
 /* Keep search reachable while scrolling long chapters. */

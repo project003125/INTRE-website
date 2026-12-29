@@ -1,0 +1,255 @@
+/* 硅基研究入口。版心与段号只作用于首页正文，颜色由双域纸面令牌提供。 */
+@media screen {
+  #main-content > .container {
+    max-width: 1108px;
+    padding: clamp(48px,6vw,88px) clamp(20px,3vw,24px) 0;
+    counter-reset: chapter;
+  }
+  #main-content .home-section:not(.cta-section),
+  #main-content #intelligence {
+    counter-increment: chapter;
+    max-width: none;
+    margin: 0;
+    padding: clamp(28px,3.4vw,44px) 0 clamp(52px,6vw,80px);
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  #main-content #statement { border: 0; padding-top: 0; }
+  #main-content .home-section .section-head,
+  #main-content #intelligence .section-head {
+    margin: 0 0 32px;
+    text-align: left;
+  }
+  #main-content .home-section .section-head .tech-label,
+  #main-content #statement .tech-label,
+  #main-content #cross .tech-label {
+    display: block;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: 500 12px/1.5 var(--font-mono);
+    letter-spacing: .12em;
+  }
+  #main-content .section-head > .tech-label::before {
+    content: counter(chapter,decimal-leading-zero) "  /  ";
+    white-space: pre;
+  }
+  #main-content .home-section .section-head h2 {
+    margin: 0;
+    color: var(--ink-strong);
+    font-size: clamp(26px,3vw,34px);
+    line-height: 1.42;
+    letter-spacing: .015em;
+    text-wrap: balance;
+  }
+  #main-content .home-section .section-head .section-sub {
+    max-width: 46em;
+    margin: 12px 0 0;
+    text-wrap: balance;
+  }
+  #main-content .section-head .head-rule { display: none; }
+  #main-content #statement .manifesto-quote {
+    margin: 0;
+    padding: clamp(24px,3vw,40px);
+    background: var(--book-dusk);
+    border: 0;
+    box-shadow: none;
+    border-radius: var(--radius-xl);
+  }
+  #statement .manifesto-quote::before,
+  #statement .manifesto-quote::after { display: none; }
+  #main-content #statement .manifesto-quote .tech-label,
+  #main-content #cross .tech-label { color: var(--color-amber-100); }
+  #main-content #statement .manifesto-quote .tech-label::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    width: 32px;
+    height: 1px;
+    margin-right: 12px;
+    background: currentColor;
+  }
+  #main-content #statement .manifesto-quote p {
+    font-size: clamp(16px,1.5vw,18px);
+    line-height: 1.9;
+    color: var(--text-strong);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  #statement .manifesto-quote strong { white-space: nowrap; }
+  #intelligence .def-body, #route .study-prose { margin: 0; }
+  #intelligence .def-main, #intelligence .def-ops { text-wrap: balance; }
+  #intelligence .deriv { margin-top: 8px; }
+  #intelligence .deriv[open] .explain { margin-top: 8px; }
+  #intelligence .def-actions :is(button,a) { min-height: 44px; line-height: 44px; }
+
+  /* 三条主线及议题同轴对照。 */
+  #questions .study-grid, #topics .study-grid { gap: clamp(24px,3vw,40px); }
+  #questions .study-track { border-top-width: 1px; }
+  #questions .track-sign { padding-top: 16px; }
+  #questions .study-track > a { display: flex; align-items: center; min-height: 44px; }
+  #questions .study-case { margin: 16px 0 4px; }
+  #main-content .study-note, #main-content .state-note {
+    margin: 24px 0 0;
+    line-height: 1.9;
+    color: var(--ink-muted);
+    text-align: left;
+    text-wrap: pretty;
+    font-size: 15px;
+  }
+  #main-content .study-note {
+    max-width: none;
+    padding-left: 16px;
+    border-left: 2px solid var(--link);
+  }
+  #main-content #topics .section-head { margin-bottom: 24px; }
+  #topics .topic-tools { justify-content: flex-start; margin: 0 0 28px; }
+  #topics #topic-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 10px;
+    border-color: var(--link);
+    border-radius: var(--radius-pill);
+    padding-inline: 20px;
+    font-weight: 600;
+  }
+  #topics #topic-toggle[hidden] { display: none; }
+  #topics #topic-toggle:is(:hover,:focus-visible) { color: var(--bg-page); background: var(--link); }
+  #topics .topic-group summary { font-weight: 500; line-height: 1.7; }
+  #topics .topic-group summary span, #projects .study-directory dt span { color: var(--link); }
+  #topics .topic-group details[open] summary { font-weight: 600; }
+  #topics .topic-group details[open] { border-color: var(--link); }
+  #topics .topic-group p { margin-inline: 28px 4px; }
+  #main-content .study-dimensions, #main-content .study-test { max-width: none; }
+  #main-content .study-dimensions > div { grid-template-columns: 16% 30% 1fr; }
+  #main-content .study-test {
+    padding: clamp(20px,3vw,32px);
+    border: 0;
+    border-left: 3px solid var(--link);
+    background: var(--bg-surface);
+  }
+  #main-content .study-test p:first-of-type { font-size: clamp(16px,1.56vw,18px); }
+  #projects .study-mapping .map-label { color: var(--link); font-weight: 600; }
+  #projects .study-mapping p b { margin-bottom: 4px; color: var(--ink-strong); }
+  #projects .study-mapping p a { line-height: 2; }
+  #projects .study-directory { margin-top: 32px; }
+  #projects .study-directory dt { line-height: 1.85; }
+  #projects .study-directory dl > div:target { background: var(--bg-surface); }
+
+  /* 观察层次对照。 */
+  #layers .layer-band { margin: 0; }
+  #layers .layer-stack { max-width: none; }
+  #layers .layer-node {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+    padding: clamp(20px,2.4vw,30px);
+    border-radius: var(--radius-lg);
+  }
+  #layers .layer-node:not(.layer-node--here) {
+    color: var(--ink);
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+  }
+  #layers .layer-node:hover { transform: none; box-shadow: none; }
+  #layers .layer-index { writing-mode: horizontal-tb; color: var(--link); font-size: 12px; }
+  #layers .layer-desc { font-size: 16px; line-height: 1.85; color: inherit; }
+  #layers .layer-term { font-size: 12px; letter-spacing: .02em; }
+  #layers .layer-term--si { border-color: currentColor; }
+  #layers .layer-flag { color: var(--color-amber-900); background: var(--color-amber-100); }
+  #layers .layer-arrow {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    color: var(--ink-muted);
+    align-self: stretch;
+    padding: 8px 0 12px 32px;
+  }
+  #layers .layer-arrow i { color: inherit; }
+  #layers .arrow-label { grid-row: span 2; color: inherit; }
+  #layers .arrow-line { height: 15px; justify-self: center; background: currentColor; }
+  #route #limits { color: var(--ink-muted); }
+  #route #limits strong { color: var(--ink-strong); }
+
+  /* 卷末装饰，不表示研究数据。 */
+  #main-content #cross {
+    margin: 0;
+    padding: clamp(32px,5vw,64px);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(125deg,var(--book-dusk),var(--book-ink)) var(--book-ink);
+    text-align: left;
+  }
+  #main-content #unification {
+    margin: 0;
+    font-size: clamp(23px,2.6vw,32px);
+    max-width: 18em;
+  }
+  #main-content #cross p { margin: 16px 0 28px; color: var(--text-body); text-wrap: balance; }
+  #main-content #cross .cta-actions { justify-content: flex-start; }
+  #main-content #cross .btn-invert { border: 1px solid var(--text-muted); }
+  #main-content #cross .study-orbit {
+    color: var(--color-amber-100);
+    position: absolute;
+    width: 36%;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+@media screen and (min-width: 761px) {
+  /* 给右侧术语浮钮留出 72px，避免中宽屏遮住问题与展开控件。 */
+  #main-content > .container { max-width: 1204px; padding-inline: 72px; }
+}
+@media screen and (min-width: 861px) {
+  #main-content :is(#statement,#intelligence,#route,#layers) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+    gap: 0 clamp(32px,4vw,64px);
+    align-items: start;
+  }
+  #main-content :is(#statement,#intelligence,#route,#layers) .section-head { margin-bottom: 0; }
+  #main-content #statement { align-items: center; }
+  #main-content #route .section-head h2 { font-size: clamp(24px,2.6vw,32px); }
+  #main-content #layers .state-note { grid-column: 2; }
+  #main-content #topics { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+  #topics .topic-tools { align-self: end; }
+  #topics .study-grid { grid-column: 1 / -1; }
+  #main-content #cross { padding-right: 39%; }
+}
+@media screen and (min-width: 540px) {
+  #main-content #unification span { display: block; }
+}
+@media screen and (min-width: 801px) {
+  @supports (grid-template-rows: subgrid) {
+    #questions .study-track {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    #questions .study-track :is(.study-case,.study-ask) { min-height: 0; }
+  }
+}
+@media screen and (max-width: 860px) {
+  #main-content .home-section .section-head,
+  #main-content #intelligence .section-head { margin-bottom: 24px; }
+  #main-content #cross .study-orbit { display: none; }
+  #intelligence .def-body, #route .study-prose { max-width: none; }
+}
+@media screen and (max-width: 800px) {
+  #main-content .study-dimensions > div { grid-template-columns: 1fr; }
+  #main-content .study-track .track-sign { padding-top: 0; }
+  #main-content .study-track .study-case { margin: 12px 0 0; }
+  #main-content .study-mapping p a { min-height: 40px; }
+  #main-content #cross { padding: 32px 24px; }
+  #cross .cta-actions a { flex: 1 1 15em; justify-content: center; }
+}
+@media screen and (max-width: 360px) {
+  #main-content #layers .tech-label { letter-spacing: .04em; }
+}
+@media print {
+  #cross .study-orbit { display: none; }
+}

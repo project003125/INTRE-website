@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="shared/vendor/fa.css?v=aec40d5a">
     <link rel="stylesheet" href="shared/brand.css?v=9f32a19a">
     <link rel="stylesheet" href="shared/components.css?v=fe2e8fa6">
-  <link rel="stylesheet" href="./shared/domain-switch.css?v=94c54ed8">
+  <link rel="stylesheet" href="./shared/domain-switch.css?v=06addac8">
     <link rel="stylesheet" href="shared/pages/index.css?v=cc64e2c2">
     <!-- 无 JS 兜底：滚动渐显元素默认可见，避免内容永久隐藏 -->
     <noscript><link rel="stylesheet" href="./shared/pages/home-local.css">
@@ -62,7 +62,8 @@
     }
     </script>
     <link rel="stylesheet" href="shared/classic.css?v=6c20779b">
-    <link rel="stylesheet" href="shared/observatory.css?v=9e6e4ded">
+    <link rel="stylesheet" href="shared/observatory.css?v=07e6b07a">
+    <link rel="stylesheet" href="shared/pages/carbon-edition.css?v=57f1b118">
     <link rel="preload" as="image" fetchpriority="high" href="assets/cortex-0-384.webp">
     <link rel="preload" as="image" fetchpriority="high" href="assets/mesh-0-384.webp">
     <!-- Each angle is a matched pair. Warm both alternates before the first touch. -->
@@ -70,7 +71,7 @@
     <link rel="preload" as="image" href="assets/mesh-1-384.webp">
     <link rel="preload" as="image" href="assets/cortex-2-384.webp">
     <link rel="preload" as="image" href="assets/mesh-2-384.webp">
-    <script defer src="shared/observatory.js?v=f02e6f09"></script>
+    <script defer src="shared/observatory.js?v=45f8ac89"></script>
 </head>
 <body class="observatory" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -155,6 +156,16 @@
             </div>
             <a class="port-hub" href="#fusion" aria-label="查看三通道如何融合，估计心理状态向量 Ψ(t)" title="三通道融合 · 估计心理状态">Ψ(t)</a>
           </div>
+          <dialog class="plate-viewer" aria-labelledby="plate-title">
+            <header>
+              <strong id="plate-title">脑解剖参考模型</strong>
+              <button type="button" aria-label="关闭大图" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </header>
+            <div class="plate-stage"></div>
+            <div class="plate-tools"></div>
+          </dialog>
           <figcaption>
             <a class="model-credit" href="3d-hero/assets/brain-anatomy.LICENSE.txt" title="Allen Human Reference Atlas 3D (2020) · HuBMAP · CC BY 4.0">Allen Atlas · 2020</a>
             <div role="group" aria-label="切换视图">
@@ -163,6 +174,9 @@
               <button type="button" aria-pressed="false">正视</button>
             </div>
             <span class="compare-hint" aria-live="polite">拖动对照脑表面与网格</span>
+            <button type="button" class="plate-open" aria-haspopup="dialog" aria-label="放大脑解剖参考模型" title="放大查看" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
           </figcaption>
         </figure>
       </div>
@@ -200,6 +214,36 @@
                 <span class="tech-label">Core Argument</span>
                 <h2>核心观点</h2>
                 <p class="section-sub">心理学缺少一门可计算的功能层语言——这是 INTRE 全部工作的起点。</p>
+                <svg class="field-mark" viewBox="-110 -70 220 140" fill="none" stroke="currentColor" stroke-width=".7" aria-hidden="true">
+                    <defs><ellipse id="field-line" rx="89" ry="35"/></defs>
+                    <use href="#field-line" transform="rotate(-36)"/>
+                    <use href="#field-line" transform="rotate(-33)"/>
+                    <use href="#field-line" transform="rotate(-30)"/>
+                    <use href="#field-line" transform="rotate(-27)"/>
+                    <use href="#field-line" transform="rotate(-24)"/>
+                    <use href="#field-line" transform="rotate(-21)"/>
+                    <use href="#field-line" transform="rotate(-18)"/>
+                    <use href="#field-line" transform="rotate(-15)"/>
+                    <use href="#field-line" transform="rotate(-12)"/>
+                    <use href="#field-line" transform="rotate(-9)"/>
+                    <use href="#field-line" transform="rotate(-6)"/>
+                    <use href="#field-line" transform="rotate(-3)"/>
+                    <use href="#field-line" transform="rotate(0)"/>
+                    <use href="#field-line" transform="rotate(3)"/>
+                    <use href="#field-line" transform="rotate(6)"/>
+                    <use href="#field-line" transform="rotate(9)"/>
+                    <use href="#field-line" transform="rotate(12)"/>
+                    <use href="#field-line" transform="rotate(15)"/>
+                    <use href="#field-line" transform="rotate(18)"/>
+                    <use href="#field-line" transform="rotate(21)"/>
+                    <use href="#field-line" transform="rotate(24)"/>
+                    <use href="#field-line" transform="rotate(27)"/>
+                    <use href="#field-line" transform="rotate(30)"/>
+                    <use href="#field-line" transform="rotate(33)"/>
+                    <use href="#field-line" transform="rotate(36)"/>
+                    <path d="M-106 0H106M0-68V68" stroke-dasharray="2 5"/>
+                    <circle cx="0" cy="0" r="4" fill="currentColor"/>
+                </svg>
             </div>
             <blockquote class="manifesto-quote">
                 <span class="tech-label">Manifesto</span>
@@ -217,11 +261,11 @@
             </div>
             <blockquote class="manifesto-quote">
                 <span class="tech-label">Summary · 五步陈述摘要</span>
-                <p><strong class="sum-k">问题提出：</strong>当代心理学深陷<strong>复制危机、构念膨胀与流派纷争</strong>。前人虽在统计方法上不断修补，却未触及问题的根源。</p>
-                <p><strong class="sum-k">承载边界：</strong>传统变量范式常将心理构念直接设定为<strong>独立的因果节点</strong>。然而，构念的可测量性与统计可区分性，并不赋予其独立的因果地位。</p>
-                <p><strong class="sum-k">范式转移：</strong>为此，本框架提出"状态范式"，在神经层与现象层间建构独立的"功能层"。以系统动力学为骨架，用 <strong>M-R-D-S</strong>（42维状态）与 <strong>G-M-A-R</strong>（四类算子）重构心理系统，使其可计算化。</p>
-                <p><strong class="sum-k">理论生成力：</strong>该框架展现出双重理论效能：一是跨流派的兼容力，将 CBT 等旧流派映射为不同干预靶点，化解流派纷争；二是候选生成力：以语法空位枚举生成 <strong>DMD</strong>，实现从解释已知走向提出候选。</p>
-                <p><strong class="sum-k">效度承诺：</strong>严格分阶——逻辑层已自洽并划定<strong>可证伪边界</strong>；内部评分一致性（Preview，非效度层）已完成多席 AI 盲评内测（仅内部使用；内部规划线 0.75 未达，非预注册；AI 席一致性不构成效度证据）；实证层预注册与伦理／平台注册在途。取得实证数据前，<strong>不作任何临床效果承诺</strong>。</p>
+                <p><strong class="sum-k">问题提出</strong><span>当代心理学深陷<strong>复制危机、构念膨胀与流派纷争</strong>。前人虽在统计方法上不断修补，却未触及问题的根源。</span></p>
+                <p><strong class="sum-k">承载边界</strong><span>传统变量范式常将心理构念直接设定为<strong>独立的因果节点</strong>。然而，构念的可测量性与统计可区分性，并不赋予其独立的因果地位。</span></p>
+                <p><strong class="sum-k">范式转移</strong><span>为此，本框架提出"状态范式"，在神经层与现象层间建构独立的"功能层"。以系统动力学为骨架，用 <strong>M-R-D-S</strong>（42维状态）与 <strong>G-M-A-R</strong>（四类算子）重构心理系统，使其可计算化。</span></p>
+                <p><strong class="sum-k">理论生成力</strong><span>该框架展现出双重理论效能：一是跨流派的兼容力，将 CBT 等旧流派映射为不同干预靶点，化解流派纷争；二是候选生成力：以语法空位枚举生成 <strong>DMD</strong>，实现从解释已知走向提出候选。</span></p>
+                <p><strong class="sum-k">效度承诺</strong><span>严格分阶——逻辑层已自洽并划定<strong>可证伪边界</strong>；内部评分一致性（Preview，非效度层）已完成多席 AI 盲评内测（仅内部使用；内部规划线 0.75 未达，非预注册；AI 席一致性不构成效度证据）；实证层预注册与伦理／平台注册在途。取得实证数据前，<strong>不作任何临床效果承诺</strong>。</span></p>
             </blockquote>
             <div class="section-actions reveal">
                 <a class="btn btn-primary overview-cta" href="03-a-07/">多媒体专题 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -236,13 +280,6 @@
                 <span class="tech-label">Evidence &amp; Falsifiability</span>
                 <h2>可验可驳</h2>
                 <p class="section-sub">证据摆出来，失效条件也写出来——能被怎么推翻，就怎么写下来。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
 
             <div class="method-grid">
@@ -301,13 +338,6 @@
                 <span class="tech-label">Methodology · 09-M-01</span>
                 <h2>建构方法</h2>
                 <p class="section-sub">从 CI 单独训练到 CI+AI 协同——输入双轨、输出双擎、证据制度兜底。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
             <div class="method-grid">
                 <article class="method-card reveal">
@@ -341,15 +371,8 @@
         <section class="home-section" id="route" aria-label="硅启碳继 · 碳硅互济">
             <div class="section-head reveal">
                 <span class="tech-label">Dual-Track Route</span>
-                <h2>硅启碳继 · 碳硅互济</h2>
+                <h2>硅启碳继<span class="title-join"> · </span><span>碳硅互济</span></h2>
                 <p class="section-sub">硅基先启、碳基后继；双轨并行、互不替代。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
             <blockquote class="manifesto-quote reveal">
                 <span class="tech-label">Route · 09-A-20</span>
@@ -369,13 +392,6 @@
                 <span class="tech-label">Core Modules</span>
                 <h2>核心模块</h2>
                 <p class="section-sub">PMFS 描述内部状态，ETFS 描述外部处境。三端口提供观测，PSCE 承担计算，REVER 提供伦理约束。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
 
             <section class="identity-strip" aria-label="INTRE 核心数字">
@@ -405,9 +421,9 @@
             <div class="card-grid">
                 <a href="pmfs/" class="card-wrap reveal">
                     <div class="card" data-module="pmfs">
-                        <div class="card-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 10 18 3l14 7-14 7zM4 10v16l14 7 14-7V10M18 17v16M11 7l14 7v15M4 18l14 7 14-7"/></svg>
                         <span class="card-code">MOD·00 / ONTOLOGY</span>
-                        <h2>PMFS</h2>
+                        <h3>PMFS</h3>
                         <div class="badge">定义系统 · L0</div>
                         <p>42 维状态语法 · G-M-A-R 操作语法；静态本体，全管线参照系。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -415,9 +431,9 @@
                 </a>
                 <a href="etfs/" class="card-wrap reveal">
                     <div class="card" data-module="etfs">
-                        <div class="card-icon"><i class="fas fa-route" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="5"/><circle cx="18" cy="18" r="13"/><path d="M18 1v9m0 16v9M1 18h9m16 0h9"/></svg>
                         <span class="card-code">ENVIRONMENT / TRANSLATION</span>
-                        <h2>ETFS</h2>
+                        <h3>ETFS</h3>
                         <div class="badge">环境转译语言</div>
                         <p>从环境到个人处境，辨认外部作用模式，考察处境与状态如何适配。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -425,9 +441,9 @@
                 </a>
                 <a href="uplp/" class="card-wrap reveal" data-delay="1">
                     <div class="card" data-module="uplp">
-                        <div class="card-icon"><i class="fas fa-language" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5h26v20H17L6 32v-7H5ZM11 12h14m-14 6h9"/></svg>
                         <span class="card-code">MOD·01 / SEMANTIC</span>
-                        <h2>UPLP</h2>
+                        <h3>UPLP</h3>
                         <div class="badge">语义通道 · 内感架构</div>
                         <p>自然语言 → 语义似然的五层编译（S1-S5）；PSCE 语义端口。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -435,9 +451,9 @@
                 </a>
                 <a href="unip/" class="card-wrap reveal" data-delay="2">
                     <div class="card" data-module="unip">
-                        <div class="card-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M1 18h7l3-7 5 19 5-26 4 19 3-5h7"/></svg>
                         <span class="card-code">MOD·02 / NEURAL</span>
-                        <h2>UNIP</h2>
+                        <h3>UNIP</h3>
                         <div class="badge">神经通道 · 实时推理</div>
                         <p>神经信号 → 功能层似然的六层递进；EEG / fNIRS / PPG 实时推理。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -445,9 +461,9 @@
                 </a>
                 <a href="ubmp/" class="card-wrap reveal" data-delay="3">
                     <div class="card" data-module="ubmp">
-                        <div class="card-icon"><i class="fas fa-ruler-combined" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="m10 10 21 9-9 3-3 9zM6 6 3 3m9 2V1M5 12H1m16-5 3-3M7 17l-3 3"/></svg>
                         <span class="card-code">MOD·03 / BEHAVIOR</span>
-                        <h2>UBMP</h2>
+                        <h3>UBMP</h3>
                         <div class="badge">行为通道 · 五层管道（B1-B5）</div>
                         <p>行为观测 → 行为似然的五层管道（B1-B5）；量表 · EMA · 数字表型。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -455,9 +471,9 @@
                 </a>
                 <a href="pse/" class="card-wrap reveal" data-delay="4">
                     <div class="card" data-module="pse">
-                        <div class="card-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="7" width="22" height="22" rx="3"/><path d="M13 13h10v10H13zM13 2v5m10-5v5M13 29v5m10-5v5M2 13h5m-5 10h5m22-10h5m-5 10h5"/></svg>
                         <span class="card-code">MOD·04 / ENGINE</span>
-                        <h2>PSCE</h2>
+                        <h3>PSCE</h3>
                         <div class="badge">计算引擎</div>
                         <p>心智六论的仿真引擎；蒙特卡罗仿真 · 贝叶斯校准。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -465,9 +481,9 @@
                 </a>
                 <a href="rever/" class="card-wrap reveal" data-delay="5">
                     <div class="card" data-module="rever">
-                        <div class="card-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
+                        <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 5 7v9q0 11 13 18 13-7 13-18V7ZM11 17l5 5 9-10"/></svg>
                         <span class="card-code">MOD·05 / ETHICS</span>
-                        <h2>REVER</h2>
+                        <h3>REVER</h3>
                         <div class="badge">伦理门控 · 透明审计</div>
                         <p>六门控一回环 G0-G5＋EC；覆盖 L0-L5，防病理性依赖。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
@@ -480,15 +496,8 @@
         <section class="home-section fusion-section reveal" id="fusion" aria-label="三层架构与三通道融合">
             <div class="section-head">
                 <span class="tech-label">Architecture</span>
-                <h2 id="channel-fusion">三层架构 · 三通道融合</h2>
+                <h2 id="channel-fusion">三层架构<span class="title-join"> · </span><span>三通道融合</span></h2>
                 <p class="section-sub">语义、行为与神经接口区分的是观测来源，与具体脑区没有一一对应关系。三路观测汇聚于功能层，通过贝叶斯融合估计心理状态。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
 
             <div class="layer-stack">
@@ -570,13 +579,6 @@
                 <span class="tech-label">SP Architecture · 学科接口</span>
                 <h2>状态范式与人文社科</h2>
                 <p class="section-sub">SP 指状态范式整体（S-P → M-R-D-S → G-M-A-R）；S-P 只是其中的外部信号编码层。它不替代任何学科，只补上外部信号进入个体那一段。</p>
-                <div class="head-rule" aria-hidden="true">
-                    <span class="rule-line"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-dot"></span>
-                    <span class="rule-tri"></span>
-                    <span class="rule-line"></span>
-                </div>
             </div>
 
             <blockquote class="manifesto-quote reveal">
@@ -589,9 +591,10 @@
             </div>
         </section>
 
+        <div class="reading-pair">
         <!-- ==================== 教材 CTA ==================== -->
         <section class="home-section cta-section reveal" id="textbook" aria-label="导论教材">
-            <div class="geo geo-circle" aria-hidden="true"></div>
+            <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 7q8-4 16 1 8-5 16-1v22q-8-4-16 1-8-5-16-1zM18 8v22M6 12q4-1 8 1M6 17q4-1 8 1"/></svg>
             <span class="tech-label tech-label--amber">Textbook · 导论教材</span>
             <h3>从零开始理解 INTRE</h3>
             <p>6 篇 25 章 + 17 篇附录，覆盖框架全部核心内容——从双范式对比、状态语法、三端口观测到 PSCE 六级管线与伦理门控。</p>
@@ -602,14 +605,16 @@
 
         <!-- ==================== 资料下载 CTA ==================== -->
         <section class="home-section cta-section reveal" id="downloads" aria-label="资料下载">
+            <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 13h30v18H3ZM3 13V6h11l4 4h15v3M18 17v10m-4-4 4 4 4-4"/></svg>
             <span class="tech-label tech-label--amber">Downloads · 资料下载</span>
             <h3>把框架带走</h3>
-            <p>最小集概要、核心纲要、系统地图、PMFS、G-M-A-R 与检验样本，七份 Markdown 原件可单件取用，也可整包下载。</p>
+            <p>从核心纲要、架构论证到检验样本与教材选章，八份 Markdown 原文可单独下载，也可整包取用。</p>
             <a href="downloads/" class="btn btn-amber">
                 进入资料页 <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
         </section>
 
+        </div><!-- /reading-pair -->
         </div><!-- /home-flow -->
 
         <aside class="toc-rail" id="toc-rail" aria-label="页面目录">
@@ -634,7 +639,7 @@
         </aside>
         </div><!-- /home-layout -->
     </div>
-    <button class="toc-fab" id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-rail">目录 <span id="toc-fab-label">01 / 11</span></button>
+    <button class="toc-fab" id="toc-fab" type="button" aria-expanded="false" aria-controls="toc-rail"><b id="toc-fab-name">核心观点</b><span id="toc-fab-label">01 / 11</span>目录<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
@@ -688,7 +693,7 @@
         </div>
     </footer>
 
-    <script src="shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+    <script src="shared/nav-toggle-20261102.js?v=1d21c134"></script>
     <script>
     /* ============================================================
        主页交互（v2.4）
@@ -725,21 +730,29 @@
         var tocCurrent = document.getElementById('toc-current');
         var tocFill = document.getElementById('toc-progress-fill');
         var tocFab = document.getElementById('toc-fab');
+        var tocFabName = document.getElementById('toc-fab-name');
         var tocFabLabel = document.getElementById('toc-fab-label');
         var tocTick = false;
 
         var previousSection;
+        var atlas = document.querySelector('.atlas');
         function syncToc() {
             if (!tocSections.length) return;
-            var probe = window.innerHeight * 0.34;
+            var probe = Math.max(152, Math.min(300, window.innerHeight * .32));
             var max = document.documentElement.scrollHeight - window.innerHeight;
             var current = tocSections[0];
             tocSections.forEach(function (sec) {
-                if (sec.getBoundingClientRect().top <= probe) current = sec;
+                if (sec.getBoundingClientRect().top <= probe) {
+                    // Side-by-side reading links share a top edge. Prefer the selected target.
+                    if (current.id === 'textbook' && sec.id === 'downloads' &&
+                        current.getBoundingClientRect().top === sec.getBoundingClientRect().top && location.hash !== '#downloads') return;
+                    current = sec;
+                }
             });
             if (window.scrollY >= max - 2) current = tocSections[tocSections.length - 1];
-            document.body.classList.toggle('toc-fab-show', window.scrollY > 320);
-            if ((window.innerWidth >= 1240 || window.scrollY <= 320) && document.body.classList.contains('toc-open')) {
+            var inText = atlas.getBoundingClientRect().bottom < probe;
+            document.body.classList.toggle('toc-fab-show', inText);
+            if ((window.innerWidth >= 1240 || !inText) && document.body.classList.contains('toc-open')) {
                 document.body.classList.remove('toc-open');
                 tocFab.setAttribute('aria-expanded', 'false');
             }
@@ -748,7 +761,7 @@
                 tocLinks.forEach(function (a, i) {
                     if (a.hash === '#' + current.id) {
                         a.setAttribute('aria-current', 'true');
-                        tocCurrent.textContent = a.querySelector('b').textContent;
+                        tocFabName.textContent = tocCurrent.textContent = a.querySelector('b').textContent;
                         tocFabLabel.textContent = String(i + 1).padStart(2, '0') + ' / ' + tocLinks.length;
                     } else {
                         a.removeAttribute('aria-current');
@@ -766,13 +779,27 @@
         }, { passive: true });
         window.addEventListener('resize', syncToc, { passive: true });
         window.addEventListener('load', syncToc);
+        window.addEventListener('hashchange', syncToc);
         syncToc();
 
         if (tocFab) {
+            document.addEventListener('focusin', function (e) {
+                if (document.body.classList.contains('toc-open') && !e.target.closest('.toc-rail, #toc-fab')) {
+                    document.body.classList.remove('toc-open');
+                    tocFab.setAttribute('aria-expanded', 'false');
+                }
+            });
             tocFab.addEventListener('click', function () {
                 var open = document.body.classList.toggle('toc-open');
                 tocFab.setAttribute('aria-expanded', String(open));
-                if (open) document.querySelector('.toc-nav [aria-current]')?.focus({ preventScroll: true });
+                if (open) {
+                    var selected = document.querySelector('.toc-nav [aria-current]');
+                    if (selected) {
+                        var rail = document.getElementById('toc-rail');
+                        rail.scrollTop += selected.getBoundingClientRect().top - rail.getBoundingClientRect().top - rail.clientHeight/2;
+                        selected.focus({ preventScroll: true });
+                    }
+                }
             });
             tocLinks.forEach(function (a) {
                 a.addEventListener('click', function () {
@@ -798,7 +825,7 @@
         })();
     </script>
   <script src="./shared/domain-switch.js?v=11c6f749"></script>
-<script src="shared/gate.js?v=1b9e8544" defer></script>
+<script src="shared/gate.js?v=91669e46" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=0b7c7c04" defer></script>

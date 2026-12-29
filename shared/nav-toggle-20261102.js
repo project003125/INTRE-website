@@ -82,27 +82,6 @@
         }
     }
 
-    function getMenuItems(menu) {
-        return Array.from(menu.querySelectorAll('summary, a')).filter(item => item.getClientRects().length);
-    }
-
-    function trapFocus(event, menu) {
-        if (event.key !== 'Tab') return;
-        var items = getMenuItems(menu);
-        if (items.length === 0) return;
-
-        var first = items[0];
-        var last = items[items.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
         var toggles = document.querySelectorAll('.nav-toggle');
         toggles.forEach(function(button) {
@@ -122,9 +101,8 @@
                 var opening = !menu.classList.contains('open');
                 if (opening) document.querySelector('.gx-dock[data-open=true] .gx-close')?.click();
                 setMenuState(menu, button, opening);
-                if (opening && isMobile()) {
-                    var items = getMenuItems(menu);
-                    if (items.length > 0) items[0].focus();
+                if (opening && isMobile() && event.detail === 0) {
+                    menu.querySelector('summary, a')?.focus({ preventScroll: true });
                 }
             });
 
@@ -136,19 +114,20 @@
 
             document.addEventListener('keydown', function(event) {
                 if (event.key === 'Escape' && menu.classList.contains('open')) {
+                    button.focus({ preventScroll: true });
                     setMenuState(menu, button, false);
-                    button.focus();
-                }
-                if (menu.classList.contains('open')) {
-                    trapFocus(event, menu);
                 }
             });
 
-            document.addEventListener('click', function(event) {
+            // This is an inline disclosure. Tab past the last link or Shift+Tab
+            // past the toggle to reach the rest of the header without a trap.
+            function closeOutside(event) {
                 if (!menu.classList.contains('open')) return;
                 if (menu.contains(event.target) || button.contains(event.target)) return;
                 setMenuState(menu, button, false);
-            });
+            }
+            document.addEventListener('focusin', closeOutside);
+            document.addEventListener('click', closeOutside);
         });
 
         window.matchMedia(MOBILE_MQ).addEventListener('change', function() {
@@ -223,6 +202,9 @@
     };
     document.querySelectorAll('body[data-domain="carbon"] .site-nav .nav-links > a').forEach(link => {
         const name = labels[link.textContent.trim()];
-        if (name) link.dataset.module = name;
+        if (name) {
+            link.dataset.module = name;
+            if (!link.title) link.title = name;
+        }
     });
 })();

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
 <link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
 <link rel="stylesheet" href="../shared/components.css?v=fe2e8fa6">
-<link rel="stylesheet" href="../shared/domain-switch.css?v=94c54ed8">
+<link rel="stylesheet" href="../shared/domain-switch.css?v=06addac8">
 <link rel="stylesheet" href="shared.css?v=20261207b">
 <link rel="icon" href="../assets/favicon-16.png?v=ca71321f" sizes="16x16" type="image/png">
 <link rel="icon" href="../assets/favicon.png?v=f14d2419" sizes="32x32" type="image/png">
@@ -75,9 +75,10 @@
 </script>
 
     <link rel="stylesheet" href="../shared/classic.css?v=6c20779b">
-    <link rel="stylesheet" href="../shared/observatory.css?v=9e6e4ded">
+    <link rel="stylesheet" href="../shared/observatory.css?v=07e6b07a">
     <link rel="stylesheet" href="layers.css?v=85d7bc96">
-    <script defer src="../shared/observatory.js?v=f02e6f09"></script>
+    <link rel="stylesheet" href="../shared/pages/silicon-edition.css?v=e2c3137d">
+    <script defer src="../shared/observatory.js?v=45f8ac89"></script>
     <script defer src="layers.js?v=b164c925"></script>
 </head>
 
@@ -536,8 +537,34 @@
 </section>
 
 <section class="home-section cta-section" id="cross" aria-labelledby="unification">
+  <svg class="geo study-orbit" viewBox="-175 -175 350 350" aria-hidden="true" fill="none" stroke="currentColor">
+    <defs>
+      <ellipse id="study-meridian" cx="68" cy="0" rx="56" ry="67" transform="rotate(36 68 0)"/>
+      <g id="study-arc">
+        <use href="#study-meridian"/>
+        <use href="#study-meridian" transform="rotate(6)"/>
+        <use href="#study-meridian" transform="rotate(12)"/>
+        <use href="#study-meridian" transform="rotate(18)"/>
+        <use href="#study-meridian" transform="rotate(24)"/>
+      </g>
+      <g id="study-half">
+        <use href="#study-arc"/><use href="#study-arc" transform="rotate(30)"/>
+        <use href="#study-arc" transform="rotate(60)"/><use href="#study-arc" transform="rotate(90)"/>
+        <use href="#study-arc" transform="rotate(120)"/><use href="#study-arc" transform="rotate(150)"/>
+      </g>
+    </defs>
+    <g transform="rotate(-33) scale(1 .78)" stroke-width=".8">
+      <circle r="162" stroke-dasharray="1 6" opacity=".6"/>
+      <circle r="150" opacity=".48"/>
+      <use href="#study-half" opacity=".62"/>
+      <use href="#study-half" transform="rotate(180)" opacity=".62"/>
+      <use href="#study-meridian"/>
+      <circle cx="150" r="3.5" fill="currentColor"/>
+      <circle cx="-150" r="3.5" fill="currentColor"/>
+    </g>
+  </svg>
   <span class="tech-label">远期理论目标</span>
-  <h2 id="unification">智能的生成、运行与演化，能否由一套统一的理论加以解释？</h2>
+  <h2 id="unification"><span>智能的生成、运行与演化，</span>能否由一套统一的理论加以解释？</h2>
   <p>我们希望从功能系统层解释组织的形成、状态的转移和结构的变迁。能否用同一套理论预测不同智能系统的行为，仍需检验。</p>
   <div class="cta-actions">
     <a class="btn btn-amber" href="core/">阅读核心理论 <span aria-hidden="true">→</span></a>
@@ -572,7 +599,7 @@
     <p class="footer-credit"><a href="../credits/">字体与图标许可</a> · <a href="../changelog/">版本记录</a> · Inter / JetBrains Mono / Josefin 子集（OFL 1.1）· Font Awesome（图标 CC BY 4.0）</p>
 </footer>
 
-<script src="../shared/nav-toggle-20261102.js?v=ed1d095e"></script>
+<script src="../shared/nav-toggle-20261102.js?v=1d21c134"></script>
 <script>
 (() => {
   const definition = document.querySelector('#intelligence .deriv');
@@ -599,7 +626,7 @@
 })();
 </script>
 <script src="../shared/domain-switch.js?v=11c6f749"></script>
-<script src="../shared/gate.js?v=1b9e8544" defer></script>
+<script src="../shared/gate.js?v=91669e46" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
 
     <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>

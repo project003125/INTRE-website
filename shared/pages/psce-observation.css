@@ -13,7 +13,7 @@
   position:absolute;left:-7.6%;top:-15%;width:200%;max-width:none;height:130%;
   pointer-events:none;
 }
-.atlas .anatomy .plate-stage .state-flow {clip-path:inset(11.53846% 46.2% 11.53846% 3.8%)}
+.atlas .anatomy .plate-stage .state-flow {inset:0;width:100%;height:100%}
 .atlas .anatomy .plate-stage .cut {left:clamp(16px,var(--split),calc(100% - 16px))}
 .atlas .anatomy .plate-stage .specimen {overflow:visible}
 .atlas .anatomy .flow-active img {opacity:0}

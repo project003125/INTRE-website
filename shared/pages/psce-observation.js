@@ -12,8 +12,8 @@
  const pics = [];
  const paths = [...scene.querySelectorAll('#links path')];
  const ports = paths.map(p => p.getAttribute('stroke'));
- let mode=0, selected=-1, split=205, ready=false, time=motion.matches?2.91:.62, seed, tracks=[], stars=[],
-     ratio=1, layer, sky, inner, skin, kind, edgeDust=[];
+ let mode=0, selected=-1, split=205, ready=false, time=motion.matches?2.91:.62, seed, groups=[], stars=[],
+     ratio=1, zoom=false, sky, inner, skin, light;
 const beat=5.6;
 const clamp=n=>Math.min(1,Math.max(0,n));
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -24,7 +24,16 @@ function spark(c,x,y,r,col,a){
  for(let [n,h] of [[0,'#ffffff'],[.095,white],[.15,col+'d0'],[.29,col+'68'],[.59,col+'22'],[1,col+'00']])f.addColorStop(n,h);g.fillStyle=f;g.fillRect(0,0,96,96);sprites[col]=pad}
  c.globalAlpha=Math.min(a,1);c.drawImage(sprites[col],x-r,y-r,2*r,2*r);c.globalAlpha=1
 }
-function pad(){let el=document.createElement('canvas');el.width=cv.width;el.height=cv.height;let c=el.getContext('2d');c.setTransform(ratio,0,0,ratio,38*ratio,75*ratio);return c}
+function sceneTransform(c) {
+ c.setTransform(ratio,0,0,ratio,zoom ? 0 : 38*ratio,zoom ? 0 : 75*ratio);
+}
+function pad() {
+ const el=document.createElement('canvas');
+ el.width=cv.width;el.height=cv.height;
+ const c=el.getContext('2d');
+ sceneTransform(c);
+ return c;
+}
 function cosmos(){
  seed=12389;stars=[];sky=pad();let c=sky;
  for(let i=0;i<575;i++){let x=rnd()*1000-38,y=rnd()*650-75,s=rnd(),a=(x<-55?.29:.52)*rnd();c.fillStyle=i%2?'#99caff':'#ddedff';c.globalAlpha=a;c.beginPath();c.arc(x,y,.25+.97*s**4,0,TAU);c.fill();c.globalAlpha=1;if(s>.962)stars.push([x,y,2+rnd()*6,rnd()*6,a])}
@@ -35,116 +44,153 @@ function halo(c,x,y,r,col,a){
  let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(.42,col+'77');g.addColorStop(1,col+'00');
  c.fillStyle=g;c.globalAlpha=clamp(a);c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1
 }
-function flare(c,x,y,r,col,a){
- spark(c,x,y,r,col,a);
- c.fillStyle=white;c.globalAlpha=clamp(a*.7);
- c.fillRect(x-r*.52,y-.36,r*1.04,.72);c.fillRect(x-.36,y-r*.67,.72,1.34*r);c.globalAlpha=1
+// Local 500 × 500 projection coordinates. Only the star field and PSCE use
+// the larger scene surface. Reuse these three buffers on every angle change.
+function plane(old) {
+ const size = Math.round(500 * ratio);
+ const c = old || document.createElement('canvas').getContext('2d');
+ if (c.canvas.width !== size || c.canvas.height !== size) {
+  c.canvas.width = c.canvas.height = size;
+ }
+ c.setTransform(size / 500, 0, 0, size / 500, 0, 0);
+ c.clearRect(0, 0, 500, 500);
+ return c;
 }
-// Each control point describes the centre and the local spread of the bundle.
-// Resample by arc length so the stars slow only slightly on tight curves.
-function bundle(points,count,color,alpha,speed,spacing,jitter=1,delay=0){
- let c=layer;
- for(let i=0;i<count;i++){
- let f=(i+.5)/count*2-1,v=(rnd()-.5)*jitter;
- let p=points.map(([x,y,a=0,b=0])=>[x+a*f+v*2+(rnd()-.5)*jitter,y+b*f+v*3+(rnd()-.5)*jitter]);
- let xy=[p[0]],length=0,prev=p[0];c.beginPath();c.moveTo(...prev);
- for(let j=0;j<p.length-1;j++){
- let a=p[j-1]||p[j],b=p[j],d=p[j+1],e=p[j+2]||d;
- let n=8+Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])*.42);
- for(let k=1;k<=n;k++){
- let t=k/n,u=t*t,w=t*u;
- let z=[0,1].map(h=>b[h]+.5*((d[h]-a[h])*t+(2*a[h]-5*b[h]+4*d[h]-e[h])*u+(3*(b[h]-d[h])+e[h]-a[h])*w));
- let ds=Math.hypot(z[0]-prev[0],z[1]-prev[1]);
- while(xy.length<=length+ds){let m=(xy.length-length)/ds;xy.push([prev[0]+(z[0]-prev[0])*m,prev[1]+(z[1]-prev[1])*m])}
- length+=ds;prev=z;c.lineTo(...z)
- }}
 
- let col=i%9===0?ice:color;
- let a=alpha*(.45+.7*rnd())*(1-.52*Math.abs(f));
- let w=.35+.72*rnd();
- c.strokeStyle=col;
- if(kind==='arc'){
-  // Separate the faint far strands from a smaller number of crisp highlights.
-  a*=i%6===0?1.42:i%3===0?1.04:.71;
-  w*=i%6===0?1.22:.94;
- }
- if(i%4===0){
-  c.globalAlpha=a*.098;c.lineWidth=4.5;c.stroke();
- }
- c.globalAlpha=clamp(a);c.lineWidth=w;c.stroke();c.globalAlpha=1;
- let dust=[];
- for(let z=0;z<length/spacing;z++){
- let l=rnd();dust.push({at:rnd()*length,b:l>.9?.95:l>.68?.55:.2,r:l>.9?6+rnd()*8:2+rnd()*4})}
- tracks.push({xy,col,speed:speed*(.76+.42*rnd()),dust,delay,phase:f,kind,ordinal:i,offset:rnd()})
- }}
-// Sample the silhouette once per viewpoint. No paths traverse the background.
-const edgeCache=[];
-function findEdge(m){
- if(edgeCache[m])return edgeCache[m];
- const tmp=document.createElement('canvas');tmp.width=tmp.height=250;
- const mask=tmp.getContext('2d');mask.drawImage(pics[m*2],0,0,250,250);
- let rgba;
- try { rgba=mask.getImageData(0,0,250,250).data; }
- catch { return []; } // Local file previews may restrict pixel reads.
- let points=[];
- for(let j=0;j<58;j++){
-   let a=(j+rnd())*TAU/58,dx=Math.cos(a),dy=Math.sin(a);
-   if(dx>.95)continue;
-   for(let r=124;r>40;r--){
-     let x=Math.floor(125+r*dx),y=Math.floor(125+r*dy);
-     if(rgba[(250*y+x)*4+3]>100){
-       points.push({x:x*2,y:y*2,dx,dy,age:rnd(),life:6+rnd()*7,dist:25+rnd()*47,r:2.3+rnd()*4.5});
-       break
-     }
+// Resample a Catmull–Rom strand at unit arc length. Positions between these
+// samples are interpolated at draw time, even for very slow surface traces.
+function strand(points, across, jitter) {
+ const p = points.map(([x,y,dx=0,dy=0]) => [
+  x + dx*across + jitter*(rnd()-.5), y + dy*across + jitter*(rnd()-.5)
+ ]);
+ const xy = [p[0]];
+ let last = p[0], length = 0;
+ for (let i=0; i<p.length-1; i++) {
+  const a=p[i-1] || p[i], b=p[i], d=p[i+1], e=p[i+2] || d;
+  const steps = 8 + Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])*.36);
+  for (let k=1; k<=steps; k++) {
+   const t=k/steps, u=t*t;
+   const next=[0,1].map(h => b[h] + .5*((d[h]-a[h])*t +
+    (2*a[h]-5*b[h]+4*d[h]-e[h])*u + (3*(b[h]-d[h])+e[h]-a[h])*u*t));
+   const dx=next[0]-last[0], dy=next[1]-last[1], ds=Math.hypot(dx,dy);
+   while (xy.length<=length+ds) {
+    const f=(xy.length-length)/ds;
+    xy.push([last[0]+dx*f,last[1]+dy*f]);
    }
+   length+=ds;
+   last=next;
+  }
  }
- return edgeCache[m]=points
+ return xy;
 }
-function drift(c,t,hue){
- const wave=Math.exp(-(((t-4.24)/.84)**2));
- for(let p of edgeDust){
-   let u=(p.age+time/p.life)%1;
-   let d=1+p.dist*(u*.64+u*u*.36),side=6*Math.sin(u*5+p.age*9);
-   let x=p.x+d*p.dx-side*p.dy,y=p.y+d*p.dy+side*p.dx;
-   let alpha=Math.sin(Math.PI*u)**.8*(1-u)*(.66+.31*wave);
-   spark(c,x,y,p.r,p.age>.65?hue:blue,alpha);
-   c.globalAlpha=alpha;c.fillStyle=ice;c.fillRect(x-.6,y-.6,1.2,1.2);c.globalAlpha=1;
+
+// Fade out short sections at each end. A screen-space gradient would
+// dim both ends of a looping fibre where the two ends meet.
+function trace(c,xy,lo,hi) {
+ c.beginPath();
+ c.moveTo(...xy[lo]);
+ for (let k=lo+3;k<hi;k+=3) c.lineTo(...xy[k]);
+ c.lineTo(...xy[hi]);
+}
+
+// Each bundle owns a clock. "depth" controls contrast, width and speed
+// in the flow, not an anatomical claim. The outer observation clock is separate.
+function bundle(points, count, color, depth, travel, offset, side=0) {
+ const surface=count===1, c=surface ? skin : inner;
+ const period=side ? (mode===1 ? travel+3.1 : 7.45) : travel+2.15+rnd()*1.9;
+ const group={surface, travel, offset, side, depth, color, strands:[],
+              period, focus:.35+.36*rnd()};
+ const fine = surface ? .85 : .6;
+ for (let i=0; i<count; i++) {
+  const f=surface ? 0 : (i+.06+.88*rnd())/count*2-1;
+  const xy=strand(points,f,surface ? 0 : 3.6);
+  const near=surface || i%5===2 || i%13===0;
+  const weight=depth*(near ? 1 : .43+.37*rnd())*(1-.36*Math.abs(f));
+  const col=surface ? ice : i%9===0 ? ice : i%4===1 ? blue : color;
+  const width=fine+weight*(near ? .56 : .27);
+  const s={xy, col, f, weight, width, near, surface, phase:rnd(), lag:rnd()*.09,
+           speed:(surface ? 25 : 34)*(1+.55*rnd())*(.76+.45*weight)};
+  group.strands.push(s);
+  // Source-over on the cached base limits exposure at dense crossings.
+  const n=xy.length-1;
+  const fade=Math.round(Math.min(n*.18,28+s.phase*39));
+  c.strokeStyle=col;
+  if (near) {
+   trace(c,xy,fade>>1,n-(fade>>1));
+   c.lineWidth=surface ? 5 : 3.6;
+   c.globalAlpha=weight*.076;
+   c.stroke();
+  }
+  const opacity=weight*(surface ? .51 : .48);
+  trace(c,xy,fade,n-fade);
+  c.lineWidth=width;
+  c.globalAlpha=opacity;
+  c.stroke();
+  for (let k=0; k<6; k++) {
+   const lo=Math.round(fade*k/6), hi=Math.round(fade*(k+1)/6);
+   c.globalAlpha=opacity*(k+.5)/6;
+   trace(c,xy,lo,hi); c.stroke();
+   trace(c,xy,n-hi,n-lo); c.stroke();
+  }
+ }
+ c.globalAlpha=1;
+ groups.push(group);
+}
+
+function interior() {
+ if (mode===0) {
+  // Profile: receding fan, long outer sweep, rising stem, nested arcs.
+  bundle([[277,304,0,9],[359,246,7,17],[413,201,13,26],[441,156,14,37]],17,blue,.48,3.1,1.8);
+  bundle([[422,329,22,-14],[402,258,24,-6],[376,183,14,-12],[309,118,5,-16],
+   [221,89,-6,-18],[139,110,-23,-28],[76,171,-33,-43]],24,violet,.69,4.85,1.75);
+  bundle([[338,424,13,3],[304,406,6,11],[303,380,5,5],[360,345,13,7],
+   [401,307,12,14],[428,257,9,29]],12,blue,.44,3.55,3.0);
+  bundle([[165,330,-7,13],[235,342,5,10],[327,319,3,13],[380,281,18,12],
+   [414,207,17,8]],15,'#66bfff',.62,3.6,.65);
+  bundle([[267,440,9,0],[270,384,6,0],[254,315,8,1],[258,245,14,0],
+   [278,187,38,6],[318,117,77,22],[355,87,60,30]],24,blue,.79,4.2,.35);
+  bundle([[74,281,-19,-10],[97,232,-35,-17],[183,185,0,-8],[258,189,14,-8],
+   [290,223,12,-6],[239,272,0,-7],[134,326,9,-19]],18,'#88d8ff',.76,4.6,2.9);
+  bundle([[134,324,7,10],[190,324,8,16],[267,298,5,14],[349,251,14,11],
+   [351,197,19,-7],[290,151,9,-21],[197,144,-7,-24],[108,177,-25,-32],
+   [48,242,-13,-14]],38,teal,1,5.9,2.02);
+ } else if (mode===1) {
+  // The two fans lead in turn. A transverse wave can cross the midline.
+  bundle([[100,192,11,25],[158,216,6,27],[210,244,0,12],[250,246,0,9],
+   [297,240,0,11],[343,204,-8,17],[392,193,-14,31]],16,ice,.69,3.9,1.3);
+  for (const side of [-1,1]) {
+   const pair=(p,n,c,d,t,o)=>bundle(p.map(([x,y,w=0,h=0])=>[250+side*x,y,side*w,h]),n,c,d,t,o,side);
+   pair([[1,249,0,11],[43,240,2,11],[83,215,4,18],[120,203,12,19],
+    [149,237,-5,30],[163,241,0,28],[157,158,0,30]],14,blue,.5,3.85,3.2);
+   pair([[0,302,0,10],[37,322,2,8],[67,374,11,6],[74,403,16,9],
+    [58,438,22,0]],16,'#7fcaff',.66,3.15,.45);
+   pair([[0,270,0,15],[43,277,1,14],[81,305,4,22],[116,330,9,28],
+    [137,323,12,29],[152,294,15,26]],23,violet,.83,3.5,1.23);
+   pair([[0,245,0,17],[36,234,1,20],[69,183,8,25],[81,130,14,23],
+    [103,116,10,20],[117,147,12,21],[144,216,8,26]],30,teal,.92,4.6,2.68);
+  }
+ } else {
+  // Front: the paired stems rise first; lateral branches follow in waves.
+  for (const side of [-1,1]) {
+   const pair=(p,n,c,d,t,o)=>bundle(p.map(([x,y,w=0,h=0])=>[250+side*x,y,side*w,h]),n,c,d,t,o,side);
+   pair([[15,371,0,6],[48,338,6,1],[103,325,2,10],[151,283,10,29],
+    [177,172,14,36],[169,140,10,24]],14,blue,.53,4.2,1.1);
+   pair([[1,257,0,14],[56,269,1,12],[97,299,9,13],[140,303,19,17],
+    [158,270,12,36]],18,violet,.75,3.05,.85);
+   pair([[6,440,5,7],[14,392,10,0],[18,315,13,3],[33,259,16,8],
+    [66,208,27,19],[96,152,42,30],[96,95,53,29],[80,72,38,21]],30,'#84ccff',.86,4.9,1.68);
+   pair([[12,314,4,0],[39,273,10,5],[94,250,0,14],[145,224,11,22],
+    [164,177,10,26],[134,119,12,24]],20,teal,.94,3.65,.17);
+  }
  }
 }
-function prepare(){
- edgeDust=findEdge(mode);
- tracks=[];seed=101;
- inner=pad();layer=inner;kind='arc';layer.globalCompositeOperation='lighter';
- if(mode===0){
- bundle([[86,361,5,11],[156,335,9,20],[267,298,5,14],[349,251,14,11],[351,197,19,-7],[290,151,9,-21],[197,144,-7,-24],[108,177,-25,-32],[48,242,-13,-14]],39,teal,.45,51,75,2);
- bundle([[134,326,9,-19],[239,272,0,-7],[290,223,12,-6],[258,189,14,-8],[183,185,0,-8],[97,232,-35,-17],[74,281,-19,-10]],19,ice,.42,39,69,1.3);
- bundle([[266,441,14,0],[270,384,8,0],[254,315,9,1],[258,245,17,0],[278,187,43,6],[318,117,85,22],[355,87,58,38]],26,blue,.45,35,82,1.5);
- bundle([[287,312,-3,-10],[380,228,5,13],[441,156,12,28]],22,blue,.32,55,54,2);
- bundle([[410,336,35,-12],[398,264,24,-6],[375,186,12,-12],[309,118,5,-15],[221,89,-6,-18],[139,110,-23,-28],[76,171,-33,-43]],23,violet,.48,41,71,1);
- bundle([[166,334,-7,13],[235,342,5,10],[327,319,3,13],[380,281,18,12],[414,207,17,8]],14,'#76bcff',.41,37,72,1.5);
- }else if(mode===1){
- for(let s of [-1,1]){
- let pair=(p,n,c,a,speed,sp)=>bundle(p.map(([x,y,w=0,h=0])=>[250+s*x,y,s*w,h]),n,c,a,speed,sp,1.3,s===1?.55:0);
- pair([[0,245,0,19],[36,234,1,20],[69,183,8,25],[91,130,18,30],[115,114,18,27],[131,147,18,32],[147,210,10,46]],34,teal,.34,36,60);
- pair([[0,244,0,11],[43,240,2,11],[83,215,4,18],[120,203,12,19],[165,238,-5,34],[191,246,0,34],[211,190,0,30]],16,blue,.24,48,72);
- pair([[0,270,0,15],[43,277,1,14],[81,305,4,22],[116,330,9,28],[137,323,12,29],[152,294,15,26]],31,violet,.43,32,54);
- pair([[0,305,0,6],[37,322,2,3],[67,374,11,6],[74,403,16,9],[58,438,22,0]],16,ice,.32,34,56);
- }
 
- }else{
- for(let s of [-1,1]){
- let pair=(p,n,c,a,speed,sp)=>bundle(p.map(([x,y,w=0,h=0])=>[250+s*x,y,s*w,h]),n,c,a,speed,sp,1.3);
- pair([[4,445,5,2],[12,392,7,0],[15,315,10,3],[33,259,16,8],[66,208,27,19],[96,152,42,30],[96,95,53,29],[80,72,38,21]],39,ice,.35,40,64);
- pair([[12,314,4,0],[39,273,10,5],[94,250,0,14],[145,224,11,22],[164,177,10,26],[134,119,12,24]],20,teal,.47,45,53);
- pair([[1,257,0,14],[56,269,1,12],[97,299,9,13],[140,303,19,17],[158,270,12,36]],21,violet,.37,32,58);
- pair([[15,371,0,6],[48,338,6,1],[103,325,2,10],[151,283,10,29],[193,172,14,36],[202,150,10,24]],14,blue,.26,40,54);
-
- }
- }
- // Fibres are occluded at the silhouette. The hub connection is a separate layer.
- layer.globalCompositeOperation='destination-in';layer.drawImage(pics[mode*2],0,0,500,500);
- layer.globalCompositeOperation='source-over';
- skin=pad();layer=skin;kind='groove';
+function prepare() {
+ groups=[];seed=101+mode;
+ skin=plane(skin);
+ inner=plane(inner);
+ light=plane(light);
+ interior();
  if(mode===0){
  const folds=[
  [[40,269],[45,235],[71,213],[118,230],[143,251],[179,261],[212,257],[247,246],[279,247],[310,235],[349,232],[382,238],[415,271],[410,310],[397,337],[365,351]],
@@ -157,7 +203,7 @@ function prepare(){
  [[276,419],[280,400],[300,392],[329,401],[375,407],[408,398],[422,375]],
  [[47,207],[69,179],[97,138],[141,114],[165,96],[215,77],[250,72],[291,84]] ];
 
- folds.forEach((p,i)=>bundle(p,1,i%2?ice:teal,.57,29+i%3*4,56,.1));
+ folds.forEach((p,i)=>bundle(p,1,i%2?ice:teal,.8,3.5+(i%4)*.52,i*1.71));
  }else{
  // Trace the curved valleys on the two other surface renders, in local image coordinates.
  let grooves=mode===1?[
@@ -179,10 +225,174 @@ function prepare(){
  [[186,250],[177,292],[147,323],[109,338],[92,374],[65,384]],
  [[34,408],[79,396],[103,377],[136,376],[145,359]]
  ];
- for(let side of [-1,1])grooves.forEach((p,i)=>bundle(p.map(([x,y])=>[250+side*x,y]),1,i%2?ice:teal,.57,25+i%4*4,45,.1));
+ for(let side of [-1,1])grooves.forEach((p,i)=>bundle(p.map(([x,y])=>[250+side*x,y]),1,i%2?ice:teal,.8,3.2+(i%4)*.46,i*1.63,side));
  }
- layer.globalCompositeOperation='destination-in';layer.drawImage(pics[mode*2],0,0,500,500);
+ // Composite the static fibre/skin texture only on asset or scale changes.
+ // All moving layers use this same alpha silhouette, including at file://.
+ const cortex=pics[mode*2], mesh=pics[mode*2+1];
+ for (const c of [inner,skin]) {
+  c.globalCompositeOperation='destination-in';
+  c.drawImage(cortex,0,0,500,500);
+  c.globalCompositeOperation='destination-over';
+  c.globalAlpha=c===inner ? .72 : .94;
+  c.drawImage(c===inner ? mesh : cortex,0,0,500,500);
+  c.globalCompositeOperation='source-over';
+  c.globalAlpha=1;
+ }
 }
+
+// Soft, coloured falloff without the white star core of the PSCE indicators.
+const glows=new Map();
+function glow(c,x,y,r,col,a) {
+ if (a<.008) return;
+ let el=glows.get(col);
+ if (!el) {
+  el=document.createElement('canvas');
+  el.width=el.height=96;
+  const g=el.getContext('2d'), gradient=g.createRadialGradient(48,48,0,48,48,48);
+  gradient.addColorStop(0,col);
+  gradient.addColorStop(.32,col+'82');
+  gradient.addColorStop(.68,col+'1c');
+  gradient.addColorStop(1,col+'00');
+  g.fillStyle=gradient;
+  g.fillRect(0,0,96,96);
+  glows.set(col,el);
+ }
+ c.globalAlpha=a;
+ c.drawImage(el,x-r,y-r,r*2,r*2);
+ c.globalAlpha=1;
+}
+
+// Use fractional endpoints so the faint, slow currents also glide on zoom.
+function trail(c,s,pos,len,power,main) {
+ const path=s.xy, n=path.length-1;
+ const a=power*clamp(pos/24)*clamp((n-pos)/28);
+ if (a<.022) return;
+ const i=Math.floor(pos), f=pos-i, p=path[i], q=path[i+1];
+ const x=p[0]+(q[0]-p[0])*f, y=p[1]+(q[1]-p[1])*f;
+ // Skip strokes entirely on the hidden side of the wipe.
+ if (s.surface ? x>split+len+14 : x<split-len-14) return;
+ const width=s.width*(main ? 1.24 : .81);
+ function stroke(distance,w,alpha,color) {
+  const start=Math.max(0,pos-distance), j=Math.floor(start), frac=start-j;
+  const b=path[j], e=path[j+1];
+  c.beginPath();
+  c.moveTo(b[0]+(e[0]-b[0])*frac,b[1]+(e[1]-b[1])*frac);
+  for (let k=j+3;k<i;k+=4) c.lineTo(path[k][0],path[k][1]);
+  c.lineTo(x,y);
+  c.lineWidth=w;
+  c.strokeStyle=color;
+  c.globalAlpha=alpha;
+  c.stroke();
+ }
+ if (main) {
+  stroke(len*.83,width*3.7,a*.105,s.col);
+  stroke(len,width*.58,a*.33,s.col);
+ }
+ stroke(len*.58,width,a*.54,s.col);
+ stroke(len*.22,width*(main ? 1.15 : .9),a*.68,main && s.near ? ice : s.col);
+ if (main) {
+  glow(c,x,y,s.near ? 15 : 9,s.col,a*.56);
+  if (s.near) spark(c,x,y,11,ice,a*.86);
+ } else {
+  if (s.near) {
+   spark(c,x,y,8,s.col,a*.86);
+  } else if (a>.22) spark(c,x,y,4.6,s.col,a*.74);
+ }
+ c.globalAlpha=1;
+}
+
+function flow(c,g) {
+ const {surface,depth,side,travel,offset,period,strands}=g;
+ // The top view gently alternates the leading side. In front the delay is
+ // smaller so the two halves share a rise without being a mirror image.
+ const lead=side*(mode===1 ? .63 : .19)*Math.sin(time*.52+offset);
+ const clock=time+offset+lead;
+ const u=(clock%period)/travel;
+ const sweep=u-.052*Math.sin(TAU*u);
+ const focus=g.focus+.1*Math.sin(clock*.73);
+ const activity=bell(sweep-focus,.092);
+ const middle=strands[strands.length>>1];
+ if (sweep>0 && sweep<1) {
+  const [x,y]=middle.xy[Math.floor(sweep*(middle.xy.length-1))];
+  glow(c,x,y,surface ? 24 : 34,g.color,depth*.26*Math.sin(PI*sweep));
+ }
+ if (activity>.025) {
+  const p=middle.xy[Math.floor(focus*(middle.xy.length-1))];
+  glow(c,p[0],p[1],surface ? 35 : 43,g.color,activity*depth*(surface ? .28 : .42));
+ }
+ for (let i=0;i<strands.length;i++) {
+  const s=strands[i], n=s.xy.length-1;
+  // Low-contrast advection is always present beneath the travelling front.
+  const phase=TAU*s.phase;
+  const drift=s.speed*(time+.36*Math.sin(time*.69+phase));
+  const spacing=n/Math.max(1,Math.round(n/(surface ? 115 : 138)));
+  const base=(n+s.phase*spacing+drift)%spacing;
+  for (let k=base;k<n;k+=spacing) {
+   const amp=.78+.22*Math.cos(k*.031-time*1.27+phase);
+   trail(c,s,k,surface ? 38 : 25+21*s.phase,amp*s.weight*(surface ? .93 : .76),false);
+  }
+  // Narrow streams between main pulses keep the deep fibres alive in
+  // the interval when the main front is behind the comparison divider.
+  if (!surface && s.near) {
+   const ripple=(time*(.82+depth*.38)+s.phase*.58+offset)/(travel*.85);
+   const v=ripple-Math.floor(ripple);
+   const surge=.62+.3*Math.sin(phase+time*1.5);
+   trail(c,s,n*v,Math.min(n*.27,51),s.weight*surge,true);
+  }
+  if (u>1.4) continue;
+  // A curved front, a trailing echo and a delayed response in nearby fibres.
+  const lag=.055*s.f*s.f+.028*s.f+s.lag;
+  const head=(sweep-lag)*n;
+  const tail=Math.min(n*.28,travel*12)*(1.16-.38*s.phase);
+  const energy=s.weight*(surface ? 1 : .83)*(.82+.18*Math.sin(phase+time*.87));
+  if (surface || i%3!==0) {
+   trail(c,s,head,tail,energy,true);
+  } else {
+   // Keep the echo short enough to fade to zero before the next cycle.
+   const echo=Math.min(n*.105,22+15*s.phase);
+   trail(c,s,head-echo,tail*.72,energy*.74,true);
+  }
+  if (!surface && i%4===1) {
+   const flash=bell(sweep-focus-.085*Math.abs(s.f)-s.lag,.05);
+   if (flash>.035) {
+    const site=s.xy[Math.floor((focus+s.f*.025)*n)];
+    glow(c,site[0],site[1],17,s.col,.53*flash*s.weight);
+   }
+  }
+ }
+}
+function drawBrain(c) {
+ // The divider clips both the static image and the moving field. The mask
+ // is applied after the glow, so even the ends of bright trails stay inside.
+ const size=inner.canvas.width, cut=size*split/500;
+ if (split>0) c.drawImage(skin.canvas,0,0,cut,size,0,0,split,500);
+ if (split<500) c.drawImage(inner.canvas,cut,0,size-cut,size,split,0,500-split,500);
+ const fx=light;
+ fx.clearRect(0,0,500,500);
+ fx.save();
+ // Composite each highlight before adding the field to the base. Additive
+ // accumulation between strands would turn dense crossings solid white.
+ fx.globalCompositeOperation='source-over';
+ fx.lineCap='round';fx.lineJoin='round';
+ for (const surface of [true,false]) {
+  const left=surface ? 0 : split, width=surface ? split : 500-split;
+  if (!width) continue;
+  fx.save();
+  fx.beginPath();fx.rect(left,0,width,500);fx.clip();
+  for (const g of groups) if (surface===g.surface) flow(fx,g);
+  fx.restore();
+ }
+ fx.globalCompositeOperation='destination-in';
+ fx.drawImage(pics[mode*2],0,0,500,500);
+ fx.restore();
+ c.save();
+ c.globalCompositeOperation='lighter';
+ c.globalAlpha=.91;
+ c.drawImage(fx.canvas,0,0,500,500);
+ c.restore();
+}
+
 const sourcePaths=[...scene.querySelectorAll('#sources path')];
 function samplePath(path){
  const n=Math.ceil(path.getTotalLength());
@@ -328,67 +538,12 @@ function ribbon(c,xy,tail,head,color,width,alpha){
 function paint(){
  if(!ready)return;
  let c=ctx;
- c.setTransform(ratio,0,0,ratio,38*ratio,75*ratio);c.clearRect(-38,-75,1001,651);
- function lay(p){c.drawImage(p.canvas,-38,-75,1000,650)}
- lay(sky);
+ c.resetTransform();
+ c.clearRect(0,0,cv.width,cv.height);
+ c.drawImage(sky.canvas,0,0);
+ sceneTransform(c);
  for(let [x,y,r,ph,a] of stars)spark(c,x,y,r,blue,a*(.45+.25*Math.sin(time*.48+ph)));
- c.save();c.lineCap='round';c.globalCompositeOperation='lighter';
- drift(c,time%6.6,ice);
- function dust(tr){
-   let {xy,col,speed,dust,delay,phase,kind,ordinal}=tr;
-   let n=xy.length,isArc=kind==='arc',fold=kind==='groove';
-   for(let {at,b,r} of dust){
-    let q=(at+(time-delay+8)*speed)%n,j=Math.floor(q),[x,y]=xy[j];
-    let a=Math.min(1,q/15,(n-q)/19)*(.78+.22*Math.sin(at+time*1.25));
-    if(isArc){
-      a*=x<split?.07:mode===2?.68:.84;
-      if(mode===1)a*=.7+.35*Math.cos(TAU*(time/5-q/440-delay/5));
-      if(mode===0&&y>390&&x>225&&x<310)a*=clamp((445-y)/50)
-    }
-    if(fold){
-     a*=clamp((split-x)/9);
-     if(a<.02)continue;
-     let tint=col;
-     ribbon(c,xy,Math.max(0,j-14),j,tint,1.1,a*.69);
-     spark(c,x,y,5+9*b,tint,a*.87);
-     continue
-    }
-    if(a<.02)continue;
-    if(b>.36){
-      ribbon(c,xy,Math.max(0,j-8),j,col,.94,a*b*.56);
-      if(b>.86&&ordinal%4===0)flare(c,x,y,1.2*r,col,b*a);
-      else spark(c,x,y,r,col,b*a)
-    }else{c.fillStyle=ice;c.globalAlpha=a*.8;c.fillRect(x-.67,y-.67,1.34,1.34);c.globalAlpha=1}
-   }
- }
-
- c.restore();
- let idx=mode*2;
- function region(left,draw){
-   c.save();c.beginPath();c.rect(left?0:split,0,left?split:500-split,500);c.clip();draw();c.restore()
- }
- region(true,()=>{c.globalAlpha=.94;c.drawImage(pics[idx],0,0,500,500)});
- region(false,()=>{c.globalAlpha=.71;c.drawImage(pics[idx+1],0,0,500,500)});
- c.save();c.globalCompositeOperation='lighter';c.lineCap='round';
- region(true,()=>{c.globalAlpha=.115;lay(inner);c.globalAlpha=.87;lay(skin)});
- c.save();c.beginPath();c.rect(split,-15,550-split,540);c.clip();c.globalAlpha=mode===2?.78:.97;lay(inner);c.restore();
- for(let tr of tracks)if(tr.kind==='arc'||tr.kind==='groove')dust(tr);
-
- // Faint autonomous waves travel along each bundle, without a return path from the estimate.
- for(let {xy,kind,col,ordinal,offset} of tracks){
-   if(ordinal%4!==0)continue;
-   const n=xy.length-1,groove=kind==='groove';
-   const u=(time/(groove?4.8:4.25)+offset*.54+ordinal*.048)%1;
-   let j=Math.floor(n*u),[x,y]=xy[j];
-   let a=Math.sin(PI*u)*clamp((groove?split-x:x-split)/14)*(groove?.83:mode===2?.53:.72);
-   if(a>0){
-    let k=Math.min(39,Math.floor(n*.17));
-    ribbon(c,xy,Math.max(0,j-k),j,col,1.25,a*.6);
-    if(ordinal%12===0)flare(c,x,y,groove?12:15,col,a*.8);
-    else spark(c,x,y,11,col,a*.8)
-   }
- }
- c.restore();
+ drawBrain(c);
  if (!viewer.open) playSignals(c);
  let fade=c.createLinearGradient(0,0,0,500);fade.addColorStop(0,'#a4dcff00');fade.addColorStop(.17,'#c1eaffce');fade.addColorStop(.84,'#caeaffce');fade.addColorStop(1,'#a4dcff00');c.fillStyle=fade;c.fillRect(split-.55,0,1.1,500);
  if(split>30&&split<470){
@@ -405,10 +560,30 @@ function paint(){
  host.prepend(toggle);
  let visible = true, stopped = false, previous = 0, frame = 0;
  try {stopped = localStorage.getItem('intre-sky') === 'paused'} catch {}
- function tick(now){
-   const dt=now-previous;
-   if(dt>=30){time+=Math.min(dt,100)/1000;previous=now;paint()}
-   frame=requestAnimationFrame(tick)
+ // Aim for 60 Hz on capable displays. Use a rolling budget with hysteresis
+ // so slower renderers can settle at 30 Hz without changing animation speed.
+ const step=1000/60;
+ let interval=step, next=0, start=0, samples=0, callbacks=0, spent=0;
+ function tick(now) {
+   callbacks++;
+   if (now>=next-1) {
+     const elapsed=now-previous;
+     time+=Math.max(0,Math.min(elapsed,100))*.001;
+     previous=now;
+     next=Math.max(next+interval,now+interval*.5);
+     const begin=performance.now();
+     paint();
+     spent+=performance.now()-begin;
+     samples++;
+     const windowMs=now-start;
+     if (windowMs>=1800) {
+       if (interval===step && (samples*1000/windowMs<44 || spent/samples>14)) interval=step*2;
+       else if (interval>step && callbacks*1000/windowMs>52 && spent/samples<9) interval=step;
+       start=now;
+       spent=samples=callbacks=0;
+     }
+   }
+   frame=requestAnimationFrame(tick);
  }
  function sync(){
    cancelAnimationFrame(frame);
@@ -418,15 +593,20 @@ function paint(){
    toggle.setAttribute('aria-label',toggle.title);
    toggle.classList.toggle('is-paused',paused);
    if(!paused && visible && !document.hidden && ready){
-     previous=performance.now();
+     previous=start=next=performance.now();
+     spent=samples=callbacks=0;
      frame=requestAnimationFrame(tick)
    }
  }
  function render(rebuild=false){
    if(!ready)return;
-   const scale=Math.min(2,Math.max(.75,Math.round(cv.clientWidth*devicePixelRatio/250)/4));
-   if(scale!==ratio||!sky){
-     ratio=scale;cv.width=Math.round(1000*ratio);cv.height=Math.round(650*ratio);
+   // The dialog only displays the 500 × 500 specimen, not the PSCE chart.
+   const scale=Math.min(2,Math.max(.75,Math.ceil(panel.clientWidth*devicePixelRatio/125)/4));
+   if(scale!==ratio||zoom!==viewer.open||!sky){
+     zoom=viewer.open;
+     ratio=scale;
+     cv.width=Math.round((zoom ? 500 : 1000)*ratio);
+     cv.height=Math.round((zoom ? 500 : 650)*ratio);
      cosmos();rebuild=true
    }
    if(rebuild)prepare();
@@ -437,7 +617,7 @@ function paint(){
    if(ready)paint()
  }
  figure.addEventListener('atlas:projection',({detail})=>{
-   const rebuild=!ready||mode!==detail.index;
+   const rebuild=!ready||mode!==detail.index||pics[mode*2]!==detail.images[0];
    mode=detail.index;
    pics[mode*2]=detail.images[0];pics[mode*2+1]=detail.images[1];
    split=Number(slider.value)*5;
@@ -476,6 +656,6 @@ function paint(){
  }
  if('ResizeObserver' in window)new ResizeObserver(()=>render()).observe(cv);
  else window.addEventListener('resize',()=>render());
- viewer.addEventListener('close',()=>render());
+ viewer.addEventListener('close',()=>requestAnimationFrame(()=>render()));
  sync()
 })();

@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#f5f7fb">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
     <title>附录L 架构速查 · INTRE 导论教材</title>
-    <meta name="description" content="从 N-S-R 到 PMFS 与 PSCE 的一页推导链。">
+    <meta name="description" content="N-S-R、任务条件与 PMFS 和 PSCE 的一页对照。">
     <meta property="og:title" content="附录L 架构速查">
-    <meta property="og:description" content="从 N-S-R 到 PMFS 与 PSCE 的一页推导链。">
+    <meta property="og:description" content="N-S-R、任务条件与 PMFS 和 PSCE 的一页对照。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://project003125.github.io/INTRE-website/textbook/app-l.html">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=eabab045">
     <link rel="canonical" href="https://project003125.github.io/INTRE-website/textbook/app-l.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="附录L 架构速查">
-    <meta name="twitter:description" content="从 N-S-R 到 PMFS 与 PSCE 的一页推导链。">
+    <meta name="twitter:description" content="N-S-R、任务条件与 PMFS 和 PSCE 的一页对照。">
     <link rel="stylesheet" href="textbook.css?v=16746c1d">
 <link rel="stylesheet" href="../shared/fonts.css?v=8ef1aa49">
 <link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
@@ -86,9 +86,9 @@
     <main class="textbook-content" id="main-content">
         <h1 class="chapter-title">附录L 架构速查</h1>
 
-<p>INTRE 的架构是一条推导链，并非七个并排模块。每一步回答上一层留下的问题，并把答案压成下一层可用的构件。跳步会失去合法性来源；只背末端的 42 维和四算子，会不知道它们为什么长这样。</p>
+<p>这张表从一项任务出发，分别列出需要辨认的状态、允许执行的操作，以及定义和计算各自的职责。各项划分都需要相应的证据，表中顺序只用于阅读。</p>
 
-<h2>L.1 推导链一页表</h2>
+<h2>L.1 架构问题对照表</h2>
 
 <div class="table-wrap">
 <table>
@@ -103,7 +103,7 @@
 </thead>
 <tbody>
 <tr><td>1</td><td>N-S-R</td><td>智能系统为什么持续运转</td><td>需要 → 结构 → 实现 → 新需要</td><td>“结构”这个待操作化的槽位</td></tr>
-<tr><td>2</td><td>M-R-P</td><td>结构由哪些通用部件承担</td><td>模块库、控制环、策略集</td><td>模块划分的候选框架</td></tr>
+<tr><td>2</td><td>任务条件</td><td>哪些差别会影响下一步</td><td>当前进度、可用资源与权限</td><td>可区分的情形和允许的行动</td></tr>
 <tr><td>3</td><td>M1–M6</td><td>人类心智按功能怎么分工</td><td>具身、认知、意志、情绪、言语、行为</td><td>六个可诊断的功能单元</td></tr>
 <tr><td>4</td><td>R-D-S</td><td>每个模块内部怎么描述状态</td><td>资源、调度、结构三层七维</td><td>6 × 7 = 42 维状态空间</td></tr>
 <tr><td>5</td><td>G-M-A-R</td><td>状态靠什么动作改变</td><td>门控、调制、校准、重联</td><td>四类算子与靶点约束</td></tr>
@@ -115,7 +115,7 @@
 
 <p>第 4 与第 5 步是并置关系，不是先后关系。R-D-S 给状态语法，G-M-A-R 给操作语法；一个回答“现在是什么状态”，一个回答“能改哪里”。两者共享同一套靶点约束：MODULATE 只碰资源，GATE 碰调度与序列，ALIGN 碰规则，RELINK 碰连接。没有这套并置，42 维只是一张读数表，四算子也只是四个动词。</p>
 
-<p>第 6 步把前五步的构件固化成定义，第 7 步把这些定义组织成计算流程。PMFS 不运行，PSCE 才运行；PMFS 给命名空间与合法性，PSCE 给观测、估计、预测与控制。对外边界因此是 PMFS 加 PSCE，而不是一堆并列系统。</p>
+<p>第 6 行归纳状态与操作的定义，第 7 行说明如何将定义用于计算。PMFS 不运行，PSCE 才运行；PMFS 给命名空间与合法性，PSCE 给观测、估计、预测与控制。对外边界因此是 PMFS 加 PSCE，而不是一堆并列系统。</p>
 
 <h2>L.2 六级管线速查</h2>
 
@@ -144,7 +144,7 @@
 
 <h2>L.3 记忆顺序</h2>
 
-<p>先记循环，再记部件，再记状态，再记操作，最后记定义与计算。具体顺序：N-S-R 说明为什么有循环；M-R-P 说明循环靠什么部件；M1–M6 说明人类心智的分工；R-D-S 说明每个模块内部怎么描述；G-M-A-R 说明状态怎么改；PMFS 把这些固化成定义；PSCE 把定义跑成管线。七步连起来，才能从一句主诉走到一个可执行的操作序列。</p>
+<p>先问需要实现什么，再列出任务条件。M1–M6 描述人类心智的功能分工，R-D-S 分辨各模块的状态，G-M-A-R 指明操作可以改变什么。PMFS 定义这些概念及约束，PSCE 据此计算并接收反馈。</p>
     </main>
 
     <div class="page-footer-nav">
@@ -172,7 +172,7 @@
     <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/gate.js?v=91669e46" defer></script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=b301fc37" defer></script>
+    <script src="../shared/glossary-data.js?v=54ac3d1f" defer></script>
+    <script src="../shared/glossary-dock.js?v=61282562" defer></script>
 </body>
 </html>

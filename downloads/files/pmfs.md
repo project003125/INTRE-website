@@ -1,6 +1,8 @@
 ---
 title: INTRE 面向功能系统的心理元语言（PMFS）
-version: v3.5.0
+version: v3.5.0-web.20261230
+source_version: v3.5.0
+edition: 官网阅读版
 date: 2026-12-04
 dependencies:
   - 01-M-00-INTRE-核心纲要.md
@@ -8,7 +10,7 @@ dependencies:
   - ../06-格式治理（GOVERN）/06-S-02-INTRE-命名与术语标准.md
   - ../06-格式治理（GOVERN）/06-S-03-INTRE-证据与标注标准.md
   - ../16-知识存档与版本工程（IKGV）/02-版本总账/IDX-PCUI主键册-v1.0-2026-12-03.tsv
-status: final
+status: reading-copy
 taxonomy: IET v3.0
 document_type: master
 related:
@@ -17,6 +19,7 @@ related:
 - 01-M-07-L1-S-UPLP-统一心理语言端口.md
 ---
 
+> **官网阅读版 · 2026-12-30**　底本 v3.5.0。按现行术语整理任务条件与架构关系。旧版沿革和证据标注沿用来源文档。
 
 # 01-M-02-INTRE-面向功能系统的心理元语言（PMFS）
 
@@ -103,7 +106,7 @@ L0 为 L1~L5 提供命名空间和合法性：符号"k_M4_社交"之所以有意
 
 ## 二、M-R-D-S 状态空间：42 维坐标系
 
-M-R-D-S 是 INTRE 描述心理系统内部状态（"内部"侧）的诊断语法（L1a-p）。它将 M-R-P 通用架构中"模块（M）"与"控制环（R）"的状态具体化为可操作的状态语言（参见<INTRE术语对照表>§1.3）。完整论证见 02-A-01/02/03/05/16/18。
+M-R-D-S 是 INTRE 描述心理系统内部状态的诊断语法。对同一任务，先辨别哪些差异会改变选择或结果，再用资源、调度和结构记录各模块的状态。详见 02-A-03、02-A-05 和 02-A-16。
 
 ### 2.1 六功能模块（M1-M6）
 

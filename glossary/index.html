@@ -78,10 +78,10 @@
             <div class="folio-band">
                 <div class="folio-copy"><div class="folio-label">INTRE &nbsp; / &nbsp; GLOSSARY</div>
                 <h1>INTRE 术语表</h1>
-            <p class="sub">核心架构术语速查</p>
+            <p class="sub">现行术语与历史名称速查</p>
             <div class="stats">
                 <span><i class="fas fa-tag" aria-hidden="true"></i> 100+ 术语</span>
-                <span><i class="fas fa-layer-group" aria-hidden="true"></i> 10 类别</span>
+                <span><i class="fas fa-layer-group" aria-hidden="true"></i> 11 类别</span>
             </div>
             <div class="glossary-search">
                 <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
@@ -93,16 +93,15 @@
             </div>
         </header>
         <div class="glossary-content">
-            <nav class="folio-jumps" aria-label="按术语类别跳转"><a href="#terms-1"><span>01</span>核心架构</a><a href="#terms-2"><span>02</span>操作语法</a><a href="#terms-3"><span>03</span>PSCE</a><a href="#terms-4"><span>04</span>理论语言</a><a href="#terms-5"><span>05</span>UNIP</a><a href="#terms-6"><span>06</span>UBMP</a><a href="#terms-7"><span>07</span>FSP</a><a href="#terms-8"><span>08</span>REVER</a><a href="#iet"><span>09</span>证据标签</a><a href="#terms-10"><span>10</span>范式边界</a></nav>
+            <nav class="folio-jumps" aria-label="按术语类别跳转"><a href="#terms-1"><span>01</span>核心架构</a><a href="#terms-2"><span>02</span>操作语法</a><a href="#terms-3"><span>03</span>PSCE</a><a href="#terms-4"><span>04</span>理论语言</a><a href="#terms-5"><span>05</span>UNIP</a><a href="#terms-6"><span>06</span>UBMP</a><a href="#terms-7"><span>07</span>FSP</a><a href="#terms-8"><span>08</span>REVER</a><a href="#iet"><span>09</span>证据标签</a><a href="#terms-10"><span>10</span>范式边界</a><a href="#historical-terms"><span>11</span>历史术语</a></nav>
 
         <div class="glossary-note">
-            <i class="fas fa-info-circle" aria-hidden="true"></i> 本页面术语源自权威规范 <code>06-S-02-INTRE-命名与术语标准.md</code>（v3.57.1，2026-11-22），本页选列核心词条。IET 标签另据证据与标注标准 06-S-03 v4.0.0。
+            <i class="fas fa-info-circle" aria-hidden="true"></i> 本页面术语源自权威规范 <code>06-S-02-INTRE-命名与术语标准.md</code>（v3.57.1，2026-11-22），本页选列核心词条。历史术语按 06-S-02 v5.1.0 §14.7（2026-12-30）登记。IET 标签另据证据与标注标准 06-S-03 v4.0.0。
         </div>
 
         <h2 class="section-heading" id="terms-1"><i class="fas fa-cubes" aria-hidden="true"></i> 核心架构术语</h2>
         <div class="term-grid">
             <div class="term-item"><strong>N-S-R</strong> <span class="sep">|</span> <span class="term-en" lang="en">Need-Structure-Realization</span> <span class="sep">—</span> <span class="def">元公理：需要→结构→实现的循环</span></div>
-            <div class="term-item"><strong>M-R-P</strong> <span class="sep">|</span> <span class="term-en" lang="en">Module-Ring-Playbook</span> <span class="sep">—</span> <span class="def">通用架构：模块-控制环-剧本</span></div>
             <div class="term-item"><strong>M-R-D-S</strong> <span class="sep">|</span> <span class="term-en" lang="en">Module-Resource-Dispatch-Structure</span> <span class="sep">—</span> <span class="def">状态语法：模块-资源-调度-结构</span></div>
             <div class="term-item"><strong>M1–M6</strong> <span class="sep">—</span> <span class="def">六模块：M1具身 / M2认知 / M3意志 / M4情绪 / M5言语 / M6行为</span></div>
             <div class="term-item"><strong>42维状态向量</strong> <span class="sep">—</span> <span class="def">Ψ(t)：6模块 × 7子维度(R:2 + D:2 + S:3) = 42维</span></div>
@@ -242,6 +241,11 @@
             <div class="term-item"><strong>智能体状态工程</strong> <span class="sep">|</span> <span class="term-en" lang="en">Agent State Engineering</span> <span class="sep">—</span> <span class="def">硅基路线限定（不设简称）：推理环外以「外挂状态机」对智能体作遥测与截断控制——观测 M-R-D-S、控制 G-M-A-R；与 Agent OS（架构蓝图）互为表里</span></div>
         </div>
 
+        <h2 class="section-heading" id="historical-terms"><i class="fas fa-book" aria-hidden="true"></i> 历史术语</h2>
+        <div class="term-grid">
+            <div class="term-item"><strong>M-R-P</strong> <span class="sep">|</span> <span class="term-en" lang="en">Module-Ring-Playbook</span> <span class="sep">—</span> <span class="def">历史术语。MRP 是早期用模块、控制环和剧本描述组织方式的方案。仅供查阅旧文和原测试第 02 项，现行架构不以此为前提。</span></div>
+        </div>
+
     </div>
     </main>
 
@@ -279,6 +283,10 @@
                 var any = g.querySelector('.term-item:not([style*="none"])');
                 g.style.display = any ? '' : 'none';
                 var h = g.previousElementSibling;
+                while (h && h.matches('p')) {
+                    h.style.display = any ? '' : 'none';
+                    h = h.previousElementSibling;
+                }
                 if (h && h.classList && h.classList.contains('section-heading')) h.style.display = any ? '' : 'none';
             });
             count.textContent = q ? (visible ? visible + ' 条' : '无命中') : '';
@@ -292,7 +300,7 @@
 <script src="../shared/gate.js?v=91669e46" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="../shared/glossary-data.js?v=0b7c7c04" defer></script>
-    <script src="../shared/glossary-dock.js?v=b301fc37" defer></script>
+    <script src="../shared/glossary-data.js?v=54ac3d1f" defer></script>
+    <script src="../shared/glossary-dock.js?v=61282562" defer></script>
 </body>
 </html>

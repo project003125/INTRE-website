@@ -26,6 +26,8 @@
         <link rel="stylesheet" href="../shared/pages/framework-summary-local.css?v=f33c961f">
     <link rel="stylesheet" href="../shared/folio.css?v=8a36af88">
     <link rel="stylesheet" href="../shared/pages/media-edition.css?v=fbba9cec">
+    <link rel="stylesheet" href="../shared/pages/bookmark.css?v=e57ac66f">
+    <script defer src="../shared/pages/bookmark.js?v=5f8e5a9a"></script>
 </head>
 <body data-edition="essay" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -305,21 +307,6 @@
         if (cb) cb.addEventListener('click', close);
         if (ov) ov.addEventListener('click', close);
         list.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
-        var links = {};
-        list.querySelectorAll('.toc-item').forEach(function (a) { links[a.getAttribute('data-target')] = a; });
-        var obs = new IntersectionObserver(function (ents) {
-            ents.forEach(function (en) {
-                if (en.isIntersecting) {
-                    Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
-                    var a = links[en.target.id];
-                    if (a) a.classList.add('active');
-                }
-            });
-        }, { rootMargin: '-15% 0px -70% 0px' });
-        ITEMS.forEach(function (it) {
-            var el = document.getElementById(it[0]);
-            if (el) obs.observe(el);
-        });
     })();
     </script>
 

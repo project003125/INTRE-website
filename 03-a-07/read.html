@@ -22,6 +22,8 @@
 <link rel="canonical" href="https://project003125.github.io/INTRE-website/03-a-07/read.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "走出洞穴 · 全文阅读版 v3.2.0", "description": "走出洞穴 · 全文阅读版 v3.2.0：五幕结构、14 张表、16 条参考文献的完整阅读排版。", "url": "https://project003125.github.io/INTRE-website/03-a-07/read.html", "isPartOf": {"@type": "WebPage", "name": "03-A-07 走出洞穴 · 多媒体专题"}, "publisher": {"@type": "Organization", "name": "INTRE", "url": "https://project003125.github.io/INTRE-website/"}}</script>
     <link rel="stylesheet" href="../shared/pages/media-edition.css?v=fbba9cec">
+    <link rel="stylesheet" href="../shared/pages/bookmark.css?v=e57ac66f">
+    <script defer src="../shared/pages/bookmark.js?v=5f8e5a9a"></script>
 </head>
 <body data-edition="reader">
 <div id="intre-mm-bar" style="position:relative;z-index:2147483000;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:8px 14px;background:#0a0c0f;color:#f4ece0;font:12px/1.5 -apple-system,'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:.04em;border-bottom:1px solid rgba(255,255,255,.14)">
@@ -1159,31 +1161,6 @@
     window.scrollTo({top:0, behavior: 'smooth'});
   });
 
-  /* scrollspy */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
-  var targets = links.map(function(a){
-    var id = a.getAttribute('href').slice(1);
-    return document.getElementById(id);
-  }).filter(Boolean);
-  var current = null;
-  function mark(){
-    var best = null, bestTop = 99999;
-    for(var i = 0; i < targets.length; i++){
-      var r = targets[i].getBoundingClientRect();
-      if(r.top - 120 <= 0 && Math.abs(r.top) < bestTop){ best = targets[i]; bestTop = Math.abs(r.top); }
-    }
-    if(best !== current){
-      if(current){ var old = document.querySelector('.toc a[href="#' + current.id + '"]'); if(old){ old.classList.remove('active'); var p = old.closest('li'); if(p){ var ss = p.querySelector('.toc-sub'); if(ss) ss.classList.remove('on'); } } }
-      var now = document.querySelector('.toc a[href="#' + best.id + '"]');
-      if(now){ now.classList.add('active'); }
-      current = best;
-    }
-  }
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(mark, {rootMargin:'-120px 0px -68% 0px', threshold:[0,1]});
-    targets.forEach(function(t){ io.observe(t); });
-  }
-  window.addEventListener('scroll', function(){ if(!ticking) mark(); }, {passive:true});
 })();
 </script>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>

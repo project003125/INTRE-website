@@ -251,12 +251,6 @@
     color:var(--link);text-decoration:underline;text-underline-offset:.28em;
   }
   #main-content :is(.rail nav,.statement-list) a:focus-visible {outline:2px solid var(--link);outline-offset:-2px}
-  #main-content :is(.rail nav,.statement-list,.topic-links) a[aria-current] {position:relative}
-  #main-content :is(.rail nav,.statement-list,.topic-links) a[aria-current]::before {
-    content:"";position:absolute;left:2px;top:calc(.825em + 3px);
-    width:8px;height:14px;background:var(--book-muted);
-    clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
-  }
   #main-content .rail-end {
     display:flex;align-items:center;justify-content:space-between;
     margin-top:14px;padding:12px 2px 0 20px;border-top:1px solid var(--border-subtle);

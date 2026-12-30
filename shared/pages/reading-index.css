@@ -35,11 +35,6 @@
   html[data-theme] body[data-domain] nav.ri-links a[aria-current] {
     color:var(--ink-strong);font-weight:650;
   }
-  body[data-domain] .ri-links a[aria-current]::after {
-    content:"";flex:none;margin-left:auto;width:10px;height:5px;
-    transform:translateY(-2px) rotate(-45deg);
-    color:var(--book-muted);border:solid currentColor;border-width:0 0 1.6px 1.6px;
-  }
   @media (hover:hover) and (pointer:fine) {
     html[data-theme] body[data-domain] nav.ri-links a:hover {color:var(--link);text-decoration:underline;text-underline-offset:.28em}
   }

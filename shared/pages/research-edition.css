@@ -124,9 +124,8 @@
     color:var(--ink-muted);font-size:14px;line-height:1.65;
     padding:9px 8px;border-radius:6px;
   }
-  #main-content.reader .topics a:is(:hover,:focus-visible),
-  #main-content .rail nav a:is([aria-current],:hover,:focus-visible) {
-    color:var(--link);background:var(--paper-chip);text-decoration:none;
+  #main-content.reader .topics a:is(:hover,:focus-visible) {
+    color:var(--link);text-decoration:underline;text-underline-offset:.28em;
   }
   #main-content.reader .topics a:focus-visible {outline-offset:-2px}
   #main-content.reader .topic-id {flex:none;white-space:nowrap;color:var(--book-muted)}
@@ -192,19 +191,23 @@
     font-size:15px;line-height:1.9;border-top:1px solid var(--border-subtle);
   }
   #main-content.container .vx-back {
-    padding:9px 17px;color:var(--link);font-size:14px;letter-spacing:0;margin:15px 0;
-    border:1px solid var(--border-subtle);border-radius:40px;
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:9px 0;color:var(--link);font-size:14px;letter-spacing:0;margin:15px 0;
+    border:0;background:none;border-radius:0;
   }
-  #main-content.container .vx-back:hover {background:var(--paper-chip)}
-  #main-content .vx-cards {gap:16px;margin:30px 0}
+  #main-content.container .vx-back:hover {text-decoration:underline;text-underline-offset:.24em}
+  #main-content .vx-cards {gap:clamp(18px,2.3vw,34px);margin:30px 0}
   #main-content .vx-cards .vx-card {
-    min-width:0;overflow-wrap:anywhere;padding:22px;background:var(--paper-card);
-    border:1px solid var(--border-subtle);border-radius:16px;
+    min-width:0;overflow-wrap:anywhere;padding:12px 0;background:none;
+    border:0;border-radius:0;box-shadow:none;transform:none;
   }
-  #main-content .vx-cards a.vx-card:hover {border-color:var(--link)}
+  #main-content .vx-cards .vx-card::before {content:none}
+  #main-content .vx-cards a.vx-card:is(:hover,:focus-visible) .t {
+    color:var(--link);text-decoration:underline;text-underline-offset:.28em;
+  }
   #main-content .vx-cards .vx-card .k {color:var(--book-muted);letter-spacing:.07em;font-size:12px}
   #main-content .vx-cards .vx-card .k:first-child {border:0;padding:0}
-  #main-content .vx-cards a.vx-card .k::after {content:"↗";float:right;color:var(--link);font-size:16px}
+  #main-content .vx-cards a.vx-card .k::after {content:none}
   #main-content .vx-card .t {font-size:19px;line-height:1.6}
   #main-content .vx-card .d {color:var(--ink-muted);line-height:1.8}
   #main-content .vx-card .t .mono {white-space:normal}
@@ -226,16 +229,40 @@
   #main-content .vista h1 {font-weight:650;letter-spacing:.02em;max-width:56%;line-height:1.34}
   #main-content .vista p.sub {letter-spacing:.02em;line-height:1.85;max-width:46%}
   #main-content .reading {padding-top:clamp(26px,3vw,44px)}
+  /* A reading list set in the margin. Only the current text carries a bookmark. */
   #main-content .rail {
     top:86px;max-height:calc(100dvh - 112px);overflow-y:auto;
-    scrollbar-width:thin;padding:0 0 0 20px;
+    scrollbar-width:thin;padding:0 2px 0 0;border:0;
   }
-  #main-content .rail-title {margin:6px 0 14px 8px}
-  #main-content .rail-title:not(:first-child) {margin-top:28px}
-  #main-content .rail nav a {padding:10px 12px;line-height:1.6;font-size:14px;border-radius:8px}
-  #main-content .rail nav.section-links a {font-size:13px;padding:7px 10px}
-  #main-content .rail :is(a[aria-current],a:hover) em {color:var(--book-muted)}
-  #main-content .rail a[aria-current] {box-shadow:inset 3px 0 var(--color-amber-500)}
+  #main-content .rail-title {
+    font:600 17px/1.7 "Noto Serif SC","Songti SC",serif;letter-spacing:.06em;
+    color:var(--ink-strong);margin:0 0 8px;padding:4px 0 12px 20px;
+    border-bottom:1px solid var(--border-subtle);
+  }
+  #main-content .rail-title::before {content:none}
+  #main-content .rail-title:not(:first-child) {margin-top:26px}
+  #main-content .rail nav a {
+    padding:10px 2px 10px 20px;line-height:1.65;font-size:15px;border-radius:0;
+    color:var(--ink-muted);text-decoration:none;text-wrap:pretty;
+  }
+  #main-content .rail nav.section-links a {font-size:14px;padding-block:7px}
+  #main-content .rail nav a[aria-current] {font-weight:650;color:var(--ink-strong)}
+  #main-content :is(.rail nav,.statement-list) a:hover {
+    color:var(--link);text-decoration:underline;text-underline-offset:.28em;
+  }
+  #main-content :is(.rail nav,.statement-list) a:focus-visible {outline:2px solid var(--link);outline-offset:-2px}
+  #main-content :is(.rail nav,.statement-list,.topic-links) a[aria-current] {position:relative}
+  #main-content :is(.rail nav,.statement-list,.topic-links) a[aria-current]::before {
+    content:"";position:absolute;left:2px;top:calc(.825em + 3px);
+    width:8px;height:14px;background:var(--book-muted);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+  }
+  #main-content .rail-end {
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding:12px 2px 0 20px;border-top:1px solid var(--border-subtle);
+  }
+  #main-content .rail-end a {margin:0;padding:9px 0;font-size:13px;border:0;color:var(--ink-muted)}
+  #main-content .rail-end a:hover {color:var(--link)}
   #main-content .statement-tools,#main-content .topline {
     margin:0 0 26px;padding:0 0 12px;border-bottom:1px solid var(--border-subtle);
   }
@@ -243,37 +270,36 @@
   #main-content .statement-tools button:hover {text-decoration:underline;text-underline-offset:.25em}
   #main-content .statement-tools #mode {color:var(--link)}
   #main-content .statement-list {width:min(19rem,80vw);padding:10px;border-radius:12px;background:var(--paper-card)}
-  #main-content .statement-list a {border-radius:6px}
-  #main-content .statement-list a:is(:hover,[aria-current]) {background:var(--paper-chip)}
-  #main-content .essay-lead,#main-content .ask {
-    padding:14px 20px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--paper-card);
+  #main-content .statement-list a {border-radius:0;padding-left:20px;min-height:44px}
+  #main-content .statement-list a[aria-current] {color:var(--ink-strong);font-weight:650}
+  #main-content .statement-list a[data-collection] {
+    color:var(--link);font-size:13px;border-bottom:1px solid var(--border-subtle);margin-bottom:5px;
   }
-  #main-content .essay-lead summary {letter-spacing:.035em}
-  #main-content .essay-lead[open] {border-color:var(--link)}
+  #main-content .essay-lead,#main-content .ask {
+    padding:10px 0 16px;border:0;border-bottom:1px solid var(--border-subtle);border-radius:0;background:none;
+  }
+  #main-content .essay-lead summary {letter-spacing:.035em;min-height:44px;display:flex;gap:9px;align-items:center}
+  #main-content .essay-lead summary::-webkit-details-marker {display:none}
+  #main-content .essay-lead summary::after {
+    content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  #main-content .essay-lead[open] summary::after {transform:translateY(2px) rotate(225deg)}
   #main-content .principal-wrap article h2:not(.intro-heading) {
     font-size:clamp(22px,1.9vw,28px);padding-left:0;line-height:1.56;
     letter-spacing:.015em;color:var(--ink-strong);text-wrap:pretty;
   }
-  #main-content .principal-wrap article h2::before {
-    display:block;position:static;width:34px;height:2px;margin-bottom:16px;background:var(--book-muted);
+  #main-content .principal-wrap article h2::before {content:none}
+  #main-content .principal-wrap article h2:not(.intro-heading) {
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;font-weight:650;
   }
-  /* Number the unnumbered essays only. The science series has its own section marks. */
-  body:not(.science-essay) #main-content .principal-wrap article {counter-reset:essay-section}
-  body:not(.science-essay) #main-content .principal-wrap article>h2 {counter-increment:essay-section}
-  body:not(.science-essay) #main-content .principal-wrap article>h2::before {
-    content:counter(essay-section,decimal-leading-zero) "  /  ";white-space:pre;
-    display:inline-block;width:auto;height:auto;margin:0;vertical-align:.2em;background:none;
-    color:var(--book-muted);font:500 14px/1.6 var(--font-mono);letter-spacing:.06em;
-  }
-  #main-content .principal-wrap section .folio+h2::before,
-  #main-content .principal-wrap .research-sources h2::before {content:none}
   #main-content .principal-wrap article p {letter-spacing:.014em;text-wrap:pretty}
   #main-content .principal-wrap article blockquote {
-    position:relative;background:var(--paper-card);border-radius:14px;border:1px solid var(--border-subtle);
-    padding:24px 30px 24px 52px;margin:28px 0;line-height:1.9;color:var(--ink-strong);
+    position:relative;background:none;border-radius:0;border:none;
+    padding:12px 12px 12px 42px;margin:28px 0;line-height:1.9;color:var(--ink-strong);
   }
   #main-content .principal-wrap article blockquote::before {
-    content:"“";font:54px/1 Georgia,serif;color:var(--book-muted);position:absolute;top:16px;left:14px;
+    content:"“";font:54px/1 Georgia,serif;color:var(--book-muted);position:absolute;top:6px;left:0;
   }
   #main-content .principal-wrap .research-sources h2 {font-size:19px}
   #main-content .principal-wrap :is(.lit-list,.research-sources) {padding-top:18px}

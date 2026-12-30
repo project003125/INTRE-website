@@ -16,10 +16,11 @@ window.IntreIndex = function ({host, name, kind, items, beforeOpen, choose}) {
     const link = document.createElement('a');
     link.href = href;
     const number = document.createElement('small');
-    number.textContent = code;
+    number.textContent = code || "";
     const text = document.createElement('span');
     text.textContent = title;
-    link.append(number, text);
+    if (code) link.append(number);
+    link.append(text);
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       close(true);

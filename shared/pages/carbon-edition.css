@@ -165,7 +165,10 @@
   #main-content .toc-rail .toc-progress {margin:14px 0;background:var(--border-faint)}
   #main-content .toc-rail .toc-progress i {background:var(--link)}
   #main-content .toc-rail .toc-nav a {color:var(--ink-muted);min-height:42px;padding:8px 12px}
-  #main-content .toc-rail .toc-nav a[aria-current] {color:var(--link);background:var(--paper-chip)}
+  #main-content .toc-rail .toc-nav a[aria-current] {color:var(--ink-strong);background:none}
+  #main-content .toc-rail .toc-nav a[aria-current] span {
+    text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px;
+  }
   #main-content .toc-rail a[aria-current] span {color:var(--book-muted)}
 }
 @media screen and (min-width:900px) {

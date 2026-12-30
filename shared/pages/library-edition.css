@@ -82,7 +82,7 @@
   #main-content .compare-cover .learn-cta {margin:24px 0 0}
   #main-content .learn-cta .btn {min-height:48px;border-radius:9px}
   #main-content .companion-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #main-content .entry-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #main-content .entry-grid {grid-template-columns:1fr}
   #main-content :is(.defense-card,.entry-card)::after {
     content:"↗";position:absolute;top:18px;right:22px;font-size:20px;color:var(--link);
   }
@@ -115,7 +115,6 @@
   #main-content .value-card:nth-child(n+4) {grid-column:span 3}
 }
 @media screen and (max-width:900px) {
-  #main-content .entry-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   #main-content .folio-cover {border-radius:12px}
 }
 @media screen and (max-width:720px) {
@@ -152,4 +151,36 @@
 }
 @media screen {
   html[data-theme] body[data-domain] #main-content .folio-library .glossary-search input::placeholder {color:#486280;opacity:1}
+}
+
+@media screen {
+  /* Reading paths form a table of contents, with descriptions aligned across rows. */
+  html[data-theme] body[data-domain] #main-content .entry-grid {
+    gap:0;border-top:1px solid var(--border-subtle);
+  }
+  html[data-theme] body[data-domain] #main-content .entry-grid .entry-card {
+    display:grid;grid-template-columns:7em minmax(7em,1fr) 3fr;
+    align-items:baseline;gap:16px;padding:22px 0;box-shadow:none;transform:none;
+    border:0;border-bottom:1px solid var(--border-subtle);border-radius:0;background:none;
+  }
+  #main-content .entry-grid .entry-card::after {content:none}
+  #main-content .entry-grid .ec-title {margin:0;font-size:19px}
+  #main-content .entry-grid .ec-desc {color:var(--ink-muted);text-wrap:pretty}
+  #main-content .entry-grid a:is(:hover,:focus-visible) .ec-title {
+    color:var(--link);text-decoration:underline;text-underline-offset:.25em;
+  }
+  html[data-theme] body[data-domain] #main-content :is(.usage-card,.value-card,.method-card,.defense-card) {
+    border:0;border-top:1px solid var(--border-subtle);box-shadow:none;border-radius:0;
+    padding:22px 8px 16px 0;background:none;transform:none;
+  }
+  #main-content .defense-card::after {right:6px}
+  #main-content .defense-card:is(:hover,:focus-visible) .dc-title {color:var(--link)}
+}
+@media screen and (max-width:760px) {
+  html[data-theme] body[data-domain] #main-content .entry-grid .entry-card {
+    grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:18px 0;
+  }
+  #main-content .entry-grid .ec-title {grid-area:1/1}
+  #main-content .entry-grid .ec-code {grid-area:1/2;font-size:12px}
+  #main-content .entry-grid .ec-desc {grid-column:1/-1}
 }

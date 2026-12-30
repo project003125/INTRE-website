@@ -33,15 +33,15 @@
     letter-spacing:.015em;font-variant-numeric:tabular-nums;flex:none;min-width:1.5em;
   }
   html[data-theme] body[data-domain] nav.ri-links a[aria-current] {
-    color:var(--link);font-weight:600;background:var(--paper-chip);
+    color:var(--ink-strong);font-weight:650;
   }
   body[data-domain] .ri-links a[aria-current]::after {
     content:"";flex:none;margin-left:auto;width:10px;height:5px;
     transform:translateY(-2px) rotate(-45deg);
-    border:solid currentColor;border-width:0 0 1.6px 1.6px;
+    color:var(--book-muted);border:solid currentColor;border-width:0 0 1.6px 1.6px;
   }
   @media (hover:hover) and (pointer:fine) {
-    html[data-theme] body[data-domain] nav.ri-links a:hover {background:var(--paper-chip);color:var(--link)}
+    html[data-theme] body[data-domain] nav.ri-links a:hover {color:var(--link);text-decoration:underline;text-underline-offset:.28em}
   }
   html[data-theme] body[data-domain] :is(.ri-links a,.ri-trigger):focus-visible {outline:2px solid var(--link);outline-offset:-2px}
   #main-content .book-directory:has(.ri-trigger) .book-parts {display:none}
@@ -63,24 +63,19 @@
   }
   #main-content .collection-title .ri-trigger > span {font:inherit;letter-spacing:inherit;color:inherit}
   #main-content .ri-trigger.ri-topics svg {width:18px;height:18px}
-  #main-content .ri-topics.ri-links {grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 5px}
-  #main-content .ri-topics.ri-links a {gap:8px;padding-inline:10px}
-  #main-content .ri-topics.ri-links a:first-child {
-    grid-column:1/-1;color:var(--ink-strong);font-weight:600;
+  #main-content .ri-topics.ri-links {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px;padding:6px 12px 10px;
+    border-radius:10px;
   }
-  #main-content .ri-topics.ri-links a:first-child small {
-    display:block;width:17px;height:16px;min-width:0;color:var(--book-muted);
-    background:linear-gradient(currentColor,currentColor) 0 0/7px 7px,
-      linear-gradient(currentColor,currentColor) 100% 0/7px 7px,
-      linear-gradient(currentColor,currentColor) 0 100%/7px 7px,
-      linear-gradient(currentColor,currentColor) 100% 100%/7px 7px;
-    background-repeat:no-repeat;opacity:.86;
+  #main-content .ri-topics.ri-links a {gap:6px;padding-inline:9px;font-size:15px;border-radius:0}
+  #main-content .ri-topics.ri-links a:first-child {
+    grid-column:1/-1;border-bottom:1px solid var(--border-subtle);
+    margin-bottom:5px;padding-bottom:11px;
   }
 }
 @media screen and (max-width:370px) {
-  #main-content .ri-topics.ri-links a {padding-inline:6px;gap:5px;font-size:13.5px}
-  #main-content .ri-topics.ri-links a > small {font-size:11px}
-  #main-content .ri-topics.ri-links {gap:1px;padding:5px}
+  #main-content .ri-topics.ri-links a {padding-inline:6px;font-size:14px}
+  #main-content .ri-topics.ri-links {gap:0 5px;padding-inline:8px}
 }
 @media screen and (max-width:315px) {
   #main-content .ri-topics.ri-links {grid-template-columns:1fr}

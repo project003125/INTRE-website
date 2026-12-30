@@ -138,7 +138,7 @@ img { max-width: 100%; }
   transition: color .2s, background .2s;
 }
 .topnav a:hover { color: var(--ink); background: var(--surface-2); }
-.topnav a.active { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.topnav a.active {color:var(--ink);text-decoration:underline;text-underline-offset:.55em;text-decoration-color:var(--accent)}
 
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .icon-btn {
@@ -284,13 +284,9 @@ img { max-width: 100%; }
   line-height: 1.4;
   transition: background .18s, border-color .18s, color .18s;
 }
-.side-item:hover { background: var(--surface-2); }
-.side-item.active {
-  background: var(--surface);
-  border-color: var(--line);
-  box-shadow: var(--shadow-soft);
-  color: var(--ink);
-}
+.side-item:hover, .side-link:hover {text-decoration:underline;text-underline-offset:.25em;color:var(--ink)}
+.side-item.active {color:var(--ink);font-weight:650}
+.side-item.active .side-code {text-decoration:underline;text-underline-offset:.35em}
 .side-code {
   font-family: var(--mono);
   font-size: var(--text-2xs);
@@ -331,7 +327,7 @@ img { max-width: 100%; }
   font-size: var(--text-xs);
   transition: background .18s, color .18s;
 }
-.side-link:hover { background: var(--surface-2); color: var(--ink); }
+
 .side-link small { font-family: var(--mono); font-size: var(--text-2xs); color: var(--faint); }
 
 .sidebar-foot {

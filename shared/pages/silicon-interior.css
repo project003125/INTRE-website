@@ -201,12 +201,13 @@
     align-items:baseline;
   }
   .study .study-index a[aria-current] {
-    background:var(--card);
-    box-shadow:inset 3px 0 var(--red);
-    font-weight:600;
+    color:var(--red);font-weight:650;background:none;box-shadow:none;
+  }
+  .study .study-index a[aria-current] span {
+    font-weight:600;text-decoration:underline;text-underline-offset:.38em;text-decoration-thickness:2px;
   }
   .study .study-index a:focus-visible { outline-offset:0; }
-  .study .study-index a:not(.back):hover { background:var(--bg-surface-2); }
+  .study .study-index a:not(.back):hover {text-decoration:underline;text-underline-offset:.25em;background:none}
   .study .study-num { letter-spacing:.12em; }
   .study .study-num::after { background:var(--book-muted); width:36px; }
   .study .study-part { padding-bottom:clamp(38px,4vw,56px); }

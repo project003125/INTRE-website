@@ -80,13 +80,16 @@
   }
   #main-content .module-switch a {
     min-height:46px;display:flex;gap:8px;align-items:center;justify-content:center;
-    color:var(--ink);border:1px solid var(--border-subtle);font-weight:550;font-size:15px;
-    border-radius:10px;text-decoration:none;background:var(--paper-card);
+    color:var(--ink-muted);border:0;border-bottom:1px solid var(--border-subtle);
+    font-weight:450;font-size:15px;border-radius:0;text-decoration:none;background:none;
   }
-  #main-content .module-switch b {font:500 12px var(--font-mono);color:var(--book-muted)}
-  #main-content .module-switch a:is(:hover,:focus-visible) {border-color:var(--link);color:var(--link)}
-  #main-content .module-switch a[aria-current] {background:var(--color-navy-800);color:white;border-color:#5386bf}
-  #main-content .module-switch a[aria-current] b {color:#ffd18b}
+  #main-content .module-switch b {font:500 12px var(--font-mono);color:inherit}
+  #main-content .module-switch a:is(:hover,:focus-visible) {color:var(--link);border-color:currentColor}
+  #main-content .module-switch a[aria-current] {
+    font-weight:650;color:var(--ink-strong);border-color:var(--book-muted);
+    box-shadow:inset 0 -1px var(--book-muted);
+  }
+  #main-content .module-switch a[aria-current] b {color:var(--book-muted)}
   #main-content .mod-body {counter-reset:part}
   #main-content .mod-body h2 {
     display:flex;align-items:baseline;gap:14px;padding-bottom:12px;margin-top:40px;

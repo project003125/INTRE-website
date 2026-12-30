@@ -44,7 +44,9 @@
   .cover-links svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
   #main-content .book-parts { background:transparent; }
   #main-content .book-parts a { gap:12px; font-size:var(--text-sm); }
-  #main-content .book-parts a[aria-current] { background:var(--edition-selection); }
+  #main-content .book-parts a[aria-current] { color:var(--ink-strong);background:none }
+  #main-content .book-parts a span {color:var(--ink-muted);font-size:12px}
+  #main-content .book-parts a[aria-current] span {text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
   #main-content .book-parts a[aria-current] span { color:var(--edition-gold); }
   #main-content .book-entry {
     position:relative; padding:21px 12px;
@@ -161,20 +163,25 @@
   .book-reader #main-content .table-wrap td { line-height:1.75; padding:12px 14px; vertical-align:top; }
   .book-reader .chapter-nav { border-color:var(--edition-rule); }
   .book-reader .chapter-nav .nav-link {
-    border-radius:8px; padding:12px; background:var(--book-bg); color:var(--book-link);
+    border:0;border-radius:0;padding:12px 0;background:none;color:var(--book-link);box-shadow:none;
     font-size:var(--text-sm); font-weight:600;
   }
   .book-reader .chapter-nav .nav-link:hover { text-decoration:underline; text-underline-offset:.25em; }
   .book-reader :is(#chapterNav,#tocSidebar,#sidebarDrawer) a:is(:hover,:focus-visible,[aria-current]) {
-    background:var(--edition-selection); color:var(--link);
+    background:none; color:var(--link);box-shadow:none;
   }
   .book-reader :is(#chapterNav,#tocSidebar,#sidebarDrawer) a[aria-current] :is(b,.chapter-nav-code) {
-    color:var(--edition-gold); font-weight:600;
+    color:var(--edition-gold);font-weight:600;text-decoration:underline;
+    text-underline-offset:.4em;text-decoration-thickness:2px;
   }
   .book-reader :is(.chapter-nav,.page-header,#chapterNav,#tocSidebar,#sidebarDrawer) :focus-visible {
     outline:2px solid var(--link); outline-offset:-2px;
   }
   .book-reader #tocSidebar { overscroll-behavior:contain; }
+  .book-reader :is(#chapterNav,#tocSidebar,#sidebarDrawer) a {border-radius:0;align-items:baseline}
+  .book-reader :is(#chapterNav,#tocSidebar,#sidebarDrawer) a[aria-current] {color:var(--ink-strong);font-weight:650}
+  .book-reader #sidebarDrawer .chapter-nav-link {min-height:44px}
+  .book-reader .chapter-nav .nav-link:hover {background:none;box-shadow:none;transform:none}
 }
 @media screen and (min-width:960px) {
   body.book-reader { --rail-right:220px; --inset:clamp(28px,3vw,50px); }

@@ -28,7 +28,7 @@
     const count = entries.filter(entry => matches(entry, id)).length;
     counts.set(id, count);
     const total = document.createElement('small');
-    total.textContent = count;
+    total.textContent = count + ' 篇';
     total.setAttribute('aria-label', count + ' 篇');
     a.append(total);
   }
@@ -36,7 +36,7 @@
     host:one('.collection-heading'), kind:'topics', name:'选择主题',
     items:topics.map(a => ({
       title:a.querySelector('span').textContent,
-      code:a.querySelector('em')?.textContent || '', href:a.hash
+      href:a.hash
     })),
     choose:index => choose(topics[index].dataset.topic)
   });

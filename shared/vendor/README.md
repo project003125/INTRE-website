@@ -28,4 +28,4 @@ python -c "from fontTools import subset; subset.main(['_fa-src.woff2','--output-
 - **保留名称**：官方字体带 `Reserved Font Name "Font Awesome"`。裁剪属修改版，故 `fa.css` 的
   `@font-face` 字族名用 **`INTRE Icons`**，字体文件内部 name 表也已改名（版权与 OFL 记录保留）。
   加新图标时不要把字族名改回 `Font Awesome`。
-- 站内署名：每页页脚有"字体与图标许可"链接，正文页在 `/credits/`，满足 CC BY 4.0 的署名要求。
+- 字体和图标署名集中在 `/credits/`，由首页「使用许可」进入。

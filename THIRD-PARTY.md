@@ -20,7 +20,7 @@
 
 1. **OFL 保留名称**：Josefin Sans、Font Awesome 均带 Reserved Font Name，任何裁剪或转换后的派生字体不得沿用原名。本站已分别改名为 `INTRE Josefin`、`INTRE Icons`，原始版权声明仍保留在字体文件 name 表中；两个派生字体另写了 nameID 13/14 的许可声明。Inter / JetBrains Mono / Noto Serif SC 未声明保留名称，子集沿用原名合法。
 2. **随附许可文本**：`licenses/` 内每项都含完整许可原文，随仓库与站点一起发布，满足 OFL 第 2 条"每份副本须附版权声明与许可"。
-3. **CC BY 4.0 署名**：Font Awesome 图标与脑解剖网格均为 CC BY 4.0。`/credits/` 页与每页页脚的"字体与图标许可"链接构成可见署名，并注明许可与改动。
+3. **CC BY 4.0 署名**　Font Awesome 图标与脑解剖模型的作者、来源、许可及改动集中列于 [使用许可](credits/index.html)，可从首页和名字说明页进入。
 4. **无商业素材**：站内没有商业字体、付费图标、图库照片；图片均为自绘、程序生成或上述 CC BY 素材的衍生。
 
 ## 已处理的历史疑点

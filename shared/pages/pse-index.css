@@ -250,7 +250,7 @@
         }
 
         /* ---------- 夜间覆盖：白色承载面与深蓝小字 ---------- */
-        
+
         html[data-theme="dark"] .eyebrow { color: var(--link); }
         html[data-theme="dark"] .pse-hero h1 { color: var(--text-strong); }
         html[data-theme="dark"] .pse-full { color: var(--text-strong); }
@@ -318,4 +318,125 @@
             color: var(--link);
         }
         html[data-theme="dark"] .demo-nav button { color: var(--text-body); }
-    
+
+/* PSCE — the stage marks follow the six panels of the lead illustration. */
+@media screen {
+  .pse-hero .instrument picture {display:block;min-width:0}
+  .pse-hero .instrument picture source {display:none}
+  #main-content .pse-hero .hero-meta {
+    gap:7px 0;color:var(--text-muted);line-height:1.65;
+  }
+  #main-content .hero-meta .pill {
+    padding:0;border:0;background:none;
+    font-size:13px;color:inherit;letter-spacing:.01em;
+  }
+  #main-content .hero-meta .pill:first-child i {color:var(--diagram)}
+  #main-content .hero-meta .pill+.pill::before {
+    content:"";width:1px;height:1em;background:var(--hair);
+    margin:0 9px 0 14px;
+  }
+  #main-content .hero-meta .pill.warn {color:var(--brass)}
+  #main-content .pse-hero .roadmap .node {
+    border-radius:8px;border:1px solid var(--hair);background:var(--paper-card);
+    padding:15px 10px 14px;box-shadow:none;transition:border-color .18s,background .18s;
+    --pin:var(--brass);
+  }
+  #main-content .pse-hero .roadmap::before {top:29px;height:1px;background:var(--hair)}
+  #main-content .pse-hero .roadmap .node.core {
+    border-color:color-mix(in srgb,var(--diagram) 46%,var(--paper));
+    background:color-mix(in srgb,var(--diagram) 4%,var(--paper-card));
+  }
+  #main-content .pse-hero .roadmap .node:is(:hover,:focus-within) {
+    transform:none;border-color:var(--brass);
+    background:color-mix(in srgb,var(--brass) 6%,var(--paper-card));
+  }
+  #main-content .pse-hero .roadmap .node:has(.stage-link) .dot {
+    width:30px;height:30px;margin:0 auto 6px;
+    color:var(--diagram);background:none;border:0;box-shadow:none;
+  }
+  #main-content .roadmap .dot svg {
+    display:block;width:100%;height:100%;fill:none;stroke:currentColor;
+    stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9;
+  }
+  #main-content .roadmap .dot :is(.grid,.fan) {opacity:.5;stroke-width:1.25}
+  #main-content .roadmap .dot .pin {fill:var(--pin);stroke:none}
+  #main-content .roadmap .dot .accent {stroke:var(--pin);stroke-width:2}
+  #main-content .roadmap .dot .signal {fill:var(--diagram)}
+  #main-content .pse-hero .stage-link::before {
+    color:var(--text-muted);opacity:.68;top:11px;right:11px;
+  }
+  #main-content .roadmap .node:is(:hover,:focus-within) .stage-link::before {
+    color:var(--brass);opacity:1;
+  }
+  #main-content .pse-hero .roadmap .node .lvl {color:var(--diagram);font-weight:600}
+  #main-content .pse-hero .roadmap .node h2 {font-size:15px;line-height:1.55;margin:3px 0 5px}
+  #main-content .pse-hero .roadmap .node p {
+    font-size:13px;line-height:1.65;color:var(--text-muted);text-wrap:balance;
+    word-break:keep-all;overflow-wrap:anywhere;min-block-size:3.3em;
+  }
+  #main-content .pse-hero .roadmap .node:nth-child(5) p {
+    max-inline-size:9em;margin-inline:auto;
+  }
+  #main-content .pse-hero .roadmap .node .out {
+    font-size:12px;border-top:1px solid var(--hair);line-height:1.6;color:var(--text-body);
+  }
+  #main-content .pse-hero .roadmap-foot {font-size:13px;color:var(--text-muted);line-height:1.75}
+  #main-content .pse-hero .roadmap-foot strong {color:var(--text-strong)}
+  #main-content .hero-actions .btn-link {
+    font-size:13px;min-height:44px;border-radius:6px;transition:background-color .2s,border-color .2s;
+  }
+  #main-content .hero-actions .btn-link.ghost {color:var(--diagram);border-color:var(--hair)}
+  #main-content .hero-actions .btn-link.ghost:is(:hover,:focus-visible) {
+    background:var(--paper-card);border-color:var(--diagram);
+  }
+  #main-content .pse-hero .mod-line {text-wrap:balance}
+  #main-content .mod-line .stage-term {white-space:nowrap}
+  #main-content .steps .step-btn {
+    border:0;border-radius:0;background:none;color:var(--text-muted);font-size:13px;
+  }
+  #main-content .steps .step-btn[aria-selected=true] {
+    color:var(--text-strong);background:none;box-shadow:inset 0 -2px var(--brass);
+  }
+  #main-content .steps .step-btn:hover {color:var(--link)}
+  #main-content .steps .step-btn:focus-visible {outline-color:var(--brass);outline-offset:-2px}
+  #main-content .demo-panel .kicker {color:var(--brass);letter-spacing:.09em}
+  #main-content .demo-panel .chart-wrap {container-type:inline-size}
+  #main-content .chart .grid {stroke:var(--hair);vector-effect:non-scaling-stroke}
+  #main-content .chart .axis {
+    font-size:15px;font-size:clamp(13px,calc(38px - 4cqi),29px);
+    fill:var(--text-muted);letter-spacing:0;
+  }
+  #main-content .chart text.axis[y="216"] {transform:translateY(16px)}
+  #main-content .chart text.axis[x="14"] {text-anchor:end;transform:translate(25px,4px)}
+  @container (max-width:410px) {
+    #main-content .chart :is(.grid,.base,.plan,.risk) {transform:translateY(-14px)}
+    #main-content .chart text.axis[x="14"] {transform:translate(25px,-10px)}
+    #main-content .chart text.axis[y="216"] {transform:translateY(12px)}
+  }
+  #main-content .chart :is(.base,.plan) {
+    vector-effect:non-scaling-stroke;stroke-width:2.25;stroke-linecap:round;
+  }
+  #main-content .demo-panel {--baseline:#bc4642}
+  #main-content .chart .base {stroke:var(--baseline);stroke-dasharray:5 5}
+  #main-content .chart .plan {stroke:var(--link)}
+  #main-content .demo-panel .legend span:first-child i {
+    background:repeating-linear-gradient(90deg,var(--baseline) 0 4px,transparent 4px 7px);
+  }
+  #main-content .demo-panel .legend {color:var(--text-muted);row-gap:6px}
+  html[data-theme=dark] #main-content .demo-panel {--baseline:#ff9589}
+  #main-content .chart .risk {fill:var(--brass);fill-opacity:.12}
+}
+@media screen and (max-width:640px) {
+  #main-content .hero-meta .pill {font-size:12px}
+  #main-content .hero-meta .pill+.pill::before {margin:0 3px 0 8px}
+  #main-content .hero-meta .pill.warn::before {content:none}
+  #main-content .hero-meta .pill.warn {width:100%}
+  #main-content .pse-hero .roadmap .node {padding-inline:8px}
+  #main-content .demo-panel .chart-wrap {padding:.6rem 0;background:none;border:none}
+}
+@media screen and (max-width:350px) {
+  #main-content .hero-meta .pill {font-size:11.5px}
+  #main-content .hero-meta .pill+.pill::before {margin:0 1px 0 6px}
+  #main-content .pse-hero .roadmap .node {padding-inline:6px}
+  #main-content .pse-hero .roadmap .node p {font-size:12.5px}
+}

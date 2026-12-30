@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 164" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Consolas,monospace"><path d="M86 22 H125" fill="none" stroke="#b67a29" stroke-width="1.3" /><text x="105.5" y="15" font-size="13" fill="#21609a" text-anchor="middle">R</text><path d="M166 22 H205" fill="none" stroke="#b67a29" stroke-width="1.3" /><text x="185.5" y="15" font-size="13" fill="#21609a" text-anchor="middle">D</text><path d="M264 22 H323" fill="none" stroke="#b67a29" stroke-width="1.3" /><text x="293.5" y="15" font-size="13" fill="#21609a" text-anchor="middle">S</text><text x="23" y="43" font-size="14" fill="#21609a" >M1</text><rect x="73" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="108" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="153" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="188" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="233" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="268" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="303" y="30" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><text x="23" y="65" font-size="14" fill="#21609a" >M2</text><rect x="73" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="108" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="153" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="188" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="233" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="268" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="303" y="52" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><text x="23" y="87" font-size="14" fill="#21609a" >M3</text><rect x="73" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="108" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="153" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="188" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="233" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="268" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="303" y="74" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><text x="23" y="109" font-size="14" fill="#21609a" >M4</text><rect x="73" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="108" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="153" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="188" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="233" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="268" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="303" y="96" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><text x="23" y="131" font-size="14" fill="#21609a" >M5</text><rect x="73" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="108" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="153" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="188" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="233" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="268" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><rect x="303" y="118" width="23" height="15" rx="2" fill="none" stroke="#87a9c5" stroke-width="1.2"/><text x="23" y="153" font-size="14" fill="#b67a29" >M6</text><rect x="73" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="84.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="108" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="119.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="153" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="164.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="188" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="199.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="233" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="244.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="268" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="279.5" cy="147.5" r="2.6" fill="#ffce82" /><rect x="303" y="140" width="23" height="15" rx="2" fill="#21609a" stroke="#21609a" stroke-width="1.2"/><circle cx="314.5" cy="147.5" r="2.6" fill="#ffce82" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 344 164" fill="none" stroke-linecap="round" stroke-linejoin="round" text-anchor="middle">
+  <title>M6 · R / D / S</title>
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".66" fill="#83beff" opacity=".24"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#25507b"/><stop offset="1" stop-color="#0c294a"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#ffeece"/><stop offset="1" stop-color="#ffb74f"/>
+    </linearGradient>
+    <g id="cell"><rect width="31" height="15" rx="2.4" x="-15.5" y="-7.5" fill="url(#glass)" stroke="#81b5df" stroke-opacity=".65" stroke-width=".74"/><circle r="1.55" fill="#a1c9f6" fill-opacity=".62"/></g>
+    <g id="on"><rect width="31" height="15" rx="2.4" x="-15.5" y="-7.5" fill="url(#amber)" stroke="#ffe5b2" stroke-width=".8"/><circle r="3.35" stroke="#5a3a19" stroke-width=".75"/><circle r="1.45" fill="#3b2c1e"/></g>
+    <g id="line"><use xlink:href="#cell" x="70"/><use xlink:href="#cell" x="107"/><use xlink:href="#cell" x="151"/><use xlink:href="#cell" x="188"/><use xlink:href="#cell" x="232"/><use xlink:href="#cell" x="269"/><use xlink:href="#cell" x="306"/></g>
+    <g id="live"><use xlink:href="#on" x="70"/><use xlink:href="#on" x="107"/><use xlink:href="#on" x="151"/><use xlink:href="#on" x="188"/><use xlink:href="#on" x="232"/><use xlink:href="#on" x="269"/><use xlink:href="#on" x="306"/></g>
+  </defs>
+  <style>text{font:600 14px Consolas,monospace;fill:#badaff}text.hot{fill:#ffd18b}</style>
+  <path d="M2 2H342V162H2Z" fill="url(#dots)"/>
+  <path d="M2 10V2H10M334 2H342V10M2 154V162H10M334 162H342V154" stroke="#92bbdf" opacity=".55" stroke-width=".85"/>
+  <path d="M55 25V22H122V25M136 25V22H203V25M217 25V22H321V25" stroke="#a9d1fa" stroke-width=".88"/>
+  <text x="88.5" y="16">R</text><text x="169.5" y="16">D</text><text x="269" y="16">S</text>
+  <path d="M129 31V152M210 31V152" stroke="#85bced" stroke-width=".65" opacity=".38" stroke-dasharray="2 4"/>
+  <g transform="translate(0 37)">
+    <text x="27" y="4.8">M1</text>
+
+    <use xlink:href="#line"/>
+  </g>
+  <g transform="translate(0 59)">
+    <text x="27" y="4.8">M2</text>
+
+    <use xlink:href="#line"/>
+  </g>
+  <g transform="translate(0 81)">
+    <text x="27" y="4.8">M3</text>
+
+    <use xlink:href="#line"/>
+  </g>
+  <g transform="translate(0 103)">
+    <text x="27" y="4.8">M4</text>
+
+    <use xlink:href="#line"/>
+  </g>
+  <g transform="translate(0 125)">
+    <text x="27" y="4.8">M5</text>
+
+    <use xlink:href="#line"/>
+  </g>
+  <g transform="translate(0 147)">
+    <text x="27" y="4.8" class="hot">M6</text>
+    <path d="M41 0H326" stroke="#ffd278" opacity=".6"/><path d="M330-6H333V6H330" stroke="#ffcf77" stroke-width="1.6"/>
+    <use xlink:href="#live"/>
+  </g>
+</svg>

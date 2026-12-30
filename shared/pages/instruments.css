@@ -44,7 +44,6 @@
   #main-content .instrument .port-chart .guide {opacity:.68}
   #main-content .instrument .port-chart span {justify-content:center;color:#bfdafa;font-size:14px}
   #main-content .instrument .port-chart:focus-visible {outline:2px solid var(--brass);outline-offset:4px}
-  #main-content .instrument .port-chart .signal {filter:drop-shadow(0 0 5px #ffa63460)}
   #main-content .instrument .hero-facts {margin:26px 0 0;gap:12px clamp(16px,2vw,32px)}
   #main-content .instrument .hero-facts > div+div {padding-left:clamp(16px,2vw,32px);border-left:1px solid var(--hair)}
   html[data-theme] body[data-domain] #main-content .instrument .fact-num {font:500 clamp(21px,2vw,29px)/1.2 var(--font-mono);color:#acd6ff}
@@ -70,7 +69,7 @@
   #main-content .instrument .hero-matrix figcaption :is(p,a,span) {color:var(--text-body)}
   #main-content .instrument .hero-matrix figcaption strong {color:var(--brass)}
   #main-content .instrument .hero-matrix figcaption a:focus-visible {outline:2px solid var(--brass)}
-  html[data-theme] #main-content .instrument .etch {filter:brightness(2.15) saturate(.7);max-height:210px}
+  html[data-theme] #main-content .instrument .etch {filter:none;max-height:210px}
   #main-content .instrument .to-matrix {font-size:14px;margin-bottom:12px;color:var(--link)}
   #main-content .instrument .def-version {color:#c7dbf5}
   #main-content .instrument .def-chip {color:#102743;background:#ffd18b;border-radius:4px}
@@ -154,5 +153,35 @@
 @media screen {
   #main-content .pse-hero {margin-top:0}
   #main-content:has(.instrument img[src*="schema.svg"]) .section-label::before {content:none}
-  html[data-theme] #main-content .instrument .etch[src*="pipeline-night"] {filter:none}
+}
+
+/* A common scale of ink and light for the port and gate diagrams. */
+@media screen {
+  #main-content .pse-hero .instrument .etch {max-width:100%}
+  #main-content .instrument .port-chart .hub {
+    fill:#102e50;stroke:#bcddff;stroke-width:1.65;
+  }
+  #main-content .instrument .port-chart:is(:hover,:focus-visible) .hub {
+    fill:#264f75;stroke:#edf7ff;
+  }
+  #main-content .instrument .port-chart .signal {
+    color:#ffd18b;filter:drop-shadow(0 0 5px #ffba5385)
+  }
+  #main-content .port-chart svg .token {fill-opacity:.17}
+  #main-content .port-chart svg .curve {fill:url(#port-wash);fill-opacity:1;stroke:#c5e5ff}
+  #main-content .port-chart svg path.trace {stroke-width:1.85}
+  #main-content .port-chart svg text.mono {letter-spacing:.04em}
+  #main-content .instrument .hero-matrix .mx-cell {transition:border-color .17s,background-color .17s}
+  html[data-theme] body[data-domain] #main-content .instrument :is(#matrix,#etfs-matrix) .mx-cell[aria-pressed=true] {
+    background-image:linear-gradient(170deg,#fff5,#ffb33c66);
+  }
+  #main-content .instrument .hero-matrix .mx-label.marked {font-weight:650}
+  #main-content .instrument .hero-matrix .mx-cell:hover::before {opacity:1}
+  #main-content .instrument .hero-matrix .mx-cell:focus-visible {z-index:1}
+}
+@media screen and (max-width:800px) {
+  #main-content .pse-hero .instrument .etch {max-width:345px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #main-content .instrument .hero-matrix .mx-cell {transition:none}
 }

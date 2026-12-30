@@ -1,1 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 164" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Consolas,monospace"><path d="M26 86H313Q330 86 330 110V120Q330 140 310 140H29Q13 140 13 118V99" fill="none" stroke="#84aeda" stroke-width="1.6" /><text x="28" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L0</text><circle cx="28" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="28" cy="86" r="5" fill="#ffd18b" /><path d="M56 82l5 4-5 4" fill="none" stroke="#abd6ff" stroke-width="1.6" /><text x="85" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L1</text><circle cx="85" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="85" cy="86" r="5" fill="#ffd18b" /><path d="M113 82l5 4-5 4" fill="none" stroke="#abd6ff" stroke-width="1.6" /><text x="142" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L2</text><circle cx="142" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="142" cy="86" r="5" fill="#ffd18b" /><path d="M170 82l5 4-5 4" fill="none" stroke="#abd6ff" stroke-width="1.6" /><text x="199" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L3</text><circle cx="199" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="199" cy="86" r="5" fill="#ffd18b" /><path d="M227 82l5 4-5 4" fill="none" stroke="#abd6ff" stroke-width="1.6" /><text x="256" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L4</text><circle cx="256" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="256" cy="86" r="5" fill="#ffd18b" /><path d="M284 82l5 4-5 4" fill="none" stroke="#abd6ff" stroke-width="1.6" /><text x="313" y="45" font-size="13" fill="#abd6ff" text-anchor="middle">L5</text><circle cx="313" cy="86" r="18" fill="#193c66" stroke="#abd6ff" stroke-width="1.6"/><circle cx="313" cy="86" r="5" fill="#ffd18b" /><path d="M7 107l6-9 6 9" fill="none" stroke="#abd6ff" stroke-width="1.5" /></svg>
+<svg id="run" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 344 164" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>PSCE · L0 至 L5 六级管线与反馈</title>
+  <desc>L0 给出坐标。L1 接入观测，L2 估计状态，L3 推演轨迹，L4 搜索干预，L5 执行并将记录反馈至 L1。</desc>
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".66" fill="#83beff" opacity=".26"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#3976ad" stop-opacity=".8"/><stop offset=".42" stop-color="#164171" stop-opacity=".91"/><stop offset="1" stop-color="#0b2449" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".45" y2="1">
+      <stop stop-color="#e0f4ff"/><stop offset=".52" stop-color="#7cbbef"/><stop offset="1" stop-color="#4d86bd"/>
+    </linearGradient>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#5298dc" stop-opacity=".3"/><stop offset=".5" stop-color="#579be7" stop-opacity=".12"/><stop offset="1" stop-color="#2f649e" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="aura"><stop stop-color="#3e9cff" stop-opacity=".36"/><stop offset="1" stop-color="#177cda" stop-opacity="0"/></radialGradient>
+    <radialGradient id="light"><stop stop-color="#ffdf87" stop-opacity=".64"/><stop offset="1" stop-color="#f69325" stop-opacity="0"/></radialGradient>
+    <g id="plate">
+      <path d="M-19-34L-15-32V35L-19 33Z" fill="#1d528b"/>
+      <path d="M-19 33L-15 36H20L16 33Z" fill="#0c234a"/>
+      <rect x="-16" y="-31" width="35" height="66" rx="3.3" fill="url(#back)" stroke="#74b8ff" stroke-width=".7" opacity=".83"/>
+      <rect x="-19" y="-34" width="35" height="66" rx="3.3" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.05"/>
+      <path d="M-16-31H13V29H-16Z" stroke="#a6d5ff" stroke-opacity=".25" stroke-width=".5"/>
+      <path d="M-14-27H-6M-3-27H-1M8 26H12" stroke="#cbeaff" stroke-width=".95"/>
+    </g>
+    <g id="join">
+      <path d="M18-4H37M18 4H37" stroke="#92ceff" stroke-width=".6" opacity=".42"/>
+      <path d="M18 0H37" stroke="#a3d7ff" stroke-width="1.2"/>
+      <path d="M25-3L29 0L25 3" stroke="#b0e3ff" stroke-width="1.25"/>
+    </g>
+    <path id="feedback" d="M312 116V124Q312 145 290 145H109Q88 145 88 124V117"/>
+  </defs>
+  <style>
+    text {font:600 14px Consolas,monospace;fill:#d7ebff;text-anchor:middle;letter-spacing:.35px}
+    .symbol {color:#c3e6ff;stroke:currentColor;stroke-width:1.45}
+    .grid,.fan {stroke:#a3d6ff;stroke-width:.78;opacity:.6}
+    .accent {stroke:#ffce80;stroke-width:1.65}
+    .pin {fill:#ffd68c;stroke:none}
+    .signal {fill:#f2fbff;stroke:#77caff;stroke-width:1}
+    .pulse,.traveller {opacity:0}
+    @media (prefers-reduced-motion:no-preference) {
+      #run:target .pulse {animation:wake 6s var(--delay) linear infinite}
+      #run:target .traveller {animation:trace 6s linear infinite}
+      @keyframes wake {0%,22%,100%{opacity:0} 5%,10%{opacity:.9}}
+      @keyframes trace {0%,49%{opacity:0;stroke-dashoffset:0} 52%{opacity:1} 91%{opacity:1} 94%,100%{opacity:0;stroke-dashoffset:-286}}
+    }
+  </style>
+  <path d="M2 1H342V163H2Z" fill="url(#dots)"/>
+  <path d="M2 10V2H10M334 2H342V10M2 154V162H10M334 162H342V154" stroke="#92bbdf" opacity=".62" stroke-width=".85"/>
+  <ellipse cx="177" cy="78" rx="177" ry="63" fill="url(#aura)"/>
+  <path d="M8 56H336V100H8Z" fill="url(#back)" opacity=".43"/>
+  <path d="M9 56H335M9 100H335" stroke="#89bcf4" opacity=".32" stroke-width=".7" stroke-dasharray="1 3"/>
+  <use xlink:href="#feedback" stroke="#dca86a" stroke-width="1.15"/>
+  <use xlink:href="#feedback" class="traveller" stroke="#fff2ae" stroke-width="2.4" stroke-dasharray="15 320"/>
+  <path d="M84.5 121L88 116L91.5 121M204 141.5L199 145L204 148.5" stroke="#ffdb98" stroke-width="1.55"/>
+  <circle cx="312" cy="116" r="1.55" fill="#ffcc78"/>
+  <g transform="translate(32 78)" style="--delay:0.00s">
+    <text y="-57">L0</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+    <use xlink:href="#join"/>
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path class="grid" d="M-14-14H14M-14-7H14M-14 7H14M-14 14H14M-14-14V14M-7-14V14M7-14V14M14-14V14"/>
+  <path d="M-16 0H16M0 16V-16M-2.5-13.5L0-16L2.5-13.5M13.5-2.5L16 0L13.5 2.5"/>
+  <path class="accent" d="M0-7H-7V0" stroke-dasharray="1 2"/><circle class="pin" cx="-7" cy="-7" r="2.5"/></g>
+    </g>
+  </g>
+  <g transform="translate(88 78)" style="--delay:0.56s">
+    <text y="-57">L1</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+    <use xlink:href="#join"/>
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+      <g class="pulse"><rect x="-19" y="-34" width="35" height="66" rx="3.3" stroke="#ffd993" stroke-width="1.55"/><ellipse rx="25" ry="35" fill="url(#light)" opacity=".45"/></g>
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path class="grid" d="M-15-14H15M-15 14H15"/>
+  <path d="M-12-11C0-11 -3 0 9 0H15M-12 11C0 11 -3 0 9 0M-12 0H9"/>
+  <g class="pin"><circle cx="-12" cy="-11" r="2.4"/><circle cx="-12" cy="0" r="2.4"/><circle cx="-12" cy="11" r="2.4"/></g>
+  <circle class="signal" cx="9" r="2.8"/></g>
+    </g>
+  </g>
+  <g transform="translate(144 78)" style="--delay:1.12s">
+    <text y="-57">L2</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+    <use xlink:href="#join"/>
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+      <g class="pulse"><rect x="-19" y="-34" width="35" height="66" rx="3.3" stroke="#ffd993" stroke-width="1.55"/><ellipse rx="25" ry="35" fill="url(#light)" opacity=".45"/></g>
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path class="grid" d="M-13 12V5M-9 12V1M-5 12V-8M0 12V-14M5 12V-8M9 12V1M13 12V5"/>
+  <path fill="currentColor" fill-opacity=".12" d="M-16 10C-6 10 -8-13 0-13S6 10 16 10"/>
+  <path d="M-16 12H16" opacity=".6"/><path class="accent" d="M0 12V-13"/><circle class="pin" cy="-13" r="2.4"/></g>
+    </g>
+  </g>
+  <g transform="translate(200 78)" style="--delay:1.68s">
+    <text y="-57">L3</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+    <use xlink:href="#join"/>
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+      <g class="pulse"><rect x="-19" y="-34" width="35" height="66" rx="3.3" stroke="#ffd993" stroke-width="1.55"/><ellipse rx="25" ry="35" fill="url(#light)" opacity=".45"/></g>
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path class="grid" d="M-14-15V14H16"/>
+  <path class="fan" d="M-14 9C0 9-3-19 15-16M-14 9C0 9-3-15 15-10M-14 9C0 9-3-8 15 1M-14 9C0 9-3-5 15 7"/>
+  <path class="accent" d="M-14 9C0 9-3-12 15-5"/><circle class="pin" cx="14.5" cy="-5" r="2.3"/></g>
+    </g>
+  </g>
+  <g transform="translate(256 78)" style="--delay:2.24s">
+    <text y="-57">L4</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+    <use xlink:href="#join"/>
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+      <g class="pulse"><rect x="-19" y="-34" width="35" height="66" rx="3.3" stroke="#ffd993" stroke-width="1.55"/><ellipse rx="25" ry="35" fill="url(#light)" opacity=".45"/></g>
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path d="M-14 0H-9C-2 0-4 11 3 11H13M-5-4C-2 0-1 0 4 0H13"/>
+  <path class="accent" d="M-14 0H-9C-2 0-4-11 3-11H13"/>
+  <g fill="#103260"><circle cx="-13" r="2.2"/><circle cx="13" r="2.2"/><circle cx="13" cy="11" r="2.2"/></g><circle class="pin" cx="13" cy="-11" r="2.8"/></g>
+    </g>
+  </g>
+  <g transform="translate(312 78)" style="--delay:2.80s">
+    <text y="-57">L5</text>
+    <path d="M0-51V-42" stroke="#a2d6ff" stroke-width=".8"/>
+
+    <g transform="skewY(-24)">
+      <use xlink:href="#plate"/>
+      <g class="pulse"><rect x="-19" y="-34" width="35" height="66" rx="3.3" stroke="#ffd993" stroke-width="1.55"/><ellipse rx="25" ry="35" fill="url(#light)" opacity=".45"/></g>
+      <g class="symbol" transform="translate(-1 -1) scale(.87 1.08)"><path class="grid" d="M-14-14H14M-14 14H14M-14 0H14"/>
+  <path d="M-16 0H-9L-6-6L-2 12L3-14L7 0H14"/><circle class="pin" cx="13" r="2.6"/></g>
+    </g>
+  </g>
+</svg>

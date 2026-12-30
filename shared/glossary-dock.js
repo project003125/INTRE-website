@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
 
   var CSS_V = 'b6b67738';
-  var INDEX_V = '93c55a8b';                            // 与 tools/build-search-index.py 的输出同期
+  var INDEX_V = '95fd51ec';                            // 与 tools/build-search-index.py 的输出同期
 
   var terms = window.INTRE_GLOSSARY || [];
   var index = null, indexLoading = false, indexFailed = false;

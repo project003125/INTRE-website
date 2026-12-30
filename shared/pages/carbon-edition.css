@@ -1,5 +1,11 @@
 /* Research index · use the same chapter numbers in the margin and in the text. */
 @media screen {
+  body.observatory[data-domain="carbon"] {
+    --home-heading:clamp(24px,2.25vw,32px);
+    --home-title:clamp(21px,1.8vw,24px);
+    --home-lead:18px;
+    --home-note:12px;
+  }
   #main-content > .container {
     width:min(86%,1340px);max-width:none;margin:auto;padding:0;
   }
@@ -16,12 +22,12 @@
   #main-content .home-section .section-head {text-align:left;margin:0 0 30px}
   #main-content .home-section .section-head h2 {
     margin:12px 0 14px;line-height:1.35;letter-spacing:.015em;
-    color:var(--ink-strong);font-size:clamp(27px,2.4vw,37px);text-wrap:balance;
+    color:var(--ink-strong);font-size:var(--home-heading);text-wrap:balance;
   }
   #main-content .home-section .section-head .section-sub {margin:0;max-width:43em;text-wrap:pretty}
   html[data-theme] #main-content .home-section :is(.section-head,.manifesto-quote) > .tech-label,
   html[data-theme] #main-content .home-section > .tech-label {
-    font:500 12px/1.65 var(--font-mono);letter-spacing:.105em;display:block;
+    font:500 var(--home-note)/1.65 var(--font-mono);letter-spacing:.07em;display:block;
     border:none;border-radius:0;padding:0;margin:0;background:none;color:var(--link);
   }
   #main-content .home-section .section-head > .tech-label::before,
@@ -59,7 +65,7 @@
     overflow:hidden;padding:clamp(24px,3.3vw,50px);border-radius:20px;background:var(--color-navy-950);
   }
   #main-content #argument .manifesto-quote p {
-    font-size:clamp(17px,1.38vw,21px);line-height:1.98;color:#e2ecfc;letter-spacing:.024em;
+    font-size:var(--home-lead);line-height:1.9;color:#e2ecfc;letter-spacing:.01em;
   }
   #main-content #argument .manifesto-quote strong {color:white}
   html[data-theme] #main-content #argument .manifesto-quote .tech-label {color:#ffd18b}
@@ -84,7 +90,7 @@
     transform:none;backdrop-filter:none;text-decoration:none;
   }
   #main-content .method-card .mc-code {font-size:12px;color:var(--book-muted);letter-spacing:.08em}
-  #main-content .method-card h3 {font-size:clamp(17px,1.28vw,20px);color:var(--ink-strong);margin:12px 0 8px}
+  #main-content .method-card h3 {font-size:var(--home-lead);line-height:1.5;color:var(--ink-strong);margin:12px 0 8px}
   #main-content .method-card p {font-size:15px;line-height:1.85;color:var(--ink-muted)}
   #main-content .method-card .mc-enter {margin-top:auto;padding-top:18px;font-size:14px;color:var(--link)}
   #main-content a.method-card:is(:hover,:focus-visible) h3 {color:var(--link);text-decoration:underline;text-underline-offset:5px}
@@ -97,7 +103,7 @@
     border-radius:50%;background:var(--paper);border:2px solid var(--link);
   }
   #main-content #modules .identity-strip {margin:0 0 20px;border-radius:16px;padding:24px 0;background:var(--color-navy-950)}
-  #main-content #modules .identity-num {font-size:clamp(24px,2vw,30px)}
+  #main-content #modules .identity-num {font-size:var(--home-title)}
   #main-content #modules .identity-item:nth-child(3) .identity-num {color:#ffd18b}
   #main-content #modules .identity-label {letter-spacing:.025em;color:#e5efff}
   #main-content #modules .card-grid {gap:14px}
@@ -113,14 +119,19 @@
     stroke-linejoin:round;stroke-linecap:round;color:var(--link);
   }
   #main-content #modules .module-mark {position:absolute;right:21px;top:22px}
-  #main-content #modules .card-code {font-size:11px;margin:0 36px 9px 0;color:var(--ink-muted);letter-spacing:.075em}
-  #main-content #modules h3 {font:600 27px/1.25 var(--font-body);letter-spacing:.02em;color:var(--ink-strong);margin:0}
+  #main-content #modules .card-code {font-size:var(--home-note);margin:0 36px 9px 0;color:var(--ink-muted);letter-spacing:.075em}
+  #main-content #modules h3 {font:600 var(--home-title)/1.3 var(--font-body);letter-spacing:.02em;color:var(--ink-strong);margin:0}
   #main-content #modules .badge {color:var(--link);border:0;border-radius:0;margin:5px 0 0;padding:0;background:none;font-size:14px}
   #main-content #modules .card p {color:var(--ink-muted);margin:13px 0 17px;font-size:15px;line-height:1.8}
   #main-content #modules .card-link {margin:auto 0 0;color:var(--link);font-size:14px}
   html[data-theme] body[data-domain] #main-content #modules .card-wrap:is(:hover,:focus-visible) .card {
     border-color:var(--link);box-shadow:var(--shadow-sm);
   }
+  #main-content #fusion .layer-name {font-size:var(--home-lead);font-weight:600}
+  #main-content #fusion .fc-name {font-size:16px}
+  #main-content #fusion :is(.layer-index,.arrow-label,.layer-3d-sub,.fc-code),
+  #main-content .toc-rail .toc-nav a span,
+  .site-footer h4 {font-size:var(--home-note)}
   #main-content #fusion .layer-stack {margin:0;max-width:none}
   #main-content #fusion .layer-node {border-radius:14px;box-shadow:none;transform:none;gap:20px}
   #main-content #fusion .layer-node:not(.is-core) {background:var(--paper-card);border-color:var(--border-subtle)}
@@ -155,7 +166,7 @@
   #main-content .reading-pair #downloads {background:var(--color-navy-800)}
   #main-content .reading-pair .cta-section .module-mark {margin-bottom:28px;color:#c6dfff}
   #main-content .reading-pair .tech-label,#main-content .cta-section .tech-label::before {color:#ffd18b}
-  #main-content .reading-pair h3 {font-size:clamp(22px,1.9vw,30px);color:white;margin:14px 0 10px}
+  #main-content .reading-pair h3 {font-size:var(--home-title);font-weight:600;color:white;margin:14px 0 10px}
   #main-content .reading-pair p {margin:0 0 28px;font-size:15px;color:#deebff;line-height:1.9}
   #main-content .reading-pair a.btn {margin-top:auto;background:#ffd18b;color:#102743}
   #main-content .home-layout a:focus-visible {outline:2px solid var(--link);outline-offset:4px}
@@ -185,13 +196,16 @@
   #main-content #fusion .os-analogy {grid-row:2;grid-column:1;text-align:left;border-top:1px solid var(--border-subtle);padding-top:24px;margin-top:20px}
   #main-content #fusion .fusion-panel {grid-column:1 / -1}
 }
+@media screen and (min-width:1081px) and (max-width:1300px) {
+  html[data-theme] body.observatory[data-domain] nav.site-nav .nav-container {--nav-size:14px}
+}
 @media screen and (min-width:1240px) {
   #main-content .home-layout {grid-template-columns:minmax(0,1fr) clamp(168px,13vw,198px);gap:clamp(42px,5vw,80px)}
   html[data-theme] body[data-domain] #main-content .home-layout .toc-rail {
     padding:0 6px 0 20px;border:0;border-left:1px solid var(--border-subtle);border-radius:0;
     box-shadow:none;background:none;top:96px;max-height:calc(100dvh - 120px);backdrop-filter:none;
   }
-  #main-content .toc-current {font-size:18px;margin:10px 0 0;color:var(--ink-strong)}
+  #main-content .toc-current {font-size:var(--home-lead);font-weight:600;margin:10px 0 0;color:var(--ink-strong)}
 }
 @media screen and (min-width:761px) and (max-width:1239px) {
   #main-content > .container {width:auto;margin:0 82px 0 5%}

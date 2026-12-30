@@ -19,6 +19,7 @@
 .atlas .anatomy .flow-active img {opacity:0}
 .atlas .anatomy .flow-active .cut {background:none}
 .atlas .anatomy .state-map {
+  --port-size:18px;--engine-size:19px;
   position:absolute;inset:0;width:100%;height:100%;overflow:visible;
   pointer-events:none;fill:#f0f6ff;font-family:var(--font-body);user-select:none
 }
@@ -28,19 +29,21 @@
 .state-map a:is(:focus-visible,:hover) .ring {fill:#143c60;stroke-width:2.7}
 .state-map a:is(:focus-visible,:hover) .focus {stroke:#def5ff;stroke-dasharray:4 4}
 .state-map .signal {filter:drop-shadow(0 0 3px currentColor)}
-.state-map .code {font:600 17px var(--font-mono);letter-spacing:1.5px}
-.state-map .label {font-size:21px;font-weight:600;letter-spacing:.8px}
-.state-map .example {font-size:17px;fill:#b6cfe6}
+.state-map .code {font:600 16px var(--font-body);letter-spacing:1.2px}
+.state-map .label {font-size:var(--port-size);font-weight:600;letter-spacing:.4px}
+.state-map .example {font-size:16px;fill:#b6cfe6}
 .state-map .mini-label {display:none}
-.state-map .psi {font:500 29px Georgia,"Times New Roman",serif;fill:white;letter-spacing:.5px}
+.state-map .psi {font:500 27px Georgia,"Times New Roman",serif;fill:white;letter-spacing:.5px}
 .state-map .engine-title {font-weight:500}
+.state-map .engine-title text {font-size:var(--engine-size);letter-spacing:.6px}
 .state-map .engine-title:is(:hover,:focus-visible) text {text-decoration:underline}
 .state-map #links {stroke-width:1.5;stroke-linecap:round}
 .state-map .static-dial {fill:#092749;stroke:#79cdf2;stroke-width:2}
 .flow-active + .state-map .static-dial {display:none}
 .atlas .anatomy figcaption {margin-top:8px}
 .atlas .anatomy .compare-hint {font-size:13px}
-.atlas .anatomy .psce-notice {color:var(--mist);font-size:12px;line-height:1.55;margin:9px 0 0;text-align:center;text-wrap:balance;padding-inline:8px}
+.atlas .anatomy figcaption button {font-size:14px}
+.atlas .anatomy .psce-notice {color:var(--mist);font-size:13px;line-height:1.6;margin:9px 0 0;text-align:center;text-wrap:balance;padding-inline:8px}
 .observatory[data-domain="carbon"] .atlas::after {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 13% 34%,#b0ceff55 .7px,transparent 1.2px) 0 0/159px 113px,
@@ -48,42 +51,62 @@
     radial-gradient(circle at 33% 22%,#cff5ff47 .6px,transparent 1.2px) 0 0/137px 193px;
   mask-image:linear-gradient(to right,black 0%,#0009 30%,transparent 58%);
 }
+/* Keep the wordmark fluid. Reading and control sizes follow the home page scale. */
+.atlas .atlas-copy .atlas-name {font-family:var(--font-body);letter-spacing:.055em}
+.atlas .atlas-actions a {font-weight:550}
+.atlas .atlas-num {font-size:clamp(28px,2.4vw,36px)}
 @media (min-width:801px){
+ .atlas .atlas-copy .atlas-name {font-size:16px}
+ .atlas .atlas-domain i {width:24px;flex:none}
+ .atlas .atlas-copy p {font-size:var(--home-lead);line-height:1.8}
+ .atlas .atlas-domain,.atlas .atlas-actions a,.atlas .atlas-unit,
+ .atlas .atlas-label,.atlas .atlas-label a {font-size:14px}
+ html[data-theme] body.observatory[data-domain] #main-content .atlas .atlas-domain small {
+   font:500 12px/1.55 var(--font-body);letter-spacing:.08em
+ }
  .observatory[data-domain="carbon"] .atlas-main {grid-template-columns:32% 68%;padding-block:30px 24px}
  .observatory[data-domain="carbon"] .atlas .anatomy {width:100%;max-width:none;justify-self:center}
  .observatory[data-domain="carbon"] .atlas .atlas-copy h1 {font-size:clamp(65px,7.95vw,126px)}
- .observatory[data-domain="carbon"] .atlas .atlas-copy h2 {font-size:clamp(17px,1.98vw,31px);white-space:nowrap;letter-spacing:0}
- .observatory[data-domain="carbon"] .atlas-domain {white-space:nowrap;gap:8px;letter-spacing:0}
+ .observatory[data-domain="carbon"] .atlas .atlas-copy h2 {font-size:clamp(18px,1.9vw,28px);line-height:1.4;white-space:nowrap;letter-spacing:.01em}
+ .observatory[data-domain="carbon"] .atlas-domain {white-space:nowrap;gap:6px;letter-spacing:0}
  .observatory[data-domain="carbon"] .atlas .atlas-actions {gap:11px}
  .observatory[data-domain="carbon"] .atlas .atlas-actions a {padding-inline:clamp(10px,1.3vw,22px);white-space:nowrap}
 }
+@media (max-width:1240px){
+ .atlas .atlas-domain :is(small,span) {display:none}
+}
 @media (min-width:801px) and (max-width:1140px){
  .observatory[data-domain="carbon"] .atlas-main {grid-template-columns:34% 66%}
- .observatory[data-domain="carbon"] .atlas .atlas-domain small,.observatory[data-domain="carbon"] .atlas-domain span {display:none}
- .observatory[data-domain="carbon"] .atlas .atlas-actions a {font-size:13px;gap:5px;min-height:42px;padding-inline:10px}
- .observatory[data-domain="carbon"] .atlas .atlas-copy p {font-size:clamp(13px,1.45vw,16px)}
- .observatory[data-domain="carbon"] .atlas .atlas-name {font-size:clamp(11px,1.28vw,14px);letter-spacing:.04em}
+ .observatory[data-domain="carbon"] .atlas .atlas-actions a {gap:5px;min-height:42px;padding-inline:10px}
+ .observatory[data-domain="carbon"] .atlas .atlas-copy p {font-size:clamp(14px,1.55vw,16px)}
+ .observatory[data-domain="carbon"] .atlas .atlas-name {font-size:14px;letter-spacing:.04em}
 }
 @media (max-width:800px){
+ .atlas .atlas-copy .atlas-name {font-size:14px}
+ .atlas .atlas-copy h2 {font-size:clamp(18px,5.25vw,24px);letter-spacing:0}
+ .atlas .atlas-copy p {font-size:16px;line-height:1.75}
+ .atlas .anatomy .psce-notice {font-size:12px}
+ .atlas .anatomy .psce-notice span {display:block}
  .observatory[data-domain="carbon"] .atlas .anatomy {width:min(96vw,660px);max-width:none;align-self:center}
  .atlas .anatomy .port-scene .specimen .cut svg {width:24px}
  .atlas .anatomy figcaption {margin-top:8px}
  .atlas .anatomy .plate-open {flex-shrink:0}
 }
 @container (max-width:780px){
- .state-map .code {font-size:19px}
- .state-map .label {font-size:23px}
- .state-map .example {font-size:19px}
- .state-map .engine-title text {font-size:24px}
+ .state-map .code,.state-map .example {font-size:19px}
+ .atlas .anatomy .state-map {--port-size:21px;--engine-size:21px}
 }
 @container (max-width:620px){
  .state-map .copy,.state-map .example,.state-map .engine-title path,.state-map .engine-title circle {display:none}
- .state-map .engine-title text {font-size:29px}
- .state-map .mini-label {display:block;font-size:29px;letter-spacing:1px}
+ .atlas .anatomy .state-map {--port-size:25px;--engine-size:30px}
+ .state-map .mini-label {display:block;font-size:var(--engine-size);letter-spacing:1px}
  .state-map .psi {font-size:36px}
- .state-map .label {font-size:25px;letter-spacing:0}
+ .state-map .label {letter-spacing:0}
  .state-map .signal {transform:scale(1.3)}
  .state-map #links {stroke-width:2.5}
+}
+@container (max-width:420px){
+ .atlas .anatomy .state-map {--port-size:29px;--engine-size:34px}
 }
 @media print {
  .atlas .anatomy .state-flow {display:none}

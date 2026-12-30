@@ -300,7 +300,7 @@ function playSignals(c){
    let [a,b]=input[k];spark(c,a,b+Math.sin(TAU*u)*(j-2)*2.6,6.5,col,scale*Math.sin(PI*u)*.76)
   }
   packet(c,input,i,(t-start)/(enter-start),col,scale,true);
-  spark(c,x,y,85,col,scale*(.34+.57*fire));
+  spark(c,x,y,85,col,scale*(.30+.50*fire));
   let angle=TAU*(time*.12+i*.3);
   ring(c,x,y,33.5,col,scale*(.53+.42*fire),1.1,angle,angle+1.95);
   if(t>enter&&t<enter+1){let u=t-enter;ring(c,x,y,30+u*19,col,scale*(1-u)**2,1.5)}
@@ -331,7 +331,7 @@ function paint(){
  c.setTransform(ratio,0,0,ratio,38*ratio,75*ratio);c.clearRect(-38,-75,1001,651);
  function lay(p){c.drawImage(p.canvas,-38,-75,1000,650)}
  lay(sky);
- for(let [x,y,r,ph,a] of stars)spark(c,x,y,r,blue,a*(.51+.28*Math.sin(time*.48+ph)));
+ for(let [x,y,r,ph,a] of stars)spark(c,x,y,r,blue,a*(.45+.25*Math.sin(time*.48+ph)));
  c.save();c.lineCap='round';c.globalCompositeOperation='lighter';
  drift(c,time%6.6,ice);
  function dust(tr){

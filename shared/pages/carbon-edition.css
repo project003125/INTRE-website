@@ -5,6 +5,14 @@
     --home-title:clamp(21px,1.8vw,24px);
     --home-lead:18px;
     --home-note:12px;
+    --home-section-space:clamp(40px,4.5vw,72px);
+    --home-card-gap:16px;
+    --home-panel-pad:clamp(24px,3vw,44px);
+  }
+  .observatory .site-nav .domain-switch {border-color:rgb(255 255 255 / .14)}
+  .observatory .site-nav .domain-switch a[aria-current="page"] {
+    background:color-mix(in srgb,var(--book-ink) 78%,#283b51);
+    box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);
   }
   #main-content > .container {
     width:min(86%,1340px);max-width:none;margin:auto;padding:0;
@@ -15,13 +23,13 @@
     margin:0;min-width:0;position:relative;counter-increment:chapter;
   }
   #main-content .home-flow > .home-section {
-    padding:clamp(36px,4vw,64px) 0 clamp(46px,5vw,80px);
+    padding:var(--home-section-space) 0;
     background:none;border:0;border-top:1px solid var(--border-subtle);border-radius:0;box-shadow:none;
   }
   #main-content .home-flow > .home-section:first-child {border:0;padding-top:0}
-  #main-content .home-section .section-head {text-align:left;margin:0 0 30px}
+  #main-content .home-section .section-head {text-align:left;margin:0 0 28px}
   #main-content .home-section .section-head h2 {
-    margin:12px 0 14px;line-height:1.35;letter-spacing:.015em;
+    margin:12px 0;line-height:1.35;letter-spacing:.015em;
     color:var(--ink-strong);font-size:var(--home-heading);text-wrap:balance;
   }
   #main-content .home-section .section-head .section-sub {margin:0;max-width:43em;text-wrap:pretty}
@@ -36,7 +44,7 @@
     color:var(--book-muted);
   }
   #main-content .section-actions {
-    justify-content:flex-start;gap:12px;margin:26px 0 0;
+    justify-content:flex-start;gap:12px;margin:24px 0 0;
   }
   html[data-theme] body[data-domain] #main-content .home-section .btn {
     min-height:44px;padding:11px 21px;border-radius:99px;box-shadow:none;
@@ -62,7 +70,7 @@
   #main-content .home-section .manifesto-quote strong {color:var(--link);font-weight:600}
   html[data-theme] body[data-domain] #main-content #argument .manifesto-quote {
     align-self:stretch;display:flex;flex-direction:column;justify-content:center;
-    overflow:hidden;padding:clamp(24px,3.3vw,50px);border-radius:20px;background:var(--color-navy-950);
+    overflow:hidden;padding:var(--home-panel-pad);border-radius:20px;background:var(--color-navy-950);
   }
   #main-content #argument .manifesto-quote p {
     font-size:var(--home-lead);line-height:1.9;color:#e2ecfc;letter-spacing:.01em;
@@ -106,10 +114,10 @@
   #main-content #modules .identity-num {font-size:var(--home-title)}
   #main-content #modules .identity-item:nth-child(3) .identity-num {color:#ffd18b}
   #main-content #modules .identity-label {letter-spacing:.025em;color:#e5efff}
-  #main-content #modules .card-grid {gap:14px}
+  #main-content #modules .card-grid {gap:var(--home-card-gap)}
   #main-content #modules .card-wrap {min-width:0}
   html[data-theme] body[data-domain] #main-content #modules .card {
-    padding:clamp(19px,1.7vw,28px);display:flex;align-items:start;flex-direction:column;
+    padding:clamp(20px,1.8vw,28px);display:flex;align-items:start;flex-direction:column;
     background:var(--paper-card);border:1px solid var(--border-subtle);box-shadow:none;
     height:100%;backdrop-filter:none;
   }
@@ -122,7 +130,7 @@
   #main-content #modules .card-code {font-size:var(--home-note);margin:0 36px 9px 0;color:var(--ink-muted);letter-spacing:.075em}
   #main-content #modules h3 {font:600 var(--home-title)/1.3 var(--font-body);letter-spacing:.02em;color:var(--ink-strong);margin:0}
   #main-content #modules .badge {color:var(--link);border:0;border-radius:0;margin:5px 0 0;padding:0;background:none;font-size:14px}
-  #main-content #modules .card p {color:var(--ink-muted);margin:13px 0 17px;font-size:15px;line-height:1.8}
+  #main-content #modules .card p {text-wrap:balance;color:var(--ink-muted);margin:13px 0 17px;font-size:15px;line-height:1.8}
   #main-content #modules .card-link {margin:auto 0 0;color:var(--link);font-size:14px}
   html[data-theme] body[data-domain] #main-content #modules .card-wrap:is(:hover,:focus-visible) .card {
     border-color:var(--link);box-shadow:var(--shadow-sm);
@@ -147,7 +155,7 @@
   #main-content #fusion .arrow-line {display:none}
   #main-content #fusion .os-analogy {max-width:42em;font-size:15px;font-style:normal;line-height:1.9;color:var(--ink-muted)}
   #main-content #fusion .fusion-panel {
-    min-width:0;margin-top:32px;padding:clamp(20px,3vw,44px);border-radius:20px;background:var(--color-navy-950);
+    min-width:0;margin-top:32px;padding:var(--home-panel-pad);border-radius:20px;background:var(--color-navy-950);
   }
   #main-content #fusion .fusion-panel .tech-label,
   #main-content #fusion .fc-code {color:#ffd18b;background:none;letter-spacing:.05em}
@@ -157,10 +165,10 @@
     background:none;border:0;border-top:1px solid #ffffff38;padding:20px 0 0;width:100%;
     white-space:normal;overflow-wrap:anywhere;color:white;font-size:14px;line-height:2;
   }
-  #main-content .reading-pair {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  #main-content .reading-pair {display:grid;grid-template-columns:1fr 1fr;gap:var(--home-card-gap)}
   #main-content .reading-pair .cta-section {
     display:flex;flex-direction:column;align-items:start;text-align:start;
-    padding:clamp(24px,2.7vw,44px);background:var(--color-navy-950);border:0;border-radius:20px;
+    padding:var(--home-panel-pad);background:var(--color-navy-950);border:0;border-radius:20px;
   }
   #main-content .reading-pair .cta-section::after {display:none}
   #main-content .reading-pair #downloads {background:var(--color-navy-800)}
@@ -198,6 +206,12 @@
 }
 @media screen and (min-width:1081px) and (max-width:1300px) {
   html[data-theme] body.observatory[data-domain] nav.site-nav .nav-container {--nav-size:14px}
+}
+@media screen and (min-width:1340px) {
+  html[data-theme] body.observatory[data-domain] nav.site-nav .nav-links {
+    --nav-group-gap:32px;
+    --nav-gap:clamp(12px,1vw,16px);
+  }
 }
 @media screen and (min-width:1240px) {
   #main-content .home-layout {grid-template-columns:minmax(0,1fr) clamp(168px,13vw,198px);gap:clamp(42px,5vw,80px)}

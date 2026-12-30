@@ -71,7 +71,7 @@
     <link rel="preload" as="image" href="assets/mesh-1-384.webp">
     <link rel="preload" as="image" href="assets/cortex-2-384.webp">
     <link rel="preload" as="image" href="assets/mesh-2-384.webp">
-    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=1668376053">
+    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=3a9f1a464c">
     <script defer src="shared/pages/psce-observation.js?v=c9c9b908f9"></script>
     <script defer src="shared/observatory.js?v=bc0e5f5908"></script>
     <link rel="stylesheet" href="shared/pages/bookmark.css?v=e57ac66f">
@@ -122,7 +122,7 @@
             <a href="textbook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>阅读导论</a>
           </div>
         </div>
-        <figure class="atlas-figure anatomy" data-view="0" aria-label="语义、行为与神经观测汇入 PSCE 状态估计，脑模型仅作解剖参考">
+        <figure class="atlas-figure anatomy" data-view="0" aria-label="语义、行为与神经观测汇入 PSCE 状态估计，脑模型仅作解剖参考。纤维与光流为示意，非实测神经通路。">
           <div class="port-scene">
             <div class="specimen">
               <canvas aria-hidden="true" class="state-flow"></canvas>
@@ -213,12 +213,11 @@
               <button type="button" aria-pressed="false">俯视</button>
               <button type="button" aria-pressed="false">正视</button>
             </div>
-            <span class="compare-hint" aria-live="polite">拖动查看脑表面与纤维</span>
+            <span class="compare-hint" aria-live="polite">拖动对比脑表面与纤维示意</span>
             <button type="button" class="plate-open" aria-haspopup="dialog" aria-label="放大脑解剖参考模型" title="放大查看" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
             </button>
           </figcaption>
-          <p class="psce-notice">纤维与光流为示意，非实测神经通路。<span>仪表六组刻度各代表七个维度。</span></p>
         </figure>
       </div>
       <div class="atlas-stats">
@@ -254,7 +253,7 @@
             <div class="section-head">
                 <span class="tech-label">Core Argument</span>
                 <h2>核心观点</h2>
-                <p class="section-sub">心理学缺少一门可计算的功能层语言——这是 INTRE 全部工作的起点。</p>
+                <p class="section-sub">心理学缺少一门可计算的功能层语言。</p>
                 <svg class="field-mark" viewBox="-110 -70 220 140" fill="none" stroke="currentColor" stroke-width=".7" aria-hidden="true">
                     <defs><ellipse id="field-line" rx="89" ry="35"/></defs>
                     <use href="#field-line" transform="rotate(-36)"/>
@@ -288,7 +287,7 @@
             </div>
             <blockquote class="manifesto-quote">
                 <span class="tech-label">Manifesto</span>
-                <p>心理学缺少一门<strong>可计算的功能层语言</strong>：主观体验难精确描述，神经信号难直接解读。INTRE 提出<strong>状态范式</strong>，以功能层为<strong>问题空间</strong>，以系统动力学为<strong>答案骨架</strong>——M-R-D-S 诊断状态，G-M-A-R 执行操作，让<strong>描述可通约、解释达机制、预测到个体、干预中靶点</strong>。</p>
+                <p>主观体验难以精确描述，神经信号难以直接解读。INTRE 提出<strong>状态范式</strong>，以功能层为<strong>问题空间</strong>，以系统动力学为<strong>答案骨架</strong>——M-R-D-S 诊断状态，G-M-A-R 执行操作，让<strong>描述可通约、解释达机制、预测到个体、干预中靶点</strong>。</p>
             </blockquote>
         </section>
 
@@ -298,14 +297,14 @@
             <div class="section-head">
                 <span class="tech-label">Research Overview</span>
                 <h2>研究概述</h2>
-                <p class="section-sub">从变量范式的承载边界，到状态范式的形式化建构，再到理论生成力与分阶效度承诺。</p>
+                <p class="section-sub">从变量范式的解释边界到状态范式的建构与检验。</p>
             </div>
             <blockquote class="manifesto-quote">
-                <span class="tech-label">Summary · 五步陈述摘要</span>
-                <p><strong class="sum-k">问题提出</strong><span>当代心理学深陷<strong>复制危机、构念膨胀与流派纷争</strong>。前人虽在统计方法上不断修补，却未触及问题的根源。</span></p>
-                <p><strong class="sum-k">承载边界</strong><span>传统变量范式常将心理构念直接设定为<strong>独立的因果节点</strong>。然而，构念的可测量性与统计可区分性，并不赋予其独立的因果地位。</span></p>
-                <p><strong class="sum-k">范式转移</strong><span>为此，本框架提出"状态范式"，在神经层与现象层间建构独立的"功能层"。以系统动力学为骨架，用 <strong>M-R-D-S</strong>（42维状态）与 <strong>G-M-A-R</strong>（四类算子）重构心理系统，使其可计算化。</span></p>
-                <p><strong class="sum-k">理论生成力</strong><span>该框架展现出双重理论效能：一是跨流派的兼容力，将 CBT 等旧流派映射为不同干预靶点，化解流派纷争；二是候选生成力：以语法空位枚举生成 <strong>DMD</strong>，实现从解释已知走向提出候选。</span></p>
+                <span class="tech-label">Summary · 研究摘要</span>
+                <p><strong class="sum-k">问题提出</strong><span>心理学面临<strong>复制危机、构念膨胀与流派纷争</strong>。</span></p>
+                <p><strong class="sum-k">承载边界</strong><span>传统变量范式常将心理构念直接设定为<strong>独立的因果节点</strong>。构念可测量、统计上可区分，仍不足以证明它有独立的因果作用。</span></p>
+                <p><strong class="sum-k">范式转移</strong><span>状态范式在神经层与现象层之间引入功能层，用 <strong>M-R-D-S</strong> 描述 42 维心理状态，用 <strong>G-M-A-R</strong> 表达四类操作。</span></p>
+                <p><strong class="sum-k">理论生成力</strong><span>将 CBT 等流派的干预方法映射到不同靶点，并从语法空位生成 <strong>DMD</strong> 等候选方案。</span></p>
                 <p><strong class="sum-k">效度承诺</strong><span>严格分阶——逻辑层已自洽并划定<strong>可证伪边界</strong>；内部评分一致性（Preview，非效度层）已完成多席 AI 盲评内测（仅内部使用；内部规划线 0.75 未达，非预注册；AI 席一致性不构成效度证据）；实证层预注册与伦理／平台注册在途。取得实证数据前，<strong>不作任何临床效果承诺</strong>。</span></p>
             </blockquote>
             <div class="section-actions reveal">
@@ -320,7 +319,7 @@
             <div class="section-head">
                 <span class="tech-label">Evidence &amp; Falsifiability</span>
                 <h2>可验可驳</h2>
-                <p class="section-sub">证据摆出来，失效条件也写出来——能被怎么推翻，就怎么写下来。</p>
+                <p class="section-sub">检验框架的依据是什么？哪些结果会推翻它？</p>
             </div>
 
             <div class="method-grid">
@@ -364,8 +363,8 @@
             </div>
             <blockquote class="manifesto-quote reveal">
                 <span class="tech-label">Stance · 03-A-10</span>
-                <p>变量范式继续承担现象层的观测与检验，状态范式在功能层补充状态描述与干预语法。测量基础设施、概念驱动、因果验证、跨文化校准与低资源场景，是它在分工格局中的五类持久价值。</p>
-                <p>两套语言经观测函数相连：变量范式的量表、效应量与相关结构，对接为观测输入与校准先验。没有退出使用，只是换到了一个持续在用的位置。</p>
+                <p>变量范式在测量、概念驱动、因果验证、跨文化校准和低资源场景中仍有价值。状态范式补充状态描述与干预语法。</p>
+                <p>量表、效应量与相关结构为状态估计提供观测输入与校准先验。</p>
             </blockquote>
             <div class="section-actions reveal">
                 <a class="btn btn-primary" href="defense/">阅读专文 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -378,7 +377,7 @@
             <div class="section-head reveal">
                 <span class="tech-label">Methodology · 09-M-01</span>
                 <h2>建构方法</h2>
-                <p class="section-sub">从 CI 单独训练到 CI+AI 协同——输入双轨、输出双擎、证据制度兜底。</p>
+                <p class="section-sub">从 CI 训练到 CI 与 AI 协同研究。</p>
             </div>
             <div class="method-grid">
                 <article class="method-card reveal">
@@ -418,7 +417,7 @@
             <blockquote class="manifesto-quote reveal">
                 <span class="tech-label">Route · 09-A-20</span>
                 <p><strong>次序</strong>　硅基侧先以低成本、短周期、伦理可控的风洞与增量验证积累效度证据与资源；碳基侧再承接其积累的资源与信誉，承重临床实证。</p>
-                <p><strong>关系</strong>　「硅启碳继」说明推进次序，「碳硅互济」说明两轨地位。碳基临床实证（18 DIVE）与硅基探针（26 SIPE）并行、互不替代；次序有先后，地位无主从，两个名字合起来才是完整关系。</p>
+                <p><strong>关系</strong>　碳基临床实证（18 DIVE）与硅基探针（26 SIPE）地位平等。</p>
                 <p><strong>伦理</strong>　硅基 Agent 虽不是人类，但在测试中仍应受基本尊重：只做公益且必要的测试，不以恶意侮辱、贬低或反复折磨为手段，并以最低伤害与低成本预防为限。其道德地位仍不确定，福祉内涵随时代与证据演进。</p>
             </blockquote>
             <div class="section-actions reveal">
@@ -486,7 +485,7 @@
                         <span class="card-code">MOD·01 / SEMANTIC</span>
                         <h3>UPLP</h3>
                         <div class="badge">语义通道 · 内感架构</div>
-                        <p>自然语言 → 语义似然的五层编译（S1-S5）；PSCE 语义端口。</p>
+                        <p>将自然语言编译为语义似然（S1–S5），接入 PSCE。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
@@ -496,7 +495,7 @@
                         <span class="card-code">MOD·02 / NEURAL</span>
                         <h3>UNIP</h3>
                         <div class="badge">神经通道 · 实时推理</div>
-                        <p>神经信号 → 功能层似然的六层递进；EEG / fNIRS / PPG 实时推理。</p>
+                        <p>EEG、fNIRS、PPG 等信号经六层处理，转化为功能层似然。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
@@ -506,7 +505,7 @@
                         <span class="card-code">MOD·03 / BEHAVIOR</span>
                         <h3>UBMP</h3>
                         <div class="badge">行为通道 · 五层管道（B1-B5）</div>
-                        <p>行为观测 → 行为似然的五层管道（B1-B5）；量表 · EMA · 数字表型。</p>
+                        <p>将量表、EMA 与数字表型等行为观测转化为行为似然。</p>
                         <span class="card-link">进入模块 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
@@ -538,7 +537,7 @@
             <div class="section-head">
                 <span class="tech-label">Architecture</span>
                 <h2 id="channel-fusion">三层架构<span class="title-join"> · </span><span>三通道融合</span></h2>
-                <p class="section-sub">语义、行为与神经接口区分的是观测来源，与具体脑区没有一一对应关系。三路观测汇聚于功能层，通过贝叶斯融合估计心理状态。</p>
+                <p class="section-sub">语义、行为与神经三通道按观测来源划分，与具体脑区没有一一对应关系。三路观测在功能层汇合，用于估计心理状态。</p>
             </div>
 
             <div class="layer-stack">
@@ -560,14 +559,13 @@
                     <span class="layer-index">L2 / FUNCTIONAL</span>
                     <div class="layer-body">
                         <span class="layer-name">功能层</span><span class="layer-var">Ψ(t) ∈ ℝ⁴²</span>
-                        <p class="layer-desc">M-R-D-S 内感架构 + S-P 外感架构。心理状态在此被形式化为 42 维状态向量——INTRE 的运算中心。</p>
+                        <p class="layer-desc">M-R-D-S 内感架构与 S-P 外感架构。心理状态用 42 维向量表示。</p>
                         <a class="layer-3d" href="3d-hero/pages/3d-hero.html">
                             <span class="layer-3d-chip">
                                 <i class="fas fa-cube layer-3d-cube" aria-hidden="true"></i>
                                 <span class="layer-3d-label">进入 3D 体验</span>
                                 <i class="fas fa-arrow-right layer-3d-arrow" aria-hidden="true"></i>
                             </span>
-                            <span class="layer-3d-sub">沉浸式功能层探索</span>
                         </a>
                     </div>
                 </div>
@@ -587,7 +585,7 @@
                 </div>
             </div>
 
-            <p class="os-analogy">如同操作系统衔接硬件与应用，功能层衔接神经实现与现象体验——它不"是"心理，而是心理得以被工程化描述的中间层。</p>
+            <p class="os-analogy">功能层连接神经实现与现象体验，类似于操作系统连接硬件与应用。</p>
 
             <div class="fusion-formula fusion-panel">
                 <span class="fusion-psi" aria-hidden="true">Ψ</span>
@@ -610,7 +608,7 @@
                     </div>
                 </div>
                 <code>p(Ψₜ | y<sub>b,t</sub>, y<sub>s,t</sub>, y<sub>n,t</sub>) ∝ p(y<sub>b</sub>|Ψ) · p(y<sub>s</sub>|Ψ) · p(y<sub>n</sub>|Ψ) · p(Ψₜ|Ψₜ₋₁)</code>
-                <p class="formula-cap">行为似然 · 语义似然 · 神经似然 — 三通道贝叶斯融合，逐时刻估计状态向量</p>
+                <p class="formula-cap">融合三路观测，逐时刻估计状态向量。</p>
             </div>
         </section>
 
@@ -619,12 +617,12 @@
             <div class="section-head">
                 <span class="tech-label">SP Architecture · 学科接口</span>
                 <h2>状态范式与人文社科</h2>
-                <p class="section-sub">SP 指状态范式整体（S-P → M-R-D-S → G-M-A-R）；S-P 只是其中的外部信号编码层。它不替代任何学科，只补上外部信号进入个体那一段。</p>
+                <p class="section-sub">SP 指状态范式整体（S-P → M-R-D-S → G-M-A-R），其中 S-P 负责编码外部信号。</p>
             </div>
 
             <blockquote class="manifesto-quote reveal">
                 <span class="tech-label">Gap · 中间层缺口</span>
-                <p>人文社科的共同难题在于缺一段解释：<strong>社会信号进入个体后，如何变成认知、情感与行为</strong>。变量范式能测关联，却把这段转化留成了黑箱。传播学的议程设置、教育学的最近发展区、经济学的价格信号、社会学的惯习、政治学的政治社会化，都在同一个位置停住。</p>
+                <p><strong>社会信号进入个体后，如何影响认知、情感与行为？</strong>这个问题贯穿传播学的议程设置、教育学的最近发展区、经济学的价格信号、社会学的惯习与政治学的政治社会化。</p>
             </blockquote>
 
             <div class="section-actions reveal">
@@ -638,7 +636,7 @@
             <svg class="module-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 7q8-4 16 1 8-5 16-1v22q-8-4-16 1-8-5-16-1zM18 8v22M6 12q4-1 8 1M6 17q4-1 8 1"/></svg>
             <span class="tech-label tech-label--amber">Textbook · 导论教材</span>
             <h3>从零开始理解 INTRE</h3>
-            <p>6 篇 25 章 + 17 篇附录，覆盖框架全部核心内容——从双范式对比、状态语法、三端口观测到 PSCE 六级管线与伦理门控。</p>
+            <p>6 篇 25 章，另有 17 篇附录，涵盖双范式对比、状态语法、三端口观测、PSCE 六级管线与伦理门控。</p>
             <a href="textbook/" class="btn btn-amber">
                 进入教材 <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -687,7 +685,7 @@
     <footer class="site-footer">
         <div class="footer-brand"><a href="about/">INTRE</a></div>
         <p class="footer-desc">功能状态心理学 (FSP) · 开放知识入口</p>
-        <p class="footer-desc">变量范式守现象层，状态范式守功能层，两者经观测函数相连。INTRE 受益于变量范式的测量与因果研究成果。</p>
+        <p class="footer-desc">INTRE 受益于变量范式的测量与因果研究成果。</p>
 
         <div class="footer-sitemap">
             <div class="fs-col">
@@ -861,6 +859,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=54ac3d1f" defer></script>
-    <script src="shared/glossary-dock.js?v=61282562" defer></script>
+    <script src="shared/glossary-dock.js?v=1ef84c72" defer></script>
 </body>
 </html>

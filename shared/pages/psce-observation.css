@@ -48,7 +48,6 @@
 .atlas .anatomy button.plate-open:not([hidden],:hover,:focus-visible) {border-color:rgb(var(--beam) / .2)}
 .atlas .anatomy .compare-hint {font-size:13px;color:var(--mist)}
 .atlas .anatomy figcaption button {font-size:14px}
-.atlas .anatomy .psce-notice {color:var(--mist);font-size:13px;line-height:1.6;margin:9px 0 0;text-align:center;text-wrap:balance;padding-inline:8px}
 .observatory[data-domain="carbon"] .atlas::after {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 13% 34%,#b0ceff55 .7px,transparent 1.2px) 0 0/159px 113px,
@@ -99,8 +98,6 @@
  .atlas .atlas-copy .atlas-name {font-size:14px;top:-6px;letter-spacing:.075em}
  .atlas .atlas-copy h2 {font-size:clamp(18px,5.25vw,24px);letter-spacing:0;margin:12px auto 8px}
  .atlas .atlas-copy p {font-size:16px;line-height:1.75}
- .atlas .anatomy .psce-notice {font-size:12px}
- .atlas .anatomy .psce-notice span {display:block}
  .observatory[data-domain="carbon"] .atlas .anatomy {width:min(96vw,660px);max-width:none;align-self:center}
  .atlas .anatomy .port-scene .specimen .cut svg {width:24px}
  .atlas .anatomy figcaption {margin-top:8px}

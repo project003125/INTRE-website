@@ -1,6 +1,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  drawSky(document.querySelector('.atlas'));
+  if (!document.querySelector('.state-map')) drawSky(document.querySelector('.atlas'));
 
   const figure = document.querySelector('.anatomy');
   if (!figure) return;
@@ -44,6 +44,7 @@
 
   function compare() {
     figure.style.setProperty('--split', range.value + '%');
+    figure.dispatchEvent(new CustomEvent('atlas:split'));
     splitLabel.textContent = '表面 ' + range.value + '%  ·  网格 ' + (100 - range.value) + '%';
     range.setAttribute('aria-valuetext', '表面 ' + range.value + '%，网格 ' + (100 - range.value) + '%');
   }
@@ -54,6 +55,7 @@
     layers[0].alt = label + ' · ' + controls[index].textContent;
     figure.dataset.view = index;
     figure.dataset.resolution = pair.width;
+    figure.dispatchEvent(new CustomEvent('atlas:projection', {detail: {index, images: pair.images}}));
     range.hidden = false;
     figure.classList.add('ready');
     caption.textContent = original;

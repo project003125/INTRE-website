@@ -71,7 +71,9 @@
     <link rel="preload" as="image" href="assets/mesh-1-384.webp">
     <link rel="preload" as="image" href="assets/cortex-2-384.webp">
     <link rel="preload" as="image" href="assets/mesh-2-384.webp">
-    <script defer src="shared/observatory.js?v=2e32eee2"></script>
+    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=f085bc067b">
+    <script defer src="shared/pages/psce-observation.js?v=e83d047f66"></script>
+    <script defer src="shared/observatory.js?v=bc0e5f5908"></script>
     <link rel="stylesheet" href="shared/pages/bookmark.css?v=e57ac66f">
     <link rel="stylesheet" href="shared/pages/mobile-reading.css?v=0966cfc3">
     <script defer src="shared/pages/mobile-reading.js?v=3c3e3069"></script>
@@ -120,46 +122,80 @@
             <a href="textbook/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>阅读导论</a>
           </div>
         </div>
-        <figure class="atlas-figure anatomy" data-view="0" aria-label="三种观测接口汇入状态估计，脑模型仅作解剖参考">
+        <figure class="atlas-figure anatomy" data-view="0" aria-label="语义、行为与神经观测汇入 PSCE 状态估计，脑模型仅作解剖参考">
           <div class="port-scene">
             <div class="specimen">
+              <canvas aria-hidden="true" class="state-flow"></canvas>
               <img class="surface" width="1440" height="1440" src="assets/cortex-0-384.webp" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
               <img class="triangles" width="1440" height="1440" src="assets/mesh-0-384.webp" alt="" fetchpriority="high" decoding="async">
-              <input type="range" aria-label="左右拖动对照脑表面与模型网格" min="0" max="100" value="62" hidden>
+              <input type="range" aria-label="左右拖动对照脑表面与纤维示意" min="0" max="100" value="41" hidden>
               <span class="cut" aria-hidden="true">
                 <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>
               </span>
             </div>
-            <svg class="port-graph port-wide" viewBox="0 0 1000 700" aria-hidden="true">
-              <circle class="orbit" cx="240" cy="350" r="333"/>
-              <circle class="ticks" cx="240" cy="350" r="341"/>
-              <path class="to-ring" d="M573 350H660"/>
-              <g class="semantic"><path id="semantic-in" d="M770 140H740C670 140 713 350 660 350"/><use href="#semantic-in"/></g>
-              <g class="behavior"><path id="behavior-in" d="M770 350H660"/><use href="#behavior-in"/></g>
-              <g class="neural"><path id="neural-in" d="M770 560H740C670 560 713 350 660 350"/><use href="#neural-in"/></g>
+            <svg class="state-map" viewBox="480 0 1000 650" xmlns="http://www.w3.org/2000/svg" aria-label="PSCE 心理系统计算引擎，三路观测汇入状态估计">
+            <a href="pse/" aria-label="了解 PSCE 心理系统计算引擎" class="engine-title" transform="translate(1241 30)" text-anchor="middle">
+             <path d="M-184 0H-138M138 0H184" fill="none" stroke="#5089b1" stroke-width="1.2"/>
+             <circle cx="-138" r="2.1" fill="#79d9ff"/><circle cx="138" r="2.1" fill="#79d9ff"/>
+             <text y="7" fill="#e7f6ff" font-size="21" letter-spacing="1.2"><tspan fill="#8de3ff" font-weight="600" letter-spacing="2.1">PSCE</tspan>  心理系统计算引擎</text>
+            </a>
+            <g fill="none" id="sources"  stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.5">
+             <path d="M970 160 C1012 159 1053 135 1105 135" stroke="#67eee6"/>
+             <path d="M1029 325 H1105" stroke="#88c4ff"/>
+             <path d="M970 490 C1012 491 1053 515 1105 515" stroke="#c4a9ff"/>
+            </g>
+            <g fill="none" id="links">
+             <path d="M1163 135 C1262 135 1243 237 1317 279" stroke="#67eee6"/>
+             <path d="M1163 325 H1297" stroke="#88c4ff"/>
+             <path d="M1163 515 C1262 515 1243 413 1317 371" stroke="#c4a9ff"/>
+            </g>
+            <g id="ports" text-anchor="middle">
+              <a href="uplp/" class="hot" aria-label="UPLP 语义端口，语言表达" transform="translate(1134 135)">
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
+                <circle class="focus" r="37" fill="transparent"/>
+                <circle class="ring" r="29" stroke="#67eee6" stroke-width="1.65"/>
+                <g class="signal" color="#67eee6"><path d="M-8-8H8V4H-3L-8 9ZM-5-4H5M-5 0H2" transform="scale(1.36)" stroke="#67eee6" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <g class="copy">
+                  <text y="-48" class="code" fill="#67eee6">UPLP</text>
+                  <text y="60" class="label">语义端口</text>
+                  <text y="86" class="example">语言表达</text>
+                </g>
+                <text y="71" class="mini-label" fill="#67eee6">语义</text>
+              </a>
+              <a href="ubmp/" class="hot" aria-label="UBMP 行为端口，任务表现" transform="translate(1134 325)">
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
+                <circle class="focus" r="37" fill="transparent"/>
+                <circle class="ring" r="29" stroke="#88c4ff" stroke-width="1.65"/>
+                <g class="signal" color="#88c4ff"><path d="M-4-5L10 0 3 3 0 10ZM-7-7L-10-10M-9 0H-12M0-9V-12" transform="scale(1.36)" stroke="#88c4ff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <g class="copy">
+                  <text y="-48" class="code" fill="#88c4ff">UBMP</text>
+                  <text y="60" class="label">行为端口</text>
+                  <text y="86" class="example">任务表现</text>
+                </g>
+                <text y="71" class="mini-label" fill="#88c4ff">行为</text>
+              </a>
+              <a href="unip/" class="hot" aria-label="UNIP 神经端口，脑电等信号" transform="translate(1134 515)">
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
+                <circle class="focus" r="37" fill="transparent"/>
+                <circle class="ring" r="29" stroke="#c4a9ff" stroke-width="1.65"/>
+                <g class="signal" color="#c4a9ff"><path d="M-11 0H-6L-4-6 0 8 4-9 7 0H11" transform="scale(1.36)" stroke="#c4a9ff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <g class="copy">
+                  <text y="-48" class="code" fill="#c4a9ff">UNIP</text>
+                  <text y="60" class="label">神经端口</text>
+                  <text y="86" class="example">脑电等信号</text>
+                </g>
+                <text y="71" class="mini-label" fill="#c4a9ff">神经</text>
+              </a>
+            </g>
+            <a href="#fusion" id="hub" transform="translate(1360 325)" class="hot" aria-label="了解三通道融合与 L2 状态估计 Ψ(t)" text-anchor="middle">
+             <rect x="-80" y="-80" width="160" height="225" fill="transparent"/>
+             <circle class="focus" r="80" fill="none" stroke-width="1.2"/>
+             <circle class="static-dial" r="61"/>
+             <text y="10" class="psi">Ψ(t)</text>
+             <text y="109" class="label">L2 · 状态估计</text>
+             <text y="136" class="example">42 维心理状态</text>
+            </a>
             </svg>
-            <svg class="port-graph port-narrow" viewBox="0 0 1000 1320" aria-hidden="true">
-              <circle class="orbit" cx="500" cy="465" r="445"/>
-              <circle class="ticks" cx="500" cy="465" r="457"/>
-              <g class="semantic"><path id="semantic-up" d="M167 1100V1060C167 944 500 1048 500 910"/><use href="#semantic-up"/></g>
-              <g class="behavior"><path id="behavior-up" d="M500 1100V910"/><use href="#behavior-up"/></g>
-              <g class="neural"><path id="neural-up" d="M833 1100V1060C833 944 500 1048 500 910"/><use href="#neural-up"/></g>
-            </svg>
-            <div class="port-list" role="group" aria-label="三种观测接口">
-              <a class="input-port semantic" href="uplp/">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-4 3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7ZM7 9h10M7 13h6"/></svg>
-                <span><b>UPLP</b><strong>语义接口</strong><span>自然语言</span></span>
-              </a>
-              <a class="input-port behavior" href="ubmp/">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8 13 5-5.2 2.2L13 21 8 8ZM5 5 3 3M9 4V1.5M4 9H1.5M13 5l2-2M5 13l-2 2"/></svg>
-                <span><b>UBMP</b><strong>行为接口</strong><span>任务表现</span></span>
-              </a>
-              <a class="input-port neural" href="unip/">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12h4l2-5 3.5 13 3.5-17 2.5 12 2-3h3.5"/></svg>
-                <span><b>UNIP</b><strong>神经接口</strong><span>脑电等信号</span></span>
-              </a>
-            </div>
-            <a class="port-hub" href="#fusion" aria-label="查看三通道如何融合，估计心理状态向量 Ψ(t)" title="三通道融合 · 估计心理状态">Ψ(t)</a>
           </div>
           <dialog class="plate-viewer" aria-labelledby="plate-title">
             <header>
@@ -177,11 +213,12 @@
               <button type="button" aria-pressed="false">俯视</button>
               <button type="button" aria-pressed="false">正视</button>
             </div>
-            <span class="compare-hint" aria-live="polite">拖动对照脑表面与网格</span>
+            <span class="compare-hint" aria-live="polite">拖动查看脑表面与纤维</span>
             <button type="button" class="plate-open" aria-haspopup="dialog" aria-label="放大脑解剖参考模型" title="放大查看" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
             </button>
           </figcaption>
+          <p class="psce-notice">纤维与光流为示意，非实测神经通路。仪表六组刻度各代表七个维度。</p>
         </figure>
       </div>
       <div class="atlas-stats">

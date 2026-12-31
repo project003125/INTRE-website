@@ -1,0 +1,95 @@
+/* Carbon homepage only. Keep the existing drawer and document order on mobile. */
+@media screen and (min-width:1081px) {
+  html[data-theme] body[data-domain] nav.site-nav .nav-links:has(.home-menu) {
+    gap:clamp(18px,2.1vw,36px); overflow:visible;
+  }
+  .site-nav .home-menu {position:relative}
+  .site-nav .home-menu summary {
+    display:flex; gap:10px; align-items:center; min-height:44px; padding-inline:4px;
+    cursor:pointer; list-style:none; color:#e2edf9; font-weight:500; font-size:var(--nav-size,15px);
+  }
+  .home-menu summary::-webkit-details-marker {display:none}
+  .home-menu summary::after {
+    content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .home-menu[open] summary::after {transform:translateY(2px) rotate(225deg)}
+  .site-nav .home-menu:is([open],:hover) summary {color:#ffda98}
+  .site-nav .home-menu > div {
+    position:absolute; top:calc(100% + 7px); left:-14px; min-width:226px;
+    max-height:calc(100dvh - 78px); overflow:auto;
+    padding:8px; background:#102744; border:1px solid #314b69;
+    border-radius:12px; box-shadow:0 16px 40px #020b1d52;
+  }
+  .site-nav .home-menu:last-child > div {left:auto; right:-12px; min-width:132px}
+  html[data-theme] body[data-domain] nav.site-nav .home-menu a {
+    display:flex; align-items:center; padding:10px 13px; min-height:42px;
+    border-radius:6px; color:#f2f7ff; font-size:15px; font-weight:500; text-decoration:none;
+  }
+  .site-nav .home-menu a[data-module]::after {
+    content:attr(data-module); margin-left:auto; color:#b8d0ec; font-size:14px;
+  }
+  html[data-theme] body[data-domain] nav.site-nav .home-menu a:is(:hover,:focus-visible) {
+    background:#1b4068; color:white;
+  }
+  .home-menu :is(summary,a):focus-visible {outline:2px solid #ffcf81;outline-offset:-2px}
+}
+
+@media screen {
+  .atlas .anatomy .state-map .engine-title:not(:is(:hover,:focus-visible)) {opacity:.8}
+  .atlas .anatomy .state-map .hot:not(:is(:hover,:focus-visible)) .code {opacity:.78;font-weight:500}
+  .atlas .anatomy .state-map .signal {filter:none}
+  .atlas .anatomy figcaption [role=group] {background:transparent;border-color:transparent;gap:3px}
+  .atlas .anatomy figcaption button[aria-pressed=true] {
+    background:#60b7ff24; border-color:#81caff55; box-shadow:none;
+  }
+  .atlas .anatomy figcaption .plate-open:not(:hover) {background:transparent;border-color:#86beed44}
+  .atlas .anatomy figcaption .compare-hint:not(.error) {color:#afc6e1}
+  #main-content .home-flow .section-head h2 {letter-spacing:0;line-height:1.4}
+  #main-content .home-flow .section-head .section-sub {line-height:1.8;text-wrap:pretty}
+  #main-content .home-flow :is(.method-card,.manifesto-quote,.card-wrap) p {text-wrap:pretty}
+  #main-content #argument .manifesto-quote p {line-height:1.95;text-wrap:pretty}
+  #main-content #argument .manifesto-quote strong {font-weight:600;white-space:normal}
+  #main-content #overview .manifesto-quote p {padding-block:16px}
+  #main-content .home-flow .method-card p {line-height:1.85}
+  #main-content .home-flow .method-card h3 {margin-block:10px}
+  html[data-theme] #main-content .home-flow .home-section .section-head > .tech-label {
+    color:var(--ink-muted);letter-spacing:.055em;
+  }
+  body.observatory .intre-gate .ig-row .ig-v {text-wrap:pretty;overflow-wrap:anywhere}
+  body.observatory .intre-gate .ig-row {padding-block:11px}
+  body.observatory .intre-gate .ig-head {padding-block:16px}
+  body.observatory .intre-gate .ig-engraving {opacity:.5}
+  body.observatory .intre-gate .ig-more:not([open]) {background:transparent}
+}
+@media screen and (min-width:900px) {
+  body.observatory[data-domain="carbon"] {
+    --home-section-space:clamp(44px,3.8vw,64px);
+    --home-heading:clamp(25px,2.1vw,31px);
+  }
+  #main-content .home-section .field-mark {width:min(70%,180px);opacity:.75}
+  #main-content .home-section .section-head h2 {margin:9px 0 12px}
+}
+@media screen and (max-width:760px) {
+  #main-content .home-flow > .home-section {padding-block:36px}
+  #main-content .home-flow .home-section .section-head {margin-bottom:19px}
+  #main-content #overview .manifesto-quote p {row-gap:4px}
+  #main-content #argument .manifesto-quote p {font-size:17px;line-height:1.85}
+}
+@media screen and (max-width:560px) and (min-height:501px) {
+  body.observatory .intre-gate {
+    padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+    --ig-pad:clamp(14px,4.3vw,20px);
+  }
+  html[data-theme] body.observatory[data-domain] .intre-gate .ig-card {height:auto;border-radius:16px}
+  body.observatory .intre-gate .ig-head {padding-block:13px}
+  body.observatory .intre-gate .ig-title {font-size:21px}
+  body.observatory .intre-gate .ig-row {display:block;padding-block:9px;line-height:1.7;text-wrap:balance}
+  body.observatory .intre-gate .ig-row :is(.ig-k,.ig-v) {display:inline;text-wrap:inherit}
+  body.observatory .intre-gate .ig-row .ig-k {margin-right:.75em}
+  body.observatory .intre-gate .ig-foot {padding-block:12px}
+}
+@media screen and (max-height:500px) {
+  body.observatory .intre-gate .ig-head {padding-block:8px}
+  body.observatory .intre-gate .ig-row {padding-block:8px}
+}

@@ -26,21 +26,27 @@
 }
 .state-map a {pointer-events:all;cursor:pointer;outline:0}
 .state-map .focus {stroke:transparent}
-.state-map .ring {fill:#081d35}
-.state-map a:is(:focus-visible,:hover) .ring {fill:#143c60;stroke-width:2.7}
 .state-map a:is(:focus-visible,:hover) .focus {stroke:#def5ff;stroke-dasharray:4 4}
-.state-map .signal {filter:drop-shadow(0 0 2.6px currentColor)}
-.state-map .code {font:550 16px var(--font-body);letter-spacing:1.2px}
-.state-map .label {font-size:var(--port-size);font-weight:600;letter-spacing:.4px}
-.state-map .example {font-size:16px;fill:#a9c2db}
+.state-map .signal {
+  fill:none;stroke:currentColor;stroke-width:2.02;stroke-linejoin:round;stroke-linecap:round;
+}
+.atlas .anatomy .port-scene {isolation:isolate}
+.atlas .anatomy .psce-orbits {position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.atlas .anatomy .flow-active.has-fibres .triangles {opacity:.5;filter:none}
+.atlas .anatomy .flow-active.has-fibres .surface {filter:none}
+.state-map .engine-title tspan {letter-spacing:2px;font-weight:650}
+.state-map .hot:is(:hover,:focus-visible) .signal {transform:scale(1.1)}
+@media(prefers-reduced-motion:no-preference){.state-map .signal{transition:transform .25s}}
+
+.state-map .code {font:550 16px var(--font-body);letter-spacing:1.95px}
+.state-map .label {font-size:var(--port-size);font-weight:600;letter-spacing:.72px}
+.state-map .example {font-size:15.7px;letter-spacing:.35px;fill:#a9c2db}
 .state-map .mini-label {display:none}
-.state-map .psi {font:500 27px Georgia,"Times New Roman",serif;fill:white;letter-spacing:.5px}
+.state-map .psi {font:400 29px Georgia,"Times New Roman",serif;fill:white;letter-spacing:.5px}
 .state-map .engine-title {font-weight:500}
-.state-map .engine-title text {font-size:var(--engine-size);letter-spacing:.6px}
+.state-map .engine-title text {font-size:var(--engine-size);letter-spacing:.9px}
 .state-map .engine-title:is(:hover,:focus-visible) text {text-decoration:underline}
-.state-map #links {stroke-width:1.5;stroke-linecap:round}
-.state-map .static-dial {fill:#092749;stroke:#79cdf2;stroke-width:2}
-.flow-active + .state-map .static-dial {display:none}
+.state-map #links {stroke-width:1.05;stroke-linecap:round}
 .atlas .anatomy figcaption {margin-top:12px}
 .atlas .anatomy figcaption [role=group] {border-color:rgb(var(--beam) / .29)}
 .atlas .anatomy figcaption button[aria-pressed=true] {
@@ -114,7 +120,7 @@
  .state-map .mini-label {display:block;font-size:var(--engine-size);letter-spacing:1px}
  .state-map .psi {font-size:36px}
  .state-map .label {letter-spacing:0}
- .state-map .signal {transform:scale(1.3)}
+ .state-map .signal {stroke-width:2.6}
  .state-map #links {stroke-width:2.5}
 }
 @container (max-width:420px){
@@ -123,5 +129,5 @@
 @media print {
  .atlas .anatomy .state-flow {display:none}
  .atlas .anatomy .flow-active img {opacity:1}
- .flow-active + .state-map .static-dial {display:block}
+
 }

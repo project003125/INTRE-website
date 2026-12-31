@@ -66,8 +66,8 @@
     <link rel="stylesheet" href="shared/pages/carbon-edition.css?v=e1a5a624bd">
     <link rel="preload" as="image" fetchpriority="high" href="assets/cortex-0.svg">
     <link rel="preload" as="image" fetchpriority="high" href="assets/mesh-0.svg">
-    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=stars1">
-    <script defer src="shared/pages/psce-observation.js?v=stars1"></script>
+    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=e9160143fd">
+    <script defer src="shared/pages/psce-observation.js?v=5156af793b"></script>
     <script defer src="shared/observatory.js?v=stars1"></script>
     <link rel="stylesheet" href="shared/pages/bookmark.css?v=e57ac66f">
     <link rel="stylesheet" href="shared/pages/mobile-reading.css?v=0966cfc3">
@@ -131,69 +131,72 @@
                 <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>
               </span>
             </div>
-            <svg class="state-map" viewBox="480 0 1000 650" xmlns="http://www.w3.org/2000/svg" aria-label="PSCE 心理系统计算引擎，三路观测汇入状态估计">
-            <a href="psce/" aria-label="了解 PSCE 心理系统计算引擎" class="engine-title" transform="translate(1241 30)" text-anchor="middle">
-             <path d="M-184 0H-138M138 0H184" fill="none" stroke="#5089b1" stroke-width="1.2"/>
-             <circle cx="-138" r="2.1" fill="#79d9ff"/><circle cx="138" r="2.1" fill="#79d9ff"/>
+            <svg class="state-map" viewBox="480 0 1000 650" xmlns="http://www.w3.org/2000/svg" aria-label="PSCE 心理系统计算引擎，三路观测汇入状态估计"><defs>
+              <linearGradient id="psce-p0" x2="65%" y2="100%"><stop offset="0%" stop-color="#f1fdff" stop-opacity="1"></stop><stop offset="9%" stop-color="#67eee6" stop-opacity="1"></stop><stop offset="34%" stop-color="#67eee6" stop-opacity="0.54"></stop><stop offset="53%" stop-color="#f1faff" stop-opacity="0.84"></stop><stop offset="74%" stop-color="#67eee6" stop-opacity="1"></stop><stop offset="92%" stop-color="#67eee6" stop-opacity="0.36"></stop><stop offset="100%" stop-color="#f1fdff" stop-opacity="1"></stop></linearGradient>
+              <radialGradient id="psce-p0face" cx="42%" cy="9%" r="99%"><stop offset="0%" stop-color="#f5ffff" stop-opacity="0.31"></stop><stop offset="28%" stop-color="#67eee6" stop-opacity="0.19"></stop><stop offset="64%" stop-color="#071a38" stop-opacity="0.96"></stop><stop offset="89%" stop-color="#67eee6" stop-opacity="0.19"></stop><stop offset="100%" stop-color="#67eee6" stop-opacity="0.6"></stop></radialGradient>
+              <linearGradient id="psce-p1" x2="65%" y2="100%"><stop offset="0%" stop-color="#f1fdff" stop-opacity="1"></stop><stop offset="9%" stop-color="#88c4ff" stop-opacity="1"></stop><stop offset="34%" stop-color="#88c4ff" stop-opacity="0.54"></stop><stop offset="53%" stop-color="#f1faff" stop-opacity="0.84"></stop><stop offset="74%" stop-color="#88c4ff" stop-opacity="1"></stop><stop offset="92%" stop-color="#88c4ff" stop-opacity="0.36"></stop><stop offset="100%" stop-color="#f1fdff" stop-opacity="1"></stop></linearGradient>
+              <radialGradient id="psce-p1face" cx="42%" cy="9%" r="99%"><stop offset="0%" stop-color="#f5ffff" stop-opacity="0.31"></stop><stop offset="28%" stop-color="#88c4ff" stop-opacity="0.19"></stop><stop offset="64%" stop-color="#071a38" stop-opacity="0.96"></stop><stop offset="89%" stop-color="#88c4ff" stop-opacity="0.19"></stop><stop offset="100%" stop-color="#88c4ff" stop-opacity="0.6"></stop></radialGradient>
+              <linearGradient id="psce-p2" x2="65%" y2="100%"><stop offset="0%" stop-color="#f1fdff" stop-opacity="1"></stop><stop offset="9%" stop-color="#c4a9ff" stop-opacity="1"></stop><stop offset="34%" stop-color="#c4a9ff" stop-opacity="0.54"></stop><stop offset="53%" stop-color="#f1faff" stop-opacity="0.84"></stop><stop offset="74%" stop-color="#c4a9ff" stop-opacity="1"></stop><stop offset="92%" stop-color="#c4a9ff" stop-opacity="0.36"></stop><stop offset="100%" stop-color="#f1fdff" stop-opacity="1"></stop></linearGradient>
+              <radialGradient id="psce-p2face" cx="42%" cy="9%" r="99%"><stop offset="0%" stop-color="#f5ffff" stop-opacity="0.31"></stop><stop offset="28%" stop-color="#c4a9ff" stop-opacity="0.19"></stop><stop offset="64%" stop-color="#071a38" stop-opacity="0.96"></stop><stop offset="89%" stop-color="#c4a9ff" stop-opacity="0.19"></stop><stop offset="100%" stop-color="#c4a9ff" stop-opacity="0.6"></stop></radialGradient>
+              <linearGradient id="psce-rim" x2="65%" y2="100%"><stop offset="0%" stop-color="#67eee6" stop-opacity="1"></stop><stop offset="18%" stop-color="#f1fdff" stop-opacity="1"></stop><stop offset="39%" stop-color="#67eee6" stop-opacity="1"></stop><stop offset="53%" stop-color="#6d99e0" stop-opacity="1"></stop><stop offset="68%" stop-color="#88c4ff" stop-opacity="1"></stop><stop offset="86%" stop-color="#c4a9ff" stop-opacity="1"></stop><stop offset="100%" stop-color="#f1fdff" stop-opacity="1"></stop></linearGradient>
+              <radialGradient id="psce-disc"><stop offset="0%" stop-color="#040d20" stop-opacity="1"></stop><stop offset="56%" stop-color="#07162d" stop-opacity="1"></stop><stop offset="79%" stop-color="#0d3151" stop-opacity="1"></stop><stop offset="92%" stop-color="#165070" stop-opacity="1"></stop><stop offset="100%" stop-color="#8de3ff" stop-opacity="1"></stop></radialGradient></defs>
+            <a href="psce/" aria-label="了解 PSCE 心理系统计算引擎" class="engine-title" transform="translate(1241 30)" text-anchor="middle"><g class="ornament"><path d="M139 0H184" stroke="#8de3ff" stroke-width=".85" opacity=".56"></path><path fill="#8de3ff" d="M135 0q3.52 -0.48 4 -4q0.48 3.52 4 4q-3.52 0.48 -4 4q-0.48 -3.52 -4 -4"></path><path d="M-139 0H-184" stroke="#8de3ff" stroke-width=".85" opacity=".56"></path><path fill="#8de3ff" d="M-143 0q3.52 -0.48 4 -4q0.48 3.52 4 4q-3.52 0.48 -4 4q-0.48 -3.52 -4 -4"></path></g>
              <text y="7" fill="#e7f6ff" font-size="21" letter-spacing="1.2"><tspan fill="#8de3ff" font-weight="600" letter-spacing="2.1">PSCE</tspan>  心理系统计算引擎</text>
             </a>
-            <g fill="none" id="sources"  stroke-dasharray="1 6" stroke-linecap="round" stroke-width="1.5">
-             <path d="M970 160 C1012 159 1053 135 1105 135" stroke="#67eee6"/>
-             <path d="M1029 325 H1105" stroke="#88c4ff"/>
-             <path d="M970 490 C1012 491 1053 515 1105 515" stroke="#c4a9ff"/>
+            <g fill="none" id="sources" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="1.3">
+             <path d="M970 160 C1012 159 1053 135 1105 135" stroke="#67eee6"></path>
+             <path d="M1029 325 H1105" stroke="#88c4ff"></path>
+             <path d="M970 490 C1012 491 1053 515 1105 515" stroke="#c4a9ff"></path>
             </g>
-            <g fill="none" id="links">
-             <path d="M1163 135 C1262 135 1243 237 1317 279" stroke="#67eee6"/>
-             <path d="M1163 325 H1297" stroke="#88c4ff"/>
-             <path d="M1163 515 C1262 515 1243 413 1317 371" stroke="#c4a9ff"/>
+            <g fill="none" id="links" stroke-dasharray="none" stroke-width="1.05">
+             <path d="M1163 135 C1262 135 1243 237 1317 279" stroke="#67eee6"></path>
+             <path d="M1163 325 H1297" stroke="#88c4ff"></path>
+             <path d="M1163 515 C1262 515 1243 413 1317 371" stroke="#c4a9ff"></path>
             </g>
             <g id="ports" text-anchor="middle">
               <a href="uplp/" class="hot" aria-label="UPLP 语义端口，语言表达" transform="translate(1134 135)">
-                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
-                <circle class="focus" r="37" fill="transparent"/>
-                <circle class="ring" r="29" stroke="#67eee6" stroke-width="1.65"/>
-                <g class="signal" color="#67eee6"><path d="M-8-8H8V4H-3L-8 9ZM-5-4H5M-5 0H2" transform="scale(1.36)" stroke="#67eee6" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"></rect>
+                <circle class="focus" r="37" fill="transparent"></circle><g class="art" pointer-events="none"><circle r="34" fill="none" stroke="#67eee6" stroke-width="0.62" opacity=".55" stroke-dasharray=".5 3.2" stroke-linecap="round"></circle><circle r="29" fill="#081d35" stroke="url(#psce-p0)" stroke-width="1.6"></circle><circle r="28" fill="url(#psce-p0face)" stroke="#67eee6" stroke-width="0.35" opacity=".78"></circle><circle r="25.8" fill="none" stroke="url(#psce-p0)" stroke-width="0.54" opacity=".54"></circle><path d="M-25 -14 A29 29 0 0 1 -1 -29 M16 24A29 29 0 0 0 28 6" stroke="#e9ffff" stroke-linecap="round" stroke-width="1.15" fill="none"></path><path fill="#f1fdff" d="M-25.15 -20.5q4.0920000000000005 -0.558 4.65 -4.65q0.558 4.0920000000000005 4.65 4.65q-4.0920000000000005 0.558 -4.65 4.65q-0.558 -4.0920000000000005 -4.65 -4.65"></path><path fill="#67eee6" d="M20.75 17.6q1.98 -0.27 2.25 -2.25q0.27 1.98 2.25 2.25q-1.98 0.27 -2.25 2.25q-0.27 -1.98 -2.25 -2.25"></path></g>
+                <g class="signal" color="#67eee6" style="color: rgb(103, 238, 230); filter: drop-shadow(rgba(103, 238, 230, 0.667) 0px 0px 3px);"><path d="M-8-10H8Q12-10 12-6V4Q12 8 8 8H-3L-10 13V7Q-12 6-12 3V-6Q-12-10-8-10Z M-6-3H6M-6 2H2"></path></g>
                 <g class="copy">
-                  <text y="-44" class="code" fill="#67eee6">UPLP</text>
+                  <text y="-44" class="code" fill="#67eee6" style="fill: rgb(103, 238, 230);">UPLP</text>
                   <text y="62" class="label">语义端口</text>
                   <text y="87" class="example">语言表达</text>
                 </g>
-                <text y="71" class="mini-label" fill="#67eee6">语义</text>
+                <text y="71" class="mini-label" fill="#67eee6" style="fill: rgb(103, 238, 230);">语义</text>
               </a>
               <a href="ubmp/" class="hot" aria-label="UBMP 行为端口，任务表现" transform="translate(1134 325)">
-                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
-                <circle class="focus" r="37" fill="transparent"/>
-                <circle class="ring" r="29" stroke="#88c4ff" stroke-width="1.65"/>
-                <g class="signal" color="#88c4ff"><path d="M-4-5L10 0 3 3 0 10ZM-7-7L-10-10M-9 0H-12M0-9V-12" transform="scale(1.36)" stroke="#88c4ff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"></rect>
+                <circle class="focus" r="37" fill="transparent"></circle><g class="art" pointer-events="none"><circle r="34" fill="none" stroke="#88c4ff" stroke-width="0.62" opacity=".55" stroke-dasharray=".5 3.2" stroke-linecap="round"></circle><circle r="29" fill="#081d35" stroke="url(#psce-p1)" stroke-width="1.6"></circle><circle r="28" fill="url(#psce-p1face)" stroke="#88c4ff" stroke-width="0.35" opacity=".78"></circle><circle r="25.8" fill="none" stroke="url(#psce-p1)" stroke-width="0.54" opacity=".54"></circle><path d="M-25 -14 A29 29 0 0 1 -1 -29 M16 24A29 29 0 0 0 28 6" stroke="#e9ffff" stroke-linecap="round" stroke-width="1.15" fill="none"></path><path fill="#f1fdff" d="M-25.15 -20.5q4.0920000000000005 -0.558 4.65 -4.65q0.558 4.0920000000000005 4.65 4.65q-4.0920000000000005 0.558 -4.65 4.65q-0.558 -4.0920000000000005 -4.65 -4.65"></path><path fill="#88c4ff" d="M20.75 17.6q1.98 -0.27 2.25 -2.25q0.27 1.98 2.25 2.25q-1.98 0.27 -2.25 2.25q-0.27 -1.98 -2.25 -2.25"></path></g>
+                <g class="signal" color="#88c4ff" style="color: rgb(136, 196, 255); filter: drop-shadow(rgba(136, 196, 255, 0.667) 0px 0px 3px);"><path d="M-5-5 13 1 5 4 2 12Z M-11-11 -8-8M-13-2H-10M-2-13V-10M6-10 4-8M-10 6-8 4"></path></g>
                 <g class="copy">
-                  <text y="-44" class="code" fill="#88c4ff">UBMP</text>
+                  <text y="-44" class="code" fill="#88c4ff" style="fill: rgb(136, 196, 255);">UBMP</text>
                   <text y="62" class="label">行为端口</text>
                   <text y="87" class="example">任务表现</text>
                 </g>
-                <text y="71" class="mini-label" fill="#88c4ff">行为</text>
+                <text y="71" class="mini-label" fill="#88c4ff" style="fill: rgb(136, 196, 255);">行为</text>
               </a>
               <a href="unip/" class="hot" aria-label="UNIP 神经端口，脑电等信号" transform="translate(1134 515)">
-                <rect x="-62" y="-70" width="124" height="164" fill="transparent"/>
-                <circle class="focus" r="37" fill="transparent"/>
-                <circle class="ring" r="29" stroke="#c4a9ff" stroke-width="1.65"/>
-                <g class="signal" color="#c4a9ff"><path d="M-11 0H-6L-4-6 0 8 4-9 7 0H11" transform="scale(1.36)" stroke="#c4a9ff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+                <rect x="-62" y="-70" width="124" height="164" fill="transparent"></rect>
+                <circle class="focus" r="37" fill="transparent"></circle><g class="art" pointer-events="none"><circle r="34" fill="none" stroke="#c4a9ff" stroke-width="0.62" opacity=".55" stroke-dasharray=".5 3.2" stroke-linecap="round"></circle><circle r="29" fill="#081d35" stroke="url(#psce-p2)" stroke-width="1.6"></circle><circle r="28" fill="url(#psce-p2face)" stroke="#c4a9ff" stroke-width="0.35" opacity=".78"></circle><circle r="25.8" fill="none" stroke="url(#psce-p2)" stroke-width="0.54" opacity=".54"></circle><path d="M-25 -14 A29 29 0 0 1 -1 -29 M16 24A29 29 0 0 0 28 6" stroke="#e9ffff" stroke-linecap="round" stroke-width="1.15" fill="none"></path><path fill="#f1fdff" d="M-25.15 -20.5q4.0920000000000005 -0.558 4.65 -4.65q0.558 4.0920000000000005 4.65 4.65q-4.0920000000000005 0.558 -4.65 4.65q-0.558 -4.0920000000000005 -4.65 -4.65"></path><path fill="#c4a9ff" d="M20.75 17.6q1.98 -0.27 2.25 -2.25q0.27 1.98 2.25 2.25q-1.98 0.27 -2.25 2.25q-0.27 -1.98 -2.25 -2.25"></path></g>
+                <g class="signal" color="#c4a9ff" style="color: rgb(196, 169, 255); filter: drop-shadow(rgba(196, 169, 255, 0.667) 0px 0px 3px);"><path d="M-14 0H-9L-6-6-2 10 3-12 7 3 10-2 12 0H14"></path></g>
                 <g class="copy">
-                  <text y="-44" class="code" fill="#c4a9ff">UNIP</text>
+                  <text y="-44" class="code" fill="#c4a9ff" style="fill: rgb(196, 169, 255);">UNIP</text>
                   <text y="62" class="label">神经端口</text>
                   <text y="87" class="example">脑电等信号</text>
                 </g>
-                <text y="71" class="mini-label" fill="#c4a9ff">神经</text>
+                <text y="71" class="mini-label" fill="#c4a9ff" style="fill: rgb(196, 169, 255);">神经</text>
               </a>
             </g>
             <a href="#fusion" id="hub" transform="translate(1360 325)" class="hot" aria-label="了解三通道融合与 L2 状态估计 Ψ(t)" text-anchor="middle">
-             <rect x="-80" y="-80" width="160" height="225" fill="transparent"/>
-             <circle class="focus" r="80" fill="none" stroke-width="1.2"/>
-             <circle class="static-dial" r="61"/>
+             <rect x="-80" y="-80" width="160" height="225" fill="transparent"></rect>
+             <circle class="focus" r="80" fill="none" stroke-width="1.2"></circle><g class="art" pointer-events="none"><circle r="73" fill="none" stroke="#8de3ff" stroke-width="0.55" opacity=".42"></circle><circle r="66" fill="none" stroke="url(#psce-rim)" stroke-width="0.94" opacity=".87" stroke-dasharray=".35 4.6" stroke-linecap="round"></circle><circle r="48" fill="url(#psce-disc)" stroke="url(#psce-rim)" stroke-width="1.35"></circle><circle r="40" fill="none" stroke="url(#psce-rim)" stroke-width="0.55" opacity=".55"></circle><ellipse rx="62" ry="47.6" transform="rotate(-16)" fill="none" stroke="#67eee6" stroke-width=".82" opacity=".86"></ellipse><ellipse rx="62" ry="47.6" transform="rotate(44)" fill="none" stroke="#88c4ff" stroke-width=".82" opacity=".86"></ellipse><ellipse rx="62" ry="47.6" transform="rotate(104)" fill="none" stroke="#c4a9ff" stroke-width=".82" opacity=".86"></ellipse><path fill="#f1fdff" d="M-41.6 -42q5.808 -0.7919999999999999 6.6 -6.6q0.7919999999999999 5.808 6.6 6.6q-5.808 0.7919999999999999 -6.6 6.6q-0.7919999999999999 -5.808 -6.6 -6.6"></path><path fill="#f1fdff" d="M45.4 22q4.048 -0.5519999999999999 4.6 -4.6q0.5519999999999999 4.048 4.6 4.6q-4.048 0.5519999999999999 -4.6 4.6q-0.5519999999999999 -4.048 -4.6 -4.6"></path><path fill="#f1fdff" d="M-44.5 36q3.08 -0.42 3.5 -3.5q0.42 3.08 3.5 3.5q-3.08 0.42 -3.5 3.5q-0.42 -3.08 -3.5 -3.5"></path><path fill="#8de3ff" d="M-3.25 73q2.86 -0.39 3.25 -3.25q0.39 2.86 3.25 3.25q-2.86 0.39 -3.25 3.25q-0.39 -2.86 -3.25 -3.25"></path><path fill="#8de3ff" d="M-3.25 -73q2.86 -0.39 3.25 -3.25q0.39 2.86 3.25 3.25q-2.86 0.39 -3.25 3.25q-0.39 -2.86 -3.25 -3.25"></path></g>
              <text y="10" class="psi">Ψ(t)</text>
              <text y="109" class="label">L2 · 状态估计</text>
              <text y="136" class="example">42 维心理状态</text>
             </a>
             </svg>
+
           </div>
           <dialog class="plate-viewer" aria-labelledby="plate-title">
             <header>

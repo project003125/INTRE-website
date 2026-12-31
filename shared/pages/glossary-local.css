@@ -283,3 +283,56 @@ html[data-theme=dark] #main-content .term-item strong{color:#acd2ff}
 html[data-theme=dark] #main-content .term-item .def{color:#e4eef9}
 html[data-theme=dark] #main-content :is(.term-en,.glossary-note),html[data-theme=dark] #main-content .glossary-search input::placeholder{color:#b5c9df}
 html[data-theme=dark] #main-content .glossary-search{border-color:#587495}
+
+/* Filtered categories must stay hidden even under the grid and folio styles. */
+#main-content .glossary-content :is(.term-grid, .term-item, .folio-jumps, .section-heading, p)[hidden],
+#main-content #glossary-empty[hidden] { display: none; }
+#main-content .glossary-search #glossary-count {
+  flex: none;
+  white-space: nowrap;
+  font: 500 13px/1.6 var(--font-body);
+}
+#main-content #glossary-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border-faint);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-body);
+}
+#main-content #glossary-empty strong { font-size: 1.125rem; }
+#main-content #glossary-empty p { margin: 0; color: var(--text-muted); line-height: 1.75; }
+#main-content #glossary-empty button {
+  margin-top: 6px;
+  padding: 8px 16px;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--link);
+  font: 600 15px/1.5 var(--font-body);
+  cursor: pointer;
+}
+#main-content #glossary-empty button:hover { background: var(--bg-surface-2); }
+#main-content #glossary-empty button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+
+#main-content #glossary-q::-webkit-search-cancel-button { appearance: none; }
+#main-content #glossary-clear[hidden] { display: none; }
+#main-content #glossary-clear {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  margin-inline: -8px;
+  padding: 0;
+  background: transparent;
+  color: #234e80;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#main-content #glossary-clear:hover { background: #e4eefb; }
+#main-content #glossary-clear:focus-visible { outline: 2px solid currentColor; }

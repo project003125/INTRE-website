@@ -315,9 +315,13 @@ function paint(){
    paint()
  }
  function moveCut(){
-   split=Number(slider.value)*5;
+   const next=Number(slider.value)*5;
+   if(!sliding && (next===0||next===500))rememberCut();
+   if(next!==split)resumeAfter=performance.now()+2500;
+   split=next;
    panel.classList.toggle('edgeview',split===0||split===500);
    inspect.setAttribute('aria-pressed',String(split===0));
+   inspect.title=split===0?'恢复皮层与纤维对照':'查看完整脑内纤维';
    inspect.textContent=split===0?'对照':'纤维';
    if(ready)paint()
  }
@@ -651,81 +655,105 @@ function createOrbit(gl, buf, tracks){
 
 
 
+ // Remember the last comparison, not intermediate frames on a trip to an edge.
  const surface3d=panel.querySelector('.brain-orbit');
  const spin=figure.querySelector('[data-rotate]');
  const reset=figure.querySelector('[data-profile]');
  const inspect=figure.querySelector('[data-fibres]');
  const caption=figure.querySelector('.compare-hint');
- let savedCut=41;
- inspect.addEventListener('click',()=>{
-   if(slider.value==='0')slider.value=savedCut;
-   else{savedCut=slider.value;slider.value=0}
+ const origin=1.43, inclination=.137;
+ let yaw=origin, pitch=inclination, drag=null, sliding=null, resumeAfter=0;
+ let draw3d=null, turning=!motion.matches && !stopped;
+ let savedCut=Number(slider.defaultValue);
+ function rememberCut(){
+   if(split>0 && split<500)savedCut=split/5
+ }
+ function setCut(value){
+   slider.value=value;
    slider.dispatchEvent(new Event('input'))
+ }
+ inspect.addEventListener('click',()=>{
+   setCut(split===0?savedCut:0)
  });
-const origin=1.43, inclination=.137;
-let yaw=origin,pitch=inclination,drag=null,resumeAfter=0,turning=!motion.matches && !stopped;
-let draw3d=null;
-function markState(){
- spin.setAttribute('aria-pressed',turning);
- spin.textContent=turning?'暂停旋转':'自动旋转';
+ function markState(){
+   spin.setAttribute('aria-pressed',turning);
+   spin.textContent=turning?'暂停旋转':'自动旋转';
+ }
+ function restore(){
+   yaw=origin;pitch=inclination;resumeAfter=performance.now()+3500;
+   paint();sync()
+ }
+ function switchOrbit(){
+   turning=!turning;resumeAfter=0;markState();sync()
+ }
+ reset.addEventListener('click',restore);
+ spin.addEventListener('click',switchOrbit);
+ function moveOrbit(dx,dy){
+   yaw+=dx;pitch=Math.max(-1.48,Math.min(1.52,pitch+dy));
+   resumeAfter=performance.now()+4600;paint()
+ }
+ surface3d.addEventListener('pointerdown',e=>{
+   if(!draw3d||!e.isPrimary||e.button!==0||sliding||drag)return;
+   surface3d.setPointerCapture(e.pointerId);
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+   surface3d.classList.add('moving')
+ });
+ surface3d.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return;
+   moveOrbit((drag.x-e.clientX)*4.2/surface3d.clientWidth,(e.clientY-drag.y)*3.1/surface3d.clientHeight);
+   drag.x=e.clientX;drag.y=e.clientY
+ });
+ function endDrag(e){
+   if(drag?.id!==e.pointerId)return;
+   drag=null;surface3d.classList.remove('moving');
+   resumeAfter=performance.now()+4500
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   surface3d.addEventListener(type,endDrag)
+ }
+ surface3d.addEventListener('keydown',e=>{
+   const keys={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]};
+   if(e.key in keys){e.preventDefault();moveOrbit(...keys[e.key])}
+   if(e.key==='Home'){e.preventDefault();restore()}
+   if(e.code==='Space'){e.preventDefault();if(!e.repeat)switchOrbit()}
+ });
+ slider.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||drag||sliding)return;
+   rememberCut();
+   const box=panel.getBoundingClientRect();
+   sliding={id:e.pointerId,left:box.left,width:box.width,at:e.clientX-box.left,fraction:split/500,manual:!!draw3d};
+   // The fallback uses a full-width native range. In 3D only the handle takes the pointer.
+   if(!sliding.manual)return;
+   e.preventDefault();
+   slider.setPointerCapture(e.pointerId);
+   slider.focus({preventScroll:true})
+ });
+ slider.addEventListener('pointermove',e=>{
+   if(!sliding?.manual||sliding.id!==e.pointerId)return;
+   const {left,width,at,fraction}=sliding;
+   const dx=e.clientX-left-at;
+   // The enlarged view insets the handle near the edges. Preserve the grab
+   // point while still allowing the pointer to reach 0 and 100 inside the box.
+   const change=dx<0?dx*fraction/Math.max(1,at):dx*(1-fraction)/Math.max(1,width-at);
+   const value=Math.round(100*clamp(fraction+change));
+   if(value!==Number(slider.value))setCut(value)
+ });
+ function endSlide(e){
+   if(sliding?.id!==e.pointerId)return;
+   sliding=null;resumeAfter=performance.now()+2500
+ }
+ slider.addEventListener('lostpointercapture',endSlide);
+ window.addEventListener('pointerup',endSlide);
+ window.addEventListener('pointercancel',endSlide);
+ window.addEventListener('blur',()=>{
+   if(drag)endDrag({pointerId:drag.id});
+   if(sliding)endSlide({pointerId:sliding.id})
+ });
 
-}
-function restore(){
- yaw=origin;pitch=inclination;resumeAfter=performance.now()+3500;
- paint();sync()
-}
-function switchOrbit(){
- turning=!turning;resumeAfter=0;markState();sync()
-}
-reset.onclick=restore;
-spin.onclick=switchOrbit;
-function moveOrbit(dx,dy){
- yaw+=dx;pitch=Math.max(-1.48,Math.min(1.52,pitch+dy));
- resumeAfter=performance.now()+4600;paint()
-}
-surface3d.addEventListener('pointerdown',e=>{
- if(!draw3d||!e.isPrimary||e.button!==0)return;
- surface3d.setPointerCapture(e.pointerId);
- drag={x:e.clientX,y:e.clientY};surface3d.classList.add('moving')
-});
-surface3d.addEventListener('pointermove',e=>{
- if(!drag||!e.isPrimary)return;
- moveOrbit((drag.x-e.clientX)*4.2/surface3d.clientWidth,(e.clientY-drag.y)*3.1/surface3d.clientHeight);
- drag.x=e.clientX;drag.y=e.clientY
-});
-function up(){drag=null;surface3d.classList.remove('moving');resumeAfter=performance.now()+4500}
-surface3d.addEventListener('lostpointercapture',up);
-surface3d.addEventListener('keydown',e=>{
- const keys={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,-.13],ArrowDown:[0,.13]};
- if(e.key in keys){e.preventDefault();moveOrbit(...keys[e.key])}
- if(e.key==='Home'){e.preventDefault();restore()}
- if(e.code==='Space'){e.preventDefault();switchOrbit()}
-});
-slider.addEventListener('pointerdown',()=>{resumeAfter=Infinity});
-slider.addEventListener('lostpointercapture',()=>{resumeAfter=performance.now()+2500});
-slider.addEventListener('pointerup',()=>{resumeAfter=performance.now()+2500});
-slider.addEventListener('pointercancel',()=>{resumeAfter=performance.now()+2500});
-slider.addEventListener('input',()=>{
- if(resumeAfter!==Infinity)resumeAfter=performance.now()+2500
-});
-
-
-
-let sliding=false;
-slider.addEventListener("pointerdown",e=>{
- if(!draw3d||e.button!==0)return;
- e.preventDefault();slider.setPointerCapture(e.pointerId);sliding=true;
-});
-slider.addEventListener("pointermove",e=>{
- if(!sliding)return;
- const r=panel.getBoundingClientRect();
- slider.value=Math.round(100*clamp((e.clientX-r.left)/r.width));
- slider.dispatchEvent(new Event("input"))
-});
-slider.addEventListener("lostpointercapture",()=>sliding=false);
 
  function fallback(){
-   draw3d=null;drag=null;sliding=false;
+   draw3d=null;drag=null;sliding=null;
+   surface3d.classList.remove('moving');
    figure.classList.remove('orbit-ready');
    surface3d.tabIndex=-1;
    caption.textContent='拖动对照皮层与纤维';
@@ -744,7 +772,7 @@ slider.addEventListener("lostpointercapture",()=>sliding=false);
      draw3d=createOrbit(gl,...layers);
      if(!draw3d)return fallback();
      surface3d.tabIndex=0;
-     caption.textContent='拖动旋转 · 滑动白钮对照';
+     caption.textContent='拖动旋转 · 拖动白色手柄对照';
      markState();render();
      figure.classList.add('orbit-ready');
      sync()

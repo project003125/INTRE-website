@@ -140,7 +140,7 @@
 .atlas .anatomy .specimen .split-label {z-index:2}
 .atlas .anatomy .specimen .cut svg {pointer-events:none}
 .atlas .anatomy .edgeview .cut {background:none}
-.atlas .anatomy .edgeview input:not(:hover,:focus-visible,:active) + .cut {opacity:.35}
+.atlas .anatomy .edgeview input:not(:hover,:focus-visible,:active) + .cut {opacity:.68}
 .atlas .anatomy .plate-tools [role=group] button {padding-inline:10px}
 .atlas .anatomy .plate-tools .compare-hint {white-space:normal;text-align:center}
 @media screen {
@@ -162,4 +162,36 @@
 }
 @media(max-width:360px){
  .atlas .anatomy :is(figcaption,.plate-tools) [role=group] button {padding-inline:5px;font-size:12px}
+}
+
+/* Keep the title and attribution together so Close stays at the upper right. */
+.atlas .anatomy .plate-viewer header {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+}
+.atlas .anatomy .plate-heading {
+  display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap;min-width:0
+}
+.atlas .anatomy .plate-heading a {
+  color:var(--spark);font:500 13px/1.55 var(--font-body);
+  text-decoration:underline;text-underline-offset:3px
+}
+.atlas .anatomy .plate-heading a:hover {color:white}
+.atlas .anatomy .plate-heading a:focus-visible,
+.atlas .anatomy .brain-orbit:focus-visible {outline:2px solid var(--spark);outline-offset:3px}
+.atlas .anatomy .plate-tools [role=group] {max-width:100%;min-width:0}
+@media screen and (max-width:400px), screen and (max-height:510px) and (min-width:520px) {
+  .atlas .anatomy .plate-viewer header {padding:10px 14px}
+  .atlas .anatomy .plate-heading {align-items:flex-start;flex-direction:column;gap:0}
+  .atlas .anatomy .plate-heading .plate-separator {display:none}
+  .atlas .anatomy .plate-heading strong {font-size:15px;line-height:1.4}
+  .atlas .anatomy .plate-heading a {line-height:24px}
+}
+@media screen and (max-height:510px) and (min-width:520px) {
+  .atlas .anatomy .plate-tools [role=group] button {
+    padding-inline:7px;min-width:0;white-space:nowrap;font-size:13px
+  }
+  .atlas .anatomy .plate-tools {gap:12px}
+  .atlas .anatomy .plate-tools .compare-hint {text-wrap:balance;line-height:1.6}
 }

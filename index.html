@@ -66,8 +66,8 @@
     <link rel="stylesheet" href="shared/pages/carbon-edition.css?v=e1a5a624bd">
     <link rel="preload" as="image" fetchpriority="high" href="assets/psce-atlas/cortex.webp?v=0f0ff5872c">
     <link rel="preload" as="image" fetchpriority="high" href="assets/psce-atlas/tracts.webp?v=2bb95c96cf">
-    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=f14c16a6c2">
-    <script defer src="shared/pages/psce-observation.js?v=c860de05f4"></script>
+    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=88f51e68">
+    <script defer src="shared/pages/psce-observation.js?v=4dfd3ca2"></script>
     <script defer src="shared/observatory.js?v=638c182fee"></script>
     <link rel="stylesheet" href="shared/pages/bookmark.css?v=e57ac66f">
     <link rel="stylesheet" href="shared/pages/mobile-reading.css?v=0966cfc3">
@@ -201,7 +201,11 @@
           </div>
           <dialog class="plate-viewer" aria-labelledby="plate-title">
             <header>
-              <strong id="plate-title">脑解剖参考模型 · <a href="credits/#brain-atlas" style="color:inherit">图谱来源</a></strong>
+              <div class="plate-heading">
+                <strong id="plate-title">脑解剖参考模型</strong>
+                <span class="plate-separator" aria-hidden="true">·</span>
+                <a href="credits/#brain-atlas">图谱来源</a>
+              </div>
               <button type="button" aria-label="关闭大图" autofocus>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
@@ -213,7 +217,7 @@
             <div role="group" aria-label="脑图谱控制">
               <button type="button" data-rotate aria-pressed="false">自动旋转</button>
               <button type="button" data-profile>回到侧视</button>
-              <button type="button" data-fibres aria-pressed="false" title="切换完整纤维与分屏对照">纤维</button>
+              <button type="button" data-fibres aria-pressed="false" title="查看完整脑内纤维">纤维</button>
             </div>
             <span class="compare-hint" aria-live="polite">拖动对照皮层与纤维</span>
             <button type="button" class="plate-open" aria-haspopup="dialog" aria-label="放大脑解剖参考模型" title="放大查看" hidden>

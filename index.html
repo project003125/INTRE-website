@@ -75,6 +75,7 @@
     <script defer src="shared/pages/mobile-reading.js?v=3c3e3069"></script>
     <meta name="DC.identifier" content="INTRE v2.4">
     <meta name="DC.rights" content="正文与框架文本 CC0 1.0">
+    <link rel="stylesheet" href="verify/series.css?v=e3b280b8">
 </head>
 <body class="observatory" data-domain="carbon" lang="zh">
     <a href="#main-content" class="skip-nav">跳转到主要内容</a>
@@ -310,43 +311,19 @@
 
         </section>
 
-        <!-- ==================== 可验可驳（证据与证伪） ==================== -->
-        <section class="home-section reveal" id="verify" aria-label="可验可驳">
+        <!-- ==================== 流派兼容 · 保留 #verify 旧入口 ==================== -->
+        <section class="home-section es-feature" id="verify" aria-labelledby="es-title">
             <div class="section-head">
-                <span class="tech-label">Evidence &amp; Falsifiability</span>
-                <h2>可验可驳</h2>
-                <p class="section-sub">检验框架的依据是什么？哪些结果会推翻它？</p>
+                <span class="tech-label">Across Schools</span>
+                <h2 id="es-title">流派兼容</h2>
+                <p class="section-sub">把不同流派的解释放在一起，既要看它们在哪里相遇，也要看哪些区别不能丢。</p>
+                <a class="es-check" href="review/#g-paths">校核 · 四条检验路径 →</a>
             </div>
-
-            <div class="method-grid">
-                <a class="method-card reveal" href="verify/01-substitution.html">
-                    <span class="mc-code">01 · 替代测试</span>
-                    <h3>拆得开，换不掉</h3>
-                    <p>16 项核心组件遍历 320 个替代方案，0 个完全等价。</p>
-                    <span class="mc-enter">详读 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="method-card reveal" data-delay="1" href="verify/02-neural.html">
-                    <span class="mc-code">02 · 神经兼容</span>
-                    <h3>有标记物，不被还原</h3>
-                    <p>42 个功能子单元中，约三分之一有独立神经标记物，另约三分之一仅碎片化证据。</p>
-                    <span class="mc-enter">详读 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="method-card reveal" data-delay="2" href="verify/03-schools.html">
-                    <span class="mc-code">03 · 流派分解</span>
-                    <h3>六只手，一头象</h3>
-                    <p>十流派各自摸到同一系统的一处；由语法空位生成 DMD 等预测疗法。</p>
-                    <span class="mc-enter">详读 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-                <a class="method-card reveal" data-delay="3" href="verify/04-falsification.html">
-                    <span class="mc-code">04 · 证伪条件</span>
-                    <h3>先写失效，再谈结论</h3>
-                    <p>五条框架级失效条件与四项自账先登记；还账长期失败即按预注册降为候选理论语言。</p>
-                    <span class="mc-enter">详读 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                </a>
-            </div>
-
-            <div class="section-actions reveal">
-                <a class="btn btn-primary" href="verify/">四条检验路径 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <div class="es-inner">
+                <p><strong>“数学只考了 62&nbsp;分，我很笨。”</strong>认知行为疗法追问，一次成绩足以判断能力吗？接纳承诺疗法追问，这个念头还在时，他能不能继续做题？</p>
+                <a href="verify/03-schools.html"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10C33 10 25 32 48 32H58M6 32H48M6 54C33 54 25 32 48 32"/><circle cx="6" cy="10" r="3"/><circle cx="6" cy="32" r="3"/><circle cx="6" cy="54" r="3"/><circle cx="54" cy="32" r="6" fill="currentColor"/></svg><span><small>E07　流派分解</small><b>面对同一个人，各派想改变什么？</b></span><i aria-hidden="true">→</i></a>
+                <a href="verify/03-audit.html"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11H59L37 35V51L26 57V35ZM15 22H48M24 32H39"/><circle cx="31" cy="42" r="2" fill="currentColor"/><path d="M47 42L57 52M57 42L47 52"/></svg><span><small>E08　反向审计</small><b>什么都能解释，还能排除什么？</b></span><i aria-hidden="true">→</i></a>
+                <a href="verify/03-predictions.html"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32H57M18 32C37 32 30 10 53 10M18 32C37 32 30 54 53 54" stroke-dasharray="3 4"/><circle cx="9" cy="32" r="5" fill="currentColor"/><circle cx="54" cy="10" r="5"/><circle cx="54" cy="32" r="5"/><circle cx="54" cy="54" r="5"/></svg><span><small>E09　生成预测</small><b>新方案能提出哪些可检验的预测？</b></span><i aria-hidden="true">→</i></a>
             </div>
         </section>
 
@@ -661,7 +638,7 @@
             <nav class="toc-nav" aria-label="页面目录">
                 <a href="#argument"><span>01</span><b>核心观点</b></a>
                 <a href="#overview"><span>02</span><b>研究概述</b></a>
-                <a href="#verify"><span>03</span><b>可验可驳</b></a>
+                <a href="#verify"><span>03</span><b>流派兼容</b></a>
                 <a href="#division"><span>04</span><b>范式分工</b></a>
                 <a href="#method"><span>05</span><b>建构方法</b></a>
                 <a href="#route"><span>06</span><b>硅启碳继</b></a>
@@ -855,6 +832,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="shared/table-scroll.js?v=23702c25" defer></script>
     <script src="shared/glossary-data.js?v=54ac3d1f" defer></script>
-    <script src="shared/glossary-dock.js?v=1ef84c72" defer></script>
+    <script src="shared/glossary-dock.js?v=d771372c" defer></script>
 </body>
 </html>

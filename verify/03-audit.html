@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
+    <title>反向审计 E08｜伪科学概念与操作映射测试 · INTRE</title>
+    <meta name="description" content="用排斥度、生成闭包和碰撞测试审查十二个体系，区分表述有约束、能生成操作与得到经验支持。">
+    <meta property="og:title" content="反向审计 · 什么都能解释，还能排除什么？">
+    <meta property="og:description" content="用排斥度、生成闭包和碰撞测试审查十二个体系，区分表述有约束、能生成操作与得到经验支持。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://project003125.github.io/INTRE-website/verify/03-audit.html">
+    <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=eabab045">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://project003125.github.io/INTRE-website/verify/03-audit.html">
+<link rel="stylesheet" href="../shared/fonts.css?v=8ef1aa49">
+<link rel="stylesheet" href="../shared/vendor/fa.css?v=aec40d5a">
+    <link rel="stylesheet" href="../shared/brand.css?v=9f32a19a">
+    <link rel="stylesheet" href="../shared/components.css?v=fe2e8fa6">
+    <link rel="stylesheet" href="../shared/domain-switch.css?v=2f2870f4">
+<link rel="icon" href="../assets/favicon-16.png?v=ca71321f" sizes="16x16" type="image/png">
+<link rel="icon" href="../assets/favicon.png?v=f14d2419" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=4581cb76">
+    <link rel="stylesheet" href="../shared/pages/mobile-reading.css?v=0966cfc3">
+    <script defer src="../shared/pages/mobile-reading.js?v=3c3e3069"></script>
+    <meta name="DC.rights" content="正文与框架文本 CC0 1.0">
+    <link rel="stylesheet" href="series.css?v=e3b280b8">
+    <script defer src="series.js?v=71a4218b"></script>
+</head>
+<body data-domain="carbon" lang="zh">
+    <a href="#main-content" class="skip-nav">跳转到主要内容</a>
+    <nav class="site-nav">
+    <div class="nav-container">
+        <a href="../" class="nav-logo">INTRE</a>
+        <div class="domain-switch" role="group" aria-label="受众域切换"><a href="../" aria-label="碳基 · 心理科学域" aria-current="page"><span class="ds-full">碳基 · 心理科学域</span><span class="ds-short"><span class="ds-main">碳基</span><span class="ds-sub">心理科学域</span></span></a><a href="../silicon/" aria-label="硅基 · 人工智能域"><span class="ds-full">硅基 · 人工智能域</span><span class="ds-short"><span class="ds-main">硅基</span><span class="ds-sub">人工智能域</span></span></a></div>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-menu">☰</button>
+        <div class="nav-links" id="nav-menu">
+            <a href="../pmfs/">PMFS</a>
+            <a href="../etfs/">ETFS</a>
+            <a href="../pse/">PSCE</a>
+            <a href="../uplp/">UPLP</a>
+            <a href="../unip/">UNIP</a>
+            <a href="../ubmp/">UBMP</a>
+            <a href="../rever/">REVER</a>
+            <a href="../textbook/">教材</a>
+            <a href="../compare/">对比</a>
+            <a href="../review/">校核</a>
+            <a href="../statement/">自述</a>
+            <a href="../downloads/">下载</a>
+            <a href="../glossary/">术语</a>
+        </div>
+    </div>
+</nav>
+
+    <main id="main-content" class="es-page es-8">
+  <header class="es-top">
+    <a href="../#verify">流派兼容专题</a>
+    <div class="es-route" aria-label="流派兼容专题" role="navigation"><a href="03-schools.html"><span>E07</span><b>流派分解</b></a><a href="03-audit.html" aria-current="page"><span>E08</span><b>反向审计</b></a><a href="03-predictions.html"><span>E09</span><b>生成预测</b></a></div>
+  </header>
+  <div class="es-heading">
+    <div class="es-label">03-E08　 /　十二个体系 · 三项检查</div>
+    <h1>反向审计</h1>
+    <p>什么都能解释，还能排除什么？</p>
+  </div>
+<section class="es-stage" aria-label="对照三个审计例子">
+<div class="es-tools"><span>反向测试　/　作者示范，未经盲评</span><div class="es-switch" hidden role="group" aria-label="切换审计例子"><button type="button" aria-controls="audit0" aria-pressed="true">星座性格</button><button type="button" aria-controls="audit1" aria-pressed="false">灵气</button><button type="button" aria-controls="audit2" aria-pressed="false">NLP</button></div></div><div class="es-panel" id="audit0"><h2>“她追求完美，因为她是处女座。”</h2><div class="es-trio"><div><small>01　排斥度</small><h3>要排除什么？</h3><p>如果换个星座，仍能用另一段性格描述解释同一行为，出生日期就没有限制我们该预期什么。</p></div><div><small>02　生成闭包</small><h3>能推出什么？</h3><p>“做不到完美就等于失败”可以写成一条判断规则。出生日期如何生成这条规则？这一步没有给出可追查的过程。</p></div><div><small>03　碰撞</small><h3>还多解释了什么？</h3><p>删去星座，原有的完美主义规则仍能描述她的判断。加回星座，还需给出独立、可区分的预测。</p></div></div><p class="es-take">保留对完美主义的描述，暂不接纳出生日期的因果解释。</p></div><div class="es-panel" id="audit1"><h2>“他感觉放松，说明能量传递成功。”</h2><div class="es-trio"><div><small>01　排斥度</small><h3>描述够具体吗？</h3><p>放松可以指向身体状态。不同解释却都能预期放松，单凭这一现象很难排除其他可能。</p></div><div><small>02　生成闭包</small><h3>操作可写，机制呢？</h3><p>即便把预期的资源变化写成 MODULATE+，也还缺少传递的过程、可观测环节和失败条件。</p></div><div><small>03　碰撞</small><h3>和放松相比呢？</h3><p>静坐、期待和仪式感仍是竞争解释。若找不到只有能量传递才会带来的差异，独有主张就没有落点。</p></div></div><p class="es-take">保留当事人报告的感受，资源变化与传递机制分别待证。</p></div><div class="es-panel" id="audit2"><h2>“给已有操作取个新名字，解释就更多了吗？”</h2><div class="es-trio"><div><small>01　排斥度</small><h3>能限定范围吗？</h3><p>神经语言程序学（NLP）中的表象和感官特征限定了部分对象，不能与任意贴标签混为一谈。</p></div><div><small>02　生成闭包</small><h3>能写出操作吗？</h3><p>锚定、换框、抽离，可以分别提出重联、校准和门控的候选解释。光看形式，这些操作写得出来。</p></div><div><small>03　碰撞</small><h3>增加了什么？</h3><p>与已有的行为及认知技术比较，原文未识别出额外预测。要说明增量，需指出什么结果能区分两者。</p></div></div><p class="es-take">标记为尚未显示增量，交给证据审查。语法本身无法判断经验真伪。</p></div></section>
+<div class="es-jump"><a href="#tests">查 12 个样例 ↓</a><a href="#limits">如何推翻审计 ↓</a></div>
+<section class="es-block"><div class="es-label">01　 /　伪科学概念与操作映射测试</div>
+<h2 id="tests">哪一步开始失去约束？</h2>
+<p>E07 把判断规则记作 M2-STR-R。“做不到完美就等于失败”可以写在这里。但要说出生日期决定这条规则，还得交代依据。以下是对十二个体系的伪科学映射测试。前面遇阻的例子仍可继续分析，方便找出问题。下面按 E08 §五的主要疑点归类，展开看每个例子。</p>
+<p class="es-note">这些是作者按协议所作的判断。阈值尚未校准，三项检查能否提供独立信息仍待验证。它们没有给出识别伪科学的准确率。</p><h3 class="es-sub">01　排斥度不足　<small>7 项</small></h3><details id="test-1"><summary><b>星座性格</b><span>同一特质可以配给不同星座。</span></summary><div><p><strong>继续追问</strong>　用出生日期预测特质时，哪种结果会与预测不符？</p></div></details>
+<details id="test-2"><summary><b>占星术</b><span>星体与心理特征之间的对应规则可以更换。</span></summary><div><p><strong>继续追问</strong>　在看到资料前，能否固定一种对应方式，排除其余解释？</p></div></details>
+<details id="test-3"><summary><b>颅相学</b><span>把颅骨形态配给心理特征，缺少限定这种配对的依据。</span></summary><div><p><strong>继续追问</strong>　若换一个部位，原解释会在哪一点失效？</p></div></details>
+<details id="test-4"><summary><b>笔迹学</b><span>从笔画倒推性格，笔迹与特质的对应缺少约束。</span></summary><div><p><strong>继续追问</strong>　变化究竟跟随书写条件，还是能跨条件辨认同一特质？</p></div></details>
+<details id="test-5"><summary><b>色彩疗法</b><span>颜色与情绪可任意配对时，写出情绪名称不增加信息。</span></summary><div><p><strong>继续追问</strong>　哪些颜色、处境和反应的组合应当不出现？</p></div></details>
+<details id="test-6"><summary><b>水晶疗法</b><span>可以描述身体感受，却未定位所称的能量场。</span></summary><div><p><strong>继续追问</strong>　如何把独有主张与期待、注意和情境区分开？</p></div></details>
+<details id="test-7"><summary><b>数字命理学</b><span>数字与命运、性格之间缺少限制映射的规则。</span></summary><div><p><strong>继续追问</strong>　能否事先指定一组不允许出现的对应？</p></div></details>
+<h3 class="es-sub">02　推导过程有缺口　<small>4 项</small></h3><details id="test-8"><summary><b>生物节律</b><span>特指 23、28、33 天固定周期的主张，不泛指昼夜节律。</span></summary><div><p><strong>继续追问</strong>　周期数值从哪里推得，除了日期公式还导出什么可检查的过程？</p></div></details>
+<details id="test-9"><summary><b>灵气 Reiki</b><span>能写出资源调制的候选码，传递机制仍然空缺。</span></summary><div><p><strong>继续追问</strong>　若放松与仪式就能解释观察，额外的传递过程如何辨认？</p></div></details>
+<details id="test-10"><summary><b>前世回溯</b><span>能记录记忆叙述的变化，无法据此确认所述经历实际发生。</span></summary><div><p><strong>继续追问</strong>　如何排除暗示与记忆重构？叙述更生动能证明真实性吗？</p></div></details>
+<details id="test-11"><summary><b>家庭系统排列</b><span>可记录代表如何排列，场域感知的解释仍缺少过程。</span></summary><div><p><strong>继续追问</strong>　与 E07 的系统与家庭治疗分开看。观察到互动，能否据此确认场域？</p></div></details>
+<h3 class="es-sub">03　尚未显示额外解释力　<small>1 项</small></h3><details id="test-12"><summary><b>神经语言程序学 NLP</b><span>已有操作可以表达部分程序，原文未找到独有的预测增量。</span></summary><div><p><strong>继续追问</strong>　在相同材料和比较条件下，什么结果只被新解释预见？</p></div></details>
+</section>
+<section class="es-block"><div class="es-label">02　 /　把同样的要求用回 INTRE</div>
+<h2 id="limits">什么结果会让这三项检查失去说服力？</h2>
+<p>看一个内部例子。E07 的“正强化给予”把外部后果与行为后的变化写在一起。门控可以描述通道的开闭，不能直接改写行为与结果之间的连接。原表因此保留旧码供核查，同时拒绝这项直接配对。<a href="03-schools.html#school-4">核对行为与 ABA 的原码 →</a></p>
+<p>在隐去来源的比较中，若判别接近随机，应撤回语法本身具备判别力的主张。若三项评分几乎完全同步，应考虑它们只测到一个维度。若持续误排已有证据支持的材料，应先修订检查方法。</p>
+<p class="es-note">最后一关交给 IET 证据审查。语法检查能指出哪些环节没有写清，经验真假仍需独立资料。<a href="../glossary/#iet">查看证据分级 →</a></p></section>
+  <div class="es-reference"><b>原文依据</b>　03-E-08《伪科学概念与操作映射测试》v2.1.1，§一至七及强反例触发协议。<br>延伸阅读　<a href="../textbook/ch10.html">教材第 10 章</a>　<a href="../review/#g-paths">四条检验路径</a></div>
+  <a class="es-next" href="03-predictions.html"><span>下一篇　 /　生成预测</span><b>从一个未解的问题，能推出什么预测？ →</b></a>
+</main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">INTRE</div>
+        <p class="footer-watermark">功能状态心理学 (FSP) · 可验可驳</p>
+        <p class="footer-desc">流派兼容专题 · 转译、审计与预测</p>
+        <div class="footer-links">
+            <a href="https://github.com/project003125/INTRE-website" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.18818607" target="_blank" rel="noopener noreferrer">PSE</a>
+            <a href="https://doi.org/10.5281/zenodo.18818307" target="_blank" rel="noopener noreferrer">UPLP</a>
+            <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
+        </div>
+        <div class="footer-meta">
+            <p>内容源：03-E-08 反向审计</p>
+        </div>
+    </footer>
+    <script src="../shared/nav-toggle-20261102.js?v=1d21c134"></script>
+    <script src="../shared/domain-switch.js?v=11c6f749"></script>
+<script src="../shared/gate.js?v=91669e46" defer></script>
+<noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
+    <script src="../shared/table-scroll.js?v=23702c25" defer></script>
+    <script src="../shared/glossary-data.js?v=54ac3d1f" defer></script>
+    <script src="../shared/glossary-dock.js?v=d771372c" defer></script>
+</body>
+</html>

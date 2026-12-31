@@ -198,7 +198,7 @@ J1 独立于观测的定义；J2 系统动力学角色（存量、流量或结�
 
 42 维＝6 模块 × 7 维度：M1 具身、M2 认知、M3 意志、M4 情绪、M5 言语、M6 行为；RES-D／RES-B、DSP-F／DSP-B、STR-R／STR-C／STR-S。维度在功能定义层面正交。12 维反事实：压到 12 维，意志瘫痪分不清 M3-RES-D 枯竭与 M3-STR-C 价值脱钩；操作并成一束，靶点丢失。故 42 维是工程精度代价。
 
-G-M-A-R 四类算子与靶点合法性：GATE 作用于 DSP 与 STR-S 激活面，MODULATE 作用于 RES-D，ALIGN 作用于 STR-R，RELINK 作用于 STR-C。六条动力学约束是操作语法的边界条件，也是 J4 与 J5 的实例。
+G-M-A-R 四类算子与靶点合法性：GATE 作用于 DSP 与 STR-S（仅限既有序列的启停），MODULATE 作用于 RES-D，ALIGN 作用于 STR-R，RELINK 作用于 STR-C。六条动力学约束是操作语法的边界条件，也是 J4 与 J5 的实例。
 
 两类缺席：变量范式对 h 的缺席是原则性的（基本单位即观测，生成问题无语法位置）；状态范式对 h 的未完成是阶段性的（y_t = h(Ψ_t, E_t) + ε_t 已有形式位置，参数未填充）。环境即 E(t)，进向量场而非误差项；只改估计值者为协变量，改轨迹形状、阈值穿越时点或干预窗口者为 E(t)。
 
@@ -699,7 +699,7 @@ D-R-S 深度序列：D 层用 GATE 稳定失控过程，R 层用 MODULATE 补充
 
 | 操作 | 直接靶点 | 间接影响 | 禁止或须改写 |
 |---|---|---|---|
-| GATE | DSP-F、DSP-B、STR-S 激活面 | RES-D 消耗速率、STR-S 长期强弱 | GATE STR-R／STR-C；STR-S 须限激活面 |
+| GATE | DSP-F、DSP-B、STR-S（仅限既有序列的启停） | RES-D 消耗速率、STR-S 长期强弱 | GATE STR-R／STR-C；STR-S 须限激活面 |
 | MODULATE | RES-D | DSP 稳定性、短期执行力 | MODULATE RES-B／STR |
 | ALIGN | STR-R（含 STR-S 内容面归约） | STR-C 情绪权重、STR-S 执行选择 | ALIGN STR-C、STR-S 激活面 |
 | RELINK | STR-C | RES-B 恢复、DSP-B 触发概率 | RELINK STR-R／STR-S |

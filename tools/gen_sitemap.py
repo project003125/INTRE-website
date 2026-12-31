@@ -1,20 +1,28 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""生成 sitemap.xml —— 只收录“真页面”：有站点导航、且没有 noindex 的页。
+"""生成 sitemap.xml —— 收录带站点导航的页面和独立专题，排除跳转与 noindex 页面。
 
     python tools/gen_sitemap.py
 
 URL 形如 https://project003125.github.io/INTRE-website/<相对路径>，
 目录页统一到 /dir/ 形式。lastmod 取该文件最后一次 git 提交日期。
 """
+import datetime
 import os
 import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://project003125.github.io/INTRE-website/'
-SKIP_DIRS = ('_font-lab', '_redesign-demo', 'rct4-lab', 'intre-site-audit', 'rct4-visual',
+SKIP_DIRS = ('_font-lab', '_redesign-demo', 'rct4-lab', 'intre-site-audit', 'rct4-visual', 'rct4-visual-diagnosis',
              'tools', '.git', 'node_modules')
+
+
+# 独立阅读器、学习台和 3D 页面有自己的导航结构。
+STANDALONE_PAGES = {
+    '03-a-07/animation.html', '03-a-07/lecture.html', '03-a-07/read.html',
+    '03-a-07/script.html', 'compare/learn.html', '3d-hero/pages/3d-hero.html',
+}
 
 
 def pages():
@@ -29,9 +37,11 @@ def last_commit(path):
     try:
         out = subprocess.run(['git', 'log', '-1', '--date=short', '--format=%ad', '--', path],
                              cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        return out or '2026-12-02'
+        if out:
+            return out
     except Exception:
-        return '2026-12-02'
+        pass
+    return datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, path))).isoformat()
 
 
 def main():
@@ -39,7 +49,9 @@ def main():
     for page in sorted(pages()):
         with open(os.path.join(ROOT, page), encoding='utf-8') as fh:
             body = fh.read()
-        if '<nav class="site-nav">' not in body:
+        if page not in STANDALONE_PAGES and '<nav class="site-nav">' not in body:
+            continue
+        if re.search(r'http-equiv=["\']?refresh', body, re.I):
             continue
         m = re.search(r'<meta name="robots" content="([^"]*)"', body)
         if m and 'noindex' in m.group(1):

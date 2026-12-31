@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/animation.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://project003125.github.io/INTRE-website/03-a-07/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/lecture.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/read.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/03-a-07/script.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/3d-hero/pages/3d-hero.html</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -33,60 +53,8 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/review/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/curiosity.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/falsifiability-future.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/falsifiability.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/future.html</loc>
+    <loc>https://project003125.github.io/INTRE-website/etfs/</loc>
     <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/guide.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/huizhi.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/path.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/purpose.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/research.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/science.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/society.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/statement/theory-taste.html</loc>
-    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/glossary/</loc>
@@ -101,15 +69,15 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/pmfs/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/etfs/</loc>
+    <loc>https://project003125.github.io/INTRE-website/method/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/pmfs/format.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/pmfs/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -137,12 +105,132 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/pse/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://project003125.github.io/INTRE-website/psce/flow.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/psce/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/psce/math.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/rever/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/debate/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/logic-review/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/materials/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/predictions-v4/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/questions/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/readiness/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/replication/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/review/validation-roadmap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/schools/audit.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/schools/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/schools/predictions.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/act/v1.3.1/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/iet/v4.0.0/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/standards/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/curiosity.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/falsifiability-future.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/falsifiability.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/future.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/guide.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/huizhi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/path.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/purpose.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/research.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/science.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/society.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://project003125.github.io/INTRE-website/statement/theory-taste.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/textbook/app-a.html</loc>
@@ -337,187 +425,11 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/03-schools.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/03-audit.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/verify/03-predictions.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
     <loc>https://project003125.github.io/INTRE-website/verify/04-falsification.html</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://project003125.github.io/INTRE-website/verify/</loc>
     <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/framework-summary/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/method/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/aose/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/core/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/engram/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/rain.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/history.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/questions.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/process.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/origins.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/layers.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/model.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/emergence.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/experience.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/construct.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/theories.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/meaning.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/decentering.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/icce/is-consciousness-a-thing.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/isce/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/silicon/sipe/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/animation.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/lecture.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/read.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/03-a-07/script.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/pse/math.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/pse/flow.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/3d-hero/pages/3d-hero.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/standards/act/v1.3.1/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/standards/iet/v4.0.0/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/standards/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/materials/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/debate/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/predictions-v4/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/validation-roadmap/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/readiness/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/logic-review/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/questions/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://project003125.github.io/INTRE-website/review/replication/</loc>
-    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

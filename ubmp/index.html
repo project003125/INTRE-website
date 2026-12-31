@@ -58,7 +58,7 @@
         <div class="nav-links" id="nav-menu">
             <a href="../pmfs/">PMFS</a>
             <a href="../etfs/">ETFS</a>
-            <a href="../pse/">PSCE</a>
+            <a href="../psce/">PSCE</a>
             <a href="../uplp/">UPLP</a>
             <a href="../unip/">UNIP</a>
             <a href="./" class="active">UBMP</a>
@@ -107,7 +107,7 @@
 
         <!-- 一、五层架构总览 -->
         <h2 class="section-label" id="pipeline"><i class="fas fa-layer-group" aria-hidden="true"></i> 五层架构总览</h2>
-        <p class="section-intro">每层回答一个独立问题，层间通过标准化 JSON Schema 通信，复用现有心理测量标准（IRT、CTT、PROMIS、COSMIN）。按 01-M-10 v1.1.0 定案，UBMP 由三层扩展为五层 B1-B5。</p>
+        <p class="section-intro">每层回答一个独立问题，层间通过标准化 JSON Schema 通信，复用现有心理测量标准（IRT、CTT、PROMIS、COSMIN）。UBMP 分为 B1 至 B5 五层。</p>
 
         <div class="table-responsive">
             <table class="table">
@@ -117,13 +117,13 @@
                     <tr><td><strong>B2</strong></td><td>BAL</td><td>行为语义对齐（Behavioral Alignment，门控层）</td><td>消费 L1-S 语义对齐服务，裁决两个 BHI 是否锚定同一 M-R-D-S 构念；对齐失败则禁止下游桥接</td><td>BHI 对 → 对齐声明（aligned / rejected）</td></tr>
                     <tr><td><strong>B3</strong></td><td>BLK</td><td>行为跨工具桥接（Behavioral Linking，IRT）</td><td>在语义对齐前提下执行 IRT 跨工具等价转换（二参数 IRT、共同条目锚定、等百分位方法）</td><td>原始分数 + 对齐声明 → 桥接值 + 桥接不确定度</td></tr>
                     <tr><td><strong>B4</strong></td><td>BCI</td><td>行为校准与个体化（Behavioral Calibration &amp; Individualization）</td><td>应用观测函数 p(y<sub>b</sub>|Ψ) 将校准分数映射为 42 维坐标观测 + 层级收缩个体化（群体先验→个体后验）+ 漂移检测（参数时间稳定性监控）</td><td>桥接值/原始分数 + 个体历史 → 42 维个体校准观测值（含 σ<sub>b</sub>）</td></tr>
-                    <tr><td><strong>B5</strong></td><td>BLI</td><td>行为似然接口（Behavioral Likelihood Interface）</td><td><code>POST /behavioral_likelihood</code> 端点，按 L1-I §2.4 契约输出观测块</td><td>校准观测 → 观测块 {y<sub>b</sub>, σ<sub>b</sub>}</td></tr>
+                    <tr><td><strong>B5</strong></td><td>BLI</td><td>行为似然接口（Behavioral Likelihood Interface）</td><td><code>POST /behavioral_likelihood</code> 端点，按 L1-I 契约输出观测块</td><td>校准观测 → 观测块 {y<sub>b</sub>, σ<sub>b</sub>}</td></tr>
                 </tbody>
             </table>
         </div>
 
         <div class="info-box">
-            <p><strong>层级演变（01-M-10 v1.1.0）：</strong>旧三层 L1/L2/L3 扩展为五层 B1-B5——原 L2 按验证对象不同拆分为 B2 BAL / B3 BLK / B4 BCI，原 L1、L3 即 B1、B5。</p>
+<p><strong>为什么分成五层？</strong> B2、B3 和 B4 分别验证不同对象。将它们分开，才能定位误差出现在哪一环。</p>
         </div>
 
         <!-- 二、PSCE 感知层端口定位 -->
@@ -218,7 +218,7 @@
         </div>
 
         <div class="info-box">
-            <p><strong>过渡条件：</strong> 当 BHI 注册库条目超过临界量（建议 50+），且跨工具桥接需求迫使独立版本管理时，UBMP 从 PSCE-M 中分离。01-P-04 论文直接以 Phase II 独立端口形式发布，加速了这一过渡。</p>
+            <p><strong>过渡条件：</strong> 当 BHI 注册库条目超过临界量（建议 50+），且跨工具桥接需求迫使独立版本管理时，UBMP 从 PSCE-M 中分离。</p>
         </div>
 
         <!-- 六、与其他端口的接口 -->
@@ -244,7 +244,7 @@
 
         <!-- 结尾 info-box · 与 PMFS 的边界 -->
         <div class="info-box">
-            <p><strong>定位：</strong>UBMP 与 UPLP（L1-S）、UNIP（L1-N）并列构成 PMFS 三输入端口；B2 语义对齐前置依赖 UPLP（见 §3.1）。当前处于规范设计阶段，五层管道已落定，待 PSCE-C 实证校准（B4）后可用于临床决策。</p>
+            <p><strong>定位：</strong>UBMP 与 UPLP（L1-S）、UNIP（L1-N）并列构成 PMFS 三输入端口；B2 语义对齐前置依赖 UPLP。当前处于规范设计阶段，五层管道已落定，B4 尚待 PSCE-C 实证校准，不能据此作出临床决策。</p>
             <p style="margin-top:.6rem;"><strong>与 PMFS 的关系：</strong>坐标系定义侧归 <a href="../pmfs/">PMFS</a>；UBMP 是观测侧——把结构化行为观测（BHI 条目、量表、EMA、数字表型）转化为 42 维分布上的行为似然 p(y<sub>b</sub>|Ψ)。</p>
         </div>
     </main>
@@ -264,7 +264,7 @@
 <script src="../shared/gate.js?v=91669e46" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="../shared/glossary-data.js?v=54ac3d1f" defer></script>
-    <script src="../shared/glossary-dock.js?v=61282562" defer></script>
+    <script src="../shared/glossary-data.js?v=720a1eec" defer></script>
+    <script src="../shared/glossary-dock.js?v=e23c0999" defer></script>
 </body>
 </html>

@@ -10,6 +10,8 @@ import re
 import sys
 
 import yaml
+import hashlib
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(os.path.dirname(ROOT), '01-核心理论（THEORY）', '01-M-01-BASE-定义规范副本.yaml')
@@ -96,16 +98,20 @@ def build(key, mod, prev_mod, next_mod):
     hint = (mod.get('state') or {}).get('hint', '').strip()
     rows = (mod.get('state') or {}).get('rows') or {}
     cells = (mod.get('state') or {}).get('cells') or []
-    bd = mod.get('boundary') or {}
-    rg = mod.get('regulation') or {}
+    # Reader copy is keyed to the source module to avoid silently publishing stale definitions.
+    with open(os.path.join(ROOT, 'tools', 'pmfs-reader.json'), encoding='utf-8') as fh:
+        reader = json.load(fh)[key]
+    source = json.dumps(mod, sort_keys=True, ensure_ascii=False).encode()
+    if hashlib.sha256(source).hexdigest() != reader['source']:
+        raise ValueError(f'{key} 定义已更新，请按 AGENTS.md 对照调整读者版字段并更新 source')
 
     cell_rows = []
     for c in cells:
         flag = '<span class="risk-flag">高险</span>' if c.get('hi_risk') else ''
-        q = re.sub(r'^【高险】', '', c['question'].strip())
+        q = reader['cells'][c['cell']]
         cell_rows.append(
-            '                    <tr><td class="nowrap"><strong>%s</strong>%s</td><td>%s</td></tr>'
-            % (c['cell'], flag, md_bold(q))
+            '                    <tr id="%s"><td class="nowrap"><strong>%s</strong>%s</td><td>%s</td></tr>'
+            % (c['cell'].lower(), c['cell'], flag, q)
         )
     cell_html = '\n'.join(cell_rows)
 
@@ -132,9 +138,9 @@ def build(key, mod, prev_mod, next_mod):
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4ECD8">
     <title>%(key)s %(name)s · 模块定义 · INTRE</title>
-    <meta name="description" content="%(key)s %(name)s（%(code)s）的完整定义：一句话定义、定状边调四分句、七格状态层、边界与四类调控操作。取自 M1–M6 工作定义 v0.10.4（Preview）。">
+    <meta name="description" content="%(key)s %(name)s（%(code)s）的完整定义：一句话定义、定状边调四分句、七格状态层、边界与四类调控操作。目前采用暂定的工作定义。">
     <meta property="og:title" content="%(key)s %(name)s · 模块定义 · INTRE">
-    <meta property="og:description" content="%(name)s模块的完整定义与七格状态层（Preview v0.10.4）。">
+    <meta property="og:description" content="%(name)s模块的完整定义与七格状态层（暂定）。">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://project003125.github.io/INTRE-website/assets/og-image.png?v=eabab045">
     <meta name="twitter:card" content="summary_large_image">
@@ -160,7 +166,7 @@ def build(key, mod, prev_mod, next_mod):
         <div class="nav-links" id="nav-menu">
             <a href="../">PMFS</a>
             <a href="../../etfs/">ETFS</a>
-            <a href="../../pse/">PSCE</a>
+            <a href="../../psce/">PSCE</a>
             <a href="../../uplp/">UPLP</a>
             <a href="../../unip/">UNIP</a>
             <a href="../../ubmp/">UBMP</a>
@@ -180,7 +186,7 @@ def build(key, mod, prev_mod, next_mod):
             <p class="mod-eyebrow">%(key)s · %(code)s ｜ 模块 %(ord)s / 06</p>
             <h1>%(name)s</h1>
             <p class="mod-lead">%(lead)s</p>
-            <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
+            <p class="def-version"><span class="def-chip">PREVIEW</span>暂定工作定义</p>
         </div><img class="etch" src="../../assets/folio/module-%(module_number)s.svg" alt="%(key)s 位于状态矩阵第 %(module_number)s 行，资源 2 格、调度 2 格、结构 3 格" decoding="async">
         </div>
 
@@ -220,8 +226,8 @@ def build(key, mod, prev_mod, next_mod):
             <p class="kv">%(rg)s</p>
 
             <div class="mod-note">
-                定义与七格取自 M1–M6 工作定义 v0.10.4（Preview 身份，2026-09-22 冻结），原文见
-                <code>01-M-01-BASE-定义规范副本.yaml</code>。判定问句为预注册待验证条目，不是实测结论；
+                这里列出六个模块的暂定定义。
+                判定问题是预注册的待验证条目，尚无实测结论。
                 高险格（<span class="risk-flag">高险</span>）为判别测试重点。版本与沿革见<a href="../../changelog/">版本记录</a>。
             </div>
         </div>
@@ -256,7 +262,7 @@ def build(key, mod, prev_mod, next_mod):
 """ % dict(key=key, module_number=ORD[key].lstrip('0'), key_l=key.lower(), name=name, code=code, ord=ORD[key], css=CSS,
            lead='M1–M6 六模块中的第 %s 个：一句话定义、完整四分句、七格状态层与边界调控。' % ORD[key].lstrip('0'),
            defn=def_text, four=four, hint='七格提示：' + hint, state_rows=state_html, cell_rows=cell_html,
-           bd=md_bold(bd['text'].strip()), bdbrief=md_bold(bd['brief'].strip()), rg=md_bold(rg['text'].strip()),
+           bd=reader['boundary'], bdbrief=reader['brief'], rg=reader['regulation'],
            prev=prev_html, next=next_html)
 
 

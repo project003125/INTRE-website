@@ -503,7 +503,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="nav-links" id="nav-menu">
                 <a href="/INTRE-website/pmfs/">PMFS</a>
                 <a href="/INTRE-website/etfs/">ETFS</a>
-                <a href="/INTRE-website/pse/">PSCE</a>
+                <a href="/INTRE-website/psce/">PSCE</a>
                 <a href="/INTRE-website/uplp/">UPLP</a>
                 <a href="/INTRE-website/unip/">UNIP</a>
                 <a href="/INTRE-website/ubmp/">UBMP</a>

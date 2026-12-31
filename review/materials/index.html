@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f5f7fb">
 <script>try{if(localStorage.getItem('intre-paper')==='dim'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#0d1725'}}catch{}</script>
     <title>开放材料与复现 · INTRE</title>
+<meta property="og:url" content="https://project003125.github.io/INTRE-website/review/materials/">
     <meta name="description" content="这里提供可查阅的汇总数据、模型结构与测试设计。逐条原始评分、可执行仿真代码和独立复现结果尚未在此提供。">
     <meta property="og:title" content="开放材料与复现 · INTRE">
     <meta property="og:description" content="这里提供可查阅的汇总数据、模型结构与测试设计。逐条原始评分、可执行仿真代码和独立复现结果尚未在此提供。">
@@ -42,14 +43,14 @@
         <div class="nav-links" id="nav-menu">
             <a href="../../pmfs/">PMFS</a>
             <a href="../../etfs/">ETFS</a>
-            <a href="../../pse/">PSCE</a>
+            <a href="../../psce/">PSCE</a>
             <a href="../../uplp/">UPLP</a>
             <a href="../../unip/">UNIP</a>
             <a href="../../ubmp/">UBMP</a>
             <a href="../../rever/">REVER</a>
             <a href="../../textbook/">教材</a>
             <a href="../../compare/">对比</a>
-            <a href="../../review/" class="active">校核</a>
+            <a href="../" class="active">校核</a>
             <a href="../../statement/">自述</a>
             <a href="../../downloads/">下载</a>
             <a href="../../glossary/">术语</a>
@@ -76,7 +77,7 @@
             <h2 id="model">计算模型与代码</h2>
             <p>PSCE 把“哪些量随时间变化”“参数从哪里来”“如何检查预测”分开处理。算法层列出 26 条动力学假设。参数层给出候选取值，数值演化按假设推进状态，再与观察结果比较。</p>
             <p>例如，恢复过程可以假设为某一状态逐渐向基线靠近。检验这项假设，要分别考察起点、基线和恢复速度，再用不同时间点的观察检查偏差。公式给出的轨迹属于模型预测。</p>
-            <p><a href="../../pse/">浏览计算引擎 →</a>　<a href="../../downloads/files/psce.md" download>下载模型说明 Markdown ↓</a></p>
+            <p><a href="../../psce/">浏览计算引擎 →</a>　<a href="../../downloads/files/psce.md" download>下载模型说明 Markdown ↓</a></p>
             <p class="source">来源　01-X-03 v2.2.4 附录 B–D。说明文档含理论假设，未提供可执行仿真包。</p>
         </section>
         <section>
@@ -106,7 +107,7 @@
     <script src="../../shared/nav-toggle-20261102.js?v=1d21c134"></script>
     <script src="../../shared/domain-switch.js?v=11c6f749"></script>
     <script src="../../shared/gate.js?v=91669e46" defer></script>
-    <script src="../../shared/glossary-data.js?v=54ac3d1f" defer></script>
-    <script src="../../shared/glossary-dock.js?v=61282562" defer></script>
+    <script src="../../shared/glossary-data.js?v=720a1eec" defer></script>
+    <script src="../../shared/glossary-dock.js?v=e23c0999" defer></script>
 </body>
 </html>

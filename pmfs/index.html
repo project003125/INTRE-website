@@ -63,7 +63,7 @@
         <div class="nav-links" id="nav-menu">
             <a href="./" class="active">PMFS</a>
             <a href="../etfs/">ETFS</a>
-            <a href="../pse/">PSCE</a>
+            <a href="../psce/">PSCE</a>
             <a href="../uplp/">UPLP</a>
             <a href="../unip/">UNIP</a>
             <a href="../ubmp/">UBMP</a>
@@ -176,7 +176,7 @@
                         <div><div class="grid" role="group" aria-label="选择行、列或交叉位置，查看对应坐标"><span></span><span class="band">R 资源</span><span class="band">D 调度</span><span class="band">S 结构</span><span></span></div>
                             <div class="result" aria-live="polite"><code></code><span></span></div></div>
                     </div>
-                    <div class="note"><b>试选行和列</b><span>每个交点是一个功能位置。测量精度、有效自由度与合并后的损失仍需分别检验。</span><span class="ref">02-A-17 §5.5</span></div>
+                    <div class="note"><b>试选行和列</b><span>每个交点是一个功能位置。测量精度、有效自由度与合并后的损失仍需分别检验。</span></div>
                 </section>
                 <section id="derive-C" hidden>
                     <div class="heading"><div><div class="kicker">G-M-A-R　/　操作靶点</div><h2>只看停笔，能选定操作吗？</h2></div><small>示例 · 写报告时听到提示音</small></div>
@@ -192,7 +192,7 @@
                             <tr><td>认为每条消息都得立即回</td><td>知道可以晚回，仍坚持这条规则？</td><td><code>M2-STR-R</code></td><td>ALIGN　校准</td></tr>
                             <tr><td>提示音与紧张形成联结</td><td>还没看到内容，听到声音就紧张？</td><td><code>M4-STR-C</code></td><td>RELINK　重联</td></tr>
                         </tbody></table>
-                    <div class="note"><b>先查处境 · S-P</b><span>岗位是否要求即时回复？这些问题帮助区分假设，单凭停笔无法确定原因。</span><span class="ref">02-A-16 §5.2</span></div>
+                    <div class="note"><b>先查处境 · S-P</b><span>岗位是否要求即时回复？这些问题帮助区分假设，单凭停笔无法确定原因。</span></div>
                 </section>
                 <details>
                     <summary>怎样从任务中区分状态与操作</summary>
@@ -212,7 +212,7 @@
         <p class="section-intro">M-R-D-S 描述心理系统的<strong>内部状态</strong>。<strong>6 个模块（M）与 7 类属性（R-D-S）</strong>交叉形成 42 个功能位置。每个坐标用一个实数表示时，状态向量 Ψ ∈ ℝ⁴²。</p>
 
         <h3>1.1 六功能模块（M1-M6）</h3>
-        <p class="def-version"><span class="def-chip">PREVIEW</span>工作定义 v0.10.4 · 2026-09-22 冻结</p>
+        <p class="def-version"><span class="def-chip">PREVIEW</span>暂定工作定义</p>
         <div class="grid-3">
             <a class="module-card module-card--link" href="m1/">
                 <span class="mod-glyph" aria-hidden="true"></span>
@@ -298,7 +298,7 @@
 
         <!-- 二、G-M-A-R 操作架构 -->
         <h2 class="section-label" id="gmar"><i class="fas fa-sliders-h" aria-hidden="true"></i> G-M-A-R 操作架构</h2>
-        <p class="section-intro">G-M-A-R 规定四类算子可以直接改变哪些属性。<a href="../downloads/#a16">下载《公理体系与核心架构》</a>，见 §5.2 靶点合法性矩阵。组合规则与干预序列见 <strong>01-M-08 L0-G-M-A-R 操作语法</strong>。</p>
+        <p class="section-intro">G-M-A-R 规定四类算子可以直接改变哪些属性。<a href="../downloads/#a16">下载《公理体系与核心架构》</a>，查看靶点合法性矩阵。</p>
 
         <div class="grid-4">
             <div class="op-card">
@@ -324,8 +324,8 @@
         </div>
 
         <div class="info-box">
-            <p><strong>靶点合法性</strong>：四种操作与 R-D-S 各层级之间存在严格的对应关系。L4 规划生成的任何操作序列，其每一操作必须落在对应操作的直接合法靶点集内（01-M-08 §3.1 矩阵）。</p>
-            <p style="margin-top:.5rem;"><strong>D→R→S 干预序列</strong>：系统性干预默认遵循"调度稳定 → 资源恢复 → 结构重建"三阶段（工程指南，非自然定律；01-M-08 §四）。</p>
+            <p><strong>靶点合法性</strong>：四种操作与 R-D-S 各层级之间存在严格的对应关系。L4 规划生成的任何操作序列，其每一操作必须落在对应操作的直接合法靶点集内。</p>
+            <p style="margin-top:.5rem;"><strong>D→R→S 干预序列</strong>：系统性干预默认遵循"调度稳定 → 资源恢复 → 结构重建"三阶段（工程指南，非自然定律）。</p>
         </div>
 
         <!-- 三、结构约束 -->
@@ -450,8 +450,8 @@
         </div>
 
         <div class="info-box">
-            <p><strong>PSA-L 为历史名</strong>（心理语义网络）：内容已重组入本页 §二-§六，不再作为独立组件名。</p>
-            <p style="margin-top:.5rem;"><strong>核心定义层 vs 术语实例层</strong>：PCUI/PSL 编码体系与五层词汇结构属<strong>核心定义层</strong>（架构级 A-16 四条件，极慢）；具体术语词条增补、归属调整属<strong>术语实例层</strong>（数据驱动，由 L1-S 通过知识生产流水线管理，详见 01-M-07）。</p>
+            <p><strong>PSA-L 为历史名</strong>（心理语义网络）：内容已重组入本页各节，不再作为独立组件名。</p>
+            <p style="margin-top:.5rem;"><strong>核心定义层 vs 术语实例层</strong>：PCUI/PSL 编码体系与五层词汇结构属<strong>核心定义层</strong>（变动较少）；具体术语词条增补、归属调整属<strong>术语实例层</strong>（数据驱动，由 L1-S 通过知识生产流水线管理）。</p>
         </div>
 
         <!-- 五、跨流派整合 -->
@@ -478,15 +478,15 @@
 
         <!-- 六、S-P 环境参照系 -->
         <h2 class="section-label" id="reference"><i class="fas fa-globe" aria-hidden="true"></i> S-P 环境参照系（外感架构）</h2>
-        <p class="section-intro">S-P（Source-Pattern）是 INTRE 的<strong>外感架构</strong>，与 M-R-D-S 内感架构构成完整参照系。完整定义（含 S 层六系统、P 层命名规则、ELI 概念语义）见专项文档 <strong>01-M-09 L0-S-P 环境参照系</strong>。</p>
+        <p class="section-intro">S-P（Source-Pattern）是 INTRE 的<strong>外感架构</strong>，与 M-R-D-S 内感架构构成完整参照系。<a href="../etfs/">了解环境来源与影响模式 →</a></p>
 
         <h3>6.1 内感 / 外感分类</h3>
         <div class="table-responsive">
             <table class="table">
                 <thead><tr><th>侧</th><th>架构</th><th>回答的问题</th><th>内容</th></tr></thead>
                 <tbody>
-                    <tr><td>内感</td><td>M-R-D-S（§一）</td><td>"系统内部正在发生什么"</td><td>42 维状态空间、R-D-S 三层结构</td></tr>
-                    <tr><td>外感</td><td>S-P（01-M-09）</td><td>"系统处于什么环境中，环境如何影响系统"</td><td>S 层环境来源、P 层影响模式</td></tr>
+                    <tr><td>内感</td><td>M-R-D-S</td><td>"系统内部正在发生什么"</td><td>42 维状态空间、R-D-S 三层结构</td></tr>
+                    <tr><td>外感</td><td>S-P</td><td>"系统处于什么环境中，环境如何影响系统"</td><td>S 层环境来源、P 层影响模式</td></tr>
                 </tbody>
             </table>
         </div>
@@ -548,8 +548,8 @@ PSCE 系统层（综合：贝叶斯融合、规划、伦理门控）
                               ↓
                             PMFS（L0 本体）
    ├─ 42 维 M-R-D-S 状态坐标系
-   ├─ G-M-A-R 操作语法（专项见 01-M-08）
-   ├─ S-P 环境参照系（专项见 01-M-09）
+   ├─ G-M-A-R 操作语法
+   ├─ S-P 环境参照系
    └─ PCUI-L / PSL-L 知识基础设施
             </div>
             <p style="margin-top:.6rem;">PMFS 提供"是什么"的<strong>命名空间与合法性来源</strong>；三个端口（UPLP/UNIP/UBMP）提供"怎么观测"的<strong>观测通道</strong>；PSCE 状态层提供"如何估计"的<strong>融合与仿真引擎</strong>；REVER 横跨 L1-L5 提供"是否合伦理"的<strong>门控护栏</strong>。</p>
@@ -571,7 +571,7 @@ PSCE 系统层（综合：贝叶斯融合、规划、伦理门控）
 <script src="../shared/gate.js?v=91669e46" defer></script>
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../shared/table-scroll.js?v=23702c25" defer></script>
-    <script src="../shared/glossary-data.js?v=54ac3d1f" defer></script>
-    <script src="../shared/glossary-dock.js?v=61282562" defer></script>
+    <script src="../shared/glossary-data.js?v=720a1eec" defer></script>
+    <script src="../shared/glossary-dock.js?v=e23c0999" defer></script>
 </body>
 </html>

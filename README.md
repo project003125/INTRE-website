@@ -38,6 +38,8 @@ https://project003125.github.io/INTRE-website/
 
 ## 三、维护原则
 
+**正文服务于理解，引用服务于核查，内部工程信息留在项目内部。** 具体适用范围、保留例外与生成页维护方法见 [AGENTS.md](AGENTS.md)。
+
 1. 优先复用 `shared/brand.css` 中的设计 token，不新增平行色彩、字体、阴影体系。
 2. 页面级样式可以存在，但跨页面复用样式应沉淀到 `shared/components.css`。
 3. 避免新增内联 `style`、内联 `onclick` 与不必要的 `!important`。
@@ -48,6 +50,17 @@ https://project003125.github.io/INTRE-website/
 8. 正文只写现行表述：术语改名、层级重命名、页面迁移一律不进正文，只记在 `/changelog/`（版本记录）。读者不需要承担沿革负担——体系尚未对外发布，没有"旧称"需要对谁交代。
 
 ## 四、质量检查清单
+
+发布前运行以下检查。检索索引过期时先重新生成，页面改名时同步更新站点地图。
+
+```bash
+python tools/check_public_copy.py
+python tools/build-search-index.py --check
+python tools/sync_shared.py --check --only-nav
+git diff --check
+```
+
+人工对照公开页与来源，保留可复现材料、外部引文、署名、撤回与验证边界。发布后核验导航、分享网址、检索与旧地址跳转。
 
 提交前建议检查：
 

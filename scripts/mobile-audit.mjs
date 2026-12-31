@@ -27,6 +27,10 @@ const PAGES = [
   ['framework', 'framework-summary/index.html'],
   ['glossary', 'glossary/index.html'],
   ['verify', 'verify/01-substitution.html'],
+  ['schools', 'schools/'],
+  ['schools-audit', 'schools/audit.html'],
+  ['schools-predictions', 'schools/predictions.html'],
+  ['psce', 'psce/'],
   ['compare', 'compare/index.html'],
 ];
 

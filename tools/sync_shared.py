@@ -32,7 +32,7 @@ SKIP_DIRS = ('_font-lab', '_redesign-demo', 'rct4-lab', 'intre-site-audit', 'rct
 BASE = '/INTRE-website/'
 KEEP_ABSOLUTE = ('404.html',)
 
-CARBON_ITEMS = [('pmfs', 'pmfs'), ('etfs', 'etfs'), ('pse', 'pse'), ('uplp', 'uplp'), ('unip', 'unip'),
+CARBON_ITEMS = [('pmfs', 'pmfs'), ('etfs', 'etfs'), ('psce', 'psce'), ('uplp', 'uplp'), ('unip', 'unip'),
                 ('ubmp', 'ubmp'), ('rever', 'rever'),
                 ('textbook', 'textbook'), ('compare', 'compare'), ('review', 'review'),
                 ('downloads', 'downloads'), ('glossary', 'glossary'), ('statement', 'statement')]
@@ -80,6 +80,8 @@ def active_key(page):
     if len(parts) == 1:
         return None
     top = parts[0]
+    if top == 'standards':
+        return 'review'
     if top == 'silicon':
         if len(parts) >= 3 and parts[1] in dict(SILICON_ITEMS):
             return parts[1]

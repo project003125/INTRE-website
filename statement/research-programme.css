@@ -1,0 +1,33 @@
+/* 一个研究纲领的生命力 */
+.programme-credit, .programme-figure figcaption, .programme-mark div {
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.85;
+}
+.programme-credit { margin: 0 0 1.8rem; }
+.programme-notes details { margin: .75rem 0; }
+.programme-notes details div { margin: .45rem 0; }
+#essay .programme-figure { margin: 2rem 0; break-inside: avoid; }
+.programme-figure a { display: block; cursor: zoom-in; }
+.programme-figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--border-subtle); border-radius: .5rem;
+  box-sizing: border-box;
+}
+.programme-figure figcaption { margin-top: .75rem; }
+.programme-mark {
+  border-inline-start: 3px solid var(--link);
+  padding: .3rem 0 .3rem 1.15rem; margin-block: 1.4rem 2rem;
+  break-inside: avoid;
+}
+.programme-credit b, .programme-mark b {color: var(--text-strong); }
+.programme-mark div { margin-top: .45rem; }
+.programme-notes li {
+  margin: .65rem 0; font-size: .91rem; line-height: 1.85;
+}
+.programme-notes ul { list-style: none; padding: 0; }
+.programme-notes li a { white-space: nowrap; }
+.programme-notes summary { cursor: pointer; color: var(--link); }
+.programme-essay [id^="cite"], .programme-essay [id^="ref"], .programme-essay #essay span[id] {
+  scroll-margin-top: 9rem;
+}

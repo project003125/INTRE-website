@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="../shared/pages/bookmark.css?v=e57ac66f">
     <script defer src="../shared/pages/bookmark.js?v=5f8e5a9a"></script>
     <link rel="stylesheet" href="../shared/pages/mobile-reading.css?v=0966cfc3">
+    <link rel="stylesheet" href="terms.css?v=9e843050">
     <script defer src="../shared/pages/mobile-reading.js?v=3c3e3069"></script>
 </head>
 <body class="science-essay" data-domain="carbon" lang="zh">
@@ -93,12 +94,30 @@
 <p>拿上半篇谈过的两种研究办法，设想一次比较。我要预测一个人明天做一项任务时会出多少次错。只看他今天的一次量表得分，是一个办法。再把他今天几次做任务时的表现记录下来，用 INTRE 描述他的功能状态和变化，是另一个办法。</p>
 <p>假定第二种办法预测得更准。我把这个结果写成了论文。下面说的都是假设。<button type="button" class="cite" aria-haspopup="dialog" id="a3" data-entry="3" aria-label="ACT 注释 3，贯穿全文的例子">3</button></p>
 <p><strong>第一种。</strong> 我怀疑预测误差算错了，把公式和原始记录交给 AI，请它重算。问题、方法和判断标准都是我定的。它做的是研究助理的工作。</p>
-<p><strong>第二种。</strong> 我只问，做预测时有没有不小心用到第二天才知道的资料？AI 自己去查每份记录的时间，追查这些记录怎样进入分析。这有点像导师指出关键问题，博士生自己想办法解决。</p>
+<p><strong>第二种。</strong> 我只问，做预测时有没有不小心用到第二天才知道的资料？要是用上了，这就属于数据泄漏。<button id="a12" type="button" class="cite" aria-haspopup="dialog" data-entry="12" aria-label="ACT 注释 12，数据泄漏" title="术语编校 · 数据泄漏">12</button>AI 自己去查每份记录的时间，追查这些记录怎样进入分析。这有点像导师指出关键问题，博士生自己想办法解决。</p>
+<details class="term-note" id="term-data-leakage">
+<summary>术语出处　数据泄漏</summary>
+<div class="term-body">
+<div class="term-en" lang="en">data leakage</div>
+<div class="term-text">把时间停在作出预测的那一刻。那时还拿不到的信息，若被模型用来预测，就可能让成绩显得格外好。至于当天已经可以取得的记录，只给一方看会影响比较的公平性，单凭这一点还不能判定发生了泄漏。</div>
+<div class="term-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/37720327/" target="_blank" rel="noopener noreferrer">Kapoor 与 Narayanan（2023）· 机器学习研究中的信息泄漏</a><a href="https://pubmed.ncbi.nlm.nih.gov/37669138/" target="_blank" rel="noopener noreferrer">A Framework for Understanding Label Leakage · 预测时点与信息可得性</a></div>
+<div class="term-credit">术语编校 · Codex</div>
+</div>
+</details>
 <p><strong>第三种。</strong> 我把论文和材料交给 AI，请它独立审查。它问了一个我没想过的问题。</p>
 <blockquote>
 <p>你让 INTRE 多看了一个人一整天的表现。要是把这份记录也交给另一方呢？</p>
 </blockquote>
 <p><strong>第四种。</strong> 我说，另一方原来只用一次量表，要是再给它一天的记录，研究问题就变了。AI 追问，那我到底想知道多花一天收集资料值不值得，还是想知道用功能状态组织这些资料有什么好处？我们来回讨论，终于发现得做两次比较。先让原来的办法也用上这一天的记录，看看多收资料能带来多少好处。再让双方拿到同样的资料，比一比用功能状态来组织它们，究竟能把预测误差再减小多少。这个设计是我们一起想出来的。</p>
+<details class="term-note" id="term-prediction-gain">
+<summary>术语旁注　同等信息下的预测增益</summary>
+<div class="term-body">
+<div class="term-en" lang="en">incremental predictive value</div>
+<div class="term-text">多收一天资料，能否把第二天的出错次数预测得更准？这是新增信息的预测价值。双方拿到同样的资料以后，比较的才是两种方法各自的预测误差。</div>
+<div class="term-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/14692841/" target="_blank" rel="noopener noreferrer">Hunsley 与 Meyer（2003）· 测评增量效度的概念与方法</a></div>
+<div class="term-credit">术语编校 · Codex<button id="a13" type="button" class="cite" aria-haspopup="dialog" data-entry="13" aria-label="ACT 注释 13，同等信息下的预测增益" title="术语编校 · 同等信息下的预测增益">13</button></div>
+</div>
+</details>
 <p><strong>第五种。</strong> 再往前设想一步。我只提出一个目标，希望用有限的时间，尽量准确地预测哪些人明天容易出错。AI 自己提出值得比较的解释，决定收集哪些资料，设计检验，发现原来的办法走不通，又提出新的研究方向。也许直到它把方案交给我，我才知道，原来这项研究根本用不着 INTRE。</p>
 <p>借用第一作者、第二作者、并列第一作者来打比方，最后两种情形中，谁作出了主要的智识贡献，已经需要分别讨论。这里暂不谈署名资格和责任归属。<button type="button" class="cite" aria-haspopup="dialog" id="a4" data-entry="4" aria-label="ACT 注释 4，研究贡献">4</button></p>
 <p>这五种情形之间有一条连续的过渡带。受托复算的人，也可能第一个发现整篇论文问错了问题。反过来，我把全文交给 AI，它也可能只替我改了几个错字。</p>
@@ -113,6 +132,15 @@
 <p>这个问题有研究价值。AI 可以查文献、核数据、重新分析，还可以同我一起提出一种更精细的解释。假如它真的在变化大的人群中找到了优势，我会很想继续研究下去。</p>
 <p>现在把结果掉个头。要是 INTRE 在总体上占了优势，我会不会同样热心地请它找出那些用了 INTRE 反倒预测得更差的人？</p>
 <p>当然，分出两类人以后，我还得把区分的办法和新的预测事先写下来，换一批人再试。只要肯一直细分下去，昨天的失败总有机会得到解释。明天还说不说得准，才是对新解释的考验。</p>
+<details class="term-note" id="term-subgroup">
+<summary>术语旁注　事后亚组分析</summary>
+<div class="term-body">
+<div class="term-en" lang="en">post hoc subgroup analysis</div>
+<div class="term-text">看到总体结果以后才想到分组，这次分析可以用来提出新假设。要判断两组的效果是否真的不同，得直接比较两组的效果。单凭一组显著、另一组不显著，推不出这样的结论。</div>
+<div class="term-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/17599075/" target="_blank" rel="noopener noreferrer">Primer · The Fallacy of Subgroup Analysis</a></div>
+<div class="term-credit">术语编校 · Codex<button id="a14" type="button" class="cite" aria-haspopup="dialog" data-entry="14" aria-label="ACT 注释 14，事后亚组分析" title="术语编校 · 事后亚组分析">14</button></div>
+</div>
+</details>
 <p>在这两种情形里，AI 都可以忠实地回答我提出的每一个问题。<strong>两份研究相差的，可能仅仅是我在哪一次回答之后满意地停了下来。</strong></p>
 <h3>需求</h3>
 <p>如果检验便宜到随手就能做，我当然愿意在投稿前查清楚这篇文章有什么毛病。在书房里承认上午的想法错了，下午换个办法试，我付得起这个代价。</p>
@@ -178,13 +206,17 @@
 <p>回到那篇假想的论文，我希望他翻开最初的研究方案，就能读到我在实验前写下的这句话。</p>
 <p><strong>如果双方拿到同样的资料，按事先约定的标准在新的一批人身上再比一次，INTRE 没能显示出预测优势，我就收回它在这项任务上比原有办法预测得更准的主张。</strong></p>
 <p>后来我想出了多么漂亮的新解释，他都可以把这一页翻给我看。<button type="button" class="cite" aria-haspopup="dialog" id="a11" data-entry="11" aria-label="ACT 注释 11，结语">11</button></p></div>
+
+<details id="versions" class="term-history"><summary>v0.3　·　写作分工与版本记录</summary>
+<div>2026-12-31　正文补入“数据泄漏”，增补“同等信息下的预测增益”、“事后亚组分析”旁注（ACT 12–14）。术语修订由 Codex 拟写，作者选定整稿并授权发布。本次按 <a href="../standards/act/v1.3.1/#s3-4">ACT 1.3.1</a> 记录，原有归属及确认范围不变。</div>
+</details>
 <nav class="pair" aria-label="顺序阅读"><a href="falsifiability.html"><small>← 上一篇</small>可证伪性的必要</a><a href="curiosity.html"><small>下一篇 →</small>好奇与天真</a></nav>
 <div class="research-sources"><h2 id="refs">文献依据</h2>
 <p id="ref1"><strong>[1] IET</strong>　INTRE《证据与标注标准》06-S-03，IET v3.0，文档信息、§1.1、§6.2–6.4。 <a href="#cite1">返回</a></p></div>
 <nav class="series-end"><a data-collection href="./#contents">← 文章列表</a><a href="#main-content">回到开头 ↑</a></nav>
 </article></div></div></main>
     <dialog id="act-note" aria-labelledby="subject"><button class="close" aria-label="关闭注释">×</button><div id="key" class="eyebrow"></div><h3 id="subject"></h3><p id="origin"></p><details id="more"><summary>查看依据与核验记录</summary><p id="reason"></p><div class="ref"></div><p class="notice" id="writing"></p><p id="extra"></p><small id="decision"></small></details><p><a href="../standards/act/v1.3.1/#s3-4">现行 ACT v1.3.1 §3.4 · 怎样读注释</a> · <a href="../standards/#corrections">提出归属疑问</a></p><small>本篇原注仍按原版本理解。</small></dialog>
-<script id="records" type="application/json">[{"key":"ACT 1.3.1　/　06 · 03","label":"这篇文字怎样形成","brief":"确认性自述 · 正文 v0.2　作者参与讨论，AI 代拟全文。作者已分两次确认核心观点、总判断、关键表达和衍生例证，并同意本版其余常规表达。AI 按授权核对文字。假想实验仅供说明。","reason":"首发于 2026-12-21 20:29:29（北京时间）。当时按 ACT 1.2.3 经作者授权发布，保留各条已有的认可范围。下列补确认按实际先后记录。","verify":"AI 对照讨论、稿件和两次确认清单核对分工。","writing":"作者提出研究问题并参与推演，AI 整理成文，包括第一人称叙述。具体分工见文中圈号。","stance":"作者认可所列判断、适用条件和保留意见。","wording":"作者集中确认，AI 核对常规表达，未逐句签认。","edit":"2026-12-24　作者确认 16 项观点及总判断，不预判发现错误与维护错误的能力哪一方增长更快。","history":"2026-12-27　作者确认 5 项关键内容、10 组推演与例证，同意其余常规表达。两次回复仅有日期可核。两次补确认于 2026-12-27 20:44:14（北京时间）一并公开，正文未变。"},{"key":"ACT 1　·　可证伪性的未来","label":"两个问题","brief":"作者决定聚焦可证伪性，从 AI 拟句中选定这两个问题。经费取舍为假例。","scope":"a1","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者选定两个问题，并认可导读中研究经费取舍的假例。"},{"key":"ACT 2　·　可证伪性的未来","label":"常态与假设","brief":"作者提出关注个人利益和灰色地带，用时间尺度区分动机和能力的变化。AI 将这些条件写成假设。","scope":"a2","reason":"补确认日期　2026-12-24。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者确认常态范围、趋利避害与时间尺度假设。"},{"key":"ACT 3　·　可证伪性的未来","label":"贯穿全文的例子","brief":"量表与功能状态的比较沿用上篇提出的问题。两次比较、干扰与恢复实验及结果均为 AI 设计的假例。","scope":"a3","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可比较资料与研究方法的例子及恢复时间的检验设想。未报告实际实验。"},{"key":"ACT 4　·　可证伪性的未来","label":"研究贡献","brief":"作者提出导师与博士生、第一作者和并列第一作者的类比。AI 据此展开五种情形，讨论中确定用连续体来理解。","scope":"a4","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可按贡献区分角色，以及用谁提出关键问题来辨别贡献的五种示例。"},{"key":"ACT 5　·　可证伪性的未来","label":"供给与需求","brief":"作者提出从供给看复核能力，也强调需求会影响训练。双方获益及何时停止追问由 AI 推演。","scope":"a5","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可供需判断和选择性追问、纠错代价、竞争双方共同利益的推演。"},{"key":"ACT 6　·　可证伪性的未来","label":"检验能力","brief":"作者提出区分工具的存续和理论的存废。AI 以独立测量和不同预测说明适用条件。","scope":"a6","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可 AI 的潜在优势及限制，也认可用独立预测检验难以跟随的推导。"},{"key":"ACT 7　·　可证伪性的未来","label":"预检建议","brief":"作者提出类比 IET 设立机器预检。将这些原则用于预印本和期刊投稿，是本文讨论的建议。","scope":"a7","reason":"补确认日期　2026-12-24。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可将独立第三方预检和平台自动预检纳入常规流程的建议。"},{"key":"ACT 8　·　可证伪性的未来","label":"成本","brief":"作者提出三道预检的安排和低成本预期。成本估计只涉及初步机器检查，实际节省多少仍待测量。","scope":"a8","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可预检指出证据缺口的例子。初检与补做实验的成本有别。"},{"key":"ACT 9　·　可证伪性的未来","label":"激励","brief":"作者提出纠正自身错误的贡献也值得承认，并注意反复获益的风险。AI 补写评价与复核的条件。","scope":"a9","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可奖励纠错、分开评价最初尽责与后续贡献、保障独立复核条件及给予 AI 部分研究自主权。"},{"key":"ACT 10　·　可证伪性的未来","label":"检验预检","brief":"效果比较、衡量指标和失效条件由 AI 拟写，未作实测。","scope":"a10","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可检验制度本身的原则和比较关键遗漏与误报成本的方案。"},{"key":"ACT 11　·　可证伪性的未来","label":"结语","brief":"AI 根据讨论回顾作者对供需关系的澄清，并代拟结语。作者认可既想找错、也想听取支持理由的自我描述。收回预测优势主张的例子限于文中的假想实验。","scope":"a11","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可这段心理描述及假例中的条件性表态。未作现实实验承诺。"}]</script>
+<script id="records" type="application/json">[{"key":"ACT 1.3.1　/　06 · 03","label":"这篇文字怎样形成","brief":"确认性自述 · 原稿 v0.2　作者参与讨论，AI 代拟全文。作者已分两次确认核心观点、总判断、关键表达和衍生例证，并同意 v0.2 其余常规表达。AI 按授权核对文字。假想实验仅供说明。 术语编校见 ACT 12–14。术语修订由 Codex 拟写，作者选定整稿并授权发布。","reason":"首发于 2026-12-21 20:29:29（北京时间）。当时按 ACT 1.2.3 经作者授权发布，保留各条已有的认可范围。下列补确认按实际先后记录。","verify":"AI 对照讨论、稿件和两次确认清单核对分工。","writing":"作者提出研究问题并参与推演，AI 整理成文，包括第一人称叙述。具体分工见文中圈号。","stance":"作者认可所列判断、适用条件和保留意见。","wording":"作者集中确认，AI 核对常规表达，未逐句签认。本次术语修订由作者按整稿选定，未逐句签认。","edit":"2026-12-24　作者确认 16 项观点及总判断，不预判发现错误与维护错误的能力哪一方增长更快。","history":"2026-12-27　作者确认 5 项关键内容、10 组推演与例证，同意其余常规表达。两次回复仅有日期可核。两次补确认于 2026-12-27 20:44:14（北京时间）一并公开，正文未变。 2026-12-31　v0.3　正文补入“数据泄漏”，增补“同等信息下的预测增益”、“事后亚组分析”旁注（ACT 12–14）。按 ACT 1.3.1 记录。术语修订由 Codex 拟写，作者选定整稿并授权发布。"},{"key":"ACT 1　·　可证伪性的未来","label":"两个问题","brief":"作者决定聚焦可证伪性，从 AI 拟句中选定这两个问题。经费取舍为假例。","scope":"a1","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者选定两个问题，并认可导读中研究经费取舍的假例。"},{"key":"ACT 2　·　可证伪性的未来","label":"常态与假设","brief":"作者提出关注个人利益和灰色地带，用时间尺度区分动机和能力的变化。AI 将这些条件写成假设。","scope":"a2","reason":"补确认日期　2026-12-24。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者确认常态范围、趋利避害与时间尺度假设。"},{"key":"ACT 3　·　可证伪性的未来","label":"贯穿全文的例子","brief":"量表与功能状态的比较沿用上篇提出的问题。两次比较、干扰与恢复实验及结果均为 AI 设计的假例。","scope":"a3","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可比较资料与研究方法的例子及恢复时间的检验设想。未报告实际实验。"},{"key":"ACT 4　·　可证伪性的未来","label":"研究贡献","brief":"作者提出导师与博士生、第一作者和并列第一作者的类比。AI 据此展开五种情形，讨论中确定用连续体来理解。","scope":"a4","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可按贡献区分角色，以及用谁提出关键问题来辨别贡献的五种示例。"},{"key":"ACT 5　·　可证伪性的未来","label":"供给与需求","brief":"作者提出从供给看复核能力，也强调需求会影响训练。双方获益及何时停止追问由 AI 推演。","scope":"a5","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可供需判断和选择性追问、纠错代价、竞争双方共同利益的推演。"},{"key":"ACT 6　·　可证伪性的未来","label":"检验能力","brief":"作者提出区分工具的存续和理论的存废。AI 以独立测量和不同预测说明适用条件。","scope":"a6","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可 AI 的潜在优势及限制，也认可用独立预测检验难以跟随的推导。"},{"key":"ACT 7　·　可证伪性的未来","label":"预检建议","brief":"作者提出类比 IET 设立机器预检。将这些原则用于预印本和期刊投稿，是本文讨论的建议。","scope":"a7","reason":"补确认日期　2026-12-24。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可将独立第三方预检和平台自动预检纳入常规流程的建议。"},{"key":"ACT 8　·　可证伪性的未来","label":"成本","brief":"作者提出三道预检的安排和低成本预期。成本估计只涉及初步机器检查，实际节省多少仍待测量。","scope":"a8","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可预检指出证据缺口的例子。初检与补做实验的成本有别。"},{"key":"ACT 9　·　可证伪性的未来","label":"激励","brief":"作者提出纠正自身错误的贡献也值得承认，并注意反复获益的风险。AI 补写评价与复核的条件。","scope":"a9","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可奖励纠错、分开评价最初尽责与后续贡献、保障独立复核条件及给予 AI 部分研究自主权。"},{"key":"ACT 10　·　可证伪性的未来","label":"检验预检","brief":"效果比较、衡量指标和失效条件由 AI 拟写，未作实测。","scope":"a10","reason":"补确认日期　2026-12-24、2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可检验制度本身的原则和比较关键遗漏与误报成本的方案。"},{"key":"ACT 11　·　可证伪性的未来","label":"结语","brief":"AI 根据讨论回顾作者对供需关系的澄清，并代拟结语。作者认可既想找错、也想听取支持理由的自我描述。收回预测优势主张的例子限于文中的假想实验。","scope":"a11","reason":"补确认日期　2026-12-27。本次随全篇 ACT 说明于 2026-12-27 20:44:14（北京时间）同步公开，正文未变。","stance":"作者认可这段心理描述及假例中的条件性表态。未作现实实验承诺。"},{"key":"ACT 12　·　术语编校","label":"数据泄漏","brief":"Codex 在原有第二种假设中补入数据泄漏的名称。旁注把预测时拿不到的信息和双方拥有信息不等分开。","reason":"术语和资料供读者查考，不据此推定作者当年的阅读经历。","writing":"Codex 拟写正文中的补充文字和术语说明。","verify":"Codex 对照原稿、审读资料及作者选定的修订稿核对。","stance":"作者选定本次术语修订稿。原有观点与署名的确认范围不变。","wording":"Codex 拟写，作者按整稿选定并授权发布，未逐句签认。"},{"key":"ACT 13　·　术语编校","label":"同等信息下的预测增益","brief":"两次比较沿用原文的假例。Codex 在注中分开说明新增信息和更换方法各自的贡献。","reason":"术语和资料供读者查考，不据此推定作者当年的阅读经历。","writing":"Codex 拟写旁注并整理出处。","verify":"Codex 对照原稿、审读资料及作者选定的修订稿核对。","stance":"作者选定本次术语修订稿。原有观点与署名的确认范围不变。","wording":"Codex 拟写，作者按整稿选定并授权发布，未逐句签认。"},{"key":"ACT 14　·　术语编校","label":"事后亚组分析","brief":"Codex 补充事后分组的统计解释。原文的探索设想仍是假例。","reason":"术语和资料供读者查考，不据此推定作者当年的阅读经历。","writing":"Codex 拟写旁注并整理出处。","verify":"Codex 对照原稿、审读资料及作者选定的修订稿核对。","stance":"作者选定本次术语修订稿。原有观点与署名的确认范围不变。","wording":"Codex 拟写，作者按整稿选定并授权发布，未逐句签认。"}]</script>
     <footer class="site-footer">
         <div class="footer-brand">INTRE</div>
         <p class="footer-watermark">功能状态心理学 (FSP) · 开放知识入口</p>
@@ -195,7 +227,7 @@
             <a href="https://doi.org/10.5281/zenodo.18820091" target="_blank" rel="noopener noreferrer">REVER</a>
         </div>
         <div class="footer-meta">
-            <p>发布于 2026-12-21</p>
+            <p>首发 2026-12-21　·　v0.3　·　最近更新 2026-12-31</p>
         </div>
     </footer>
 
@@ -208,6 +240,6 @@ document.querySelector('.statement-list').addEventListener('click',function(e){
  if(e.target.closest('a'))document.querySelector('#statement-menu').open=false;
 });
 </script>    <script src="../shared/glossary-data.js?v=720a1eec" defer></script>
-    <script src="../shared/glossary-dock.js?v=2019c6a1" defer></script>
+    <script src="../shared/glossary-dock.js?v=bf0eb817" defer></script>
 </body>
 </html>

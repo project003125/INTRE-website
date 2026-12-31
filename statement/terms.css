@@ -1,0 +1,46 @@
+/* 自述正文中的术语与出处，沿用阅读主题和字号 */
+.principal-wrap article .term-note {
+  margin: -.36rem 0 1.18rem;
+  font: .91rem/1.8 var(--font-sans, sans-serif);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 7rem;
+}
+.principal-wrap .term-note > summary {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  padding: .26rem .3rem .26rem 0;
+  line-height: 1.65;
+  color: var(--link);
+  font-size: .88rem;
+}
+.term-note > summary::marker {font-size: .74em}
+.term-note > summary:hover, .term-note > summary:focus-visible {text-decoration: underline; text-underline-offset: .23em}
+.term-note .term-body {
+  margin-top: .35rem;
+  padding: .12rem 0 .12rem 1rem;
+  border-inline-start: 2px solid var(--border-subtle);
+}
+.term-note .term-en, .term-note .term-credit {color: var(--text-muted); font-size: .84rem}
+.term-note .term-en {margin-bottom: .24rem}
+.term-note .term-credit {margin-top: .55rem}
+.term-note .term-sources {margin-top: .58rem; font-size: .86rem}
+.term-note .term-sources a {display: block; color: var(--link); width: fit-content; text-decoration: underline; text-underline-offset: .2em; margin-top: .25rem}
+@media (max-width: 600px) {
+  .principal-wrap .term-note > summary {padding-block: .55rem}
+  .term-note .term-body {padding-inline-start: .78rem}
+  .term-note .term-sources a {padding-block: .2rem}
+}
+
+.principal-wrap article .term-history {
+  font: .86rem/1.85 var(--font-sans,sans-serif);
+  color: var(--text-muted);
+  margin: 2rem 0 1rem;
+  padding-block: .7rem;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 7rem;
+}
+.term-history > summary {color:var(--link);cursor:pointer;padding-block:.28rem}
+.term-history > div {margin-top:.6rem}
+.term-history a {color:var(--link);text-underline-offset:.17em}

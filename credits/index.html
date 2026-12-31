@@ -125,7 +125,19 @@
                             <td data-label="资源">脑解剖网格<br><span style="font-size:.85em;color:var(--ink-muted,#4E5C6B)"><a href="../3d-hero/assets/brain-anatomy.LICENSE.txt">Allen Human Reference Atlas 3D (2020)</a> · HuBMAP CCF</span></td>
                             <td data-label="版本">CCF v1.2</td>
                             <td class="lic" data-label="许可"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td>
-                            <td data-label="改动">Jim Gee 转换为 GLB，Amy Bernard 完成解剖映射。本站简化皮层、小脑和脑干网格，归一化坐标后用于 3D 体验，并渲染为首页的脑表面与网格对照图。</td>
+                            <td data-label="改动">Jim Gee 转换为 GLB，Amy Bernard 完成解剖映射。本站简化皮层、小脑和脑干网格，归一化坐标后用于 3D 体验，首页三维脑图谱沿用其中的小脑与脑干。</td>
+                        </tr>
+                        <tr id="brain-atlas">
+                            <td data-label="资源">大脑皮层<br><a href="https://www.mcgill.ca/bic/software/tools-data-analysis/anatomical-mri/atlases/colin-27">Colin 27</a> · <a href="https://github.com/fieldtrip/fieldtrip/tree/master/template/anatomy">FieldTrip</a></td>
+                            <td data-label="版本">MNI · 1998</td>
+                            <td class="lic" data-label="许可"><a href="../assets/psce-atlas/NOTICE.txt">MNI 许可与署名</a></td>
+                            <td data-label="改动">从 FieldTrip 提供的 FreeSurfer 双侧皮层网格提取形态，平滑、简化后重新计算光照。表面细纹为示意。</td>
+                        </tr>
+                        <tr>
+                            <td data-label="资源">白质纤维<br><a href="https://brain.labsolver.org/hcp_trk_atlas.html">HCP1065</a> · <a href="https://doi.org/10.1038/s41467-022-32595-4">Yeh, 2022</a></td>
+                            <td data-label="版本">群体平均纤维图谱</td>
+                            <td class="lic" data-label="许可"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br><a href="../assets/psce-atlas/NOTICE.txt">HCP 致谢与使用条款</a></td>
+                            <td data-label="改动">抽取 6,094 条轨迹，重采样后按束群着色。不同图谱按视觉比例叠合，光点仅作示意，不能据此推断个人神经活动。纤维图层及其渲染衍生图按相同许可提供。</td>
                         </tr>
                     </tbody>
                 </table>

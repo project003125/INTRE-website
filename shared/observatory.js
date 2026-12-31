@@ -5,6 +5,7 @@
 
   const figure = document.querySelector('.anatomy');
   if (!figure) return;
+  const orbitMode = figure.hasAttribute('data-brain-orbit');
   const panel = figure.querySelector('.specimen');
   const layers = [...panel.querySelectorAll('img')];
   const sources = layers.map(layer => layer.src);
@@ -38,8 +39,9 @@
   function compare() {
     figure.style.setProperty('--split', range.value + '%');
     figure.dispatchEvent(new CustomEvent('atlas:split'));
-    splitLabel.textContent = '表面 ' + range.value + '%  ·  网格 ' + (100 - range.value) + '%';
-    range.setAttribute('aria-valuetext', '表面 ' + range.value + '%，网格 ' + (100 - range.value) + '%');
+    const layer = orbitMode ? '纤维' : '网格';
+    splitLabel.textContent = '表面 ' + range.value + '%  ·  ' + layer + ' ' + (100 - range.value) + '%';
+    range.setAttribute('aria-valuetext', '表面 ' + range.value + '%，' + layer + ' ' + (100 - range.value) + '%');
   }
   function paintPair(index, pair) {
     layers.forEach((layer, i) => {
@@ -81,7 +83,7 @@
   }
   range.addEventListener('input', compare);
   compare();
-  controls.forEach((button, index) => {
+  if (!orbitMode) controls.forEach((button, index) => {
     button.addEventListener('click', () => select(index));
   });
 
@@ -116,7 +118,10 @@
     });
   }
 
-  select(0);
+  if (orbitMode) {
+    range.hidden = false;
+    figure.classList.add('ready');
+  } else select(0);
 
   // Separate the fixed sky from the moving current. Both are decorative.
   function drawSky(host) {

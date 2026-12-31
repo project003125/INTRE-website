@@ -1,6 +1,7 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!document.querySelector('.state-map')) drawSky(document.querySelector('.atlas'));
+  const atlas = document.querySelector('.atlas');
+  if (atlas) drawSky(atlas);
 
   const figure = document.querySelector('.anatomy');
   if (!figure) return;
@@ -131,6 +132,15 @@
     const beam = red ? '#ff4060' : '#379bff';
     const main = host.querySelector('.atlas-main');
 
+    const starsOnly = !!host.querySelector('.state-map');
+    function watchSize() {
+      paint();
+      if ('ResizeObserver' in window) new ResizeObserver(paint).observe(main);
+      else window.addEventListener('resize', paint);
+    }
+    // The carbon instrument owns its animation and pause control.
+    if (starsOnly) return watchSize();
+
     const river = canvas.cloneNode();
     const flow = river.getContext('2d');
     if (!flow) return;
@@ -214,6 +224,8 @@
         star(u*w,v*h,.25 + 1.3*rand()**9,(.22+.66*rand()) * (clear ? .27 : 1));
       }
 
+      if (starsOnly) return;
+
       // A family of tangent curves passes behind the two instruments.
       function point(t, offset) {
         const y = narrow
@@ -290,9 +302,7 @@
       };
       draw(time);
     }
-    paint();
+    watchSize();
     sync();
-    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(main);
-    else window.addEventListener('resize', paint);
   }
 })();

@@ -12,7 +12,7 @@
  let cortex, mask;
  const paths = [...scene.querySelectorAll('#links path')];
  const ports = paths.map(p => p.getAttribute('stroke'));
- let mode=0, selected=-1, split=205, ready=false, time=motion.matches?2.91:.62, seed, groups=[], stars=[],
+ let mode=0, selected=-1, split=205, ready=false, time=motion.matches?2.91:.62, seed, groups=[],
      ratio=1, zoom=false, sky, inner, skin, light;
 const beat=5.6;
 const clamp=n=>Math.min(1,Math.max(0,n));
@@ -35,8 +35,7 @@ function pad() {
  return c;
 }
 function cosmos(){
- seed=12389;stars=[];sky=pad();let c=sky;
- for(let i=0;i<320;i++){let x=rnd()*1000-38,y=rnd()*650-75,s=rnd(),a=(x<-55?.22:.39)*rnd();c.fillStyle=i%2?'#99caff':'#ddedff';c.globalAlpha=a;c.beginPath();c.arc(x,y,.25+.97*s**4,0,TAU);c.fill();c.globalAlpha=1;if(s>.962)stars.push([x,y,2+rnd()*6,rnd()*6,a])}
+ sky=pad();let c=sky;
  c.save();c.translate(250,250);c.strokeStyle='#598bb4';c.globalAlpha=.32;c.lineWidth=.75;c.beginPath();c.arc(0,0,251,0,TAU);c.stroke();c.beginPath();for(let i=0;i<100;i++){c.rotate(TAU/100);c.moveTo(256,0);c.lineTo(i%5?259:263,0)}c.stroke();c.restore()
 }
 
@@ -540,7 +539,6 @@ function paint(){
  c.clearRect(0,0,cv.width,cv.height);
  c.drawImage(sky.canvas,0,0);
  sceneTransform(c);
- for(let [x,y,r,ph,a] of stars)spark(c,x,y,r,blue,a*(.45+.25*Math.sin(time*.48+ph)));
  drawBrain(c);
  if (!viewer.open) playSignals(c);
  let fade=c.createLinearGradient(0,0,0,500);fade.addColorStop(0,'#a4dcff00');fade.addColorStop(.17,'#c1eaffce');fade.addColorStop(.84,'#caeaffce');fade.addColorStop(1,'#a4dcff00');c.fillStyle=fade;c.fillRect(split-.55,0,1.1,500);

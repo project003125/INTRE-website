@@ -49,7 +49,7 @@
 .atlas .anatomy button.plate-open:not([hidden],:hover,:focus-visible) {border-color:rgb(var(--beam) / .2)}
 .atlas .anatomy .compare-hint {font-size:13px;color:var(--mist)}
 .atlas .anatomy figcaption button {font-size:14px}
-.observatory[data-domain="carbon"] .atlas::after {
+.observatory[data-domain="carbon"] .atlas:not(:has(.atlas-sky))::after {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 13% 34%,#b0ceff55 .7px,transparent 1.2px) 0 0/159px 113px,
     radial-gradient(circle at 67% 81%,#76caff49 .65px,transparent 1.1px) 0 0/101px 89px,

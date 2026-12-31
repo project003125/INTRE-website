@@ -25,7 +25,7 @@
     const layer = plane.dataset.layer;
     if (mode === 'plan') {
       const image = new Image();
-      image.src = plane.querySelector('img').src.replace('.webp','-plan.webp');
+      image.src = plane.querySelector('img').src.replace('.svg','-plan.svg');
       figure.setAttribute('aria-busy','true');
       try {
         await image.decode();

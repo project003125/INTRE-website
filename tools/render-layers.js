@@ -1,15 +1,16 @@
-// Project one silicon surface in oblique or plan view. Canvas units are CSS pixels.
-// Offline only. Use renderLayer(1..3, false|true) in Chromium; save the returned WebP
-// as assets/silicon-r{level}[-plan].webp. Black is transparent in screen blending.
+// Regenerate all six silicon diagrams with node tools/render-layers.js.
+const fs=require('node:fs');
+const path=require('node:path');
 function renderLayer(level, plan) {
-  const canvas = document.createElement('canvas');
-  const scale = 2.5, w = plan ? 352 : 456, h = plan ? 352 : 240;
-  canvas.width = w*scale; canvas.height = h*scale;
-  const c = canvas.getContext('2d');
-  c.fillStyle='#000'; c.fillRect(0,0,canvas.width,canvas.height);
-  c.scale(scale,scale);
-  c.translate(w/2,h/2);
-  c.lineJoin = c.lineCap = 'round';
+  const w=plan?352:456,h=plan?352:240;
+  const num=x=>+x.toFixed(2);
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-w/2} ${-h/2} ${w} ${h}" stroke-linejoin="round" stroke-linecap="round">
+<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="black"/>
+<defs>
+<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="-130" y1="-92" x2="78" y2="101">
+<stop stop-color="#6f263b"/><stop offset=".32" stop-color="#270c1a"/><stop offset=".74" stop-color="#4a0a20"/><stop offset="1" stop-color="#a02243"/>
+</linearGradient>
+</defs>`;
   let seed = 152 * level;
   const rand = () => (seed = seed*16807%2147483647)/2147483647;
   const tau = Math.PI*2;
@@ -17,24 +18,21 @@ function renderLayer(level, plan) {
   const color = ['','#ff8055','#ff3257','#ff738f'][level];
   const lit = ['','#ffe4ab','#ffdee4','#ffe5f5'][level];
   function poly(points,ink,alpha,pen=0) {
-    c.beginPath();
-    for (const q of points) c.lineTo(...q);
-    c.globalAlpha = alpha;
-    if (pen) {
-      c.strokeStyle = ink; c.lineWidth=pen; c.stroke();
-    } else {
-      c.fillStyle = ink; c.fill();
-    }
+    const style=pen?`fill="none" stroke="${ink}" stroke-width="${num(pen)}"`:`fill="${ink}"`;
+    svg+=`<path ${style} opacity="${num(alpha)}" d="M${points.map(q=>q.map(num)).join(' ')}"/>`;
   }
   function line(a,b,ink,alpha,pen=.6) { poly([a,b],ink,alpha,pen); }
+  const gradients=new Set();
   function light([x,y],r,ink,a,ratio=1) {
-    c.save(); c.translate(x,y); c.scale(1,ratio);
-    const g=c.createRadialGradient(0,0,0,0,0,r);
-    g.addColorStop(0,ink); g.addColorStop(.32,ink+'77'); g.addColorStop(1,ink+'00');
-    c.fillStyle=g; c.globalAlpha=a; c.fillRect(-r,-r,2*r,2*r); c.restore();
+    const id='g'+ink.slice(1);
+    if(!gradients.has(id)){
+      gradients.add(id);
+      svg+=`<defs><radialGradient id="${id}"><stop stop-color="${ink}"/><stop offset=".32" stop-color="${ink}" stop-opacity=".47"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/></radialGradient></defs>`;
+    }
+    svg+=`<ellipse cx="${num(x)}" cy="${num(y)}" rx="${num(r)}" ry="${num(r*ratio)}" fill="url(#${id})" opacity="${num(a)}"/>`;
   }
   function dot([x,y],radius,ink,a=1) {
-    c.beginPath(); c.arc(x,y,radius,0,tau); c.fillStyle=ink; c.globalAlpha=a; c.fill();
+    svg+=`<circle cx="${num(x)}" cy="${num(y)}" r="${num(radius)}" fill="${ink}" opacity="${num(a)}"/>`;
   }
   function flare(p,r=1) {
     light(p,12*r,color,.9); light(p,5*r,lit,.86);
@@ -60,14 +58,9 @@ function renderLayer(level, plan) {
     poly(top,fill,.98);
     poly(top,color,.95,1.25); poly(top,lit,.9,.48);
   }
-  c.globalCompositeOperation='lighter';
   light([0,4],225,color,.14,plan?1:.49);
-  c.globalCompositeOperation='source-over';
-  const glass=c.createLinearGradient(-130,-92,78,101);
-  glass.addColorStop(0,'#6f263b');glass.addColorStop(.32,'#270c1a');
-  glass.addColorStop(.74,'#4a0a20');glass.addColorStop(1,'#a02243');
+  const glass='url(#glass)';
   slab(1,0,level===1?12:7,glass);
-  c.globalCompositeOperation='lighter';
   for(let i=-23;i<=23;i++) {
     const x=i/24;
     for(const flip of [true,false]) {
@@ -105,9 +98,7 @@ function renderLayer(level, plan) {
         if(rand()<.15)flare(bend,.72);
       }
     }
-    c.globalCompositeOperation='source-over';
     slab(.415,12,12,'#401322');slab(.355,17,5,'#220912');
-    c.globalCompositeOperation='lighter';
     for(let k=0;k<4;k++)poly(square(.346-.018*k,17),lit,.62,.65);
     for(let x=-6;x<6;x++)for(let y=-6;y<6;y++) {
       const at=(i,j)=>project(i*.043,j*.043,18);
@@ -165,5 +156,9 @@ function renderLayer(level, plan) {
     }
     light([0,plan?0:-25],150,color,.27,plan?1:.42);
   }
-  return canvas.toDataURL('image/webp',.89);
+  return svg+'</svg>';
+}
+for(const level of [1,2,3]) for(const plan of [false,true]){
+  const name='silicon-r'+level+(plan?'-plan':'')+'.svg';
+  fs.writeFileSync(path.join(__dirname,'../assets',name),renderLayer(level,plan));
 }

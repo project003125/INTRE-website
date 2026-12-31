@@ -16,7 +16,8 @@
 .atlas .anatomy .plate-stage .state-flow {inset:0;width:100%;height:100%}
 .atlas .anatomy .plate-stage .cut {left:clamp(16px,var(--split),calc(100% - 16px))}
 .atlas .anatomy .plate-stage .specimen {overflow:visible}
-.atlas .anatomy .flow-active img {opacity:0}
+.atlas .anatomy .flow-active .surface {opacity:.94}
+.atlas .anatomy .flow-active .triangles {opacity:.72}
 .atlas .anatomy .flow-active .cut {background:none}
 .atlas .anatomy .state-map {
   --port-size:18px;--engine-size:19px;

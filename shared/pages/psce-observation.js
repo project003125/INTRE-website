@@ -9,7 +9,7 @@
  const slider = panel.querySelector('input');
  const host = figure.closest('.atlas');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
- const pics = [];
+ let cortex, mask;
  const paths = [...scene.querySelectorAll('#links path')];
  const ports = paths.map(p => p.getAttribute('stroke'));
  let mode=0, selected=-1, split=205, ready=false, time=motion.matches?2.91:.62, seed, groups=[], stars=[],
@@ -45,7 +45,7 @@ function halo(c,x,y,r,col,a){
  c.fillStyle=g;c.globalAlpha=clamp(a);c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1
 }
 // Local 500 × 500 projection coordinates. Only the star field and PSCE use
-// the larger scene surface. Reuse these three buffers on every angle change.
+// the larger scene surface. Reuse these buffers on every angle change.
 function plane(old) {
  const size = Math.round(500 * ratio);
  const c = old || document.createElement('canvas').getContext('2d');
@@ -227,17 +227,15 @@ function prepare() {
  ];
  for(let side of [-1,1])grooves.forEach((p,i)=>bundle(p.map(([x,y])=>[250+side*x,y]),1,i%2?ice:teal,.8,3.2+(i%4)*.46,i*1.63,side));
  }
- // Composite the static fibre/skin texture only on asset or scale changes.
- // All moving layers use this same alpha silhouette, including at file://.
- const cortex=pics[mode*2], mesh=pics[mode*2+1];
+ // Keep the two SVGs in the DOM at native display resolution. Only the
+ // lighting is animated. Cache one silhouette instead of repainting vector
+ // paths for every frame of the moving light.
+ mask=plane(mask);
+ mask.drawImage(cortex,0,0,500,500);
  for (const c of [inner,skin]) {
   c.globalCompositeOperation='destination-in';
-  c.drawImage(cortex,0,0,500,500);
-  c.globalCompositeOperation='destination-over';
-  c.globalAlpha=c===inner ? .72 : .94;
-  c.drawImage(c===inner ? mesh : cortex,0,0,500,500);
+  c.drawImage(mask.canvas,0,0,500,500);
   c.globalCompositeOperation='source-over';
-  c.globalAlpha=1;
  }
 }
 
@@ -384,7 +382,7 @@ function drawBrain(c) {
   fx.restore();
  }
  fx.globalCompositeOperation='destination-in';
- fx.drawImage(pics[mode*2],0,0,500,500);
+ fx.drawImage(mask.canvas,0,0,500,500);
  fx.restore();
  c.save();
  c.globalCompositeOperation='lighter';
@@ -601,7 +599,9 @@ function paint(){
  function render(rebuild=false){
    if(!ready)return;
    // The dialog only displays the 500 × 500 specimen, not the PSCE chart.
-   const scale=Math.min(2,Math.max(.75,Math.ceil(panel.clientWidth*devicePixelRatio/125)/4));
+   // Bound only the animation buffers, never the SVG anatomy.
+   const pixels=panel.getBoundingClientRect().width*(devicePixelRatio||1);
+   const scale=Math.min(viewer.open?5:3,Math.max(1,Math.ceil(pixels/125)/4));
    if(scale!==ratio||zoom!==viewer.open||!sky){
      zoom=viewer.open;
      ratio=scale;
@@ -617,9 +617,9 @@ function paint(){
    if(ready)paint()
  }
  figure.addEventListener('atlas:projection',({detail})=>{
-   const rebuild=!ready||mode!==detail.index||pics[mode*2]!==detail.images[0];
+   const rebuild=!ready||mode!==detail.index||cortex!==detail.images[0];
    mode=detail.index;
-   pics[mode*2]=detail.images[0];pics[mode*2+1]=detail.images[1];
+   cortex=detail.images[0];
    split=Number(slider.value)*5;
    ready=true;
    render(rebuild);
@@ -655,7 +655,7 @@ function paint(){
    new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(host)
  }
  if('ResizeObserver' in window)new ResizeObserver(()=>render()).observe(cv);
- else window.addEventListener('resize',()=>render());
+ window.addEventListener('resize',()=>render());
  viewer.addEventListener('close',()=>requestAnimationFrame(()=>render()));
  sync()
 })();

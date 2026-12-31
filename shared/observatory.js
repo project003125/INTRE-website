@@ -20,25 +20,17 @@
   // Never mix angles or resolutions across the wipe. Cache decoded pairs and
   // discard failed promises so that a later selection can retry.
   const cache = new Map();
-  const best = new Map();
-  let request = 0, upgradeTimer;
-  function projection(index, width) {
-    const key = index + '/' + width;
-    if (cache.has(key)) return cache.get(key);
+  let request = 0;
+  function projection(index) {
+    if (cache.has(index)) return cache.get(index);
     const pair = Promise.all(sources.map(async source => {
       const image = new Image();
-      const suffix = width === 1440 ? '' : '-' + width;
-      if (width > 384) image.fetchPriority = 'low';
-      const version = width === 1440 && source.includes('cortex-') ? '?v=3' : '';
-      image.src = source.replace('0-384.webp', index + suffix + '.webp' + version);
+      image.src = source.replace('-0.svg', '-' + index + '.svg');
       await image.decode();
       return image;
-    })).then(images => {
-      if ((best.get(index)?.width || 0) < width) best.set(index, {width, images});
-      return best.get(index);
-    });
-    cache.set(key, pair);
-    pair.catch(() => cache.delete(key));
+    }));
+    cache.set(index, pair);
+    pair.catch(() => cache.delete(index));
     return pair;
   }
 
@@ -50,46 +42,33 @@
   }
   function paintPair(index, pair) {
     layers.forEach((layer, i) => {
-      if (layer.src !== pair.images[i].src) layer.src = pair.images[i].src;
+      if (layer.src !== pair[i].src) layer.src = pair[i].src;
     });
     layers[0].alt = label + ' · ' + controls[index].textContent;
     figure.dataset.view = index;
-    figure.dataset.resolution = pair.width;
-    figure.dispatchEvent(new CustomEvent('atlas:projection', {detail: {index, images: pair.images}}));
+    figure.dataset.resolution = 'vector';
+    figure.dispatchEvent(new CustomEvent('atlas:projection', {detail: {index, images: pair}}));
     range.hidden = false;
     figure.classList.add('ready');
     caption.textContent = original;
     caption.classList.remove('error');
     controls.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
   }
-  function sharpen(index, current) {
-    if (navigator.connection?.saveData || !figure.getClientRects().length) return;
-    const pixels = panel.clientWidth * devicePixelRatio;
-    const width = viewer?.open || pixels > 800 ? 1440 : 800;
-    if (best.get(index)?.width >= width) return;
-    projection(index, width).then(pair => {
-      if (current === request) paintPair(index, pair);
-    }).catch(() => { /* The complete preview remains usable offline. */ });
-  }
   async function select(index) {
     const current = ++request;
-    clearTimeout(upgradeTimer);
     const changing = Number(figure.dataset.view) !== index;
     figure.setAttribute('aria-busy', 'true');
     const waiting = setTimeout(() => {
       if (current === request) caption.textContent = '正在加载' + controls[index].textContent + '图…';
     }, 240);
     try {
-      const pair = best.get(index) || await projection(index, 384)
-        .catch(() => projection(index, 800))
-        .catch(() => projection(index, 1440));
+      const pair = await projection(index);
       if (request !== current) return;
       paintPair(index, pair);
       if (changing && !reduced.matches && panel.animate) {
         panel.getAnimations().forEach(animation => animation.cancel());
         panel.animate([{opacity:.8,scale:'.99'},{opacity:1,scale:'1'}], {duration:170,easing:'ease-out'});
       }
-      upgradeTimer = setTimeout(() => sharpen(index, current), 240);
     } catch {
       if (request !== current) return;
       caption.textContent = '视图加载失败，请重试';
@@ -103,14 +82,7 @@
   compare();
   controls.forEach((button, index) => {
     button.addEventListener('click', () => select(index));
-    if (index) projection(index, 384);
   });
-  window.addEventListener('resize', () => {
-    clearTimeout(upgradeTimer);
-    if (!figure.hasAttribute('aria-busy')) {
-      upgradeTimer = setTimeout(() => sharpen(Number(figure.dataset.view), request), 240);
-    }
-  }, {passive:true});
 
   // Move the live comparison into the dialog so angle, split and decoded
   // images stay identical. Keep the original caption's space while open.
@@ -127,7 +99,6 @@
       stage.append(panel);
       tools.append(controls[0].parentElement, caption);
       viewer.showModal();
-      sharpen(Number(figure.dataset.view), request);
     });
     viewer.querySelector('button').addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', event => {

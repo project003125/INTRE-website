@@ -64,16 +64,11 @@
     <link rel="stylesheet" href="shared/classic.css?v=6c20779b">
     <link rel="stylesheet" href="shared/observatory.css?v=157a9844">
     <link rel="stylesheet" href="shared/pages/carbon-edition.css?v=e1a5a624bd">
-    <link rel="preload" as="image" fetchpriority="high" href="assets/cortex-0-384.webp">
-    <link rel="preload" as="image" fetchpriority="high" href="assets/mesh-0-384.webp">
-    <!-- Each angle is a matched pair. Warm both alternates before the first touch. -->
-    <link rel="preload" as="image" href="assets/cortex-1-384.webp">
-    <link rel="preload" as="image" href="assets/mesh-1-384.webp">
-    <link rel="preload" as="image" href="assets/cortex-2-384.webp">
-    <link rel="preload" as="image" href="assets/mesh-2-384.webp">
-    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=a13c3e8907">
-    <script defer src="shared/pages/psce-observation.js?v=4315e091cd"></script>
-    <script defer src="shared/observatory.js?v=bc0e5f5908"></script>
+    <link rel="preload" as="image" fetchpriority="high" href="assets/cortex-0.svg">
+    <link rel="preload" as="image" fetchpriority="high" href="assets/mesh-0.svg">
+    <link rel="stylesheet" href="shared/pages/psce-observation.css?v=atlas-vector1">
+    <script defer src="shared/pages/psce-observation.js?v=atlas-vector1"></script>
+    <script defer src="shared/observatory.js?v=atlas-vector1"></script>
     <link rel="stylesheet" href="shared/pages/bookmark.css?v=e57ac66f">
     <link rel="stylesheet" href="shared/pages/mobile-reading.css?v=0966cfc3">
     <script defer src="shared/pages/mobile-reading.js?v=3c3e3069"></script>
@@ -125,9 +120,9 @@
         <figure class="atlas-figure anatomy" data-view="0" aria-label="语义、行为与神经观测汇入 PSCE 状态估计，脑模型仅作解剖参考。纤维与光流为示意，非实测神经通路。">
           <div class="port-scene">
             <div class="specimen">
+              <img class="surface" width="1440" height="1440" src="assets/cortex-0.svg" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
+              <img class="triangles" width="1440" height="1440" src="assets/mesh-0.svg" alt="" fetchpriority="high" decoding="async">
               <canvas aria-hidden="true" class="state-flow"></canvas>
-              <img class="surface" width="1440" height="1440" src="assets/cortex-0-384.webp" alt="脑解剖参考模型 · 侧视" fetchpriority="high">
-              <img class="triangles" width="1440" height="1440" src="assets/mesh-0-384.webp" alt="" fetchpriority="high" decoding="async">
               <input type="range" aria-label="左右拖动对照脑表面与纤维示意" min="0" max="100" value="41" hidden>
               <span class="cut" aria-hidden="true">
                 <svg viewBox="0 0 32 32"><path d="m12 12-4 4 4 4m8-8 4 4-4 4"/></svg>

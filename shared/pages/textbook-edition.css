@@ -23,7 +23,7 @@
   }
   .book-cover .book-width::after {
     right: -4%; width: 53%; aspect-ratio: 680/360;
-    background: url("../../assets/mesh-0-800.webp") center 15% / 40% auto no-repeat, var(--folio-art) center/contain no-repeat;
+    background: url("../../assets/mesh-0.svg") center 15% / 40% auto no-repeat, var(--folio-art) center/contain no-repeat;
     opacity: 1; mix-blend-mode:normal;
   }
   #main-content .book-count { font-size:var(--text-sm); font-weight:500; letter-spacing:.03em; color:#cee2fc; }

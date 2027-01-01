@@ -37,7 +37,7 @@ CARBON_ITEMS = [('pmfs', 'pmfs'), ('etfs', 'etfs'), ('psce', 'psce'), ('uplp', '
                 ('textbook', 'textbook'), ('compare', 'compare'), ('review', 'review'),
                 ('downloads', 'downloads'), ('glossary', 'glossary'), ('statement', 'statement')]
 SILICON_ITEMS = [('core', 'silicon/core'), ('aose', 'silicon/aose'), ('icce', 'silicon/icce'),
-                 ('isce', 'silicon/isce'), ('sipe', 'silicon/sipe'), ('engram', 'silicon/engram')]
+                 ('isce', 'silicon/isce'), ('sipe', 'silicon/sipe')]
 
 
 def pages():
@@ -47,7 +47,7 @@ def pages():
             if name.endswith('.html'):
                 full = os.path.join(dirpath, name)
                 rel = os.path.relpath(full, ROOT).replace(os.sep, '/')
-                if rel != 'silicon/icre/index.html':
+                if rel not in ('silicon/icre/index.html', 'silicon/engram/index.html'):
                     yield rel
 
 

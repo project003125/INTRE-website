@@ -1,4 +1,4 @@
-/* Silicon interiors. The six projects, twelve chapters and two essays share
+/* Silicon interiors. The five projects, twelve chapters and two essays share
    the paper grid. The project plates and chapter figures retain their controls. */
 @media screen {
   #main-content.study {
@@ -12,6 +12,16 @@
       radial-gradient(1px 1px at 68% 67%,#fea9bc80,transparent);
     --band:url("../../silicon/contours.svg?v=978f9fc1");
   }
+
+  @media (forced-colors: none) {
+    .study-overline b > span:has(+ img) {
+      position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+    }
+    .study-overline b > img {
+      display:block;width:auto;height:clamp(21px,2vw,27px);
+    }
+  }
+  #patrol :is([id],dt) {scroll-margin-top:110px}
 
   /* Project plates */
   .study .study-hero {

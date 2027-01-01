@@ -49,7 +49,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../../shared/pages/silicon-interior.css?v=6884df9d">
+<link rel="stylesheet" href="../../shared/pages/silicon-interior.css?v=d5119f61">
     <link rel="stylesheet" href="../../shared/pages/bookmark.css?v=e57ac66f">
     <link rel="stylesheet" href="../../shared/pages/mobile-reading.css?v=0966cfc3">
     <script defer src="../../shared/pages/mobile-reading.js?v=3c3e3069"></script>
@@ -67,7 +67,6 @@
             <a href="../icce/">ICCE</a>
             <a href="../isce/">ISCE</a>
             <a href="./" class="active">SIPE</a>
-            <a href="../engram/">ENGRAM</a>
         </div>
     </div>
 </nav>
@@ -76,7 +75,7 @@
   <header class="study-hero">
     <div class="study-shell">
       <div>
-        <div class="study-overline"><b>26 / SIPE</b> <span lang="en">Silicon probes</span></div>
+        <div class="study-overline"><b>26 / <span>SIPE</span><img hidden src="../../assets/sipe-white.svg?v=6b2e98a5" alt=""></b> <span lang="en">Silicon probes</span></div>
         <h1 class="study-title">硅基探针</h1>
         <p class="study-question">能从记录中分辨哪一步变了吗？</p>
         <p class="study-lead">两次复核都找回了漏写的姓名。一次多给了时间，另一次只改了检查顺序。硅基探针要检验，研究者能否在不知道答案的情况下，从记录中分清这两次改变。</p>
@@ -114,7 +113,8 @@
       <a href="#control-pane"><span>03</span>操作的边界</a>
       <a href="#judgement"><span>04</span>判读者也需要校准</a>
       <a href="#roadmap"><span>05</span>跨基质研究路线</a>
-      <a href="#limits"><span>06</span>研究边界</a>
+      <a href="#patrol"><span>06</span>边界巡检</a>
+      <a href="#limits"><span>07</span>研究边界</a>
     </nav>
     <div class="study-content">
       <section class="study-part" id="how-to-read" aria-labelledby="read-title">
@@ -136,7 +136,7 @@
           <div><dt>D · 调度</dt><dd>区分前台控制流 DSP-F 与后台自动化流 DSP-B。保留子任务次序、暂停、重试和恢复节点。</dd></div>
           <div><dt>S · 结构</dt><dd>分开记录规则 STR-R、连接 STR-C 与序列 STR-S。保留规则版本和工具依赖图，才能判断前后差异。</dd></div>
         </dl>
-        <div class="study-further"><a href="../engram/#what">观测记录从哪里来</a></div>
+        <div class="study-further"><a href="#what">边界巡检保留哪些记录</a></div>
       </section>
       <section class="study-part" id="control-pane" aria-labelledby="control-pane-title">
         <span class="study-num" aria-hidden="true">SIPE / 03</span>
@@ -171,8 +171,20 @@
         </dl>
         <div class="study-further"><a href="../#route">硅启碳继的研究路线</a></div>
       </section>
-      <section class="study-part" id="limits" aria-labelledby="title-limits">
+      <section class="study-part" id="patrol" aria-labelledby="title-patrol">
         <span class="study-num" aria-hidden="true">SIPE / 06</span>
+        <h2 id="title-patrol">边界巡检</h2>
+        <p>这个子课题研究一条记录能支持什么判断。例如，智能体停止调用工具，可能是额度耗尽，也可能是调度器主动暂停。只看最后一次调用，无法区分这两种情况。</p>
+        <dl>
+          <div id="branch"><dt id="title-branch">能看见什么，能改变什么？</dt><dd>先查接口是否记录了调用顺序、剩余额度和错误信息，再查系统是否允许暂停与恢复。收到暂停请求和实际停止执行，要分开记录。</dd></div>
+          <div id="what"><dt id="title-what">保留四种记录</dt><dd>流程定义说明观察范围和分类条件，监测流水记下时间、来源与环境版本，边界基线保存分类的适用条件与修订理由，样本总账把每个判断连回原始材料。</dd></div>
+          <div id="loop"><dt id="title-loop">何时重审边界？</dt><dd>日志缺项时，标明哪些判断尚无依据。材料充分时，先核对问题是否在已声明的解释范围内。若在范围内却无法归类，保留竞争解释，再复查分类条件。</dd></div>
+          <div id="supply"><dt id="title-supply">怎样设计对照？</dt><dd>在两组模拟任务中，分别让额度耗尽和调度器叫停工具。独立保存实际停止原因，再让判读者只看允许提供的记录，检验能否区分两组。若记录不足，可检查系统是否需要补记暂停来源与恢复条件。</dd></div>
+        </dl>
+        <div class="study-further"><a href="../core/#grammar">状态与操作语法</a><a href="../aose/#pass">执行记录示例</a></div>
+      </section>
+      <section class="study-part" id="limits" aria-labelledby="title-limits">
+        <span class="study-num" aria-hidden="true">SIPE / 07</span>
         <h2 id="title-limits">研究边界</h2>
         <p>交互示意只改变说明条件，不运行测试、不提供模型排名。硅基侧的观察不能代替人类研究证据。</p>
       </section>
@@ -180,8 +192,8 @@
   </div>
   <nav class="study-out" aria-label="延伸阅读">
     <div class="study-shell">
-      <a href="../engram/"><span class="study-code">相关研究</span><strong>巡检如何提供样本 ↗</strong></a>
-      <a href="../engram/"><span class="study-code">下一页</span><strong>边界巡检 →</strong></a>
+      <a href="../aose/"><span class="study-code">相关研究</span><strong>智能体怎样记录执行过程 ↗</strong></a>
+      <a href="../core/"><span class="study-code">下一页</span><strong>核心理论 →</strong></a>
     </div>
   </nav>
 </main>
@@ -202,7 +214,6 @@
       <a href="../icce/index.html">20 意识协同涌现</a>
       <a href="../isce/index.html">22 智能科学建构</a>
       <a href="../sipe/index.html">26 硅基探针</a>
-      <a href="../engram/index.html">14 边界巡检</a>
       <a href="../#topics">十八项研究议题</a>
       <a href="../#projects">工程布局与研究空缺</a>
     </div>
@@ -214,6 +225,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="../../shared/table-scroll.js?v=23702c25" defer></script>
     <script src="../../shared/glossary-data.js?v=720a1eec" defer></script>
-    <script src="../../shared/glossary-dock.js?v=bf0eb817" defer></script>
+    <script src="../../shared/glossary-dock.js?v=34722fd5" defer></script>
 </body>
 </html>

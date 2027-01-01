@@ -15,7 +15,7 @@
     <path transform="translate(40 0)" d="M0 100V0H12.3L75.5 78.6V0H88V100H75.5L13 23V100Z"/>
     <path transform="translate(149.5 0)" d="M0 0H93.5V12.2H0Z M42 19.6H54.6V100H42Z"/>
     <path transform="translate(264.5 0)" d="M0 100V0H46C61.7 0 71.8 10.7 71.8 24.9C71.8 39.7 64.8 47.1 50 51.7L46.5 52.85L78 100H63.7L34.35 56.7L12.7 63.5V100Z M12.7 12.15V51.3L50.3 38.9C57.3 36.65 60.85 32.25 60.85 25C60.85 17.45 55.8 12.15 47 12.15Z"/>
-    <path transform="translate(363 0)" d="M0 0H84.4V12.1H0Z M.5 43.5H77.4V55.4H.5Z M.5 87.8H85V100H.5Z"/>
+    <path transform="translate(363 0)" d="M0 0H85V12.1H0Z M0 43.5H68V55.4H0Z M0 87.8H85V100H0Z"/>
   </g>
 </g><path d="M76 83H524M76 78v10M524 78v10M76 217v7M88 217v7M76 220h12M340.5 172.49L406 151.9" fill="none" stroke="#ffd08a" stroke-width="1.4" /><circle cx="387.25" cy="129.9" r="24" fill="none" stroke="#ffd08a" stroke-width="1" /><circle cx="387.25" cy="129.9" r="12" fill="none" stroke="#ffd08a" stroke-width="1" /><circle cx="387.25" cy="129.9" r="2" fill="#ffd08a" /><text x="300" y="69" font-size="13" fill="#ffd08a" text-anchor="middle">448</text><text x="82" y="242" font-size="13" fill="#ffd08a" text-anchor="middle">12</text>
 </svg>

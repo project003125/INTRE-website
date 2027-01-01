@@ -463,20 +463,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="article">
     <meta property="og:url" content="{og_url}">
-    <meta property="og:image" content="{base_url}/assets/og-image.png?v=05a1dacc">
+    <meta property="og:image" content="{base_url}/assets/og-image.png?v=11b52800">
     <link rel="canonical" href="{canonical_url}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{og_title}">
     <meta name="twitter:description" content="{description}">
-    <link rel="stylesheet" href="../shared/fonts.css?v=cbc59a2c">
+    <link rel="stylesheet" href="../shared/fonts.css?v=667684a7">
     <link rel="stylesheet" href="textbook.css?{css_version}">
     <link rel="stylesheet" href="../shared/brand.css?{shared_version}">
     <link rel="stylesheet" href="../shared/components.css?{shared_version}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-    <link rel="icon" href="../assets/favicon-16.png?v=cffba59f" sizes="16x16" type="image/png">
-    <link rel="icon" href="../assets/favicon.png?v=2930fccf" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=9b4d1290">
+    <link rel="icon" href="../assets/favicon-16.png?v=fdbaa03a" sizes="16x16" type="image/png">
+    <link rel="icon" href="../assets/favicon.png?v=5861c1cb" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=614d53fd">
 </head>
 <body lang="zh">
 

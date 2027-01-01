@@ -27,6 +27,16 @@
   html[data-theme] body[data-domain] #main-content .instrument h1 {
     color:white;margin:0 0 14px;letter-spacing:.012em;padding:0;line-height:1.08;
   }
+  /* Keep the text heading for print, forced colors and screen readers. */
+  @media (forced-colors: none) {
+    .instrument .module-wordmark > span {
+      position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+    }
+    .instrument .module-wordmark > img {
+      display:inline-block;vertical-align:middle;
+      height:clamp(42px,4.5vw,56px);width:auto;max-width:100%;object-fit:contain;
+    }
+  }
   #main-content .instrument .mod-name {gap:8px 14px;margin-bottom:15px}
   html[data-theme] body[data-domain] #main-content .instrument .mod-name strong {color:white;font-size:clamp(18px,1.5vw,22px)}
   html[data-theme] body[data-domain] #main-content .instrument .mod-name em {

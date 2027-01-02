@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
 
   var CSS_V = 'b6b67738';
-  var INDEX_V = '3280f15f1128';
+  var INDEX_V = '7f61a788edee';
 
   var terms = window.INTRE_GLOSSARY || [];
   var index = null, indexLoading = false, indexFailed = false;

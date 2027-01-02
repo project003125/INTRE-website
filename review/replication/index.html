@@ -84,8 +84,8 @@
                 <output id="result" aria-live="polite"></output>
             </div>
             <noscript>在线复算需要 JavaScript。也可按下文手算或离线运行。</noscript>
-            <p><a href="dr2b.csv" download>下载匿名汇总 CSV ↓</a>　<a href="dr2b.js" download>下载复算脚本 JS ↓</a></p>
-            <p>把两个文件放在同一目录，用 Node.js 运行 <code>node dr2b.js</code> 即可离线核对两组结果。</p>
+            <p><a href="dr2b.csv.md" download>下载匿名汇总 · MD ↓</a>　<a href="dr2b.js.md" download>下载复算脚本 · MD ↓</a></p>
+            <p>将两份 Markdown 中的代码块分别保存为 <code>dr2b.csv</code> 和 <code>dr2b.js</code>，放在同一目录，用 Node.js 运行 <code>node dr2b.js</code> 即可离线核对两组结果。</p>
             <h3>为什么主卷过了，工作定义仍未转正？</h3>
             <p><b>主卷 R5（2026-09-20）。</b>1,065 题的 κ 为 0.704431，95% 置信区间为 [0.6796, 0.7285]。点估计达到 0.70，下界达到 0.65，但下界低于 0.70，点估计也未达到原内部规划线 0.75（未预注册）。报告中 38.2% 的重抽样结果低于 0.70。</p>
             <p>项目在看到前次 D-R2 结果后，将内部点估计门槛从 0.75 调至 0.70，在 D-R2b 开始前冻结了修订判据。这里同时列出两条线，方便读者判断改动的影响。</p>

@@ -440,7 +440,7 @@ function createOrbit(gl, buf, tracks){
        texture(volume,uv+dy*1.85).rgb+texture(volume,uv-dy*1.85).rgb)*.25;
      vec3 base=vec3(.012,.042,.097)+shade*vec3(.14,.18,.21);
      base+=vec3(.11,.30,.38)*(edge*(.39+.61*ao)+rim*.68);
-     shade=base+(1.-base)*(t*1.11+glow*.095);
+     shade=base+(1.-base)*(t*1.04+glow*.075);
    }
    ink=vec4(shade,1.);
   }`);
@@ -545,62 +545,102 @@ function createOrbit(gl, buf, tracks){
  }
  paintVessels();
 
+
+ // Each pair of vertices spans a camera-facing section of a thin cylinder.
+ // Tangents and distance stay in atlas space, even during manual rotation.
  const yarn=make(`
   layout(location=0) in vec3 pos;
   layout(location=1) in vec3 tangent;
-  layout(location=2) in vec3 colour;
-  layout(location=3) in vec3 info;
-  out vec3 thread;
+  layout(location=2) in vec4 info;
+  uniform float current;
+  out vec3 silk;
+  out vec3 section;
+  out vec2 wave;
   void main(){
    vec3 q=basis*pos;
-   vec3 T=normalize(basis*tangent);
-   float u=info.x;
-   float taper=smoothstep(0.,.098,min(u,1.-u));
-   float front=smoothstep(-.45,.52,q.z);
-   float pulse=fract(.125*seconds+info.z+1.-u*.78);
-   float flare=pow(1.-pulse,17.)*smoothstep(.0,.037,pulse);
-   float spec=pow(1.-abs(dot(T,normalize(vec3(-.25,.46,.84)))),4.);
-   // Local direction in model space stays fixed when the reader turns the brain.
-   vec3 d=abs(normalize(tangent));
-   vec3 rgb=d.x*d.x*vec3(1.,.08,.17)+d.z*d.z*vec3(.035,.91,.43)+d.y*d.y*vec3(.13,.32,1.);
-   vec3 hue=mix(rgb,colour,.12);
-   float light=(.28+.72*front)*(.66+.33*spec)*(.72+.26*info.y);
-   thread=(hue*light+vec3(.13,.19,.24)*flare)*(.27+.73*taper);
+   vec3 T=basis*tangent;
+   vec2 side=vec2(-T.y,T.x)*inversesqrt(max(dot(T.xy,T.xy),.001));
+   float edge=(gl_VertexID&1)==0?-1.:1.;
+   float taper=.23+.77*smoothstep(0.,.065,min(info.x,1.-info.x));
+   float front=smoothstep(-.4,.54,q.z);
+   vec3 d=tangent*tangent;
+   vec3 dye=d.x*vec3(1.,.065,.14)+d.z*vec3(.035,.94,.36)+d.y*vec3(.10,.30,1.);
+   vec3 key=normalize(vec3(-.42,.68,.62));
+   float spec=pow(max(0.,1.-pow(abs(dot(T,normalize(key+vec3(0,0,1)))),2.)),18.);
+   float sky=.77+.23*smoothstep(-.55,.5,q.y);
+   float value=(.17+.86*front)*(.51+.53*info.y)*sky;
+   silk=(sqrt(dye)*.18+.82*dye)*value+vec3(.12,.14,.19)*spec*value;
+   section=vec3(edge,dot(side,key.xy),front);
+   float radius=max(.52/scale,.61+.45*info.y)*taper;
    gl_Position=project(q);
+   if(current>.5){
+     radius=max(2.9/scale,4.3)*taper;
+     gl_Position.z-=.033;
+   }
+   gl_Position.xy+=side*edge*radius*(2./635.);
+   wave=vec2(info.z,info.w);
   }`,`
-   in vec3 thread;
+   in vec3 silk;
+   in vec3 section;
+   in vec2 wave;
+   uniform float current;
    out vec4 ink;
    void main(){
-    ink=vec4(thread,1.);
+    float x=section.x;
+    float arc=sqrt(max(0.,1.-x*x));
+    if(current<.5){
+     float k=max(0.,section.y*x+.62*arc);
+     float gloss=pow(max(0.,.88*arc+section.y*x*.45),10.);
+     ink=vec4(silk*(.31+.39*arc+.50*k)+vec3(.13,.15,.19)*gloss,1.);
+    }else{
+     // A purely illustrative white core with a cyan afterglow. Its phase
+     // advances in arc length, not in point count or screen coordinates.
+     float offset=fract(wave.y*19.13+seconds*(.24+.12*wave.y)-wave.x*.68+.20)-.20;
+     float head=exp(-offset*offset*2100.);
+     float tail=smoothstep(-.018,.012,offset)*exp(-max(offset,0.)*14.);
+     float radial=exp(-x*x*2.9);
+     vec3 energy=vec3(.21,.73,1.)*radial*(.65*head+.61*tail)
+                +vec3(.92,1.,1.)*exp(-x*x*24.)*(head+.55*tail);
+     ink=vec4(energy*(.34+.61*section.z),0.);
+    }
    }`);
-
- const tones=[[.19,.48,.96],[.055,1,.91],[.39,.44,1],[.09,.66,1],[.33,.67,.99],[.35,.76,1],[.24,.52,.94],[.31,.43,.87]];
- const power=[.73,1.31,.97,.89,.95,1.15,.71,.79];
+ const current=gl.getUniformLocation(yarn.program,'current');
  let n=0,total=0;
  for(let i=0;i<tracks.byteLength;){
   const k=tracks.getUint8(i);n++;total+=k;i+=3*k+5;
  }
- const paths=new Float32Array(total*12),idx=new Uint32Array(total+n);
+ const paths=new Float32Array(total*20),idx=new Uint32Array(total*2+n);
+ const sparks=[];
  let cursor=0,ix=0;
  for(let i=0;i<tracks.byteLength;){
-  const count=tracks.getUint8(i++),family=tracks.getUint8(i++);
+  const count=tracks.getUint8(i++);i++; // skip bundle ID
   let x=tracks.getInt16(i,true),y=tracks.getInt16(i+2,true),z=tracks.getInt16(i+4,true);i+=6;
-  const phase=next(),energy=(.18+next()**1.71*1.39)*power[family],pale=next()**6*.28;
+  const phase=next(),energy=next(),lit=next()<.026;
+  let distance=0;
   for(let j=0;j<count;j++){
    if(j){x+=tracks.getInt8(i++);y+=tracks.getInt8(i++);z+=tracks.getInt8(i++)}
-   const k=(cursor+j)*12;
+   const k=(cursor+j)*20;
    paths[k]=-x/32*.00915;paths[k+1]=(z/32-10.4)*.0094;paths[k+2]=(y/32+18.5)*.00878;
-   for(let a=0;a<3;a++)paths[k+6+a]=tones[family][a]*(1-pale)+pale;
-   paths[k+9]=j/(count-1);paths[k+10]=energy;paths[k+11]=phase;
-   idx[ix++]=cursor+j;
+   if(j)distance+=Math.hypot(paths[k]-paths[k-20],paths[k+1]-paths[k-19],paths[k+2]-paths[k-18]);
+   paths[k+6]=j/(count-1);paths[k+7]=energy;paths[k+8]=distance;paths[k+9]=phase;
+   const v=2*(cursor+j);
+   idx[ix++]=v;idx[ix++]=v+1;
+   if(lit)sparks.push(v,v+1);
   }
   for(let j=0;j<count;j++){
-   const k=(cursor+j)*12;
-   for(let a=0;a<3;a++)paths[k+3+a]=paths[k+a+(j<count-1?12:0)]-paths[k+a-(j?12:0)];
+   const k=(cursor+j)*20;
+   const a=j?k-20:k,b=j+1<count?k+20:k;
+   const dx=paths[b]-paths[a],dy=paths[b+1]-paths[a+1],dz=paths[b+2]-paths[a+2];
+   const len=Math.hypot(dx,dy,dz)||1;
+   paths[k+3]=dx/len;paths[k+4]=dy/len;paths[k+5]=dz/len;
+   paths.copyWithin(k+10,k,k+10);
   }
   cursor+=count;idx[ix++]=0xffffffff;
+  if(lit)sparks.push(0xffffffff);
  }
- buffer(paths,[3,3,3,3],idx);
+ const elements=new Uint32Array(idx.length+sparks.length);
+ elements.set(idx);elements.set(sparks,idx.length);
+ buffer(paths,[3,3,4],elements);
  const frame=gl.createFramebuffer(),resolve=gl.createFramebuffer(),colour=gl.createRenderbuffer();
  const depth=gl.createRenderbuffer();
  const tex=gl.createTexture();
@@ -638,7 +678,7 @@ function createOrbit(gl, buf, tracks){
    gl.uniformMatrix3fv(p.basis,false,basis);
    gl.uniform1f(p.cut,size*split/500);
    gl.uniform1f(p.seconds,t);
-   gl.uniform1f(p.scale,Math.max(.6,size/635));
+   gl.uniform1f(p.scale,size/635);
   }
   if(split<500){
    gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
@@ -646,7 +686,14 @@ function createOrbit(gl, buf, tracks){
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.disable(gl.BLEND);
    bind(yarn);
-   gl.drawElements(gl.LINE_STRIP,pointCount,gl.UNSIGNED_INT,0);
+   gl.uniform1f(current,0);
+   gl.drawElements(gl.TRIANGLE_STRIP,pointCount,gl.UNSIGNED_INT,0);
+   if(!motion.matches){
+    gl.uniform1f(current,1);
+    gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+    gl.drawElements(gl.TRIANGLE_STRIP,sparks.length,gl.UNSIGNED_INT,idx.byteLength);
+    gl.depthMask(true);gl.disable(gl.BLEND);
+   }
    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,resolve);
    gl.blitFramebuffer(0,0,size,size,0,0,size,size,gl.COLOR_BUFFER_BIT,gl.NEAREST)
   }
@@ -779,7 +826,7 @@ function createOrbit(gl, buf, tracks){
      draw3d=createOrbit(gl,...layers);
      if(!draw3d)return fallback();
      surface3d.tabIndex=0;
-     caption.textContent='拖动旋转 · 拖动白色手柄对照';
+     caption.textContent='拖动旋转 · 纤维光流为示意';
      markState();render();
      figure.classList.add('orbit-ready');
      sync()
@@ -814,7 +861,7 @@ function createOrbit(gl, buf, tracks){
    try {localStorage.setItem('intre-sky',stopped?'paused':'flow')} catch {}
    sync()
  });
- motion.addEventListener('change',()=>{turning=!motion.matches && !stopped;markState();sync()});
+ motion.addEventListener('change',()=>{turning=!motion.matches && !stopped;markState();paint();sync()});
  document.addEventListener('visibilitychange',sync);
  if('IntersectionObserver' in window){
    new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(host)

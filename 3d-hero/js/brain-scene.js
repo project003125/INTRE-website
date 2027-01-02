@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { buildFibers } from '../lib/dti/fibers.js';
+
 
 // Keep scene units independent of the plate and the device pixel ratio.
 // The illustrations use unlit, display-referred ink colours in custom shaders.
@@ -199,7 +199,7 @@ function lattice(plate) {
 
 // IV. Two passes on the Allen mesh: the etched shell sets the silhouette,
 // then model-space fibre tangents are mapped to the three legend colours.
-// The paths are procedural illustrations, not measured tractography.
+// HCP842 group tractography. Visual alignment only. See white-matter/NOTICE.txt.
 function relief(buffer, start, count, length) {
   const p=new Float32Array(buffer,start,3*count);
   const tri=new Uint32Array(buffer,start+p.byteLength,length);
@@ -277,17 +277,20 @@ async function anatomy(plate,lite) {
     group.add(new T.Mesh(g,surface));
     offset+=(3*nv+ni)*4;
   }
-  const samples=lite?27:46;
-  const paths=buildFibers(lite ? .115 : .235,1167,2.35,samples).fibers;
-  const pos=[], vector=[], marks=[], indices=[];
-  for(const {pts,tan,rand} of paths){
-    const start=pos.length/3;
-    for(let i=0;i<samples;i++) {
-      const j=i*3;
-      pos.push(pts[j]*.95,pts[j+1]*.92+.032,pts[j+2]*1.06);
-      vector.push(tan[j],tan[j+1],tan[j+2]);
-      marks.push(rand,i/(samples-1));
-      if(i>0)indices.push(start+i-1,start+i);
+  const tracks=await fetch(new URL('../../white-matter/hcp842.bin',import.meta.url));
+  if(!tracks.ok)throw Error('Tract atlas unavailable');
+  const raw=new Int16Array(await tracks.arrayBuffer());
+  const samples=42;
+  if(raw.length!==9540*samples*3)throw Error('Invalid tract data');
+  const pos=[],vector=[],marks=[],indices=[],rng=randomStream(842);
+  for(let n=0;n<raw.length;n+=samples*3*(lite?2:1)){
+    const start=pos.length/3,energy=rng();
+    for(let i=0;i<samples;i++){
+      const j=n+i*3,a=i?j-3:j,b=i+1<samples?j+3:j;
+      pos.push(raw[j]*.000046,raw[j+2]*.000046+.018,raw[j+1]*.000046);
+      vector.push(raw[b]-raw[a],raw[b+2]-raw[a+2],raw[b+1]-raw[a+1]);
+      marks.push(energy,i/(samples-1));
+      if(i)indices.push(start+i-1,start+i);
     }
   }
   const g=geometry(pos,{direction:[vector,3],mark:[marks,2]});
@@ -298,10 +301,11 @@ async function anatomy(plate,lite) {
     varying vec3 dye;
     varying float shade;
     void main(){
-      vec3 d=direction*direction;
-      dye=d.x*vec3(.98,.57,.60)+d.z*vec3(.39,.89,.79)+d.y*vec3(.53,.65,1.);
+      vec3 t=normalize(direction);vec3 d=t*t;
+      dye=d.x*vec3(1.,.13,.23)+d.z*vec3(.09,.95,.48)+d.y*vec3(.18,.37,1.);
       vec4 p=modelViewMatrix*vec4(position,1.);
-      shade=(.08+.35*mark.x)*(.30+.70*sin(mark.y*3.14159))*(1.+(p.z+4.)*.86);
+      shade=(.60+.38*mark.x)*(.52+.48*sin(mark.y*3.14159));
+      dye*=clamp(.76+(p.z+4.)*.72,.24,1.15);
       gl_Position=projectionMatrix*p;
     }`,`
     varying vec3 dye;
@@ -311,10 +315,11 @@ async function anatomy(plate,lite) {
       if(gl_FragCoord.x<seam+1.) discard;
       gl_FragColor=vec4(dye,shade);
     }`,{
-    transparent:true,depthTest:false,depthWrite:false,stencilWrite:true,
+    transparent:true,depthTest:true,depthWrite:true,stencilWrite:true,
     stencilRef:1,stencilFunc:T.EqualStencilFunc,stencilWriteMask:0
   });
   const fibers=new T.LineSegments(g,silk);
+  fibers.onBeforeRender=renderer=>renderer.clearDepth();
   fibers.renderOrder=2;
   group.add(fibers);
   plate.ready=true;

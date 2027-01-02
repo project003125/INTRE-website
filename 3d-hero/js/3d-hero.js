@@ -184,7 +184,7 @@ async function initScene() {
     return;
   }
   try {
-    const { createHeroScene } = await import('./brain-scene.js?v=03fac5fa');
+    const { createHeroScene } = await import('./brain-scene.js?v=8a3f73f7d9');
     sceneController = createHeroScene(document.querySelector('#scene'), {
       lite: params.has('lite'),
       reducedMotion,

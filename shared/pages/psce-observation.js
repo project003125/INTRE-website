@@ -438,9 +438,9 @@ function createOrbit(gl, buf, tracks){
      vec3 t=texture(volume,uv).rgb;
      vec3 glow=(texture(volume,uv+dx*1.85).rgb+texture(volume,uv-dx*1.85).rgb+
        texture(volume,uv+dy*1.85).rgb+texture(volume,uv-dy*1.85).rgb)*.25;
-     vec3 base=vec3(.012,.042,.097)+shade*vec3(.26,.325,.36);
+     vec3 base=vec3(.012,.042,.097)+shade*vec3(.14,.18,.21);
      base+=vec3(.11,.30,.38)*(edge*(.39+.61*ao)+rim*.68);
-     shade=base+(1.-base)*(t*.985+glow*.075);
+     shade=base+(1.-base)*(t*1.11+glow*.095);
    }
    ink=vec4(shade,1.);
   }`);
@@ -560,10 +560,12 @@ function createOrbit(gl, buf, tracks){
    float pulse=fract(.125*seconds+info.z+1.-u*.78);
    float flare=pow(1.-pulse,17.)*smoothstep(.0,.037,pulse);
    float spec=pow(1.-abs(dot(T,normalize(vec3(-.25,.46,.84)))),4.);
-   float light=(.76+.39*spec)*(.21+.79*front);
-   vec3 hue=mix(colour,vec3(.73,1.,1.),flare*.71);
-   float w=taper*info.y*(.08+.92*front)*light;
-   thread=hue*min(.92,w*(.161+.28*flare)*scale);
+   // Local direction in model space stays fixed when the reader turns the brain.
+   vec3 d=abs(normalize(tangent));
+   vec3 rgb=d.x*d.x*vec3(1.,.08,.17)+d.z*d.z*vec3(.035,.91,.43)+d.y*d.y*vec3(.13,.32,1.);
+   vec3 hue=mix(rgb,colour,.12);
+   float light=(.28+.72*front)*(.66+.33*spec)*(.72+.26*info.y);
+   thread=(hue*light+vec3(.13,.19,.24)*flare)*(.27+.73*taper);
    gl_Position=project(q);
   }`,`
    in vec3 thread;
@@ -600,6 +602,7 @@ function createOrbit(gl, buf, tracks){
  }
  buffer(paths,[3,3,3,3],idx);
  const frame=gl.createFramebuffer(),resolve=gl.createFramebuffer(),colour=gl.createRenderbuffer();
+ const depth=gl.createRenderbuffer();
  const tex=gl.createTexture();
  const samples=gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA8,gl.SAMPLES).find(n=>n<=4)||0;
  let prev=0;
@@ -608,6 +611,10 @@ function createOrbit(gl, buf, tracks){
   gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,gl.RGBA8,size,size);
   gl.bindFramebuffer(gl.FRAMEBUFFER,frame);
   gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,colour);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+  gl.renderbufferStorageMultisample(gl.RENDERBUFFER,samples,gl.DEPTH_COMPONENT24,size,size);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Fibre depth attachment unavailable');
   gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -634,10 +641,10 @@ function createOrbit(gl, buf, tracks){
    gl.uniform1f(p.scale,Math.max(.6,size/635));
   }
   if(split<500){
-   gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+   gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
    gl.bindFramebuffer(gl.FRAMEBUFFER,frame);
-   gl.clear(gl.COLOR_BUFFER_BIT);
-   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.disable(gl.BLEND);
    bind(yarn);
    gl.drawElements(gl.LINE_STRIP,pointCount,gl.UNSIGNED_INT,0);
    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,resolve);

@@ -200,7 +200,18 @@ html[data-theme="dark"] #main-content .question+.question mark.key-term {--ink-m
 #main-content #boundary h2{font-size:23px}
 #boundary ol,#boundary ul{padding-left:1.6em}
 #boundary li{scroll-margin-top:145px;padding:4px 7px}
-#main-content #boundary a{display:inline-block;padding:0 7px;font-weight:bold;font-size:18px}
+#main-content #boundary a[role="doc-backlink"]{display:inline-block;padding:0 7px;font-weight:bold;font-size:18px}
 #main-content :is(.note-ref a,#boundary li):target{outline:2px solid #b9823c;outline-offset:3px}
 #main-content #boundary li:target{background:#fdf3dc;color:#233e56}
 html[data-theme=dark] #main-content #boundary li:target{background:#293f55;color:#f3f7ff}
+
+#case .status-label{display:inline-block;vertical-align:middle;font:600 14px/1.7 var(--font-body);padding:1px 9px;margin:0 .75em 3px 0;border-radius:4px;color:#175548;background:#dcefe9}
+#case .status-label.plan{color:#764812;background:#faebcc}
+#case .status-label.inference{color:#1f4d7b;background:#dfebf8}
+html[data-theme=dark] #main-content #case .status-label{color:#bff3df;background:#17493f}
+html[data-theme=dark] #main-content #case .status-label.plan{color:#ffdc9a;background:#563b1a}
+html[data-theme=dark] #main-content #case .status-label.inference{color:#cae7ff;background:#204669}
+#main-content #boundary a[lang]{text-decoration:underline;text-underline-offset:3px}
+#main-content #economics .note-ref a{margin-left:3px}
+#main-content #economics td:first-child{min-width:9em}
+#main-content .scroll:has(.note-ref){scroll-margin-top:120px}

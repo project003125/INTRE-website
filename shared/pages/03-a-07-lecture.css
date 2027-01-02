@@ -470,3 +470,14 @@
 
 
 .reveal{opacity:1!important;transform:none!important}
+@media screen {
+footer a {color:#b0ddff;text-underline-offset:.2em}
+html[data-theme="dark"] :is(p,td) a {color:#a7d7ff;text-underline-offset:.2em}
+html[data-theme="light"] {--ember:#a64612}
+#topbar .tb-pct {color:#a9b9cd}
+}
+
+@media screen {
+html[data-theme=dark] .kicker .en{color:#acbfd6}
+html[data-theme=dark] .kicker b{color:#64788f;-webkit-text-stroke:0}
+}

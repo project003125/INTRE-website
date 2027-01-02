@@ -333,3 +333,7 @@ html[data-theme=dark] #main-content.es-page .es-row a.es-deep {background:#96cef
 #main-content.es-page details.encoding {margin:12px 0 0;padding:0;border:0}
 #main-content.es-page details.encoding>summary {display:flex;align-items:center;gap:10px;padding:10px 0;color:var(--blue);font-size:15px}
 #main-content.es-page details.encoding>summary:after {font-size:18px}
+
+@media screen {
+html[data-theme=dark] #main-content.es-page .es-row a[data-op]:not(.es-deep){color:#fff}
+}

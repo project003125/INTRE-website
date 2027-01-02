@@ -21,6 +21,16 @@
         <link rel="stylesheet" href="/INTRE-website/shared/pages/404-local.css">
     <link rel="stylesheet" href="/INTRE-website/shared/folio.css?v=8a36af88">
     <link rel="stylesheet" href="/INTRE-website/shared/pages/library-edition.css?v=ec4aab56">
+<script>
+(function(){
+ function sync(){
+  try{document.documentElement.dataset.theme=localStorage.getItem('intre-paper')==='dim'?'dark':'light'}catch(e){}
+ }
+ sync();
+ addEventListener('storage',e=>{if(!e.key||e.key==='intre-paper')sync()});
+ addEventListener('pageshow',sync);
+})();
+</script>
 </head>
 <body data-edition="missing">
     <main class="nf-main">
@@ -51,6 +61,6 @@
 <noscript data-intre-gate-noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#1F4880;color:#fff;text-align:center;padding:6px 10px;font-size:12px;z-index:9998;">本项目处于早期建构阶段，内容持续修订中；未启用 JavaScript 时门禁不可用，浏览即表示已知悉</div></noscript>
     <script src="/INTRE-website/shared/table-scroll.js?v=23702c25" defer></script>
     <script src="/INTRE-website/shared/glossary-data.js?v=720a1eec" defer></script>
-    <script src="/INTRE-website/shared/glossary-dock.js?v=f6ea46811c75" defer></script>
+    <script src="/INTRE-website/shared/glossary-dock.js?v=d90102dd91e7" defer></script>
 </body>
 </html>

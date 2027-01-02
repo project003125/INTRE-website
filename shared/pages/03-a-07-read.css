@@ -289,3 +289,11 @@ html[data-theme=dark] .masthead .mast-top{font-size:14px}
 
 .rail .toc a.active :is(.toc-n,.toc-t), html[data-theme=dark] .rail .toc .toc-item a.active .toc-t { color:inherit; font-weight:700 }
 .rail .toc-sub a.active { font-weight:700 }
+
+@media screen {
+html[data-theme="dark"] :is(.paper p,footer.tail) a {color:#a7d7ff;text-underline-offset:.2em}
+}
+
+@media screen {
+html[data-theme=dark] .act-num{opacity:.64}
+}

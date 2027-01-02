@@ -365,15 +365,15 @@ function createOrbit(gl, buf, tracks){
   layout(location=0) in vec3 pos;
   layout(location=1) in vec3 normal;
   layout(location=2) in vec3 bent;
-  layout(location=3) in vec3 tissue;
+  layout(location=3) in vec2 tissue;
   out vec3 n,local,b;
-  out vec3 soft;
+  out vec2 soft;
   void main(){
    n=basis*normal;b=basis*bent;soft=tissue;local=pos;
    gl_Position=project(basis*pos);
   }`,`
   in vec3 n,local,b;
-  in vec3 soft;
+  in vec2 soft;
   uniform sampler2D volume,pial;
   uniform sampler3D noiseTex;
   uniform vec2 pixels;
@@ -432,40 +432,6 @@ function createOrbit(gl, buf, tracks){
    float flank=texture(pial,uv+vec2(.00072,.00121)).r-texture(pial,uv-vec2(.00072,.00121)).r;
    float amount=(.18+scatter*.82)*(1.-smoothstep(.2,.6,soft.y))*smoothstep(.07,.29,abs(local.x));
    shade+=.61*amount*(vec3(.13,.19,.23)*flank*(.3+amp)-shade*cap*.33+vec3(.0,.042,.089)*cap);
-   if(gl_FragCoord.x<=cut){
-     // Cool skylight, warm diffuse return and a thin, wet surface highlight.
-     // All variation follows the mesh rather than the screen.
-     float gyrus=smoothstep(-.42,.62,soft.z);
-     float valley=1.-smoothstep(-.57,.12,soft.z);
-     float sky=sqrt(ao);
-     float openAir=mix(sky,ao,.24)*(1.-.20*valley);
-     vec3 tissueN=normalize(N+basis*(.097*wash+.128*fine+.182*micro));
-     vec3 key=normalize(vec3(-.52,.77,.59));
-     vec3 halfV=normalize(key+V);
-     float wrapped=sat((dot(tissueN,key)+.38)/1.38);
-     float skylight=sat(dot(b,key)*1.40+.12*sky);
-     float diffuse=(.15+.59*wrapped+.26*skylight)*openAir;
-     float ridge=.77+.21*gyrus+.035*P.z;
-     float lightness=sat(diffuse*ridge+.042*ao);
-     float mottling=.57*wash.y+.31*fine.x+.12*micro.z;
-     vec3 tissue=mix(vec3(.34,.25,.275),vec3(.77,.525,.41),lightness);
-     tissue+=vec3(.27,.21,.18)*mottling+vec3(.067,.012,.015)*wash.z;
-     vec3 body=vec3(.023,.025,.054)+tissue*(.055+.87*pow(lightness,.78));
-     body+=vec3(.18,.073,.056)*pow(ao,.42)*(.96-.57*wrapped)*(1.-.29*valley);
-     body+=vec3(.061,.12,.193)*openAir*(.44+.56*sat(P.y+.37));
-     float film=sat(dot(tissueN,halfV));
-     float glisten=pow(film,127.)*(.19+.28*fine.y)+.054*pow(film,19.);
-     float fresnel=pow(1.-sat(abs(tissueN.z)),3.);
-     float reflected=pow(sat(dot(tissueN,normalize(sideL+V))),41.);
-     body+=vec3(.85,.94,1.)*glisten*ao;
-     body+=vec3(.25,.55,.96)*(.63*rim+.44*fresnel*sky+.22*reflected*ao);
-     body+=vec3(.085,.13,.19)*kick*sky;
-     body*=shadow+crests;
-     float vessel=cap*amount;
-     body=mix(body,body*vec3(.84,.49,.55),.74*vessel);
-     body+=vec3(.15,.135,.14)*flank*amount*(.38+lightness);
-     shade=body-.80*max(vec3(0.),body-.88);
-   }
    if(gl_FragCoord.x>cut){
      vec2 uv=gl_FragCoord.xy*pixels;
      vec2 dx=vec2(pixels.x,0.),dy=vec2(0.,pixels.y);
@@ -479,16 +445,16 @@ function createOrbit(gl, buf, tracks){
    ink=vec4(shade,1.);
   }`);
  const nv=buf.getUint32(0,true),ni=buf.getUint32(4,true),cere=buf.getUint32(8,true),stem=buf.getUint32(12,true);
- const verts=new Float32Array(nv*12),ind=new Uint32Array(ni);
+ const verts=new Float32Array(nv*11),ind=new Uint32Array(ni);
  for(let i=0;i<nv;i++){
   const k=16+i*13;
   for(let j=0;j<3;j++){
-   verts[i*12+j]=buf.getInt16(k+j*2,true)/31000;
-   verts[i*12+3+j]=buf.getInt8(k+6+j)/127;
-   verts[i*12+6+j]=buf.getInt8(k+10+j)/127;
+   verts[i*11+j]=buf.getInt16(k+j*2,true)/31000;
+   verts[i*11+3+j]=buf.getInt8(k+6+j)/127;
+   verts[i*11+6+j]=buf.getInt8(k+10+j)/127;
   }
-  verts[i*12+9]=buf.getUint8(k+9)/255;
-  verts[i*12+10]=i<cere?0:i<stem?1:2;
+  verts[i*11+9]=buf.getUint8(k+9)/255;
+  verts[i*11+10]=i<cere?0:i<stem?1:2;
  }
  let k0=16+nv*13,base=0;
  for(let j=0;j<ni;j++){
@@ -498,27 +464,7 @@ function createOrbit(gl, buf, tracks){
   ind[j]=base;
  }
  if(k0!==buf.byteLength)throw Error('Mesh index data mismatch');
- // Signed bend from neighbours on the same surface. Never bridge opposing
- // banks of a sulcus. Positions and anatomical normals remain unchanged.
- const bend=new Float32Array(nv),weight=new Float32Array(nv);
- for(let j=0;j<ni;j+=3){
-  for(let k=0;k<3;k++){
-   const i=ind[j+k],a=12*i,b=12*ind[j+(k+1)%3];
-   const x=verts[a]-verts[b],y=verts[a+1]-verts[b+1],z=verts[a+2]-verts[b+2];
-   bend[i]+=x*verts[a+3]+y*verts[a+4]+z*verts[a+5];
-   weight[i]+=x*x+y*y+z*z;
-  }
- }
- for(let i=0;i<nv;i++)bend[i]=Math.tanh(.084*bend[i]/Math.max(weight[i],1e-8));
- weight.fill(0);
- for(let j=0;j<ni;j+=3){
-  const a=ind[j],b=ind[j+1],c=ind[j+2],mean=(bend[a]+bend[b]+bend[c])/3;
-  for(let k=j;k<j+3;k++){
-   const i=ind[k];verts[12*i+11]+=mean;weight[i]++;
-  }
- }
- for(let i=0;i<nv;i++)verts[12*i+11]/=Math.max(1,weight[i]);
- buffer(verts,[3,3,3,3],ind);
+ buffer(verts,[3,3,3,2],ind);
  let seed=5737;
  function next(){seed=seed*16807%2147483647;return seed/2147483647}
  const noise=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_3D,noise);

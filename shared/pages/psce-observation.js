@@ -319,10 +319,10 @@ function paint(){
    if(!sliding && (next===0||next===500))rememberCut();
    if(next!==split)resumeAfter=performance.now()+2500;
    split=next;
-   panel.classList.toggle('edgeview',split===0||split===500);
-   inspect.setAttribute('aria-pressed',String(split===0));
-   inspect.title=split===0?'恢复皮层与纤维对照':'查看完整脑内纤维';
-   inspect.textContent=split===0?'对照':'纤维';
+   const edge=split===0||split===500;
+   panel.classList.toggle('edgeview',edge);
+   inspect.title=edge?'恢复上次的皮层与纤维比例':'查看完整脑内纤维';
+   inspect.textContent=edge?'对照':'纤维';
    if(ready)paint()
  }
  figure.addEventListener('atlas:split',moveCut);
@@ -735,7 +735,7 @@ function createOrbit(gl, buf, tracks){
    slider.dispatchEvent(new Event('input'))
  }
  inspect.addEventListener('click',()=>{
-   setCut(split===0?savedCut:0)
+   setCut(split===0||split===500?savedCut:0)
  });
  function markState(){
    spin.setAttribute('aria-pressed',turning);
@@ -748,7 +748,11 @@ function createOrbit(gl, buf, tracks){
  function switchOrbit(){
    turning=!turning;resumeAfter=0;markState();sync()
  }
- reset.addEventListener('click',restore);
+ reset.addEventListener('click',()=>{
+   setCut(Number(slider.defaultValue));
+   rememberCut();
+   restore()
+ });
  spin.addEventListener('click',switchOrbit);
  function moveOrbit(dx,dy){
    yaw+=dx;pitch=Math.max(-1.48,Math.min(1.52,pitch+dy));
@@ -783,23 +787,31 @@ function createOrbit(gl, buf, tracks){
    if(!e.isPrimary||e.button!==0||drag||sliding)return;
    rememberCut();
    const box=panel.getBoundingClientRect();
-   sliding={id:e.pointerId,left:box.left,width:box.width,at:e.clientX-box.left,fraction:split/500,manual:!!draw3d};
+   const handle=panel.querySelector('.cut svg').getBoundingClientRect();
+   const offset=e.clientX-handle.left-handle.width/2;
+   const onGrip=Math.abs(offset)<=22&&Math.abs(e.clientY-handle.top-handle.height/2)<=25;
+   sliding={id:e.pointerId,left:box.left,width:box.width,
+     start:e.clientX,offset,manual:!!draw3d||onGrip};
    // The fallback uses a full-width native range. In 3D only the handle takes the pointer.
    if(!sliding.manual)return;
    e.preventDefault();
    slider.setPointerCapture(e.pointerId);
    slider.focus({preventScroll:true})
  });
- slider.addEventListener('pointermove',e=>{
+ function moveSlide(e){
    if(!sliding?.manual||sliding.id!==e.pointerId)return;
-   const {left,width,at,fraction}=sliding;
-   const dx=e.clientX-left-at;
-   // The enlarged view insets the handle near the edges. Preserve the grab
-   // point while still allowing the pointer to reach 0 and 100 inside the box.
-   const change=dx<0?dx*fraction/Math.max(1,at):dx*(1-fraction)/Math.max(1,width-at);
-   const value=Math.round(100*clamp(fraction+change));
+   const {left,width,start,offset}=sliding;
+   if(!sliding.moved && Math.abs(e.clientX-start)<2)return;
+   sliding.moved=true;
+   // The grip is inset at the ends. Track its centre on the actual image,
+   // not a shortened range that changes on every new drag.
+   const x=e.clientX-left;
+   const fraction=x<=0?0:x>=width?1:clamp((x-offset)/width);
+   const value=Math.round(100*fraction);
    if(value!==Number(slider.value))setCut(value)
- });
+ }
+ slider.addEventListener('pointermove',moveSlide);
+ slider.addEventListener('pointerup',moveSlide);
  function endSlide(e){
    if(sliding?.id!==e.pointerId)return;
    sliding=null;resumeAfter=performance.now()+2500
@@ -807,12 +819,12 @@ function createOrbit(gl, buf, tracks){
  slider.addEventListener('lostpointercapture',endSlide);
  window.addEventListener('pointerup',endSlide);
  window.addEventListener('pointercancel',endSlide);
- window.addEventListener('blur',()=>{
+ function cancelGestures(){
    if(drag)endDrag({pointerId:drag.id});
    if(sliding)endSlide({pointerId:sliding.id})
- });
-
-
+ }
+ viewer.addEventListener('close',cancelGestures);
+ window.addEventListener('blur',cancelGestures);
  function fallback(){
    draw3d=null;drag=null;sliding=null;
    surface3d.classList.remove('moving');

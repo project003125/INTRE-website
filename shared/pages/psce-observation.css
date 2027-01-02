@@ -129,7 +129,7 @@
 
 /* The chart stays in place when the specimen moves into its larger dialog. */
 .atlas .anatomy .brain-orbit,
-.atlas .anatomy:not(.orbit-ready) :is([data-rotate],[data-profile]) {display:none}
+.atlas .anatomy:not(.orbit-ready) [data-rotate] {display:none}
 .atlas .anatomy .specimen img {opacity:1;filter:none}
 .atlas .anatomy [role=group] button {white-space:nowrap}
 .atlas .anatomy .specimen .cut svg {
@@ -154,7 +154,8 @@
    width:44px;height:50px;left:var(--split);top:50%;transform:translate(-50%,-50%);
    touch-action:none;z-index:3
  }
- .atlas .anatomy.orbit-ready .plate-stage input {left:clamp(16px,var(--split),calc(100% - 16px))}
+ .atlas .anatomy.orbit-ready .specimen input,
+ .atlas .anatomy .specimen .cut {left:clamp(18px,var(--split),calc(100% - 18px))}
  .atlas .anatomy.orbit-ready input::-webkit-slider-thumb {width:100%;height:100%}
 }
 @media(max-width:600px){

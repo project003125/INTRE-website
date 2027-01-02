@@ -1,7 +1,7 @@
-/* 全站检索浮窗 · 全站共享组件（2026-12-01）
-   自注入 DOM / CSS：页面只需引 glossary-data.js + 本文件；
-   索引 shared/search-index.js 由 tools/build-search-index.py 生成，首次检索时懒加载。
-   收起态整枚可拖；展开态标题条 / 面板空白可拖（移动端仅标题条，避免抢滚动）。 */
+
+
+
+
 (function () {
   var self = document.currentScript;
   if (!self) return;
@@ -9,7 +9,7 @@
   var root = base.replace(/shared\/$/, '');            // …/INTRE-website/
 
   var CSS_V = 'b6b67738';
-  var INDEX_V = '33ecb84a';                            // 与 tools/build-search-index.py 的输出同期
+  var INDEX_V = '4d1ac12f1a77';
 
   var terms = window.INTRE_GLOSSARY || [];
   var index = null, indexLoading = false, indexFailed = false;

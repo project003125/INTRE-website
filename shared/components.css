@@ -548,7 +548,7 @@ tbody tr:hover {
   z-index: 1;
 }
 
-/* 15 号扫尾批：提示仅在表格实际横向溢出时出现（.is-scrollable 由 nav-toggle.js 标注），
+/* 提示仅在表格实际横向溢出时出现（.is-scrollable 由 nav-toggle.js 标注），
    不溢出的表格不再显示假提示；锚点改左侧＝滚动起点处可见 */
 @media (max-width: 768px) {
   .table-responsive.is-scrollable::after,
@@ -919,7 +919,7 @@ hr {
   flex-direction: column;
 }
 
-/* 15 号移动端扫尾批：grid 子项默认 min-width:auto，会被长 ASCII 串
+/* grid 子项默认 min-width:auto，会被长 ASCII 串
    （如 PSCE 页动力学公式）撑到视口之外且 .table-responsive 随之失效；
    允许收缩后文本按空格自然换行。 */
 .grid-2 > *,
@@ -2640,13 +2640,13 @@ main .section-label::before {
   }
 }
 
-/* ============================================================
-   夜间模式（2026-11-01）
-   原则：品牌色（Navy 蓝／Amber 琥珀／通道大地色／表格头蓝底白字）
-        一律不动；只把白色/浅灰承载面压暗，文字与描边取同族降饱和值。
-   开关：2026-11-29 主理令——日夜切换整体取消，只留夜间模式。
-        html[data-theme="dark"] 恒设（各页 <head> 内联预置），不再有切换按钮与旧键迁移。
-   ============================================================ */
+
+
+
+
+
+
+
 
 /* 夜间令牌本体在 shared/brand.css（原语反相＋语义层），本段只做组件接入。 */
 

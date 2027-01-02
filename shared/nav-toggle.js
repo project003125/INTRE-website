@@ -7,13 +7,13 @@
 // 默认日间；用户点选后写入 localStorage（intre-theme）覆盖默认值。
 // ------------------------------------------------------------------
 // ------------------------------------------------------------------
-// 站点主题（2026-11-29 主理令）：只保留夜间模式；日夜切换开关整体取消。
+
 // 开关位 html[data-theme="dark"] 恒设，不再注入 .theme-toggle，也不再读 localStorage 旧值
 // （旧值若为 light 会把站点拉回浅色，故一律不读）。
 // ------------------------------------------------------------------
 (function() {
     'use strict';
-    // 2026-12-01 主理令：碳基域改米白纸面（蓝骨架），硅基域仍锁夜间。
+
     // 两域共用本脚本，故按 body[data-domain] 分派主题位；无标记的旧页仍落夜间。
     var _d = document.body ? document.body.getAttribute('data-domain') : null;
     document.documentElement.setAttribute('data-theme', _d === 'carbon' ? 'light' : 'dark');

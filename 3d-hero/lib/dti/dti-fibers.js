@@ -1,21 +1,21 @@
-/**
- * dti-fibers.js — 3D-HERO RCT4 神经层 Line2 纤维束系统
- *
- * 将 rct4-lab S4 方案集成到主项目：
- * - Line2 宽线 + DEC 顶点色 + 双材质（NormalBlending 解剖束 + AdditiveBlending 放射丝）
- * - 电流扫描波直接写入 LineMaterial fragment shader（无需 bloom）
- * - 坐标系变换：lab (x=LR, y=UD, z=BF) → main (X=BF, Y=UD, Z=LR)
- *
- * 用法：
- *   const system = createDTIFibers({ density: 2.0 });
- *   brainMesh.add(system.group);
- *   // 每帧：
- *   system.update(time, currentFlow);
- *   // 滚动控制透明度：
- *   system.setOpacity(opacity);
- *   // 窗口缩放：
- *   system.setResolution(w, h);
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import * as THREE from 'three';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';

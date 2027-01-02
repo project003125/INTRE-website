@@ -240,3 +240,7 @@ INTRE 通过该次项目逻辑审查：其推导链以"框架性公理 + 显式�
 - Newton, I. (1687). *Philosophiæ naturalis principia mathematica*. Joseph Streater.
 - von Neumann, J. (1932). *Mathematische Grundlagen der Quantenmechanik*. Springer.
 - Wegener, A. (1912). Die Entstehung der Kontinente. *Geologische Rundschau*, 3(4), 276–292.
+
+---
+
+**来源与整理**　[INTRE 项目校核资料](https://project003125.github.io/INTRE-website/review/) · 官网阅读版 · 2027-01-02。本篇沿用文首列明的原稿版本、日期与审查范围。AI 协助整理，公开整理不增加独立验证或逐句签认。项目原创文字按 CC0 1.0 释出，引用材料权利归原作者。

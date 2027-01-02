@@ -119,3 +119,7 @@
 - Lakatos, I. (1970). Falsification and the methodology of scientific research programmes. In *Criticism and the Growth of Knowledge*.
 - INTRE 核心预测清单 v4.1.0 (2026). 05-M-02.
 - INTRE 系统预测与验证路线图 v4.4.0 (2026). 05-M-03.
+
+---
+
+**来源与整理**　[INTRE 项目校核资料](https://project003125.github.io/INTRE-website/review/) · 官网阅读版 · 2027-01-02。本篇沿用文首列明的原稿版本、日期与审查范围。AI 协助整理，公开整理不增加独立验证或逐句签认。项目原创文字按 CC0 1.0 释出，引用材料权利归原作者。

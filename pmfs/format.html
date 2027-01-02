@@ -152,7 +152,7 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
                     <tr><td>操作只写全词</td><td><code>GATE</code>／<code>MODULATE</code>／<code>ALIGN</code>／<code>RELINK</code></td><td>单字母 G／M／A／R 已分别指派给模块、论证、报告与资源，缩写将与之冲突</td></tr>
                     <tr><td>没记录就省略</td><td>操作取自过闸记录，无记录整段不写</td><td>操作属判断结论，不能由文本解析生成</td></tr>
                     <tr><td>极性跟坐标走</td><td>坐标不带方向时，串也不写 <code>↑</code>／<code>↓</code>；两边必须同尺</td><td>展示串为派生件，其信息量不得超过转写对象</td></tr>
-                    <tr><td>串不进 YAML</td><td>只写正文一行，供人读</td><td>frontmatter 属被扫描的登记面，写入后即形成需同步维护的外部引用</td></tr>
+                    <tr><td>串不进 YAML</td><td>只写正文一行，供人读</td><td>系统会把文件头中的标识当作外部引用，展示串变化时就得同步修改引用</td></tr>
                 </tbody>
             </table>
         </div>
@@ -180,8 +180,8 @@ envsite   := S-P        # 环境位：不带操作、不带极性</div>
                 <thead><tr><th>段</th><th>判什么</th><th>记录里写</th></tr></thead>
                 <tbody>
                     <tr><td>A・采集</td><td>来源可回溯、流派覆盖、变体存在</td><td>来源件数与版本、流派清单、变体清单</td></tr>
-                    <tr><td>B・形式化</td><td>坐标完整、签名合规、七段齐备</td><td>编译席位数与逐席意见</td></tr>
-                    <tr><td>C・验证</td><td>多重共识（四个独立评审 ＋ 一位主理）</td><td>各席结论、异议与处置</td></tr>
+                    <tr><td>B・形式化</td><td>坐标完整、签名合规、七段齐备</td><td>参与编译的评审数量与各自意见</td></tr>
+                    <tr><td>C・验证</td><td>多重共识（四个独立评审 ＋ 一位负责人）</td><td>各方结论、异议与处理结果</td></tr>
                 </tbody>
             </table>
         </div>

@@ -329,6 +329,35 @@ function paint(){
 // Colin 27, Allen and HCP1065 (Yeh 2022). Sources, licenses and changes
 // are included in assets/psce-atlas/NOTICE.txt. Both fallback images use
 // the same camera as the first frame of the live comparison.
+function decodeMesh(buf){
+ const nv=buf.getUint32(0,true),ni=buf.getUint32(4,true),cere=buf.getUint32(8,true),stem=buf.getUint32(12,true);
+ const verts=new Float32Array(nv*11),ind=new Uint32Array(ni);
+ for(let i=0;i<nv;i++){
+  const k=16+i*13;
+  for(let j=0;j<3;j++){
+   verts[i*11+j]=buf.getInt16(k+j*2,true)/31000;
+   verts[i*11+3+j]=buf.getInt8(k+6+j)/127;
+   verts[i*11+6+j]=buf.getInt8(k+10+j)/127;
+  }
+  verts[i*11+9]=buf.getUint8(k+9)/255;
+  verts[i*11+10]=i<cere?0:i<stem?1:2;
+ }
+ let k0=16+nv*13,base=0;
+ for(let j=0;j<ni;j++){
+  let octet,step=0,v=0;
+  do {octet=buf.getUint8(k0++);v|=(octet&127)<<step;step+=7} while(octet&128);
+  base+=(v>>>1)^-(v&1);
+  ind[j]=base;
+ }
+ if(k0!==buf.byteLength)throw Error('Mesh index data mismatch');
+ return {verts,ind,ni};
+}
+function viewBasis(angle,tilt){
+  const cy=cos(angle),sy=sin(angle),ce=cos(tilt),se=sin(tilt);
+  const cc=cos(.129),sn=sin(.129);
+  const basis=[cy,-se*sy,ce*sy,sy*sn,ce*cc+se*cy*sn,se*cc-ce*cy*sn,-sy*cc,ce*sn-se*cy*cc,se*sn+ce*cy*cc];
+ return basis;
+}
 function createOrbit(gl, buf, tracks){
  const surface=surface3d;
  const header=`#version 300 es
@@ -444,26 +473,7 @@ function createOrbit(gl, buf, tracks){
    }
    ink=vec4(shade,1.);
   }`);
- const nv=buf.getUint32(0,true),ni=buf.getUint32(4,true),cere=buf.getUint32(8,true),stem=buf.getUint32(12,true);
- const verts=new Float32Array(nv*11),ind=new Uint32Array(ni);
- for(let i=0;i<nv;i++){
-  const k=16+i*13;
-  for(let j=0;j<3;j++){
-   verts[i*11+j]=buf.getInt16(k+j*2,true)/31000;
-   verts[i*11+3+j]=buf.getInt8(k+6+j)/127;
-   verts[i*11+6+j]=buf.getInt8(k+10+j)/127;
-  }
-  verts[i*11+9]=buf.getUint8(k+9)/255;
-  verts[i*11+10]=i<cere?0:i<stem?1:2;
- }
- let k0=16+nv*13,base=0;
- for(let j=0;j<ni;j++){
-  let octet,step=0,v=0;
-  do {octet=buf.getUint8(k0++);v|=(octet&127)<<step;step+=7} while(octet&128);
-  base+=(v>>>1)^-(v&1);
-  ind[j]=base;
- }
- if(k0!==buf.byteLength)throw Error('Mesh index data mismatch');
+ const {verts,ind,ni}=decodeMesh(buf);
  buffer(verts,[3,3,3,2],ind);
  let seed=5737;
  function next(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -667,9 +677,7 @@ function createOrbit(gl, buf, tracks){
  }
  const pointCount=idx.length;
  function paintAngle(angle,tilt,t){
-  const cy=cos(angle),sy=sin(angle),ce=cos(tilt),se=sin(tilt);
-  const cc=cos(.129),sn=sin(.129);
-  const basis=[cy,-se*sy,ce*sy,sy*sn,ce*cc+se*cy*sn,se*cc-ce*cy*sn,-sy*cc,ce*sn-se*cy*cc,se*sn+ce*cy*cc];
+  const basis=viewBasis(angle,tilt);
   const size=surface.width;
   if(size!==prev)resizeLayer(size);
   gl.viewport(0,0,size,size);
@@ -813,28 +821,160 @@ function createOrbit(gl, buf, tracks){
    caption.textContent='拖动对照皮层与纤维';
    sync()
  }
- async function startModel(){
-   try{
-     const gl=surface3d.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:true,powerPreference:'low-power'});
-     if(!gl)return fallback();
-     const layers=await Promise.all(['assets/psce-atlas/cortex.bin?v=074662b90b','assets/psce-atlas/tracts.bin?v=c689f37ef6'].map(async url=>{
-       const response=await fetch(url);
-       if(!response.ok)throw Error('Atlas layer unavailable');
-       return new DataView(await response.arrayBuffer())
-     }));
-     if(gl.isContextLost())return;
-     draw3d=createOrbit(gl,...layers);
-     if(!draw3d)return fallback();
-     surface3d.tabIndex=0;
-     caption.textContent='拖动旋转 · 纤维光流为示意';
-     markState();render();
-     figure.classList.add('orbit-ready');
-     sync()
-   }catch(error){fallback()}
- }
- surface3d.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
- surface3d.addEventListener('webglcontextrestored',startModel);
 
+ // Software renderer for WebGL-disabled browsers. Use the same atlas and
+ // orientation as the GPU pipeline, with a bounded pixel budget.
+ function softwareOrbit(buf,tracks){
+   const {verts,ind}=decodeMesh(buf);
+   const layer=document.createElement('canvas');
+   layer.className='brain-orbit';
+   layer.setAttribute('aria-hidden','true');
+   layer.style.pointerEvents='none';
+   const out=layer.getContext('2d');
+   const size=layer.width=layer.height=512,mid=size/2,scale=size*.54;
+   const frame=out.createImageData(size,size),rgb=frame.data;
+   const zbuf=new Float32Array(size*size),points=new Float32Array(verts.length/11*4);
+   const lines=[],lights=[];
+   for(let i=0,n=0;i<tracks.byteLength;n++){
+     const count=tracks.getUint8(i++);i++;
+     let x=tracks.getInt16(i,true),y=tracks.getInt16(i+2,true),z=tracks.getInt16(i+4,true);i+=6;
+     const path=new Float32Array(count*3);
+     for(let j=0;j<count;j++){
+       if(j){x+=tracks.getInt8(i++);y+=tracks.getInt8(i++);z+=tracks.getInt8(i++)}
+       path[3*j]=-x/32*.00915;path[3*j+1]=(z/32-10.4)*.0094;path[3*j+2]=(y/32+18.5)*.00878;
+     }
+     if(n%3===0)lines.push(path);
+     if(n%57===0)lights.push(path);
+   }
+   let oldYaw,oldPitch,oldCut;
+   function raster(m,cut){
+     rgb.fill(0);zbuf.fill(-2);
+     for(let i=0,k=0;i<verts.length;i+=11,k+=4){
+       const x=verts[i],y=verts[i+1],z=verts[i+2],a=verts[i+3],b=verts[i+4],c=verts[i+5];
+       points[k]=mid+scale*(x*m[0]+y*m[3]+z*m[6]);
+       points[k+1]=mid-scale*(x*m[1]+y*m[4]+z*m[7]);
+       points[k+2]=x*m[2]+y*m[5]+z*m[8];
+       const nx=a*m[0]+b*m[3]+c*m[6],ny=a*m[1]+b*m[4]+c*m[7],nz=a*m[2]+b*m[5]+c*m[8];
+       const ao=Math.sqrt(verts[i+9]),diff=Math.max(0,.21-.5*nx+.66*ny+.34*nz);
+       points[k+3]=(.22+.68*diff+.33*(1-Math.abs(nz))**3)*ao;
+     }
+     for(let j=0;j<ind.length;j+=3){
+       const a=ind[j]*4,b=ind[j+1]*4,c=ind[j+2]*4;
+       const x=points[a],y=points[a+1],u=points[b]-x,v=points[b+1]-y,w=points[c]-x,h=points[c+1]-y;
+       const det=u*h-v*w;
+       if(det>=-.00001)continue;
+       const x0=Math.max(0,Math.ceil(x+Math.min(0,u,w))),x1=Math.min(size-1,x+Math.max(0,u,w));
+       const y0=Math.max(0,Math.ceil(y+Math.min(0,v,h))),y1=Math.min(size-1,y+Math.max(0,v,h));
+       for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){
+         const t=((px-x)*h-(py-y)*w)/det,r=((py-y)*u-(px-x)*v)/det,l=1-t-r;
+         if(t<0||r<0||l<0)continue;
+         const p=py*size+px,z=l*points[a+2]+t*points[b+2]+r*points[c+2];
+         if(z<=zbuf[p])continue;
+         zbuf[p]=z;
+         const d=(l*points[a+3]+t*points[b+3]+r*points[c+3])*(px<cut?1:.27);
+         rgb[4*p]=4+55*d;rgb[4*p+1]=11+138*d;rgb[4*p+2]=26+238*d;rgb[4*p+3]=255;
+       }
+     }
+     if(cut>=size)return;
+     zbuf.fill(-2);
+     for(const path of lines){
+       let x0,y0,z0;
+       for(let i=0;i<path.length;i+=3){
+         const x=path[i],y=path[i+1],z=path[i+2];
+         const X=mid+scale*(x*m[0]+y*m[3]+z*m[6]),Y=mid-scale*(x*m[1]+y*m[4]+z*m[7]),Z=x*m[2]+y*m[5]+z*m[8];
+         if(i&&Math.max(X,x0)>=cut){
+           const steps=Math.ceil(Math.max(Math.abs(X-x0),Math.abs(Y-y0)));
+           const a=Math.abs(x-path[i-3]),b=Math.abs(y-path[i-2]),c=Math.abs(z-path[i-1]);
+           const gain=165*(.57+.73*Z)/(Math.hypot(a,b,c)||1);
+           for(let k=0;k<steps;k++){
+             const f=k/steps,px=Math.round(x0+f*(X-x0)),py=Math.round(y0+f*(Y-y0)),p=py*size+px;
+             const depth=z0+f*(Z-z0);
+             if(px<cut||px>=size||py<0||py>=size||!rgb[p*4+3]||depth<=zbuf[p])continue;
+             zbuf[p]=depth;rgb[p*4]=18+a*gain;rgb[p*4+1]=29+(.91*c+.18*b)*gain;rgb[p*4+2]=50+(.96*b+.33*c)*gain;
+           }
+         }
+         x0=X;y0=Y;z0=Z;
+       }
+     }
+   }
+   function draw(angle,tilt,t){
+     const m=viewBasis(angle,tilt),cut=Math.round(split*size/500);
+     if(angle!==oldYaw||tilt!==oldPitch||cut!==oldCut){
+       raster(m,cut);oldYaw=angle;oldPitch=tilt;oldCut=cut;
+     }
+     out.putImageData(frame,0,0);
+     if(motion.matches||cut>=size)return;
+     out.save();out.beginPath();out.rect(cut,0,size-cut,size);out.clip();
+     out.globalCompositeOperation='source-atop';out.lineCap='round';
+     for(let i=0;i<lights.length;i++){
+       const p=lights[i],n=p.length/3-1,head=((t*.34+i*.618034)%1)*1.3-.1;
+       let lastX,lastY;
+       for(let k=0;k<=8;k++){
+         const u=(head-.012*k)*n;
+         if(u<0||u>=n)continue;
+         const j=Math.floor(u)*3,f=u-Math.floor(u);
+         const x=p[j]*(1-f)+p[j+3]*f,y=p[j+1]*(1-f)+p[j+4]*f,z=p[j+2]*(1-f)+p[j+5]*f;
+         const X=mid+scale*(x*m[0]+y*m[3]+z*m[6]),Y=mid-scale*(x*m[1]+y*m[4]+z*m[7]);
+         if(lastX!==undefined&&x*m[2]+y*m[5]+z*m[8]>-.07){
+           out.beginPath();out.moveTo(lastX,lastY);out.lineTo(X,Y);
+           out.globalAlpha=(1-k/9)*.45;out.lineWidth=4;out.strokeStyle='#36caff';out.stroke();
+           out.globalAlpha=1-k/9;out.lineWidth=1.6;out.strokeStyle='#efffff';out.stroke();
+         }
+         lastX=X;lastY=Y;
+       }
+     }
+     out.restore();
+   }
+   surface3d.after(layer);
+   return draw;
+ }
+ let layers,software=false,loading=false;
+ async function readLayer(url,size){
+   for(let attempt=0;attempt<3;attempt++){
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000+attempt*15000);
+     try{
+       const response=await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default',priority:'high'});
+       if(!response.ok)throw Error('Atlas unavailable');
+       const data=await response.arrayBuffer();
+       if(data.byteLength!==size)throw Error('Incomplete atlas');
+       return new DataView(data);
+     }catch(error){if(attempt===2)throw error}
+     finally{clearTimeout(timer)}
+   }
+ }
+ function activate(draw){
+   draw3d=draw;surface3d.tabIndex=0;
+   caption.textContent='拖动旋转 · 纤维光流为示意';
+   markState();render();figure.classList.add('orbit-ready');sync();
+ }
+ function useSoftware(){
+   if(!layers||software)return;
+   software=true;
+   surface3d.style.opacity='0';
+   activate(softwareOrbit(...layers));
+ }
+ async function startModel(){
+   if(loading||draw3d)return;
+   loading=true;
+   caption.textContent='正在载入三维脑图谱…';
+   try{
+     layers=await Promise.all([
+       readLayer('assets/psce-atlas/cortex.bin?v=074662b90b',2671063),
+       readLayer('assets/psce-atlas/tracts.bin?v=c689f37ef6',833222)
+     ]);
+     try{
+       const gl=surface3d.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:true,powerPreference:'low-power'});
+       if(gl&&!gl.isContextLost()){activate(createOrbit(gl,...layers));return}
+     }catch(error){console.warn('Atlas WebGL',error)}
+     useSoftware();
+   }catch(error){
+     console.warn('Atlas loading',error);fallback();
+     caption.textContent='三维加载未完成 · 点纤维重试';
+   }finally{loading=false}
+ }
+ inspect.addEventListener('click',()=>{if(!draw3d&&!loading)startModel()});
+ window.addEventListener('online',startModel);
+ surface3d.addEventListener('webglcontextlost',e=>{e.preventDefault();useSoftware()});
  const portLinks=[...scene.querySelectorAll('#ports .hot')];
  function portOpacity(i){
    portLinks.forEach((link,k)=>link.style.opacity=i<0||i===k?'1':'.58')

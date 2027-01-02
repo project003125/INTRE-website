@@ -136,9 +136,13 @@
   border:1px solid #c5f6ffdf;background:#eff8ff;stroke:#0b325b;
   stroke-width:1.9;box-shadow:0 0 0 3px #08234677,0 0 12px #6ddfff9c
 }
-.atlas .anatomy .specimen .cut {z-index:1;background:linear-gradient(transparent 4%,#caf5ffaa 18%,#ccfbffb0 80%,transparent 96%)}
+.atlas .anatomy .specimen .cut {z-index:4;touch-action:none;background:linear-gradient(transparent 4%,#caf5ffaa 18%,#ccfbffb0 80%,transparent 96%)}
 .atlas .anatomy .specimen .split-label {z-index:2}
 .atlas .anatomy .specimen .cut svg {pointer-events:none}
+.atlas .anatomy .specimen .cut::before {
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:44px;height:50px;pointer-events:auto;touch-action:none;cursor:ew-resize
+}
 .atlas .anatomy .edgeview .cut {background:none}
 .atlas .anatomy .edgeview input:not(:hover,:focus-visible,:active) + .cut {opacity:.68}
 .atlas .anatomy .plate-tools [role=group] button {padding-inline:10px}
@@ -152,11 +156,10 @@
  .atlas .anatomy.orbit-ready .specimen img {display:none}
  .atlas .anatomy.orbit-ready .specimen input {
    width:44px;height:50px;left:var(--split);top:50%;transform:translate(-50%,-50%);
-   touch-action:none;z-index:3
+   pointer-events:none;z-index:3
  }
  .atlas .anatomy.orbit-ready .specimen input,
  .atlas .anatomy .specimen .cut {left:clamp(18px,var(--split),calc(100% - 18px))}
- .atlas .anatomy.orbit-ready input::-webkit-slider-thumb {width:100%;height:100%}
 }
 @media(max-width:600px){
  .atlas .anatomy :is(figcaption,.plate-tools) [role=group] button {padding-inline:7px;min-width:38px;font-size:13px}

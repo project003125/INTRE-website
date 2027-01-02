@@ -783,19 +783,25 @@ function createOrbit(gl, buf, tracks){
    if(e.key==='Home'){e.preventDefault();restore()}
    if(e.code==='Space'){e.preventDefault();if(!e.repeat)switchOrbit()}
  });
+ // Keep touch input off the native range thumb: some browsers seek to zero
+ // on contact even if pointerdown is cancelled. The range still handles
+ // keyboard input, assistive technology and clicks on the static track.
+ const grip=panel.querySelector('.cut');
  slider.addEventListener('pointerdown',e=>{
+   if(e.isPrimary&&e.button===0&&!drag&&!sliding){
+     rememberCut();
+     sliding={id:e.pointerId,manual:false}
+   }
+ });
+ grip.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||drag||sliding)return;
    rememberCut();
    const box=panel.getBoundingClientRect();
-   const handle=panel.querySelector('.cut svg').getBoundingClientRect();
+   const handle=grip.querySelector('svg').getBoundingClientRect();
    const offset=e.clientX-handle.left-handle.width/2;
-   const onGrip=Math.abs(offset)<=22&&Math.abs(e.clientY-handle.top-handle.height/2)<=25;
-   sliding={id:e.pointerId,left:box.left,width:box.width,
-     start:e.clientX,offset,manual:!!draw3d||onGrip};
-   // The fallback uses a full-width native range. In 3D only the handle takes the pointer.
-   if(!sliding.manual)return;
+   sliding={id:e.pointerId,left:box.left,width:box.width,start:e.clientX,offset,manual:true};
    e.preventDefault();
-   slider.setPointerCapture(e.pointerId);
+   grip.setPointerCapture(e.pointerId);
    slider.focus({preventScroll:true})
  });
  function moveSlide(e){
@@ -810,12 +816,13 @@ function createOrbit(gl, buf, tracks){
    const value=Math.round(100*fraction);
    if(value!==Number(slider.value))setCut(value)
  }
- slider.addEventListener('pointermove',moveSlide);
- slider.addEventListener('pointerup',moveSlide);
+ grip.addEventListener('pointermove',moveSlide);
+ grip.addEventListener('pointerup',moveSlide);
  function endSlide(e){
    if(sliding?.id!==e.pointerId)return;
    sliding=null;resumeAfter=performance.now()+2500
  }
+ grip.addEventListener('lostpointercapture',endSlide);
  slider.addEventListener('lostpointercapture',endSlide);
  window.addEventListener('pointerup',endSlide);
  window.addEventListener('pointercancel',endSlide);
